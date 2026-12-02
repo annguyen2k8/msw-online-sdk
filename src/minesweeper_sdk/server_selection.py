@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import json
 import math
+import os
 import statistics
 import random
 import time
@@ -210,8 +211,8 @@ class ServerCandidate:
 
 def _host_for_node(node_id: str, *, environment: Environment, base_domain: str) -> str:
     if environment == "development":
-        # fe.g307/g309/g310 use localhost in development.
-        return "localhost"
+        # fe.g306/g307: localhost / {node}.localhost
+        return f"{node_id}.localhost"
     return f"{node_id}.{base_domain}"
 
 
@@ -322,25 +323,34 @@ class GameServerCatalog:
             return InstanceResolution(node_id, None, (), (), f"unknown node '{node_id}'", False)
         if node.role != "game":
             return InstanceResolution(node_id, None, (), (), f"node '{node_id}' is role '{node.role}', not game", True)
-        if node.continent is None:
-            return InstanceResolution(node_id, None, (), (), f"node '{node_id}' is extra instance (continent=null), not independently selectable", True)
-
         maintenance_for = maintenance_for or set()
+        if node.continent is None:
+            parent = self._parent_for_instance(node_id)
+            if parent is None:
+                return InstanceResolution(node_id, None, (), (), f"node '{node_id}' is extra instance (continent=null) with unknown parent; not independently selectable", False)
+            return InstanceResolution(
+                node_id,
+                None,
+                (),
+                (),
+                f"node '{node_id}' is extra instance of selectable parent '{parent.node_id}'; resolve via parent node (not independently selectable)",
+                True,
+            )
+
         pool = [node.node_id, *node.extra_instances]
-        # only include known game nodes in pool
+        # only include known game nodes in pool; preserve order
         pool = [nid for nid in pool if (self._all_nodes.get(nid) is not None and self._all_nodes[nid].role == "game")]
         excluded = tuple(nid for nid in pool if nid in maintenance_for)
         allowed = tuple(nid for nid in pool if nid not in maintenance_for)
         if not allowed:
             return InstanceResolution(node_id, None, allowed, excluded, "all instances excluded by maintenanceFor", True)
         if user_id is None:
-            # Cannot prove modulo selection without user id; return first allowed deterministically and mark unknown.
             return InstanceResolution(
                 node_id,
-                allowed[0],
+                None,
                 allowed,
                 excluded,
-                "user_id unknown; instance resolution uses userId%allowedInstances in frontend, selected first allowed as deterministic fallback (UNKNOWN exact instance)",
+                "user_id unknown; frontend resolves instance by userId%allowedInstances (UNKNOWN, not guessed)",
                 False,
             )
         idx = int(user_id) % len(allowed)
@@ -396,6 +406,19 @@ class GameServerCatalog:
         if role is not None:
             nodes = [n for n in nodes if n.role == role]
         return [ServerCandidate(n.node_id, n.hostname, n.role, n.port, n.country, n.name, n.continent) for n in nodes]
+
+    def _parent_for_instance(self, node_id: str) -> GameServerNode | None:
+        node = self._all_nodes.get(node_id)
+        if node is None:
+            return None
+        if node.selectable:
+            return node
+        if node.parent_node_id:
+            return self._all_nodes.get(node.parent_node_id)
+        for p in self.selectable_nodes:
+            if node_id in p.extra_instances:
+                return p
+        return None
 
 
 class RoleEndpointResolver:
@@ -686,6 +709,15 @@ class ServerSelectionPolicy:
         current_node: str | None = None,
     ) -> ServerSelectionDecision:
         maintenance_for = maintenance_for or set()
+        if user_id is None:
+            return ServerSelectionDecision(
+                selected_node=None,
+                mode="best",
+                reason="user_id unavailable; frontend resolves instance via userId%allowedInstances (UNKNOWN, not guessed)",
+                requested_server=BEST_SENTINEL,
+                fallback_required=True,
+                unknowns=("instance resolution requires authenticated user_id",),
+            )
         ranked = self.rank_best_candidates(
             user_lat=user_lat, user_lon=user_lon, user_country=user_country, maintenance_for=maintenance_for
         )
@@ -794,7 +826,14 @@ class ServerSelectionPolicy:
     ) -> ServerSelectionDecision:
         maintenance_for = maintenance_for or set()
         if requested_server == BEST_SENTINEL:
-            return await self.select_best(session, user_id=user_id, maintenance_for=maintenance_for)
+            return ServerSelectionDecision(
+                selected_node=None,
+                mode=self.mode,
+                reason="manual/preferred selection received _best; use mode='best' or pass coordinates to select_best()",
+                requested_server=requested_server,
+                fallback_required=True,
+                unknowns=("best selection requires geolocation coordinates",),
+            )
 
         node = self.catalog.get(requested_server)
         if node is None:
@@ -813,9 +852,7 @@ class ServerSelectionPolicy:
                 requested_server=requested_server,
                 fallback_required=True,
             )
-        # If user selected an extra instance directly (continent null), treat as invalid for UI selection but resolve parent logic not obvious.
         if node.continent is None:
-            # Try to find parent
             parent = self._parent_for_instance(requested_server)
             if parent is None:
                 return ServerSelectionDecision(
@@ -826,6 +863,7 @@ class ServerSelectionPolicy:
                     fallback_required=True,
                 )
             node = parent
+        # continent-null extra instances are not independently selectable; resolve via parent above.
 
         inst = self.catalog.resolve_instance(node.node_id, user_id=user_id, maintenance_for=maintenance_for)
         if inst.resolved_node_id is None:
@@ -836,6 +874,7 @@ class ServerSelectionPolicy:
                 requested_server=requested_server,
                 instance_resolution=inst,
                 fallback_required=True,
+                unknowns=() if inst.verified else ("instance resolution requires authenticated user_id",),
             )
         target = self.catalog.get(inst.resolved_node_id)
         if target is None:
@@ -898,11 +937,25 @@ class ServerPreferenceStore:
     def save(self, server: str) -> Path:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         payload = {"server": server, "updated_at": time.time()}
-        self.path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp = self.path.with_name(self.path.name + ".tmp")
+        data = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         try:
-            self.path.chmod(0o600)
-        except Exception:
-            pass
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(data)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, self.path)
+            try:
+                os.chmod(self.path, 0o600)
+            except Exception:
+                pass
+        finally:
+            try:
+                if tmp.exists():
+                    tmp.unlink()
+            except Exception:
+                pass
         return self.path
 
 

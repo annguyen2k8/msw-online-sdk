@@ -55,7 +55,8 @@ def test_instance_resolution_unknown_user_id_is_explicit():
     cfg = ClientConfig()
     catalog = GameServerCatalog(protocol_root=cfg.protocol_root)
     r = catalog.resolve_instance("fran2", user_id=None)
-    assert r.resolved_node_id == "fran2"
+    assert r.resolved_node_id is None
+    assert r.allowed_instances == ("fran2", "fran3")
     assert r.verified is False
     assert "UNKNOWN" in r.reason
 

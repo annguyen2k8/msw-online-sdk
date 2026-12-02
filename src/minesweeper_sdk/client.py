@@ -356,7 +356,6 @@ class MinesweeperClient:
                 unknowns=() if endpoint.verified else ("role endpoint mapping not verified for this role",),
             )
         preference = self._server_preference or BEST_SENTINEL
-        # For explicit override via current_node arg, treat as requested server.
         requested = current_node or preference
         session = self._ensure_http_session()
         if requested == BEST_SENTINEL or self.server_selection_policy.mode == "best":
@@ -421,7 +420,21 @@ class MinesweeperClient:
         if apply and decision.selected_node and decision.resolved_instance:
             await self.reinitialize_server_context("game", reason="set_game_server(apply=True)")
             if self.auth.state.is_active:
-                await self.connect_role("game", node=decision.resolved_instance)
+                try:
+                    await self.connect_role("game", node=decision.resolved_instance)
+                except Exception as exc:
+                    self._server_preference_needs_apply = True
+                    await self.events.dispatch(
+                        "server_selection_apply_failed",
+                        {
+                            "server_preference": self._server_preference,
+                            "selected_game_server": self.roles.selected_game_node,
+                            "resolved_game_instance": self.roles.resolved_game_instance,
+                            "reason": f"{type(exc).__name__}: {exc}",
+                            "session_portability": "UNKNOWN",
+                        },
+                    )
+                    raise
             self._server_preference_needs_apply = False
         return decision
 

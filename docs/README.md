@@ -52,7 +52,7 @@ Documentation is organized into **user-facing SDK guides** (`docs/`) and **inter
 - [Evidence Classification Index](../evidence/README.md) (`STATIC_VERIFIED`, `MOCK_VERIFIED`, `LIVE_VERIFIED`)
 - [Runnable Examples Index](../examples/README.md)
 
-## Server selection / failover
-- API: `ClientConfig.server_selection`, `client.select_server()`, `client.failover_role()`, `client.servers.*`.
-- Auto-failover only for eligible non-identity-bound roles; `main`/`hint`/explicit `game` refused.
-- No failover with pending RPCs; no resend of ambiguous/state-changing requests; no OTP auto-resubmit.
+## Server discovery / selection (redesign)
+- API: `ClientConfig.server_selection`, `client.game_server_catalog`, `client.role_endpoint_resolver`, `client.server_selection_policy`, `client.select_server()`, `client.set_game_server()`, `client.reinitialize_server_context()`, `client.servers.*`.
+- Selectable game nodes only: `role=="game" && continent!=null`; extra instances (`continent:null`) are not independent regions.
+- No automatic failover; `failover_role()` is compatibility shim. No fake server-change RPC, no session-file mutation, no OTP auto-resubmit. Session portability UNKNOWN.
