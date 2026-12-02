@@ -55,6 +55,14 @@ class RPCTimeoutError(MinesweeperSDKError):
     """Raised when an RPC request does not receive a response before timeout."""
 
 
+class AuthorizedWaitTimeoutError(MinesweeperSDKError):
+    """Raised when a role connection does not become authorized before connect timeout.
+
+    This is distinct from RPCTimeoutError: no application RPC request/response timeout
+    is implied, only that the Socket.IO authorized handshake stage did not complete.
+    """
+
+
 class ServerRPCError(MinesweeperSDKError):
     """Raised when the server emits a server_error event."""
 

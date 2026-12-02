@@ -1,10 +1,11 @@
 """Public async client interface for minesweeper_sdk."""
 
 import asyncio
+import logging
+import time
 from collections.abc import Callable, Sequence
 from dataclasses import replace
 from pathlib import Path
-import time
 from typing import Any
 
 import aiohttp
@@ -35,6 +36,8 @@ from .events.dispatcher import EventDispatcher, EventHandler
 from .events.registry import EventRegistry
 from .exceptions import ConfigError, ConnectionClosedError, RPCTimeoutError, ValidationError
 from .models import CapabilitySummary, ClientDiagnostics, ConnectionStatus, ControllerMetadata, PlayerProfile, PlayerSearchResult, RPCResponse
+
+logger = logging.getLogger("minesweeper_sdk.client")
 from .roles.manager import KNOWN_ROLES, RoleManager
 from .rpc.dispatcher import RPCDispatcher
 from .rpc.registry import ControllerRegistry
@@ -311,24 +314,104 @@ class MinesweeperClient:
     ) -> dict[str, Any]:
         """Internal controlled auth RPC invocation on role 'main'."""
         await asyncio.sleep(0)
+        t0 = time.monotonic()
         conn = self.roles.get_connection("main")
         if conn is None or not conn.transport.connected or not conn.authorized:
             await self.connect_role("main")
             conn = self.roles.get_connection("main")
         if conn is None or not conn.transport.connected or not conn.authorized:
+            logger.warning(
+                "auth_rpc_stage",
+                extra={
+                    "stage": "auth_rpc_no_authorized_connection",
+                    "controller": controller,
+                    "role": "main",
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "timeout_s": self.config.request_timeout if timeout is None else timeout,
+                    "request_sent": False,
+                    "transport_connected": bool(conn and conn.transport.connected),
+                    "authorized": bool(conn and conn.authorized),
+                    "pending_rpc_count": self.rpc.tracker.pending_count,
+                    "exception_type": "ConnectionClosedError",
+                },
+            )
             raise ConnectionClosedError("No authorized connection available for role 'main'")
         req_id, fut = self.rpc.tracker.allocate_and_register(self.rpc._allocator, conn.node, controller)
         wire = [controller, req_payload, req_id, self.config.client_version]
         eff_timeout = self.config.request_timeout if timeout is None else timeout
+        request_sent = False
         try:
             await conn.transport.send_event("request", wire)
+            request_sent = True
+            logger.debug(
+                "auth_rpc_stage",
+                extra={
+                    "stage": "auth_rpc_request_sent",
+                    "controller": controller,
+                    "role": "main",
+                    "req_id": req_id,
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "timeout_s": eff_timeout,
+                    "request_sent": request_sent,
+                    "transport_connected": conn.transport.connected,
+                    "authorized": conn.authorized,
+                    "pending_rpc_count": self.rpc.tracker.pending_count_for_node(conn.node),
+                },
+            )
             resp = await asyncio.wait_for(fut, timeout=eff_timeout)
+            logger.debug(
+                "auth_rpc_stage",
+                extra={
+                    "stage": "auth_rpc_response_received",
+                    "controller": controller,
+                    "role": "main",
+                    "req_id": req_id,
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "timeout_s": eff_timeout,
+                    "request_sent": request_sent,
+                    "transport_connected": conn.transport.connected,
+                    "authorized": conn.authorized,
+                    "pending_rpc_count": self.rpc.tracker.pending_count_for_node(conn.node),
+                },
+            )
             return resp.payload if isinstance(resp.payload, dict) else {}
         except asyncio.TimeoutError as exc:
             self.rpc.tracker.cancel(conn.node, req_id)
+            logger.warning(
+                "auth_rpc_stage",
+                extra={
+                    "stage": "auth_rpc_response_timeout",
+                    "controller": controller,
+                    "role": "main",
+                    "req_id": req_id,
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "timeout_s": eff_timeout,
+                    "request_sent": request_sent,
+                    "transport_connected": conn.transport.connected,
+                    "authorized": conn.authorized,
+                    "pending_rpc_count": self.rpc.tracker.pending_count_for_node(conn.node),
+                    "exception_type": type(exc).__name__,
+                },
+            )
             raise RPCTimeoutError(f"{controller} timed out after {eff_timeout}s") from exc
-        except BaseException:
+        except BaseException as exc:
             self.rpc.tracker.cancel(conn.node, req_id)
+            logger.warning(
+                "auth_rpc_stage",
+                extra={
+                    "stage": "auth_rpc_error",
+                    "controller": controller,
+                    "role": "main",
+                    "req_id": req_id,
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "timeout_s": eff_timeout,
+                    "request_sent": request_sent,
+                    "transport_connected": conn.transport.connected,
+                    "authorized": conn.authorized,
+                    "pending_rpc_count": self.rpc.tracker.pending_count_for_node(conn.node),
+                    "exception_type": type(exc).__name__,
+                },
+            )
             raise
 
     async def _send_sign_in_rpc(

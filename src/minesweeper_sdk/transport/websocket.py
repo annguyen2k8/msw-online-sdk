@@ -1,6 +1,8 @@
 """WebSocket transport managing Engine.IO v4 + Socket.IO v5 lifecycle."""
 
 import asyncio
+import logging
+import time
 from collections.abc import Awaitable, Callable
 from typing import Any
 
@@ -14,6 +16,8 @@ from .socketio import SocketIOPacket, SocketIOPacketType, decode_socketio, encod
 PacketCallback = Callable[[SocketIOPacket], Awaitable[None]]
 DisconnectCallback = Callable[[], None]
 ReconnectExhaustedCallback = Callable[[], Awaitable[None] | None]
+
+logger = logging.getLogger("minesweeper_sdk.transport.websocket")
 
 
 class SocketIOWebSocketTransport:
@@ -71,11 +75,29 @@ class SocketIOWebSocketTransport:
     async def connect(self, http_session: aiohttp.ClientSession) -> None:
         """Open WebSocket, perform Engine.IO OPEN and Socket.IO CONNECT handshake."""
         self._closing = False
+        t0 = time.monotonic()
         try:
             await self._open_and_handshake(http_session)
             self._reconnect_attempts = 0
             self._reader_task = asyncio.create_task(self._read_loop(http_session))
+            logger.debug(
+                "transport_stage",
+                extra={
+                    "stage": "ws_connect_handshake_ok",
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "transport_connected": self.connected,
+                },
+            )
         except Exception as exc:
+            logger.warning(
+                "transport_stage",
+                extra={
+                    "stage": "ws_connect_handshake_failed",
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "transport_connected": self.connected,
+                    "exception_type": type(exc).__name__,
+                },
+            )
             await self.close()
             if isinstance(exc, (TransportError, SessionExpiredError)):
                 raise
@@ -157,6 +179,14 @@ class SocketIOWebSocketTransport:
         if self._ws is not None and not self._ws.closed:
             await self._ws.close()
         self._ws = None
+        logger.debug(
+            "transport_stage",
+            extra={
+                "stage": "ws_disconnected",
+                "transport_connected": self.connected,
+                "exception_type": "Disconnect",
+            },
+        )
         if self._on_disconnect:
             self._on_disconnect()
 

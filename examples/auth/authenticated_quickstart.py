@@ -10,6 +10,7 @@ from pathlib import Path
 from minesweeper_sdk import (
     AuthConfig,
     AuthorizationError,
+    AuthorizedWaitTimeoutError,
     ClientConfig,
     ConnectionClosedError,
     MinesweeperClient,
@@ -166,8 +167,13 @@ async def main() -> None:
                             return
                         finally:
                             del code
-            except (RPCTimeoutError, ConnectionClosedError) as exc:
-                err_kind = "timed out" if isinstance(exc, RPCTimeoutError) else "closed"
+            except (RPCTimeoutError, ConnectionClosedError, AuthorizedWaitTimeoutError) as exc:
+                if isinstance(exc, RPCTimeoutError):
+                    err_kind = "timed out"
+                elif isinstance(exc, AuthorizedWaitTimeoutError):
+                    err_kind = "did not complete authorization"
+                else:
+                    err_kind = "closed"
                 print(
                     f"Authentication request {err_kind} before server confirmation. "
                     "The outcome is unconfirmed; do not automatically retry credentials/OTP blindly."

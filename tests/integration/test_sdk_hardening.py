@@ -9,6 +9,7 @@ from aiohttp import WSMsgType, web
 
 from minesweeper_sdk import (
     AuthConfig,
+    AuthorizedWaitTimeoutError,
     ClientConfig,
     ConnectionClosedError,
     MinesweeperClient,
@@ -178,8 +179,9 @@ async def test_session_closed_stops_reconnect():
             auth=AuthConfig(device_id="hard004", auto_authorize=True),
         )
         async with MinesweeperClient(cfg) as client:
-            with pytest.raises(asyncio.TimeoutError):
+            with pytest.raises(AuthorizedWaitTimeoutError) as exc_info:
                 await client.connect_role("main")
+            assert isinstance(exc_info.value.__cause__, asyncio.TimeoutError)
             assert state["connections"] == 1
     finally:
         await runner.cleanup()
