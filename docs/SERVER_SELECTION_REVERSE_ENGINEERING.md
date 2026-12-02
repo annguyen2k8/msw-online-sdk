@@ -341,3 +341,39 @@ Socket.IO connect auth sends `{ticket:u.t56, session:u.s149}`. On `authorized`, 
 | Server change navigation | `ServerSelectDialog.p43 -> vt.s160 -> q.n38("/")` | `assets/index-1064.js` |
 | SPA route presence | `/servers` | `discovery/spa_routes.json` |
 | Snapshot topology | role counts/game nodes | `protocol/websocket/topology.json` |
+
+---
+
+## 6. SDK Endpoint Classification & Session Restoration Matrix (2026 audit)
+
+### 6.1 Endpoint-role classification
+
+| Group | Endpoint(s) | SDK resolver/source | Server context | Evidence/status |
+|---|---|---|---|---|
+| Global HTTP bootstrap | `GET {config.base_url}/authorize?{s,d,f}` | `transport/http.HttpBootstrapClient.authorize()`, `config.base_url` | Global bootstrap/auth; SDK uses configured base URL, not game node | STATIC_VERIFIED endpoint exists; whether backend is global vs region-specific UNKNOWN |
+| Global/default HTTP ping | `GET {config.base_url}/ping` when host omitted | `HttpBootstrapClient.ping(host=None)` | Default/global base URL | Code path exists; backend role semantics UNKNOWN |
+| Node HTTP ping probe | `GET {scheme}://{host}/ping` | `GameServerNode.ping_url`, `probe_http_ping()`, `HttpBootstrapClient.ping(host=...)` | Node-specific probe target | STATIC_VERIFIED for frontend `ps.h39` game ping behavior |
+| Authentication WS RPC | `SignInWS`, `User2faWS` | controller metadata role `main`; `client._send_main_auth_rpc()` | Main role WS endpoint (`main1+(userId%10)`, dev `main1`) | STATIC_VERIFIED |
+| Role WS endpoints | `ws(s)://{node-host}{ws_path}/?EIO=4&transport=websocket` | `RoleEndpointResolver.resolve()` + `RoleManager.connect_role()` + `RoleConnection` | main/hint/chat/watcher deterministic; game explicit selected/resolved node | STATIC_VERIFIED for main/hint/chat/watcher/game; assist/factory/http/worker/command runtime routing UNKNOWN |
+| RPC endpoints | Socket.IO `request` controllers (250 in `protocol/controllers/*.json`) | `ControllerRegistry`, `RPCDispatcher.call()`, `client.call_rpc()` | Controller metadata `role` selects role connection; no per-domain URL override | STATIC_VERIFIED metadata; no HTTP RPC transport in SDK |
+| Game-server-specific HTTP | none identified | N/A | N/A | UNKNOWN / no evidence in current SDK/protocol artifacts |
+
+### 6.2 Session restoration / server context matrix
+
+| Case | Observed SDK behavior (code) | Status | Notes / missing evidence |
+|---|---|---|---|
+| Session file has server metadata | Session file schema stores only `device_id`,`session_token`; no server metadata parsed | UNSUPPORTED (by current session schema) | `auth/persistence.py` rejects/ignores no server fields; adding fields would need format/version decision |
+| Session file has no server metadata | Supported: `from_session_file()` restores auth via `/authorize`; server preference comes from config/persisted preference store or explicit arg | SUPPORTED | No server guessing; game context applied only when requested/resolvable |
+| Explicit server override when restore | `from_session_file(..., game_server=..., apply_server=...)` sets preference before restore, resolves after restore when user_id known, optional connect role | SUPPORTED (controlled) | No session portability claim; apply failure emits `server_selection_apply_failed` |
+| Restore without server override | Restores auth only; existing server preference/persisted preference remains | SUPPORTED | Does not mutate session file |
+| Selected server unavailable / probe fails | `ServerSelectionPolicy.select_manual_or_preferred()` returns `fallback_required=True`, `selected_node=None` on probe failure; no implicit switch | SUPPORTED | Caller decides; no auto failover |
+| Server apply/reinitialization fails | `set_game_server(apply=True)` catches connect failure, sets `_server_preference_needs_apply=True`, dispatches `server_selection_apply_failed` with `session_portability="UNKNOWN"`, re-raises | SUPPORTED (safety) | Does not clear credentials/session |
+| Pending 2FA state | 2FA challenge is in-memory in auth manager; server reinit closes role connections but does not clear auth state/challenge by design; no auto-resubmit | UNKNOWN/PARTIAL | Needs targeted regression proving challenge object preserved across controlled reinit/apply failure; session portability UNKNOWN |
+| Session portability between game servers | Not assumed; controlled reinit only | UNKNOWN | Requires live protocol/backend evidence before claiming portability |
+
+### 6.3 Evidence gaps
+
+- Live confirmation of session/ticket validity across game nodes after controlled reinit.
+- Backend contract for `maintenanceFor`, `useCache`, `/servers`, per-port semantics.
+- Any game-server-specific HTTP endpoints outside `/ping` probes.
+- Full all-probes-failed behavior in official frontend for `_best`.

@@ -21,3 +21,17 @@
 - Implicit server change by fabricating RPCs.
 - Session file mutation by server selection.
 - OTP auto-resubmit on ambiguous verify timeout.
+
+## Endpoint Role Classification (source/protocol evidence)
+
+| Group | Endpoint(s) | Resolver / source | Server context | Status |
+|---|---|---|---|---|
+| Global HTTP bootstrap | `GET {config.base_url}/authorize` | `HttpBootstrapClient.authorize()`; `config.base_url` default `https://minesweeper.online` | Global/auth bootstrap; not game-node specific | STATIC_VERIFIED (endpoint exists); game-server scoping UNKNOWN |
+| Global HTTP ping default | `GET {config.base_url}/ping` when host omitted | `HttpBootstrapClient.ping(host=None)` | Global/default base URL | Code-verified; backend role semantics UNKNOWN |
+| Node HTTP ping probe | `GET {scheme}://{host}/ping` (node host) | `server_selection.GameServerNode.ping_url`, `probe_http_ping()`, `HttpBootstrapClient.ping(host=...)` | Node-specific; used for game server selection probes and optional host ping | STATIC_VERIFIED for frontend game ping behavior |
+| Authentication WS RPC | `SignInWS`, `User2faWS` on role `main` | `controller role=main` in protocol; `client._send_main_auth_rpc()` connects role `main` | Main role endpoint via `RoleEndpointResolver` (`main1+(userId%10)`) | STATIC_VERIFIED |
+| Role WS endpoints | `wss://{node}.{base_domain}{ws_path}/?EIO=4&transport=websocket` (prod) / local/dev variants | `RoleEndpointResolver` + `RoleConnection`/`RoleManager` | Role-specific: main/hint/chat/watcher/game; game requires selected/resolved game node | STATIC_VERIFIED mappings for main/hint/chat/watcher/game; assist/factory/etc UNKNOWN |
+| RPC endpoints | 250 Socket.IO `request` controllers by `protocol/controllers/*.json` role | `ControllerRegistry` + `RPCDispatcher` + `RoleManager` | Role from controller metadata; transport selected by role connection | STATIC_VERIFIED (metadata); no HTTP RPC transport in SDK |
+| Game-server-specific HTTP | None identified in SDK source | N/A | N/A | UNKNOWN / no evidence in current SDK/protocol artifacts |
+
+Notes: session portability across game servers is **UNKNOWN**. SDK must not auto-switch servers on RPC/network failures or assume game HTTP endpoints.

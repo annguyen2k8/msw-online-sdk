@@ -53,6 +53,8 @@ class GameServerNode:
     extra_instances: tuple[str, ...] = ()
     is_extra_instance: bool = False
     parent_node_id: str | None = None
+    ws_path: str = DEFAULT_WS_PATH
+    environment: Environment = "production"
 
     @property
     def selectable(self) -> bool:
@@ -60,11 +62,13 @@ class GameServerNode:
 
     @property
     def ping_url(self) -> str:
-        return f"https://{self.hostname}/ping"
+        scheme = "http" if self.environment == "development" or self.hostname.endswith(".localhost") or self.hostname.startswith("127.0.0.1") or self.hostname == "localhost" else "https"
+        return f"{scheme}://{self.hostname}/ping"
 
     @property
     def ws_url(self) -> str:
-        return f"wss://{self.hostname}{DEFAULT_WS_PATH}/?EIO=4&transport=websocket"
+        scheme = "ws" if self.environment == "development" or self.hostname.endswith(".localhost") or self.hostname.startswith("127.0.0.1") or self.hostname == "localhost" else "wss"
+        return f"{scheme}://{self.hostname}{self.ws_path}/?EIO=4&transport=websocket"
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -199,11 +203,13 @@ class ServerCandidate:
 
     @property
     def ws_url(self) -> str:
-        return f"wss://{self.hostname}{DEFAULT_WS_PATH}/?EIO=4&transport=websocket"
+        scheme = "ws" if self.hostname.endswith(".localhost") or self.hostname.startswith("127.0.0.1") or self.hostname == "localhost" else "wss"
+        return f"{scheme}://{self.hostname}{DEFAULT_WS_PATH}/?EIO=4&transport=websocket"
 
     @property
     def ping_url(self) -> str:
-        return f"https://{self.hostname}/ping"
+        scheme = "http" if self.hostname.endswith(".localhost") or self.hostname.startswith("127.0.0.1") or self.hostname == "localhost" else "https"
+        return f"{scheme}://{self.hostname}/ping"
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -211,8 +217,10 @@ class ServerCandidate:
 
 def _host_for_node(node_id: str, *, environment: Environment, base_domain: str) -> str:
     if environment == "development":
-        # fe.g306/g307: localhost / {node}.localhost
-        return f"{node_id}.localhost"
+        # fe.g306/g307 default: localhost / {node}.localhost. Respect explicit custom base_domain.
+        if base_domain in {"localhost", "127.0.0.1"}:
+            return f"{node_id}.localhost"
+        return f"{node_id}.{base_domain}"
     return f"{node_id}.{base_domain}"
 
 
@@ -393,6 +401,8 @@ class GameServerCatalog:
                 extra_instances=extra_tuple,
                 is_extra_instance=nid in parent_by_extra or (role == "game" and nd.get("continent") is None and nid in parent_by_extra),
                 parent_node_id=parent_by_extra.get(nid),
+                ws_path=self.ws_path,
+                environment=self.environment,
             )
         # Mark extra instances by parent reference even if continent missing in malformed data.
         for nid, parent in parent_by_extra.items():

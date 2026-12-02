@@ -43,7 +43,11 @@ class HttpBootstrapClient:
 
     async def ping(self, session: aiohttp.ClientSession, host: str | None = None) -> bool:
         """Call GET /ping on base_url or a specific node host."""
-        target = f"https://{host}/ping" if host else f"{self._base_url}/ping"
+        if host:
+            scheme = "http" if host.endswith(".localhost") or host.startswith("127.0.0.1") or host == "localhost" else "https"
+            target = f"{scheme}://{host}/ping"
+        else:
+            target = f"{self._base_url}/ping"
         try:
             async with session.get(target, headers={"User-Agent": self._user_agent}, timeout=self._timeout) as resp:
                 text = await resp.text()

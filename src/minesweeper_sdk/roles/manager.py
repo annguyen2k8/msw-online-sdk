@@ -103,6 +103,10 @@ class RoleManager:
             if existing is not None:
                 await existing.close()
 
+            selected_game_node = resolved_node if role == "game" else self._selected_game_node
+            endpoint = self.endpoint_resolver.resolve(role, user_id=self._auth.state.user_id, selected_game_node=selected_game_node)
+            local_base = "127.0.0.1" in self._config.base_url or "localhost" in self._config.base_url
+            ws_url = None if local_base else (endpoint.ws_url if endpoint.node_id == resolved_node and endpoint.ws_url else None)
             conn = RoleConnection(
                 role=role,
                 node=resolved_node,
@@ -111,6 +115,7 @@ class RoleManager:
                 tracker=self._tracker,
                 event_dispatcher=self._events,
                 on_reconnect_exhausted=self._make_reconnect_exhausted_handler(role, resolved_node),
+                ws_url=ws_url,
             )
             await conn.connect(http_session, wait_authorized=wait_authorized)
             self._connections[role] = conn

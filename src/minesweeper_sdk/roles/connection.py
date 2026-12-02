@@ -27,6 +27,7 @@ class RoleConnection:
         tracker: PendingRequestTracker,
         event_dispatcher: EventDispatcher,
         on_reconnect_exhausted=None,
+        ws_url: str | None = None,
     ) -> None:
         self.role = role
         self.node = node
@@ -37,9 +38,9 @@ class RoleConnection:
         self._authorized_event = asyncio.Event()
         self.authorized = False
 
-        ws_url = self._build_ws_url(node, config.base_url, config.ws_path)
+        resolved_ws_url = ws_url or self._build_ws_url(node, config)
         self.transport = SocketIOWebSocketTransport(
-            ws_url=ws_url,
+            ws_url=resolved_ws_url,
             origin=config.base_url.rstrip("/"),
             auth_provider=self._auth.state.auth_handshake_payload,
             on_packet=self._handle_packet,
@@ -51,12 +52,29 @@ class RoleConnection:
         )
 
     @staticmethod
-    def _build_ws_url(node: str, base_url: str, ws_path: str) -> str:
+    def _build_ws_url(node: str, base_url_or_config: ClientConfig | str, ws_path: str | None = None) -> str:
+        if isinstance(base_url_or_config, ClientConfig):
+            config = base_url_or_config
+            base_url = config.base_url
+            resolved_ws_path = ws_path or config.ws_path
+            if "127.0.0.1" in base_url or "localhost" in base_url:
+                scheme = "wss" if base_url.startswith("https://") else "ws"
+                host = base_url.split("://", 1)[1].rstrip("/")
+                return f"{scheme}://{host}{resolved_ws_path}/?EIO=4&transport=websocket"
+            sel = config.server_selection
+            env = sel.environment
+            base_domain = sel.base_domain
+            host = f"{node}.{base_domain}" if env == "production" else f"{node}.localhost"
+            scheme = "wss" if env == "production" else "ws"
+            return f"{scheme}://{host}{resolved_ws_path}/?EIO=4&transport=websocket"
+
+        base_url = str(base_url_or_config)
+        resolved_ws_path = ws_path or DEFAULT_WS_PATH
         if "127.0.0.1" in base_url or "localhost" in base_url:
             scheme = "wss" if base_url.startswith("https://") else "ws"
             host = base_url.split("://", 1)[1].rstrip("/")
-            return f"{scheme}://{host}{ws_path}/?EIO=4&transport=websocket"
-        return f"wss://{node}.minesweeper.online{ws_path}/?EIO=4&transport=websocket"
+            return f"{scheme}://{host}{resolved_ws_path}/?EIO=4&transport=websocket"
+        return f"wss://{node}.minesweeper.online{resolved_ws_path}/?EIO=4&transport=websocket"
 
     def _on_transport_disconnect(self) -> None:
         self.authorized = False
