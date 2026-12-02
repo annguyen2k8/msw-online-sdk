@@ -4,7 +4,7 @@ from ._version import __version__
 from .auth.persistence import StoredSession, load_session_file, save_session_file
 from .auth.session import SessionInfo, TwoFactorChallenge
 from .client import MinesweeperClient
-from .config import AuthConfig, ClientConfig, ReconnectConfig, ServerSelectionConfig
+from .config import AuthConfig, ClientConfig, ReconnectConfig, ServerProbeKind, ServerSelectionConfig, ServerSelectionMode
 from .domains import (
     AccountEntitlements,
     ActiveArenaStatus,
@@ -68,8 +68,21 @@ from .models import (
     StatisticDifference,
     TablePage,
 )
-from .roles.server_selection import FailoverResult
-from .server_selection import ServerCandidate, ServerProbeResult, ServerSelectionDecision, ServerSelector
+from .server_selection import (
+    BEST_SENTINEL,
+    CONTINENT_ORDER,
+    FailoverResult,
+    GameServerCatalog,
+    GameServerNode,
+    InstanceResolution,
+    RoleEndpoint,
+    ServerCandidate,
+    ServerPreferenceStore,
+    ServerProbeResult,
+    ServerSelectionDecision,
+    ServerSelectionPolicy,
+    ServerSelector,
+)
 from .stats import compare_players, parse_player_statistics, parse_season_statistics
 
 __all__ = [
@@ -94,8 +107,7 @@ __all__ = [
     "EquipmentQualityInfo",
     "EstimatedPrice",
     "EventMetadata",
-    "FailoverResult",
-    "HelpPage",
+        "HelpPage",
     "MaintenanceStatus",
     "MarketPrice",
     "MinesLimit",
@@ -115,11 +127,22 @@ __all__ = [
     "RPCResponse",
     "SafetyClass",
     "SeasonStatistics",
+    "BEST_SENTINEL",
+    "CONTINENT_ORDER",
+    "FailoverResult",
+    "GameServerCatalog",
+    "GameServerNode",
+    "InstanceResolution",
+    "RoleEndpoint",
     "ServerCandidate",
+    "ServerPreferenceStore",
+    "ServerProbeKind",
     "ServerProbeResult",
     "ServerRPCError",
     "ServerSelectionConfig",
     "ServerSelectionDecision",
+    "ServerSelectionMode",
+    "ServerSelectionPolicy",
     "ServerSelector",
     "ServerStats",
     "SessionExpiredError",

@@ -60,35 +60,31 @@ python3 scripts/validate_runtime.py
 python3 -m pytest -q
 ```
 
-## Server selection & failover
+## Server discovery & selection (redesign)
 
 ```python
 from minesweeper_sdk import ClientConfig, MinesweeperClient, ServerSelectionConfig
 
 cfg = ClientConfig(
     server_selection=ServerSelectionConfig(
-        mode="auto",               # auto | manual | preferred
-        preferred_server="chat1",  # used in preferred mode
-        probe_count=2,
-        probe_timeout=3.0,
-        probe_kind="ws_handshake", # or http_ping
-        failure_threshold=2,
-        switch_margin_ms=75.0,
-        cooldown_seconds=30.0,
-        max_failovers=3,
+        mode="auto",            # auto/_best | manual | preferred
+        probe_kind="http_ping", # frontend-observed: GET /ping, 6s, body "OK"
+        probe_timeout=6.0,
+        persist_preference=False,
     )
 )
 
 async with MinesweeperClient(cfg) as client:
-    await client.connect(role="chat")
-    decision = await client.select_server("chat")
-    print(decision.selected_node, decision.reason)
-    # Manual failover attempt (safe; may refuse)
-    result = await client.failover_role("chat")
-    print(result.switched, result.reason)
+    # User-facing selectable game servers only (role==game && continent!=null)
+    for s in client.servers.list_game_servers():
+        print(s.node_id, s.name, s.continent)
+
+    # Preference + controlled reinit (no fake RPC, no session file mutation)
+    decision = await client.set_game_server("_best", apply=False)
+    print(decision.selected_node, decision.resolved_instance, decision.reason)
 ```
 
-- **Discovery**: from `protocol/websocket/topology.json`; no hard-coded runtime server list.
-- **Auto-failover eligible**: only non-identity-bound roles where safe (currently `chat`, `watcher` when policy allows). `main`/`hint` are identity-bound (`userId` shard); `game` requires explicit regional node.
-- **Refused**: pending RPCs on current node, cooldown/failover limit, manual mode, no healthy candidate, identity-bound/game roles.
-- **Safety**: no resend of pending/ambiguous requests; no OTP auto-resubmit; session portability across servers not assumed.
+- **Catalog**: `GameServerCatalog` from `fe.a93` topology; separates selectable game nodes from role endpoints and extra instances (`continent:null`).
+- **Role endpoints**: `RoleEndpointResolver` keeps verified mappings (`main/hint/chat/watcher/game`) separate from user-facing region selection.
+- **Selection**: `ServerSelectionPolicy` implements `_best` geo ranking, staggered `/ping` probes, manual/preferred, and instance resolution `userId%allowedInstances` with `maintenanceFor` exclusion.
+- **Safety**: no automatic failover (identity-bound/session portability UNKNOWN); no resend of ambiguous/state-changing requests; no session file read/write by selection.

@@ -1,24 +1,23 @@
 # Protocol Compatibility
 
-## Verified Transport & Framing
-- **Engine.IO**: v4 (`0` OPEN, `2` PING, `3` PONG, `4` MESSAGE, `1` CLOSE; text frames only).
-- **Socket.IO**: v5 (`0` CONNECT, `1` DISCONNECT, `2` EVENT, `3` ACK, `4` CONNECT_ERROR; path `/mine-websocket`).
-- **Client Build**: `1064` (`["request", [controller, req, reqId, 1064]]`).
+## Supported (evidence-backed)
+- Engine.IO v4 + Socket.IO v5 WebSocket transport (`/mine-websocket`, `EIO=4&transport=websocket`).
+- RPC framing `[controller, req, reqId, clientVersion]`, response correlation by `reqId`, `ApiEvent`/`SkipEvent`.
+- Role endpoint mapping (STATIC_VERIFIED): `main=main1+(userId%10)`, `hint=hint1+(userId%4)`, `chat=chat1`, `watcher=watcher1`, `game` requires explicit selected node.
+- Game server catalog from `fe.a93[production|development]` (STATIC_VERIFIED). User-selectable game nodes: `role=="game" && continent!=null`; `continent:null` are extra instances, not independent selectable regions.
+- `_best` selection (STATIC_VERIFIED): geo rank by haversine with `distanceFactor`/`cnDistanceFactor`, staggered probes every 5s, first successful probe wins. Ping: `GET https://{node}.minesweeper.online/ping`, timeout 6s, body `"OK"`.
+- Instance resolution (STATIC_VERIFIED): `[parent, ...extraInstances].filter(!maintenanceFor).userId % len`.
+- Server change (STATIC_VERIFIED): frontend stores preference and navigates home (`/`); no fake server-change RPC observed.
+- Safety guards: no automatic resend for ambiguous/auth state-changing flows; no automatic failover for identity-bound roles; no switch on pending RPCs.
 
-## Canonical Evidence & Verification Boundaries
-Tracked canonically in [`../evidence/EVIDENCE_REGISTRY.json`](../evidence/EVIDENCE_REGISTRY.json) and [`../discovery/COVERAGE_MATRIX.md`](../discovery/COVERAGE_MATRIX.md):
-- **Live-captured & response-verified (`10`)**: `GetRanksTableWS`, `CheckActiveArenaWS`, `GetActiveDuelWS`, `GetPvpDataWS`, `GetContactsWS`, `GetGuidesWS`, `GetHofTableWS`, `GetHelpPageWS`, `GetTalentsDataWS`, `GetQuestsWS` (`capture_available=true` in `evidence/LIVE_VERIFIED/`).
-- **Runtime-response-verified without saved raw capture (`30`)**: Verified during SDK v0.1.2–v0.4.0 with `response_schema.fields` recorded in `protocol/controllers/*.json` (`runtime_response_verified=true, capture_available=false`, total **40** `runtime-response-verified`).
-- **Static-only (`210`)**: Includes `25` SDK-wrapped (`IMPLEMENTED` / `MOCK_VERIFIED`) controllers and `185` unwrapped controllers (`SCHEMA_KNOWN`, `BLOCKED`, or `UNSUPPORTED`).
-- **Parameterless Rule**: Controllers with `request_kind == "null"` strictly enforce `req = None` (`null` in JSON) to avoid `server_error`.
-- **Binary Transport**: Not observed on `minesweeper.online`; `BINARY_EVENT` / `BINARY_ACK` are explicitly rejected with `ProtocolError`.
+## Unknown / Not Claimed
+- Session/ticket portability across game nodes/roles: **UNKNOWN**. SDK does not assume portability.
+- Backend contract for `maintenanceFor`, `useCache`, per-port routing, `/servers` route behavior: **UNKNOWN**.
+- All `_best` probes failed behavior: observed code has no explicit final fallback branch; SDK returns `fallback_required=True` and does not guess.
+- Assist/factory/http/worker/command runtime role routing beyond topology presence: **UNKNOWN** (resolver returns explicit UNKNOWN).
 
-
-## Server Selection & Failover
-
-- Discovery source: `protocol/websocket/topology.json` (no hard-coded runtime list).
-- `ClientConfig.server_selection` controls `auto|manual|preferred`, preferred node, probe count/timeout/kind, failure threshold, hysteresis margin, cooldown, and max failovers.
-- Automatic failover is **opt-in by behavior only for eligible, non-identity-bound roles**. It triggers after reconnect exhaustion; it does not resend pending RPCs.
-- **Refused automatically**: `main`/`hint` (identity-bound by `userId % shard`), `game` (explicit regional node), manual mode, pending RPCs on current node, cooldown active, failover limit reached, or no healthy candidate.
-- Session portability across servers is **not assumed**. The SDK does not restore/migrate authenticated session to another server without evidence; identity-bound roles remain pinned.
-- Ambiguous auth/2FA timeout rules remain unchanged: never auto-resubmit OTP; pending 2FA challenge stays in-memory for same-process recovery.
+## Not Supported / Unsafe
+- Automatic identity-bound failover (`main`, `hint`).
+- Implicit server change by fabricating RPCs.
+- Session file mutation by server selection.
+- OTP auto-resubmit on ambiguous verify timeout.

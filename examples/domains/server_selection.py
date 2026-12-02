@@ -1,4 +1,4 @@
-"""Server selection and safe failover example (no live auth required for probing)."""
+"""Server selection redesign example (no live auth required for probing/catalog)."""
 
 import asyncio
 import json
@@ -9,35 +9,29 @@ from minesweeper_sdk import ClientConfig, MinesweeperClient, ServerSelectionConf
 async def main() -> None:
     cfg = ClientConfig(
         server_selection=ServerSelectionConfig(
-            mode="preferred",
-            preferred_server="chat1",
-            probe_count=1,
-            probe_timeout=5.0,
-            probe_kind="http_ping",
+            mode="auto",              # auto == best
+            probe_kind="http_ping",   # frontend-observed default
+            probe_timeout=6.0,
         )
     )
     async with MinesweeperClient(cfg) as client:
-        candidates = client.servers.list_candidates("chat")
-        print("chat candidates:", [c.node_id for c in candidates])
+        servers = client.servers.list_game_servers()
+        print("selectable game servers:", len(servers))
+        for s in servers[:5]:
+            print(json.dumps({"id": s.node_id, "name": s.name, "continent": s.continent, "country": s.country}, ensure_ascii=False))
 
-        probes = await client.servers.probe("chat")
-        print("chat probe results:")
-        for r in probes:
-            print(json.dumps({
-                "server": r.node_id,
-                "hostname": r.hostname,
-                "probe_type": r.probe_kind,
-                "ok": r.ok,
-                "median_latency_ms": r.median_latency_ms,
-                "failure_count": r.failure_count,
-                "error": r.error,
-            }, ensure_ascii=False))
+        # Catalog/instance resolution (no live session needed)
+        inst = client.game_server_catalog.resolve_instance("fran2", user_id=12)
+        print("fran2 instance:", inst.resolved_node_id, inst.reason)
 
-        decision = client.server_selector.select_from_probes("chat", probes)
-        print("decision:", decision.selected_node, decision.reason)
+        # Role endpoint resolution (verified mappings only)
+        for role in ["main", "hint", "chat", "watcher"]:
+            ep = client.role_endpoint_resolver.resolve(role, user_id=12)
+            print(role, "->", ep.node_id, ep.verified, ep.reason)
 
-        main_result = await client.servers.failover("main")
-        print("main failover:", main_result.switched, main_result.reason)
+        # Safe preference change (no fake RPC, no session file writes unless persist=True)
+        decision = await client.set_game_server("_best", persist=False, apply=False)
+        print("preference:", client.server_preference, "fallback_required:", decision.fallback_required)
 
 
 if __name__ == "__main__":

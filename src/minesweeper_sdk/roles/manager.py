@@ -10,9 +10,8 @@ from ..events.dispatcher import EventDispatcher
 from ..exceptions import ConfigError
 from ..models import RoleStatus
 from ..rpc.correlation import PendingRequestTracker
-from ..server_selection import ServerSelector
+from ..server_selection import GameServerCatalog, RoleEndpointResolver
 from .connection import RoleConnection
-from .server_selection import RoleFailoverManager
 
 KNOWN_ROLES = ("main", "chat", "game", "watcher", "hint")
 
@@ -27,6 +26,8 @@ class RoleManager:
         auth_manager: AuthorizationManager,
         tracker: PendingRequestTracker,
         event_dispatcher: EventDispatcher,
+        catalog: GameServerCatalog | None = None,
+        endpoint_resolver: RoleEndpointResolver | None = None,
     ) -> None:
         self._config = config
         self._auth = auth_manager
@@ -35,45 +36,49 @@ class RoleManager:
         self._connections: dict[str, RoleConnection] = {}
         self._connect_locks: dict[str, asyncio.Lock] = {r: asyncio.Lock() for r in KNOWN_ROLES}
         self._http_session: aiohttp.ClientSession | None = None
-        self._failover_tasks: dict[str, asyncio.Task[None]] = {}
         sel = config.server_selection
-        self.server_selector = ServerSelector(
+        self.catalog = catalog or GameServerCatalog(
             protocol_root=config.protocol_root,
-            mode=sel.mode,
-            preferred_server=sel.preferred_server,
-            probe_count=sel.probe_count,
-            probe_timeout=sel.probe_timeout,
-            probe_kind=sel.probe_kind,
-            failure_threshold=sel.failure_threshold,
-            switch_margin_ms=sel.switch_margin_ms,
-            cooldown_seconds=sel.cooldown_seconds,
-            max_failovers=sel.max_failovers,
+            environment=sel.environment,
+            base_domain=sel.base_domain,
+            ws_path=config.ws_path,
         )
-        self.failover = RoleFailoverManager(config=config, selector=self.server_selector, tracker=tracker)
+        self.endpoint_resolver = endpoint_resolver or RoleEndpointResolver(
+            catalog=self.catalog,
+            environment=sel.environment,
+            base_domain=sel.base_domain,
+            ws_path=config.ws_path,
+        )
+        self._selected_game_node: str | None = None
+        self._resolved_game_instance: str | None = None
+
+    @property
+    def selected_game_node(self) -> str | None:
+        return self._selected_game_node
+
+    @property
+    def resolved_game_instance(self) -> str | None:
+        return self._resolved_game_instance
+
+    def set_selected_game_node(self, node_id: str | None, *, resolved_instance: str | None = None) -> None:
+        self._selected_game_node = node_id
+        self._resolved_game_instance = resolved_instance
 
     def resolve_node_for_role(self, role: str, explicit_node: str | None = None) -> str:
         if role not in KNOWN_ROLES:
             raise ConfigError(f"Unknown server role: {role!r}")
         if explicit_node is not None:
             return explicit_node
-        if role == "main":
-            node = self._auth.state.main_node
-            if node is None:
-                raise ConfigError("Cannot resolve 'main' shard without an authorized user_id")
+        if role == "game":
+            # Use resolved instance for connection when available, else selected, else fail.
+            node = self._resolved_game_instance or self._selected_game_node
+            if not node:
+                raise ConfigError("Role 'game' requires an explicit/selected game server node")
             return node
-        if role == "hint":
-            node = self._auth.state.hint_node
-            if node is None:
-                raise ConfigError("Cannot resolve 'hint' shard without an authorized user_id")
-            return node
-        if role == "chat":
-            return "chat1"
-        if role == "watcher":
-            return "watcher1"
-        raise ConfigError("Role 'game' requires an explicit regional node (e.g. 'lon2')")
-
-    async def select_node(self, role: str, http_session: aiohttp.ClientSession, *, current_node: str | None = None):
-        return await self.failover.select_node(http_session, role, current_node=current_node)
+        endpoint = self.endpoint_resolver.resolve(role, user_id=self._auth.state.user_id)
+        if not endpoint.node_id or (not endpoint.verified and endpoint.node_id == ""):
+            raise ConfigError(endpoint.reason)
+        return endpoint.node_id
 
     async def connect_role(
         self,
@@ -107,67 +112,24 @@ class RoleManager:
                 event_dispatcher=self._events,
                 on_reconnect_exhausted=self._make_reconnect_exhausted_handler(role, resolved_node),
             )
-            try:
-                await conn.connect(http_session, wait_authorized=wait_authorized)
-            except Exception:
-                self.server_selector.mark_failure(resolved_node)
-                raise
+            await conn.connect(http_session, wait_authorized=wait_authorized)
             self._connections[role] = conn
-            self.server_selector.clear_failure(resolved_node)
             return conn
 
     def _make_reconnect_exhausted_handler(self, role: str, node: str):
         async def _handler() -> None:
-            # Never auto-failover identity-bound/game roles; just report failure.
-            self.server_selector.mark_failure(node)
-            if role in ("main", "hint", "game"):
-                await self._events.dispatch(
-                    "server_selection_failover",
-                    {"role": role, "from_node": node, "switched": False, "reason": f"{role} role is not auto-failover eligible"},
-                )
-                return
-            if self._http_session is None or self._http_session.closed:
-                await self._events.dispatch(
-                    "server_selection_failover",
-                    {"role": role, "from_node": node, "switched": False, "reason": "no active http session for failover"},
-                )
-                return
-            existing = self._failover_tasks.get(role)
-            if existing is not None and not existing.done():
-                return
-
-            async def _run() -> None:
-                try:
-                    result = await self.maybe_failover(role, self._http_session)
-                    await self._events.dispatch(
-                        "server_selection_failover",
-                        {
-                            "role": role,
-                            "from_node": result.from_node,
-                            "to_node": result.to_node,
-                            "switched": result.switched,
-                            "reason": result.reason,
-                        },
-                    )
-                except Exception as exc:
-                    await self._events.dispatch(
-                        "server_selection_failover",
-                        {"role": role, "from_node": node, "switched": False, "reason": f"failover error: {type(exc).__name__}"},
-                    )
-
-            self._failover_tasks[role] = asyncio.create_task(_run())
+            # Redesign safety: no automatic failover/switch. Emit explicit event.
+            await self._events.dispatch(
+                "server_selection_failover",
+                {
+                    "role": role,
+                    "from_node": node,
+                    "switched": False,
+                    "reason": "automatic failover disabled in redesign; controlled reinitialization required",
+                },
+            )
 
         return _handler
-
-    async def maybe_failover(self, role: str, http_session: aiohttp.ClientSession):
-        conn = self._connections.get(role)
-        current = conn.node if conn is not None else None
-        return await self.failover.maybe_failover(
-            role=role,
-            current_node=current,
-            http_session=http_session,
-            connect_fn=lambda r, node=None: self.connect_role(r, http_session, node=node),
-        )
 
     def get_connection(self, role: str) -> RoleConnection | None:
         return self._connections.get(role)
@@ -180,16 +142,6 @@ class RoleManager:
         return out
 
     async def close_all(self) -> None:
-        for task in list(self._failover_tasks.values()):
-            if not task.done():
-                task.cancel()
-        for task in list(self._failover_tasks.values()):
-            if not task.done():
-                try:
-                    await task
-                except asyncio.CancelledError:
-                    pass
-        self._failover_tasks.clear()
         for conn in list(self._connections.values()):
             await conn.close()
         self._connections.clear()

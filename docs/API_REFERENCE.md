@@ -8,9 +8,15 @@
 - `capabilities -> CapabilitySummary`: Offline summary of total controllers (`250`), safe public controllers (`92`), runtime-verified controllers (`40`), events (`47` typed, `9` protocol), and session state.
 - `connection_status -> ConnectionStatus`: Aggregate `authorized`, `session_active`, and per-role `RoleStatus` (`main`, `chat`, `game`, `watcher`, `hint`).
 - `diagnostics -> ClientDiagnostics`: Non-secret runtime observability snapshot (`active_roles`, `reconnect_counts`, `pending_rpc_count`, `event_subscriber_count`, `events_dispatched`, `events_dropped`, `event_overflows`, `profile_cache_size`, `profile_cache_hits`, `profile_cache_misses`).
-- `server_selector -> ServerSelector`: Topology-based server discovery/probing/selection helper (uses `protocol/websocket/topology.json`).
-- `async select_server(role="main", *, current_node=None) -> ServerSelectionDecision`: Probe and select a node for a role using `ClientConfig.server_selection`.
-- `async failover_role(role="main") -> FailoverResult`: Attempt safe failover; refuses when role is identity-bound (`main`/`hint`), game node is explicit, cooldown active, or RPCs are pending on the current node.
+- `game_server_catalog -> GameServerCatalog`: Selectable game catalog from `fe.a93` topology (production/development), separated from role endpoints.
+- `role_endpoint_resolver -> RoleEndpointResolver`: Verified role endpoint mapping (`main/hint/chat/watcher/game`); unknown roles return explicit `UNKNOWN`.
+- `server_selection_policy -> ServerSelectionPolicy`: Frontend-aligned game selection (`best/_best`, manual, preferred), `/ping` probes, instance resolution.
+- `server_preference -> str`: Current game server preference (`_best` or selectable node id).
+- `selected_game_server -> str | None` / `resolved_game_instance -> str | None`: Selected parent game node and resolved actual instance.
+- `async select_server(role="game", *, current_node=None, user_lat=None, user_lon=None, user_country=None, maintenance_for=None) -> ServerSelectionDecision`: Select game server by policy. For non-game roles returns resolved endpoint decision (no user-facing region selection).
+- `async set_game_server(server, *, persist=None, apply=False, ...) -> ServerSelectionDecision`: Set preference (`_best` or selectable node), optional persist to preference file, optional controlled reinit.
+- `async reinitialize_server_context(role="game", *, reason="...") -> None`: Controlled reinit: closes role connection, clears profile cache, emits `server_selection_changed`. No fake RPC, no credential/session deletion.
+- `async failover_role(role="main") -> FailoverResult`: Compatibility shim; automatic failover is disabled in redesign (returns `switched=False` with explicit reason).
 - `get_controller(name: str) -> ControllerMetadata`: Look up metadata, schema, and evidence status for any controller.
 - `on_event(event_name: str, handler) -> Callable[[], None]`: Register a sync or async event callback; returns an unsubscribe function.
 - `async authorize()`: Bootstrap an authorized session via `GET /authorize` (requires 7-character `device_id`).
@@ -27,8 +33,8 @@
   - `async refresh() -> SessionInfo`: Refresh the active session ticket via `GET /authorize`.
   - `async logout() -> None`: Disconnect all role WebSockets and wipe in-memory session state.
 - `async connect(*, role="main", session_file=None) -> SessionInfo`: Unified one-step bootstrap that initializes/restores a session and connects the requested role.
-- `async connect_role(role: str = "main", *, node: str | None = None)`: Open and authorize a WebSocket connection for the given role. Default behavior is backward compatible; explicit `node` always wins.
-- `async call_rpc(controller: str, params: Any = None, *, node: str | None = None, expect_response: bool = True, timeout: float | None = None) -> RPCResponse | None`: Validate safety and request schema, apply the `125ms` non-game rate limit, and correlate `ApiEvent`/`SkipEvent` responses. `ClientConfig.request_timeout` is the default for RPC/auth correlation; per-call `timeout` overrides it. On `RPCTimeoutError`/`ConnectionClosedError`, the node failure count is incremented for failover policy decisions.
+- `async connect_role(role: str = "main", *, node: str | None = None)`: Open and authorize a WebSocket connection for the given role. Explicit `node` always wins. For `role="game"` with no explicit node, SDK resolves selected game server using preference/policy; if unresolved, it raises `ConfigError` (no guessing).
+- `async call_rpc(controller: str, params: Any = None, *, node: str | None = None, expect_response: bool = True, timeout: float | None = None) -> RPCResponse | None`: Validate safety and request schema, apply the `125ms` non-game rate limit, and correlate `ApiEvent`/`SkipEvent` responses. `ClientConfig.request_timeout` is the default for RPC/auth correlation; per-call `timeout` overrides it. On `RPCTimeoutError`/`ConnectionClosedError`, SDK does not auto-failover or resend ambiguous/state-changing requests; it re-raises.
 - `async close()`: Idempotently close all role WebSockets, clear profile cache, wipe in-memory session tokens/tickets, and close the HTTP session.
 
 ### Player Search, Profiles, Batch Lookup & Comparison
@@ -55,7 +61,7 @@
 - `client.chat`: `get_contacts()`
 - `client.account`: `get_entitlements() -> AccountEntitlements`, `get_user_info(...)`, `get_sessions() -> list[UserSessionRecord]`, `get_wallet_data() -> WalletSummary | None`
 - `client.player`: `search()`, `get_profile()`, `get_profiles()`, `compare()`
-- `client.servers`: `list_candidates(role=None)`, `probe(role="main", *, limit=None)`, `select_best(role="main", *, current_node=None)`, `failover(role="main")`
+- `client.servers`: `list_game_servers(*, continent=None)`, `get_game_server(node_id)`, `list_candidates(role=None)` (compat), `probe(role="game", *, limit=None, stagger_seconds=None)`, `select_best(role="game", ...)`, `set_preference(server, *, persist=None, apply=False, ...)`, `failover(role="main")` (compat, disabled).
 
 ### Typed Events (`client.events`)
 - `subscribe(event_name, handler)` / `subscribe_unknown(handler)`: Raw event callbacks returning `unsubscribe()`.
@@ -74,17 +80,19 @@
 - `minesweeper-sdk inspect ...` (offline protocol inspector)
 
 ## `ServerSelectionConfig` (`ClientConfig.server_selection`)
-- `mode: "auto" | "manual" | "preferred" = "auto"`
-- `preferred_server: str | None = None`
-- `probe_count: int = 2`
-- `probe_timeout: float = 3.0`
-- `probe_kind: "http_ping" | "ws_handshake" = "ws_handshake"`
-- `failure_threshold: int = 2`
-- `switch_margin_ms: float = 75.0`
-- `cooldown_seconds: float = 30.0
-- `max_failovers: int = 3``
+- `mode: "auto" | "best" | "manual" | "preferred" = "auto"` (`auto` aliases frontend `_best`)
+- `preferred_server: str | None = None` (selectable game node id)
+- `probe_timeout: float = 6.0` (frontend `ps.h39` timeout)
+- `probe_kind: "http_ping" | "ws_handshake" = "http_ping"` (`http_ping` matches frontend; `ws_handshake` is diagnostic)
+- `best_stagger_seconds: float = 5.0` (frontend `_best` stagger)
+- `dialog_stagger_seconds: float = 0.1` (dialog ping stagger)
+- `max_probe_concurrency: int = 8`
+- `environment: "production" | "development" = "production"`
+- `base_domain: str = "minesweeper.online"`
+- `persist_preference: bool = False`
+- `preference_file: str | Path | None = None`
 
-Safety invariants: no hard-coded server list (uses `protocol/websocket/topology.json`); no switch on pending RPCs; no resend of state-changing/ambiguous auth flows; identity-bound roles (`main`, `hint`) and explicit `game` nodes refuse automatic failover; session portability is not assumed.
+Safety/semantics: catalog from `fe.a93` topology; only `role=="game" && continent!=null` are user-selectable; extra instances (`continent:null`) are resolved via `userId%allowedInstances` with `maintenanceFor` exclusion; no fake server-change RPC; server change is preference + controlled reinit; session portability across servers is UNKNOWN and not assumed; no automatic failover of identity-bound roles.
 
 ## Exception Hierarchy (`minesweeper_sdk.exceptions`)
 - `MinesweeperSDKError` (base)

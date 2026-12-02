@@ -142,3 +142,24 @@
 
 ## 0.1.0 (2026-11-26)
 - Initial release of `minesweeper_sdk` for Python 3.14 and `aiohttp` 3.14.x.
+
+## Unreleased - Server selection redesign (evidence-first)
+
+### Changed
+- Replaced v1 server selection/failover with frontend-aligned redesign:
+  - `GameServerCatalog`: loads `fe.a93` topology (prod/dev), exposes selectable game nodes only (`role=="game" && continent!=null`), keeps extra instances (`continent:null`) as instance metadata.
+  - `RoleEndpointResolver`: verified mapping for `main/hint/chat/watcher/game`; unknown roles return explicit `UNKNOWN` (no guessing).
+  - `ServerSelectionPolicy`: `_best` geo ranking with `distanceFactor/cnDistanceFactor`, staggered `/ping` probes (6s, body `OK`), manual/preferred, instance resolution `[parent,...extra].filter(!maintenanceFor)[userId%len]`.
+  - Server preference persistence (`ServerPreferenceStore`) is opt-in and separate from session secrets.
+  - Controlled reinitialization via `client.set_game_server(..., apply=...)` / `client.reinitialize_server_context()`; no fake server-change RPC, no credential/session deletion.
+- `ClientConfig.server_selection` redesigned: `mode` supports `auto|best|manual|preferred`, default probe is `http_ping` timeout 6s, adds stagger/env/domain/persistence fields; removes v1 auto-failover tuning fields.
+- `client.failover_role()` is now a compatibility shim returning `switched=False` with explicit reason (automatic failover disabled; identity-bound/session portability UNKNOWN).
+- `client.servers` updated: `list_game_servers()`, `set_preference()`, game-focused probe/select; legacy `list_candidates()` retained as compatibility.
+
+### Safety
+- No automatic failover for identity-bound roles or when session portability is UNKNOWN.
+- No resend of ambiguous/state-changing requests on timeout/close.
+- No session file read/write by server selection code.
+
+### Evidence limits (UNKNOWN)
+- Session/ticket portability across servers; backend `maintenanceFor/useCache/port` contracts; `/servers` route behavior; all-_best-probes-failed frontend branch.

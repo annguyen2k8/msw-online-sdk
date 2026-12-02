@@ -40,7 +40,14 @@ from .rpc.dispatcher import RPCDispatcher
 from .rpc.registry import ControllerRegistry
 from .schemas.loader import SchemaLoader
 from .schemas.validator import SchemaValidator
-from .server_selection import ServerSelectionDecision, ServerSelector
+from .server_selection import (
+    BEST_SENTINEL,
+    GameServerCatalog,
+    RoleEndpointResolver,
+    ServerPreferenceStore,
+    ServerSelectionDecision,
+    ServerSelectionPolicy,
+)
 from .transport.http import HttpBootstrapClient
 
 
@@ -71,11 +78,41 @@ class MinesweeperClient:
             allow_state_changing=self.config.allow_state_changing,
             allow_unsafe=self.config.allow_unsafe_controllers,
         )
+        sel_cfg = self.config.server_selection
+        self.game_server_catalog = GameServerCatalog(
+            protocol_root=self.config.protocol_root,
+            environment=sel_cfg.environment,
+            base_domain=sel_cfg.base_domain,
+            ws_path=self.config.ws_path,
+        )
+        self.role_endpoint_resolver = RoleEndpointResolver(
+            catalog=self.game_server_catalog,
+            environment=sel_cfg.environment,
+            base_domain=sel_cfg.base_domain,
+            ws_path=self.config.ws_path,
+        )
+        self.server_selection_policy = ServerSelectionPolicy(
+            catalog=self.game_server_catalog,
+            mode=sel_cfg.mode,
+            preferred_server=sel_cfg.preferred_server,
+            probe_timeout=sel_cfg.probe_timeout,
+            probe_kind=sel_cfg.probe_kind,
+            best_stagger_seconds=sel_cfg.best_stagger_seconds,
+            dialog_stagger_seconds=sel_cfg.dialog_stagger_seconds,
+        )
+        self._server_preference_store = ServerPreferenceStore(
+            Path(sel_cfg.preference_file) if sel_cfg.preference_file else None
+        )
+        self._server_preference = self._server_preference_store.load() if sel_cfg.persist_preference else (sel_cfg.preferred_server or BEST_SENTINEL)
+        self._server_preference_needs_apply = True
+
         self.roles = RoleManager(
             config=self.config,
             auth_manager=self.auth,
             tracker=self.rpc.tracker,
             event_dispatcher=self.events,
+            catalog=self.game_server_catalog,
+            endpoint_resolver=self.role_endpoint_resolver,
         )
         self._http_session: aiohttp.ClientSession | None = None
         self._profile_cache: dict[int, tuple[float, PlayerProfile]] = {}
@@ -162,8 +199,30 @@ class MinesweeperClient:
         )
 
     @property
-    def server_selector(self) -> ServerSelector:
-        return self.roles.server_selector
+    def server_preference(self) -> str:
+        return self._server_preference
+
+    @property
+    def selected_game_server(self) -> str | None:
+        return self.roles.selected_game_node
+
+    @property
+    def resolved_game_instance(self) -> str | None:
+        return self.roles.resolved_game_instance
+
+    @property
+    def server_selector(self):
+        """Backward-compatible alias to catalog+policy facade."""
+        from .server_selection import ServerSelector
+        return ServerSelector(
+            protocol_root=self.config.protocol_root,
+            mode=self.config.server_selection.mode,
+            preferred_server=self.config.server_selection.preferred_server,
+            probe_timeout=self.config.server_selection.probe_timeout,
+            probe_kind=self.config.server_selection.probe_kind,
+            environment=self.config.server_selection.environment,
+            base_domain=self.config.server_selection.base_domain,
+        )
 
     @property
     def diagnostics(self) -> ClientDiagnostics:
@@ -270,9 +329,123 @@ class MinesweeperClient:
         await self.connect_role(role)
         return self.auth.get_session_info()
 
-    async def select_server(self, role: str = "main", *, current_node: str | None = None) -> ServerSelectionDecision:
-        """Probe and select a server node for a role using configured policy."""
-        return await self.roles.select_node(role, self._ensure_http_session(), current_node=current_node)
+    async def select_server(
+        self,
+        role: str = "main",
+        *,
+        current_node: str | None = None,
+        user_lat: float | None = None,
+        user_lon: float | None = None,
+        user_country: str | None = None,
+        maintenance_for: set[str] | None = None,
+    ) -> ServerSelectionDecision:
+        """Select a game server for the 'game' role.
+
+        Redesign: only game-role selection is user-facing. Other roles are resolved
+        deterministically via RoleEndpointResolver and are not auto-selected here.
+        """
+        if role != "game":
+            endpoint = self.role_endpoint_resolver.resolve(role, user_id=self.auth.state.user_id)
+            return ServerSelectionDecision(
+                selected_node=endpoint.node_id or None,
+                mode=self.server_selection_policy.mode,
+                reason=endpoint.reason,
+                candidates=(endpoint.node_id,) if endpoint.node_id else (),
+                requested_server=current_node,
+                resolved_instance=endpoint.node_id or None,
+                unknowns=() if endpoint.verified else ("role endpoint mapping not verified for this role",),
+            )
+        preference = self._server_preference or BEST_SENTINEL
+        # For explicit override via current_node arg, treat as requested server.
+        requested = current_node or preference
+        session = self._ensure_http_session()
+        if requested == BEST_SENTINEL or self.server_selection_policy.mode == "best":
+            decision = await self.server_selection_policy.select_best(
+                session,
+                user_id=self.auth.state.user_id,
+                user_lat=user_lat,
+                user_lon=user_lon,
+                user_country=user_country,
+                maintenance_for=maintenance_for,
+                current_node=self.roles.selected_game_node,
+            )
+        else:
+            decision = await self.server_selection_policy.select_manual_or_preferred(
+                session,
+                user_id=self.auth.state.user_id,
+                requested_server=requested,
+                maintenance_for=maintenance_for,
+            )
+        if decision.selected_node and decision.resolved_instance:
+            self.roles.set_selected_game_node(decision.selected_node, resolved_instance=decision.resolved_instance)
+        return decision
+
+    async def set_game_server(
+        self,
+        server: str,
+        *,
+        persist: bool | None = None,
+        apply: bool = False,
+        user_lat: float | None = None,
+        user_lon: float | None = None,
+        user_country: str | None = None,
+        maintenance_for: set[str] | None = None,
+    ) -> ServerSelectionDecision:
+        """Set game server preference (_best or selectable node id) and optionally apply.
+
+        Safety: this does not send a fake server-change RPC. Applying closes game
+        connection (controlled reinit) and may reconnect if session is active.
+        Session portability across servers is UNKNOWN; we do not claim it.
+        """
+        if not isinstance(server, str) or not server.strip():
+            raise ValidationError("server must be a non-empty string")
+        server = server.strip()
+        if server != BEST_SENTINEL:
+            node = self.game_server_catalog.get(server)
+            if node is None or not node.selectable:
+                raise ValidationError(f"server '{server}' is not a selectable game node")
+        self._server_preference = server
+        self.server_selection_policy.preferred_server = None if server == BEST_SENTINEL else server
+        do_persist = self.config.server_selection.persist_preference if persist is None else persist
+        if do_persist:
+            self._server_preference_store.save(server)
+        self._server_preference_needs_apply = True
+        decision = await self.select_server(
+            "game",
+            current_node=server,
+            user_lat=user_lat,
+            user_lon=user_lon,
+            user_country=user_country,
+            maintenance_for=maintenance_for,
+        )
+        if apply and decision.selected_node and decision.resolved_instance:
+            await self.reinitialize_server_context("game", reason="set_game_server(apply=True)")
+            if self.auth.state.is_active:
+                await self.connect_role("game", node=decision.resolved_instance)
+            self._server_preference_needs_apply = False
+        return decision
+
+    async def reinitialize_server_context(self, role: str = "game", *, reason: str = "controlled reinit") -> None:
+        """Controlled reinitialization for role connection state.
+
+        Does not fabricate RPCs, does not clear credentials/session, and does not
+        resend ambiguous requests. Pending RPCs for role node are failed with
+        ConnectionClosedError by RoleConnection.close().
+        """
+        conn = self.roles.get_connection(role)
+        if conn is not None:
+            await conn.close()
+        self._profile_cache.clear()
+        await self.events.dispatch(
+            "server_selection_changed",
+            {
+                "role": role,
+                "server_preference": self._server_preference,
+                "selected_game_server": self.roles.selected_game_node,
+                "resolved_game_instance": self.roles.resolved_game_instance,
+                "reason": reason,
+            },
+        )
 
     async def connect_role(self, role: str = "main", *, node: str | None = None) -> None:
         """Connect and authorize a specific server role."""
@@ -281,20 +454,33 @@ class MinesweeperClient:
         if not self.auth.state.is_active:
             raise ConfigError("Session is not authorized; call await client.authorize() first")
         target_node = node
-        if target_node is None and role in ("chat", "watcher"):
-            # Keep stable defaults, but allow preferred/manual override if explicitly configured.
-            sel = self.config.server_selection
-            if sel.mode != "auto" or sel.preferred_server:
-                decision = await self.select_server(role)
-                if decision.selected_node:
-                    target_node = decision.selected_node
+        if role == "game" and target_node is None:
+            if self._server_preference_needs_apply or not self.roles.resolved_game_instance:
+                decision = await self.select_server("game", current_node=self._server_preference)
+                if decision.resolved_instance:
+                    target_node = decision.resolved_instance
+                    self._server_preference_needs_apply = False
+                else:
+                    # Fail safe: do not guess; expose reason via exception
+                    raise ConfigError(f"Cannot resolve game server: {decision.reason}")
+            else:
+                target_node = self.roles.resolved_game_instance
         await self.roles.connect_role(role, self._http_session, node=target_node)
 
     async def failover_role(self, role: str = "main"):
-        """Attempt safe failover for a role. No-op/unsafe refusals are returned in result."""
-        if self._http_session is None or self._http_session.closed:
-            self._http_session = aiohttp.ClientSession()
-        return await self.roles.maybe_failover(role, self._http_session)
+        """V1 automatic failover removed.
+
+        Safety: identity-bound roles, pending RPCs, and session portability are
+        too risky for automatic switching. Use set_game_server/reinitialize_server_context.
+        """
+        from .server_selection import FailoverResult
+        node = self.roles.get_connection(role).node if self.roles.get_connection(role) else None
+        return FailoverResult(
+            switched=False,
+            from_node=node,
+            to_node=None,
+            reason="automatic failover disabled in redesign; use controlled reinitialization",
+        )
 
     async def call_rpc(
         self,
@@ -323,7 +509,7 @@ class MinesweeperClient:
                 timeout=timeout,
             )
         except (RPCTimeoutError, ConnectionClosedError):
-            self.roles.server_selector.mark_failure(conn.node)
+            # Redesign: no automatic failover. Surface error and let caller decide.
             raise
 
     async def search_players(
