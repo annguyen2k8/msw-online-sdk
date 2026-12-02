@@ -60,6 +60,7 @@ class ServerProbeResult:
     hostname: str
     role: str
     ok: bool
+    probe_kind: str = "ws_handshake"
     samples: tuple[float, ...] = ()
     median_latency_ms: float | None = None
     mean_latency_ms: float | None = None
@@ -202,6 +203,7 @@ async def probe_candidate(
         hostname=candidate.hostname,
         role=candidate.role,
         ok=ok,
+        probe_kind=probe,
         samples=tuple(latencies),
         median_latency_ms=median,
         mean_latency_ms=mean,
@@ -361,5 +363,8 @@ class ServerSelector:
         current_node: str | None = None,
         limit: int | None = None,
     ) -> ServerSelectionDecision:
+        candidates = self.candidates_for_role(role)
+        if not candidates:
+            return ServerSelectionDecision(None, self.mode, f"no candidates discovered for role '{role}'", (), ())
         probes = await self.probe_role(session, role, limit=limit)
         return self.select_from_probes(role, probes, current_node=current_node)
