@@ -12,3 +12,13 @@ Tracked canonically in [`../evidence/EVIDENCE_REGISTRY.json`](../evidence/EVIDEN
 - **Static-only (`210`)**: Includes `25` SDK-wrapped (`IMPLEMENTED` / `MOCK_VERIFIED`) controllers and `185` unwrapped controllers (`SCHEMA_KNOWN`, `BLOCKED`, or `UNSUPPORTED`).
 - **Parameterless Rule**: Controllers with `request_kind == "null"` strictly enforce `req = None` (`null` in JSON) to avoid `server_error`.
 - **Binary Transport**: Not observed on `minesweeper.online`; `BINARY_EVENT` / `BINARY_ACK` are explicitly rejected with `ProtocolError`.
+
+
+## Server Selection & Failover
+
+- Discovery source: `protocol/websocket/topology.json` (no hard-coded runtime list).
+- `ClientConfig.server_selection` controls `auto|manual|preferred`, preferred node, probe count/timeout/kind, failure threshold, hysteresis margin, cooldown, and max failovers.
+- Automatic failover is **opt-in by behavior only for eligible, non-identity-bound roles**. It triggers after reconnect exhaustion; it does not resend pending RPCs.
+- **Refused automatically**: `main`/`hint` (identity-bound by `userId % shard`), `game` (explicit regional node), manual mode, pending RPCs on current node, cooldown active, failover limit reached, or no healthy candidate.
+- Session portability across servers is **not assumed**. The SDK does not restore/migrate authenticated session to another server without evidence; identity-bound roles remain pinned.
+- Ambiguous auth/2FA timeout rules remain unchanged: never auto-resubmit OTP; pending 2FA challenge stays in-memory for same-process recovery.

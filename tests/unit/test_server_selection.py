@@ -113,3 +113,45 @@ async def test_failover_refuses_identity_bound_role():
     result = await manager.maybe_failover(role="main", current_node="main1", http_session=object(), connect_fn=connect_fn)
     assert result.switched is False
     assert "identity-bound" in result.reason
+
+
+@pytest.mark.asyncio
+async def test_failover_refuses_manual_mode():
+    cfg = ClientConfig()
+    sel = ServerSelector(protocol_root=cfg.protocol_root, mode="manual", failure_threshold=1)
+    tracker = PendingRequestTracker()
+    manager = RoleFailoverManager(config=cfg, selector=sel, tracker=tracker)
+    sel.mark_failure("chat1")
+
+    async def connect_fn(role, node=None):
+        raise AssertionError("should not failover in manual mode")
+
+    result = await manager.maybe_failover(role="chat", current_node="chat1", http_session=object(), connect_fn=connect_fn)
+    assert result.switched is False
+    assert "manual" in result.reason.lower()
+
+
+@pytest.mark.asyncio
+async def test_failover_respects_limit():
+    cfg = ClientConfig()
+    sel = ServerSelector(protocol_root=cfg.protocol_root, mode="auto", failure_threshold=1, max_failovers=1)
+    tracker = PendingRequestTracker()
+    manager = RoleFailoverManager(config=cfg, selector=sel, tracker=tracker)
+    sel.note_switch("chat")  # consume failover budget
+
+    class D:
+        selected_node = "chat2"
+        reason = "ok"
+
+    async def fake_select_node(http_session, role, current_node=None):
+        return D()
+
+    manager.select_node = fake_select_node  # type: ignore[method-assign]
+    sel.mark_failure("chat1")
+
+    async def connect_fn(role, node=None):
+        raise AssertionError("should not exceed failover limit")
+
+    result = await manager.maybe_failover(role="chat", current_node="chat1", http_session=object(), connect_fn=connect_fn)
+    assert result.switched is False
+    assert "limit reached" in result.reason

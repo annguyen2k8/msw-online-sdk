@@ -226,6 +226,7 @@ class ServerSelector:
         failure_threshold: int = 2,
         switch_margin_ms: float = 75.0,
         cooldown_seconds: float = 30.0,
+        max_failovers: int = 3,
     ) -> None:
         self.mode = mode
         self.preferred_server = preferred_server
@@ -235,10 +236,12 @@ class ServerSelector:
         self.failure_threshold = max(1, failure_threshold)
         self.switch_margin_ms = max(0.0, switch_margin_ms)
         self.cooldown_seconds = max(0.0, cooldown_seconds)
+        self.max_failovers = max(0, max_failovers)
         self._protocol_root = protocol_root
         self._nodes = load_topology_nodes(protocol_root)
         self._last_switch_at: dict[str, float] = {}
         self._failure_counts: dict[str, int] = {}
+        self._failover_counts: dict[str, int] = {}
 
     @property
     def nodes(self) -> tuple[ServerCandidate, ...]:
@@ -270,6 +273,13 @@ class ServerSelector:
 
     def note_switch(self, role: str, now: float | None = None) -> None:
         self._last_switch_at[role] = time.monotonic() if now is None else now
+        self._failover_counts[role] = self._failover_counts.get(role, 0) + 1
+
+    def failover_count(self, role: str) -> int:
+        return self._failover_counts.get(role, 0)
+
+    def can_failover(self, role: str) -> bool:
+        return self.failover_count(role) < self.max_failovers
 
     async def probe_role(
         self,

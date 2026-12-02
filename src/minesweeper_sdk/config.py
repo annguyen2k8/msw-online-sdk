@@ -47,6 +47,7 @@ class ServerSelectionConfig:
     failure_threshold: int = 2
     switch_margin_ms: float = 75.0
     cooldown_seconds: float = 30.0
+    max_failovers: int = 3
 
 
 @dataclass(frozen=True, slots=True)

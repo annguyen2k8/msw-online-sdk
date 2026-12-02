@@ -19,10 +19,11 @@
 
 ### Server selection & failover (unreleased)
 - Added topology-driven server discovery from `protocol/websocket/topology.json` (`ServerSelector`, `ServerCandidate`, `ServerProbeResult`, `ServerSelectionDecision`).
-- Added `ClientConfig.server_selection` (`ServerSelectionConfig`) with `auto`/`manual`/`preferred` modes, probe count/timeout/kind, failure threshold, hysteresis margin, and cooldown.
+- Added `ClientConfig.server_selection` (`ServerSelectionConfig`) with `auto`/`manual`/`preferred` modes, probe count/timeout/kind, failure threshold, hysteresis margin, cooldown, and max failovers.
 - Added `client.server_selector`, `client.select_server()`, `client.failover_role()`, and `client.servers` (`ServersService`) APIs.
-- Safety: refuses failover for identity-bound roles (`main`, `hint`), explicit `game` nodes, pending RPCs on current node, cooldown windows; no resend of state-changing/ambiguous auth flows; session portability not assumed.
-- Added unit tests for selection, hysteresis, preferred fallback, pending-RPC refusal, threshold failover, and identity-bound refusal.
+- Integrated automatic failover hook on reconnect exhaustion for eligible non-identity-bound roles; emits `server_selection_failover` events with reason.
+- Safety: refuses failover for identity-bound roles (`main`, `hint`), explicit `game` nodes, manual mode, pending RPCs on current node, cooldown/failover limit, or no healthy candidate; no resend of pending/ambiguous requests; ambiguous 2FA timeout behavior preserved; session portability not assumed.
+- Added unit/integration mock tests for selection, hysteresis, preferred fallback, pending-RPC refusal, threshold/limit/cooldown, identity-bound refusal, reconnect-exhaustion failover, and no-resend after timeout.
 
 ## 0.10.0 (2026-11-27)
 - Expanded read-only domain coverage with 9 `SCHEMA_KNOWN` endpoints backed by `assets/index-1064.js` and `protocol/controllers/*.json` (without guessing unverified fields):

@@ -59,3 +59,36 @@ python3 scripts/validate_protocol.py
 python3 scripts/validate_runtime.py
 python3 -m pytest -q
 ```
+
+## Server selection & failover
+
+```python
+from minesweeper_sdk import ClientConfig, MinesweeperClient, ServerSelectionConfig
+
+cfg = ClientConfig(
+    server_selection=ServerSelectionConfig(
+        mode="auto",               # auto | manual | preferred
+        preferred_server="chat1",  # used in preferred mode
+        probe_count=2,
+        probe_timeout=3.0,
+        probe_kind="ws_handshake", # or http_ping
+        failure_threshold=2,
+        switch_margin_ms=75.0,
+        cooldown_seconds=30.0,
+        max_failovers=3,
+    )
+)
+
+async with MinesweeperClient(cfg) as client:
+    await client.connect(role="chat")
+    decision = await client.select_server("chat")
+    print(decision.selected_node, decision.reason)
+    # Manual failover attempt (safe; may refuse)
+    result = await client.failover_role("chat")
+    print(result.switched, result.reason)
+```
+
+- **Discovery**: from `protocol/websocket/topology.json`; no hard-coded runtime server list.
+- **Auto-failover eligible**: only non-identity-bound roles where safe (currently `chat`, `watcher` when policy allows). `main`/`hint` are identity-bound (`userId` shard); `game` requires explicit regional node.
+- **Refused**: pending RPCs on current node, cooldown/failover limit, manual mode, no healthy candidate, identity-bound/game roles.
+- **Safety**: no resend of pending/ambiguous requests; no OTP auto-resubmit; session portability across servers not assumed.

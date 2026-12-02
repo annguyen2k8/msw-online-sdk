@@ -51,3 +51,8 @@ Documentation is organized into **user-facing SDK guides** (`docs/`) and **inter
 - [Ecosystem Feature Map](../discovery/FEATURE_MAP.md) & [250-Controller Coverage Matrix](../discovery/COVERAGE_MATRIX.md)
 - [Evidence Classification Index](../evidence/README.md) (`STATIC_VERIFIED`, `MOCK_VERIFIED`, `LIVE_VERIFIED`)
 - [Runnable Examples Index](../examples/README.md)
+
+## Server selection / failover
+- API: `ClientConfig.server_selection`, `client.select_server()`, `client.failover_role()`, `client.servers.*`.
+- Auto-failover only for eligible non-identity-bound roles; `main`/`hint`/explicit `game` refused.
+- No failover with pending RPCs; no resend of ambiguous/state-changing requests; no OTP auto-resubmit.

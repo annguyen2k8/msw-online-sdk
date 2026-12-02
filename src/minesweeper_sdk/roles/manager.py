@@ -34,6 +34,8 @@ class RoleManager:
         self._events = event_dispatcher
         self._connections: dict[str, RoleConnection] = {}
         self._connect_locks: dict[str, asyncio.Lock] = {r: asyncio.Lock() for r in KNOWN_ROLES}
+        self._http_session: aiohttp.ClientSession | None = None
+        self._failover_tasks: dict[str, asyncio.Task[None]] = {}
         sel = config.server_selection
         self.server_selector = ServerSelector(
             protocol_root=config.protocol_root,
@@ -45,6 +47,7 @@ class RoleManager:
             failure_threshold=sel.failure_threshold,
             switch_margin_ms=sel.switch_margin_ms,
             cooldown_seconds=sel.cooldown_seconds,
+            max_failovers=sel.max_failovers,
         )
         self.failover = RoleFailoverManager(config=config, selector=self.server_selector, tracker=tracker)
 
@@ -80,6 +83,7 @@ class RoleManager:
         node: str | None = None,
         wait_authorized: bool = True,
     ) -> RoleConnection:
+        self._http_session = http_session
         resolved_node = self.resolve_node_for_role(role, explicit_node=node)
         lock = self._connect_locks[role]
         async with lock:
@@ -101,6 +105,7 @@ class RoleManager:
                 auth_manager=self._auth,
                 tracker=self._tracker,
                 event_dispatcher=self._events,
+                on_reconnect_exhausted=self._make_reconnect_exhausted_handler(role, resolved_node),
             )
             try:
                 await conn.connect(http_session, wait_authorized=wait_authorized)
@@ -110,6 +115,49 @@ class RoleManager:
             self._connections[role] = conn
             self.server_selector.clear_failure(resolved_node)
             return conn
+
+    def _make_reconnect_exhausted_handler(self, role: str, node: str):
+        async def _handler() -> None:
+            # Never auto-failover identity-bound/game roles; just report failure.
+            self.server_selector.mark_failure(node)
+            if role in ("main", "hint", "game"):
+                await self._events.dispatch(
+                    "server_selection_failover",
+                    {"role": role, "from_node": node, "switched": False, "reason": f"{role} role is not auto-failover eligible"},
+                )
+                return
+            if self._http_session is None or self._http_session.closed:
+                await self._events.dispatch(
+                    "server_selection_failover",
+                    {"role": role, "from_node": node, "switched": False, "reason": "no active http session for failover"},
+                )
+                return
+            existing = self._failover_tasks.get(role)
+            if existing is not None and not existing.done():
+                return
+
+            async def _run() -> None:
+                try:
+                    result = await self.maybe_failover(role, self._http_session)
+                    await self._events.dispatch(
+                        "server_selection_failover",
+                        {
+                            "role": role,
+                            "from_node": result.from_node,
+                            "to_node": result.to_node,
+                            "switched": result.switched,
+                            "reason": result.reason,
+                        },
+                    )
+                except Exception as exc:
+                    await self._events.dispatch(
+                        "server_selection_failover",
+                        {"role": role, "from_node": node, "switched": False, "reason": f"failover error: {type(exc).__name__}"},
+                    )
+
+            self._failover_tasks[role] = asyncio.create_task(_run())
+
+        return _handler
 
     async def maybe_failover(self, role: str, http_session: aiohttp.ClientSession):
         conn = self._connections.get(role)
@@ -132,6 +180,16 @@ class RoleManager:
         return out
 
     async def close_all(self) -> None:
+        for task in list(self._failover_tasks.values()):
+            if not task.done():
+                task.cancel()
+        for task in list(self._failover_tasks.values()):
+            if not task.done():
+                try:
+                    await task
+                except asyncio.CancelledError:
+                    pass
+        self._failover_tasks.clear()
         for conn in list(self._connections.values()):
             await conn.close()
         self._connections.clear()

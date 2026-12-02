@@ -13,6 +13,7 @@ from .socketio import SocketIOPacket, SocketIOPacketType, decode_socketio, encod
 
 PacketCallback = Callable[[SocketIOPacket], Awaitable[None]]
 DisconnectCallback = Callable[[], None]
+ReconnectExhaustedCallback = Callable[[], Awaitable[None] | None]
 
 
 class SocketIOWebSocketTransport:
@@ -29,6 +30,7 @@ class SocketIOWebSocketTransport:
         connect_timeout: float = 15.0,
         auth_is_expired: Callable[[], bool] | None = None,
         on_disconnect: DisconnectCallback | None = None,
+        on_reconnect_exhausted: ReconnectExhaustedCallback | None = None,
     ) -> None:
         self._ws_url = ws_url
         self._origin = origin
@@ -38,6 +40,7 @@ class SocketIOWebSocketTransport:
         self._connect_timeout = connect_timeout
         self._auth_is_expired = auth_is_expired or (lambda: False)
         self._on_disconnect = on_disconnect
+        self._on_reconnect_exhausted = on_reconnect_exhausted
 
         self._ws: aiohttp.ClientWebSocketResponse | None = None
         self._reader_task: asyncio.Task[None] | None = None
@@ -159,6 +162,17 @@ class SocketIOWebSocketTransport:
 
         if not self._closing and self._reconnect.enabled:
             await self._attempt_reconnect(http_session)
+            if self._closing or self.connected:
+                return
+        if not self._closing and self._on_reconnect_exhausted is not None:
+            try:
+                result = self._on_reconnect_exhausted()
+                if asyncio.iscoroutine(result):
+                    await result
+            except asyncio.CancelledError:
+                return
+            except Exception:
+                return
 
     async def _attempt_reconnect(self, http_session: aiohttp.ClientSession) -> None:
         async with self._reconnect_lock:

@@ -78,6 +78,8 @@ class RoleFailoverManager:
                 return FailoverResult(False, current_node, None, "game role failover requires explicit node")
             if role in _IDENTITY_BOUND_ROLES:
                 return FailoverResult(False, current_node, None, f"{role} node is identity-bound; refusing failover")
+            if self.selector.mode == "manual":
+                return FailoverResult(False, current_node, None, "manual server selection mode; refusing automatic failover")
 
             if current_node is None:
                 decision = await self.select_node(http_session, role, current_node=None)
@@ -94,6 +96,9 @@ class RoleFailoverManager:
             # Safety: no switch when RPC pending for this node.
             if self._tracker.pending_count_for_node(current_node) > 0:
                 return FailoverResult(False, current_node, None, "pending RPCs on current node; refusing failover")
+
+            if not self.selector.can_failover(role):
+                return FailoverResult(False, current_node, None, "failover limit reached")
 
             if not self.selector.can_switch(role):
                 return FailoverResult(False, current_node, None, "cooldown active")

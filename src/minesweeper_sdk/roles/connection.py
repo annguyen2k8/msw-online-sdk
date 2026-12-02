@@ -26,6 +26,7 @@ class RoleConnection:
         auth_manager: AuthorizationManager,
         tracker: PendingRequestTracker,
         event_dispatcher: EventDispatcher,
+        on_reconnect_exhausted=None,
     ) -> None:
         self.role = role
         self.node = node
@@ -46,6 +47,7 @@ class RoleConnection:
             connect_timeout=config.connect_timeout,
             auth_is_expired=lambda: self._auth.state.is_expired or self._auth.state.revoked,
             on_disconnect=self._on_transport_disconnect,
+            on_reconnect_exhausted=on_reconnect_exhausted,
         )
 
     @staticmethod

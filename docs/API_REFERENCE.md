@@ -81,7 +81,8 @@
 - `probe_kind: "http_ping" | "ws_handshake" = "ws_handshake"`
 - `failure_threshold: int = 2`
 - `switch_margin_ms: float = 75.0`
-- `cooldown_seconds: float = 30.0`
+- `cooldown_seconds: float = 30.0
+- `max_failovers: int = 3``
 
 Safety invariants: no hard-coded server list (uses `protocol/websocket/topology.json`); no switch on pending RPCs; no resend of state-changing/ambiguous auth flows; identity-bound roles (`main`, `hint`) and explicit `game` nodes refuse automatic failover; session portability is not assumed.
 
