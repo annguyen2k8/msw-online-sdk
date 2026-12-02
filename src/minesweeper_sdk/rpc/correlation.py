@@ -3,7 +3,7 @@
 import asyncio
 from typing import Any
 
-from ..exceptions import ConnectionClosedError, ProtocolError
+from ..exceptions import ConnectionClosedError, ProtocolError, RPCResponseError
 from ..models import RPCResponse
 
 
@@ -89,13 +89,26 @@ class PendingRequestTracker:
         if entry is not None and not entry[1].done():
             entry[1].cancel()
 
-    def fail_node(self, node: str, exc: Exception | None = None) -> None:
+    def reject(self, node: str, req_id: int, exc: Exception) -> str | None:
+        """Fail a specific pending RPC future with `exc` and return its controller name."""
+        entry = self._pending.pop((node, req_id), None)
+        if entry is None:
+            return None
+        controller, fut = entry
+        if isinstance(exc, RPCResponseError) and exc.controller is None:
+            exc.controller = controller
+        if not fut.done():
+            fut.set_exception(exc)
+        return controller
+
+    def fail_node(self, node: str, exc: Exception | None = None) -> int:
         err = exc or ConnectionClosedError(f"Connection to {node} closed before RPC completed")
         keys = [k for k in self._pending if k[0] == node]
         for k in keys:
             _, fut = self._pending.pop(k)
             if not fut.done():
                 fut.set_exception(err)
+        return len(keys)
 
     def fail_all(self, exc: Exception | None = None) -> None:
         err = exc or ConnectionClosedError("All connections closed")

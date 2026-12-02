@@ -6,17 +6,39 @@ import time
 
 import aiohttp
 
+from .._diagnostics import format_diag
 from ..auth.authorization import AuthorizationManager
-from ..config import ClientConfig
+from ..config import DEFAULT_WS_PATH, ClientConfig
 from ..events.dispatcher import EventDispatcher
-from ..exceptions import AuthorizedWaitTimeoutError, ServerRPCError, SessionExpiredError
+from ..exceptions import AuthorizedWaitTimeoutError, RPCResponseError, ServerRPCError, SessionExpiredError
 from ..models import RoleStatus
 from ..rpc.correlation import PendingRequestTracker
 from ..transport.socketio import SocketIOPacket, SocketIOPacketType
 from ..transport.websocket import SocketIOWebSocketTransport
-from .._diagnostics import format_diag
 
 logger = logging.getLogger("minesweeper_sdk.roles.connection")
+
+# Protocol-level and domain-level error response handlers observed in assets/index-1064.js
+# (`class extends Z` registered in `qn[...]`) that terminate a pending RPC without ApiEvent.
+_PROTOCOL_ERROR_RESPONSE_HANDLERS: frozenset[str] = frozenset({
+    "OldVersionEvent",
+    "TooManyRequestsEvent",
+    "NotFoundEvent",
+    "GameDdosEvent",
+    "GameMaintenanceEvent",
+    "GameNotFoundEvent",
+    "GameLockEvent",
+    "GameHintsNotAllowedEvent",
+    "MarketDisabledEvent",
+    "MarketBanEvent",
+    "ExchangeBanEvent",
+    "StatisticsDisabledEvent",
+    "PaymentUnavailableEvent",
+    "ChatIpBanEvent",
+    "ChatUserBanEvent",
+    "ChatGlobalBanEvent",
+    "ChatWaitEvent",
+})
 
 
 class RoleConnection:
@@ -53,6 +75,7 @@ class RoleConnection:
             connect_timeout=config.connect_timeout,
             auth_is_expired=lambda: self._auth.state.is_expired or self._auth.state.revoked,
             on_disconnect=self._on_transport_disconnect,
+            on_error=self._on_transport_error,
             on_reconnect_exhausted=on_reconnect_exhausted,
         )
 
@@ -81,26 +104,44 @@ class RoleConnection:
             return f"{scheme}://{host}{resolved_ws_path}/?EIO=4&transport=websocket"
         return f"wss://{node}.minesweeper.online{resolved_ws_path}/?EIO=4&transport=websocket"
 
+    def _on_transport_error(self, reason: str, exc: Exception) -> None:
+        self.authorized = False
+        self._authorized_event.clear()
+        pending_before = self._tracker.pending_count_for_node(self.node)
+        self._tracker.fail_node(self.node, exc)
+        pending_after = self._tracker.pending_count_for_node(self.node)
+        diag = {
+            "stage": "transport_error",
+            "reason": reason,
+            "role": self.role,
+            "transport_connected": self.transport.connected,
+            "authorized": self.authorized,
+            "pending_rpc_count": pending_after,
+            "pending_rpc_count_before": pending_before,
+            "pending_rpc_count_after": pending_after,
+            "exception_type": type(exc).__name__,
+        }
+        if reason in ("protocol_error", "unexpected_exception"):
+            logger.warning(format_diag("role_connection_error", diag), extra=diag)
+        else:
+            logger.debug(format_diag("role_connection_error", diag), extra=diag)
+
     def _on_transport_disconnect(self) -> None:
         self.authorized = False
         self._authorized_event.clear()
-        logger.debug(
-            format_diag('role_connection_disconnect', {
-                "stage": "transport_disconnect",
-                "role": self.role,
-                "transport_connected": self.transport.connected,
-                "authorized": self.authorized,
-                "pending_rpc_count": self._tracker.pending_count_for_node(self.node),
-            }),
-            extra={
-                "stage": "transport_disconnect",
-                "role": self.role,
-                "transport_connected": self.transport.connected,
-                "authorized": self.authorized,
-                "pending_rpc_count": self._tracker.pending_count_for_node(self.node),
-            },
-        )
+        pending_before = self._tracker.pending_count_for_node(self.node)
         self._tracker.fail_node(self.node)
+        pending_after = self._tracker.pending_count_for_node(self.node)
+        diag = {
+            "stage": "transport_disconnect",
+            "role": self.role,
+            "transport_connected": self.transport.connected,
+            "authorized": self.authorized,
+            "pending_rpc_count": pending_after,
+            "pending_rpc_count_before": pending_before,
+            "pending_rpc_count_after": pending_after,
+        }
+        logger.debug(format_diag("role_connection_disconnect", diag), extra=diag)
 
     async def connect(self, http_session: aiohttp.ClientSession, *, wait_authorized: bool = True) -> None:
         self._authorized_event.clear()
@@ -210,16 +251,43 @@ class RoleConnection:
                 },
             )
 
+    def _log_late_response(
+        self,
+        *,
+        req_id: int | None,
+        sio_type: str,
+        handler_name: str,
+        pending_before: int,
+    ) -> None:
+        pending_after = self._tracker.pending_count_for_node(self.node)
+        diag = {
+            "stage": "late_response_ignored",
+            "role": self.role,
+            "req_id": req_id,
+            "sio_type": sio_type,
+            "event_name": "response",
+            "handler_name": handler_name,
+            "transport_connected": self.transport.connected,
+            "authorized": self.authorized,
+            "pending_rpc_count": pending_after,
+            "pending_rpc_count_before": pending_before,
+            "pending_rpc_count_after": pending_after,
+            "exception_type": "LateResponse",
+        }
+        logger.debug(format_diag("rpc_late_response", diag), extra=diag)
+
     async def _handle_packet(self, pkt: SocketIOPacket) -> None:
         if pkt.packet_type == SocketIOPacketType.CONNECT_ERROR:
             code = pkt.data.get("data", {}).get("code") if isinstance(pkt.data, dict) else None
             if code in ("SESSION_CLOSED", "SESSION_INVALID"):
                 self.authorized = False
+                self._authorized_event.clear()
                 self._tracker.fail_node(self.node, SessionExpiredError(f"Socket.IO connect_error: {code}"))
             return
 
         if pkt.packet_type == SocketIOPacketType.DISCONNECT:
             self.authorized = False
+            self._authorized_event.clear()
             self._tracker.fail_node(self.node)
             return
 
@@ -236,6 +304,7 @@ class RoleConnection:
             await self._events.dispatch("authorized", ev_args)
         elif ev_name == "session_revoked":
             self.authorized = False
+            self._authorized_event.clear()
             try:
                 self._auth.handle_session_revoked(ev_args)
             except SessionExpiredError as exc:
@@ -246,61 +315,77 @@ class RoleConnection:
             await self._events.dispatch("server_error", ev_args)
         elif ev_name == "response" and isinstance(ev_args, list) and len(ev_args) >= 3:
             req_id, handler_name, payload = ev_args[0], ev_args[1], ev_args[2]
+            valid_req_id = isinstance(req_id, int) and not isinstance(req_id, bool) and req_id > 0
+            safe_req_id = req_id if valid_req_id else None
+            hname = str(handler_name)
+
             if handler_name == "SkipEvent":
-                resolved = False
-                if isinstance(req_id, int):
-                    resolved = self._tracker.skip(self.node, req_id)
+                pending_before = self._tracker.pending_count_for_node(self.node)
+                resolved = self._tracker.skip(self.node, req_id) if valid_req_id else False
                 if not resolved:
-                    logger.debug(
-                        format_diag('rpc_late_response', {
-                            "stage": "late_response_ignored",
-                            "role": self.role,
-                            "req_id": req_id if isinstance(req_id, int) else None,
-                            "transport_connected": self.transport.connected,
-                            "authorized": self.authorized,
-                            "pending_rpc_count": self._tracker.pending_count_for_node(self.node),
-                            "exception_type": "LateResponse",
-                        }),
-                        extra={
-                            "stage": "late_response_ignored",
-                            "role": self.role,
-                            "req_id": req_id if isinstance(req_id, int) else None,
-                            "transport_connected": self.transport.connected,
-                            "authorized": self.authorized,
-                            "pending_rpc_count": self._tracker.pending_count_for_node(self.node),
-                            "exception_type": "LateResponse",
-                        },
+                    self._log_late_response(
+                        req_id=safe_req_id,
+                        sio_type=pkt.packet_type.name,
+                        handler_name="SkipEvent",
+                        pending_before=pending_before,
                     )
                 await self._events.dispatch("SkipEvent", payload)
             elif handler_name == "ApiEvent":
+                pending_before = self._tracker.pending_count_for_node(self.node)
                 result = payload[0] if isinstance(payload, list) and payload else None
-                resolved = False
-                if isinstance(req_id, int):
-                    resolved = self._tracker.resolve(self.node, req_id, "ApiEvent", result)
+                resolved = self._tracker.resolve(self.node, req_id, "ApiEvent", result) if valid_req_id else False
                 if not resolved:
-                    logger.debug(
-                        format_diag('rpc_late_response', {
-                            "stage": "late_response_ignored",
-                            "role": self.role,
-                            "req_id": req_id if isinstance(req_id, int) else None,
-                            "transport_connected": self.transport.connected,
-                            "authorized": self.authorized,
-                            "pending_rpc_count": self._tracker.pending_count_for_node(self.node),
-                            "exception_type": "LateResponse",
-                        }),
-                        extra={
-                            "stage": "late_response_ignored",
-                            "role": self.role,
-                            "req_id": req_id if isinstance(req_id, int) else None,
-                            "transport_connected": self.transport.connected,
-                            "authorized": self.authorized,
-                            "pending_rpc_count": self._tracker.pending_count_for_node(self.node),
-                            "exception_type": "LateResponse",
-                        },
+                    self._log_late_response(
+                        req_id=safe_req_id,
+                        sio_type=pkt.packet_type.name,
+                        handler_name="ApiEvent",
+                        pending_before=pending_before,
                     )
                 await self._events.dispatch("ApiEvent", result)
             else:
-                await self._events.dispatch(str(handler_name), payload)
+                if valid_req_id and self._tracker.is_pending(self.node, req_id):
+                    pending_before = self._tracker.pending_count_for_node(self.node)
+                    is_known_err = hname in _PROTOCOL_ERROR_RESPONSE_HANDLERS
+                    stage = "rpc_protocol_error_response" if is_known_err else "rpc_unhandled_response_handler"
+                    msg = (
+                        f"RPC failed with protocol error handler {hname!r} (req_id={req_id})"
+                        if is_known_err
+                        else f"RPC (req_id={req_id}) received unhandled response handler {hname!r}"
+                    )
+                    err = RPCResponseError(msg, handler_name=hname, req_id=req_id)
+                    ctrl = self._tracker.reject(self.node, req_id, err)
+                    pending_after = self._tracker.pending_count_for_node(self.node)
+                    diag = {
+                        "stage": stage,
+                        "controller": ctrl,
+                        "role": self.role,
+                        "req_id": req_id,
+                        "sio_type": pkt.packet_type.name,
+                        "event_name": "response",
+                        "handler_name": hname,
+                        "transport_connected": self.transport.connected,
+                        "authorized": self.authorized,
+                        "pending_rpc_count": pending_after,
+                        "pending_rpc_count_before": pending_before,
+                        "pending_rpc_count_after": pending_after,
+                        "exception_type": type(err).__name__,
+                    }
+                    logger.warning(format_diag(stage, diag), extra=diag)
+                else:
+                    pending_now = self._tracker.pending_count_for_node(self.node)
+                    diag = {
+                        "stage": "response_event_dispatched",
+                        "role": self.role,
+                        "req_id": safe_req_id,
+                        "sio_type": pkt.packet_type.name,
+                        "event_name": "response",
+                        "handler_name": hname,
+                        "transport_connected": self.transport.connected,
+                        "authorized": self.authorized,
+                        "pending_rpc_count": pending_now,
+                    }
+                    logger.debug(format_diag("response_event_dispatched", diag), extra=diag)
+                await self._events.dispatch(hname, payload)
         else:
             await self._events.dispatch(str(ev_name), ev_args)
 
@@ -316,5 +401,17 @@ class RoleConnection:
     async def close(self) -> None:
         self.authorized = False
         self._authorized_event.clear()
+        pending_before = self._tracker.pending_count_for_node(self.node)
         self._tracker.fail_node(self.node)
+        pending_after = self._tracker.pending_count_for_node(self.node)
+        diag = {
+            "stage": "role_close",
+            "role": self.role,
+            "transport_connected": self.transport.connected,
+            "authorized": self.authorized,
+            "pending_rpc_count": pending_after,
+            "pending_rpc_count_before": pending_before,
+            "pending_rpc_count_after": pending_after,
+        }
+        logger.debug(format_diag("role_connection_closed", diag), extra=diag)
         await self.transport.close()

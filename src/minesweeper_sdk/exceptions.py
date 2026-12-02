@@ -67,5 +67,22 @@ class ServerRPCError(MinesweeperSDKError):
     """Raised when the server emits a server_error event."""
 
 
+class RPCResponseError(ServerRPCError):
+    """Raised when a correlated RPC response carries a server error or unhandled handler."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        controller: str | None = None,
+        handler_name: str | None = None,
+        req_id: int | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.controller = controller
+        self.handler_name = handler_name
+        self.req_id = req_id
+
+
 class StreamOverflowError(MinesweeperSDKError):
     """Raised when an event stream queue overflows under overflow_policy='raise'."""

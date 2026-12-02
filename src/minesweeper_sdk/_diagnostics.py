@@ -11,15 +11,22 @@ from typing import Any
 
 _SAFE_DIAG_KEYS = (
     "stage",
+    "reason",
     "controller",
     "role",
     "req_id",
+    "eio_type",
+    "sio_type",
+    "event_name",
+    "handler_name",
     "elapsed_ms",
     "timeout_s",
     "request_sent",
     "transport_connected",
     "authorized",
     "pending_rpc_count",
+    "pending_rpc_count_before",
+    "pending_rpc_count_after",
     "exception_type",
 )
 

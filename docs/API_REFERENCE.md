@@ -104,4 +104,5 @@ Safety/semantics: catalog from `fe.a93` topology; only `role=="game" && continen
   - `UnknownControllerError`
   - `UnsafeControllerError`
   - `RPCTimeoutError`
-  - `ServerRPCError`
+  - `AuthorizedWaitTimeoutError`
+  - `ServerRPCError` -> `RPCResponseError` (correlated non-`ApiEvent`/`SkipEvent` protocol error or unhandled response handler)
