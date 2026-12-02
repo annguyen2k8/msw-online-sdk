@@ -14,6 +14,7 @@ from ..models import RoleStatus
 from ..rpc.correlation import PendingRequestTracker
 from ..transport.socketio import SocketIOPacket, SocketIOPacketType
 from ..transport.websocket import SocketIOWebSocketTransport
+from .._diagnostics import format_diag
 
 logger = logging.getLogger("minesweeper_sdk.roles.connection")
 
@@ -84,7 +85,13 @@ class RoleConnection:
         self.authorized = False
         self._authorized_event.clear()
         logger.debug(
-            "role_connection_disconnect",
+            format_diag('role_connection_disconnect', {
+                "stage": "transport_disconnect",
+                "role": self.role,
+                "transport_connected": self.transport.connected,
+                "authorized": self.authorized,
+                "pending_rpc_count": self._tracker.pending_count_for_node(self.node),
+            }),
             extra={
                 "stage": "transport_disconnect",
                 "role": self.role,
@@ -103,7 +110,16 @@ class RoleConnection:
             await self.transport.connect(http_session)
         except Exception as exc:
             logger.debug(
-                "role_connect_stage",
+                format_diag('role_connect_stage', {
+                    "stage": "ws_connect",
+                    "role": self.role,
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "timeout_s": self._config.connect_timeout,
+                    "transport_connected": self.transport.connected,
+                    "authorized": self.authorized,
+                    "pending_rpc_count": self._tracker.pending_count_for_node(self.node),
+                    "exception_type": type(exc).__name__,
+                }),
                 extra={
                     "stage": "ws_connect",
                     "role": self.role,
@@ -117,7 +133,15 @@ class RoleConnection:
             )
             raise
         logger.debug(
-            "role_connect_stage",
+            format_diag('role_connect_stage', {
+                "stage": "ws_connected_waiting_authorized",
+                "role": self.role,
+                "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                "timeout_s": self._config.connect_timeout,
+                "transport_connected": self.transport.connected,
+                "authorized": self.authorized,
+                "pending_rpc_count": self._tracker.pending_count_for_node(self.node),
+            }),
             extra={
                 "stage": "ws_connected_waiting_authorized",
                 "role": self.role,
@@ -134,7 +158,16 @@ class RoleConnection:
             except asyncio.TimeoutError as exc:
                 elapsed_ms = int((time.monotonic() - t0) * 1000)
                 logger.warning(
-                    "role_connect_stage",
+                    format_diag('role_connect_stage', {
+                        "stage": "authorized_wait_timeout",
+                        "role": self.role,
+                        "elapsed_ms": elapsed_ms,
+                        "timeout_s": self._config.connect_timeout,
+                        "transport_connected": self.transport.connected,
+                        "authorized": self.authorized,
+                        "pending_rpc_count": self._tracker.pending_count_for_node(self.node),
+                        "exception_type": type(exc).__name__,
+                    }),
                     extra={
                         "stage": "authorized_wait_timeout",
                         "role": self.role,
@@ -157,7 +190,15 @@ class RoleConnection:
                     f"Role {self.role!r} did not become authorized within {self._config.connect_timeout}s"
                 ) from exc
             logger.debug(
-                "role_connect_stage",
+                format_diag('role_connect_stage', {
+                    "stage": "authorized",
+                    "role": self.role,
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "timeout_s": self._config.connect_timeout,
+                    "transport_connected": self.transport.connected,
+                    "authorized": self.authorized,
+                    "pending_rpc_count": self._tracker.pending_count_for_node(self.node),
+                }),
                 extra={
                     "stage": "authorized",
                     "role": self.role,
@@ -211,7 +252,15 @@ class RoleConnection:
                     resolved = self._tracker.skip(self.node, req_id)
                 if not resolved:
                     logger.debug(
-                        "rpc_late_response",
+                        format_diag('rpc_late_response', {
+                            "stage": "late_response_ignored",
+                            "role": self.role,
+                            "req_id": req_id if isinstance(req_id, int) else None,
+                            "transport_connected": self.transport.connected,
+                            "authorized": self.authorized,
+                            "pending_rpc_count": self._tracker.pending_count_for_node(self.node),
+                            "exception_type": "LateResponse",
+                        }),
                         extra={
                             "stage": "late_response_ignored",
                             "role": self.role,
@@ -230,7 +279,15 @@ class RoleConnection:
                     resolved = self._tracker.resolve(self.node, req_id, "ApiEvent", result)
                 if not resolved:
                     logger.debug(
-                        "rpc_late_response",
+                        format_diag('rpc_late_response', {
+                            "stage": "late_response_ignored",
+                            "role": self.role,
+                            "req_id": req_id if isinstance(req_id, int) else None,
+                            "transport_connected": self.transport.connected,
+                            "authorized": self.authorized,
+                            "pending_rpc_count": self._tracker.pending_count_for_node(self.node),
+                            "exception_type": "LateResponse",
+                        }),
                         extra={
                             "stage": "late_response_ignored",
                             "role": self.role,

@@ -36,6 +36,7 @@ from .events.dispatcher import EventDispatcher, EventHandler
 from .events.registry import EventRegistry
 from .exceptions import ConfigError, ConnectionClosedError, RPCTimeoutError, ValidationError
 from .models import CapabilitySummary, ClientDiagnostics, ConnectionStatus, ControllerMetadata, PlayerProfile, PlayerSearchResult, RPCResponse
+from ._diagnostics import format_diag
 
 logger = logging.getLogger("minesweeper_sdk.client")
 from .roles.manager import KNOWN_ROLES, RoleManager
@@ -321,7 +322,18 @@ class MinesweeperClient:
             conn = self.roles.get_connection("main")
         if conn is None or not conn.transport.connected or not conn.authorized:
             logger.warning(
-                "auth_rpc_stage",
+                format_diag('auth_rpc_stage', {
+                    "stage": "auth_rpc_no_authorized_connection",
+                    "controller": controller,
+                    "role": "main",
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "timeout_s": self.config.request_timeout if timeout is None else timeout,
+                    "request_sent": False,
+                    "transport_connected": bool(conn and conn.transport.connected),
+                    "authorized": bool(conn and conn.authorized),
+                    "pending_rpc_count": self.rpc.tracker.pending_count,
+                    "exception_type": "ConnectionClosedError",
+                }),
                 extra={
                     "stage": "auth_rpc_no_authorized_connection",
                     "controller": controller,
@@ -344,7 +356,18 @@ class MinesweeperClient:
             await conn.transport.send_event("request", wire)
             request_sent = True
             logger.debug(
-                "auth_rpc_stage",
+                format_diag('auth_rpc_stage', {
+                    "stage": "auth_rpc_request_sent",
+                    "controller": controller,
+                    "role": "main",
+                    "req_id": req_id,
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "timeout_s": eff_timeout,
+                    "request_sent": request_sent,
+                    "transport_connected": conn.transport.connected,
+                    "authorized": conn.authorized,
+                    "pending_rpc_count": self.rpc.tracker.pending_count_for_node(conn.node),
+                }),
                 extra={
                     "stage": "auth_rpc_request_sent",
                     "controller": controller,
@@ -360,7 +383,18 @@ class MinesweeperClient:
             )
             resp = await asyncio.wait_for(fut, timeout=eff_timeout)
             logger.debug(
-                "auth_rpc_stage",
+                format_diag('auth_rpc_stage', {
+                    "stage": "auth_rpc_response_received",
+                    "controller": controller,
+                    "role": "main",
+                    "req_id": req_id,
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "timeout_s": eff_timeout,
+                    "request_sent": request_sent,
+                    "transport_connected": conn.transport.connected,
+                    "authorized": conn.authorized,
+                    "pending_rpc_count": self.rpc.tracker.pending_count_for_node(conn.node),
+                }),
                 extra={
                     "stage": "auth_rpc_response_received",
                     "controller": controller,
@@ -378,7 +412,19 @@ class MinesweeperClient:
         except asyncio.TimeoutError as exc:
             self.rpc.tracker.cancel(conn.node, req_id)
             logger.warning(
-                "auth_rpc_stage",
+                format_diag('auth_rpc_stage', {
+                    "stage": "auth_rpc_response_timeout",
+                    "controller": controller,
+                    "role": "main",
+                    "req_id": req_id,
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "timeout_s": eff_timeout,
+                    "request_sent": request_sent,
+                    "transport_connected": conn.transport.connected,
+                    "authorized": conn.authorized,
+                    "pending_rpc_count": self.rpc.tracker.pending_count_for_node(conn.node),
+                    "exception_type": type(exc).__name__,
+                }),
                 extra={
                     "stage": "auth_rpc_response_timeout",
                     "controller": controller,
@@ -397,7 +443,19 @@ class MinesweeperClient:
         except BaseException as exc:
             self.rpc.tracker.cancel(conn.node, req_id)
             logger.warning(
-                "auth_rpc_stage",
+                format_diag('auth_rpc_stage', {
+                    "stage": "auth_rpc_error",
+                    "controller": controller,
+                    "role": "main",
+                    "req_id": req_id,
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "timeout_s": eff_timeout,
+                    "request_sent": request_sent,
+                    "transport_connected": conn.transport.connected,
+                    "authorized": conn.authorized,
+                    "pending_rpc_count": self.rpc.tracker.pending_count_for_node(conn.node),
+                    "exception_type": type(exc).__name__,
+                }),
                 extra={
                     "stage": "auth_rpc_error",
                     "controller": controller,

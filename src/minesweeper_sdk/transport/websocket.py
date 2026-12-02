@@ -10,6 +10,7 @@ import aiohttp
 
 from ..config import ReconnectConfig
 from ..exceptions import ConnectionClosedError, SessionExpiredError, TransportError
+from .._diagnostics import format_diag
 from .engineio import EngineIOHandshake, EngineIOPacketType, decode_engineio, encode_engineio
 from .socketio import SocketIOPacket, SocketIOPacketType, decode_socketio, encode_socketio
 
@@ -81,7 +82,11 @@ class SocketIOWebSocketTransport:
             self._reconnect_attempts = 0
             self._reader_task = asyncio.create_task(self._read_loop(http_session))
             logger.debug(
-                "transport_stage",
+                format_diag('transport_stage', {
+                    "stage": "ws_connect_handshake_ok",
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "transport_connected": self.connected,
+                }),
                 extra={
                     "stage": "ws_connect_handshake_ok",
                     "elapsed_ms": int((time.monotonic() - t0) * 1000),
@@ -90,7 +95,12 @@ class SocketIOWebSocketTransport:
             )
         except Exception as exc:
             logger.warning(
-                "transport_stage",
+                format_diag('transport_stage', {
+                    "stage": "ws_connect_handshake_failed",
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "transport_connected": self.connected,
+                    "exception_type": type(exc).__name__,
+                }),
                 extra={
                     "stage": "ws_connect_handshake_failed",
                     "elapsed_ms": int((time.monotonic() - t0) * 1000),
@@ -180,7 +190,11 @@ class SocketIOWebSocketTransport:
             await self._ws.close()
         self._ws = None
         logger.debug(
-            "transport_stage",
+            format_diag('transport_stage', {
+                "stage": "ws_disconnected",
+                "transport_connected": self.connected,
+                "exception_type": "Disconnect",
+            }),
             extra={
                 "stage": "ws_disconnected",
                 "transport_connected": self.connected,
