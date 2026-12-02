@@ -41,6 +41,9 @@ class PendingRequestTracker:
     def pending_count(self) -> int:
         return len(self._pending)
 
+    def pending_count_for_node(self, node: str) -> int:
+        return sum(1 for k in self._pending if k[0] == node)
+
     def allocate_and_register(
         self,
         allocator: RequestIdAllocator,

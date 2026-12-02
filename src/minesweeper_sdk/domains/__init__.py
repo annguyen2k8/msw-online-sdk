@@ -13,6 +13,7 @@ from .marketplace import EconomyOverview, EstimatedPrice, MarketPrice, Marketpla
 from .multiplayer import ActiveDuel, MultiplayerService, PvpStatus
 from .player import PlayerService
 from .quests import QuestsService
+from .servers import ServersService
 from .shop import ShopService
 
 __all__ = [
@@ -44,6 +45,7 @@ __all__ = [
     "PvpStatus",
     "QuestsService",
     "ServerStats",
+    "ServersService",
     "ShopService",
     "SkillPointsTable",
     "UserItemsInventory",

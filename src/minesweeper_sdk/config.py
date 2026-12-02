@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Literal
 
 from ._version import __version__
 from .exceptions import ConfigError
@@ -10,6 +11,7 @@ CLIENT_BUILD_VERSION = 1064
 DEFAULT_BASE_URL = "https://minesweeper.online"
 DEFAULT_WS_PATH = "/mine-websocket"
 DEFAULT_USER_AGENT = f"minesweeper-sdk/{__version__} (Python 3.14; aiohttp)"
+ServerSelectionMode = Literal["auto", "manual", "preferred"]
 
 
 def _default_protocol_root() -> Path:
@@ -31,6 +33,20 @@ class ReconnectConfig:
     initial_delay: float = 1.0
     max_delay: float = 5.0
     max_attempts: int = 5
+
+
+@dataclass(frozen=True, slots=True)
+class ServerSelectionConfig:
+    """Server selection and failover behavior."""
+
+    mode: ServerSelectionMode = "auto"
+    preferred_server: str | None = None
+    probe_count: int = 2
+    probe_timeout: float = 3.0
+    probe_kind: Literal["http_ping", "ws_handshake"] = "ws_handshake"
+    failure_threshold: int = 2
+    switch_margin_ms: float = 75.0
+    cooldown_seconds: float = 30.0
 
 
 @dataclass(frozen=True, slots=True)
@@ -64,4 +80,5 @@ class ClientConfig:
     protocol_root: Path = field(default_factory=_default_protocol_root)
     auth: AuthConfig = field(default_factory=AuthConfig)
     reconnect: ReconnectConfig = field(default_factory=ReconnectConfig)
+    server_selection: ServerSelectionConfig = field(default_factory=ServerSelectionConfig)
     user_agent: str = DEFAULT_USER_AGENT

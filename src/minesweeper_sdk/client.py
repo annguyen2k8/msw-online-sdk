@@ -27,6 +27,7 @@ from .domains import (
     MultiplayerService,
     PlayerService,
     QuestsService,
+    ServersService,
     ShopService,
 )
 from .domains._helpers import require_positive_int
@@ -39,6 +40,7 @@ from .rpc.dispatcher import RPCDispatcher
 from .rpc.registry import ControllerRegistry
 from .schemas.loader import SchemaLoader
 from .schemas.validator import SchemaValidator
+from .server_selection import ServerSelectionDecision, ServerSelector
 from .transport.http import HttpBootstrapClient
 
 
@@ -104,6 +106,7 @@ class MinesweeperClient:
         self.chat = ChatService(self)
         self.account = AccountService(self)
         self.player = PlayerService(self)
+        self.servers = ServersService(self)
 
     @classmethod
     async def from_session_file(
@@ -157,6 +160,10 @@ class MinesweeperClient:
             session_active=self.auth.state.is_active,
             roles=self.roles.statuses(),
         )
+
+    @property
+    def server_selector(self) -> ServerSelector:
+        return self.roles.server_selector
 
     @property
     def diagnostics(self) -> ClientDiagnostics:
@@ -263,13 +270,31 @@ class MinesweeperClient:
         await self.connect_role(role)
         return self.auth.get_session_info()
 
+    async def select_server(self, role: str = "main", *, current_node: str | None = None) -> ServerSelectionDecision:
+        """Probe and select a server node for a role using configured policy."""
+        return await self.roles.select_node(role, self._ensure_http_session(), current_node=current_node)
+
     async def connect_role(self, role: str = "main", *, node: str | None = None) -> None:
         """Connect and authorize a specific server role."""
         if self._http_session is None or self._http_session.closed:
             self._http_session = aiohttp.ClientSession()
         if not self.auth.state.is_active:
             raise ConfigError("Session is not authorized; call await client.authorize() first")
-        await self.roles.connect_role(role, self._http_session, node=node)
+        target_node = node
+        if target_node is None and role in ("chat", "watcher"):
+            # Keep stable defaults, but allow preferred/manual override if explicitly configured.
+            sel = self.config.server_selection
+            if sel.mode != "auto" or sel.preferred_server:
+                decision = await self.select_server(role)
+                if decision.selected_node:
+                    target_node = decision.selected_node
+        await self.roles.connect_role(role, self._http_session, node=target_node)
+
+    async def failover_role(self, role: str = "main"):
+        """Attempt safe failover for a role. No-op/unsafe refusals are returned in result."""
+        if self._http_session is None or self._http_session.closed:
+            self._http_session = aiohttp.ClientSession()
+        return await self.roles.maybe_failover(role, self._http_session)
 
     async def call_rpc(
         self,
@@ -288,14 +313,18 @@ class MinesweeperClient:
             conn = self.roles.get_connection(meta.role)
         if conn is None:
             raise ConfigError(f"No connection available for role {meta.role!r}")
-        return await self.rpc.call(
-            controller=controller,
-            params=params,
-            node=conn.node,
-            transport=conn.transport,
-            expect_response=expect_response,
-            timeout=timeout,
-        )
+        try:
+            return await self.rpc.call(
+                controller=controller,
+                params=params,
+                node=conn.node,
+                transport=conn.transport,
+                expect_response=expect_response,
+                timeout=timeout,
+            )
+        except (RPCTimeoutError, ConnectionClosedError):
+            self.roles.server_selector.mark_failure(conn.node)
+            raise
 
     async def search_players(
         self,
@@ -305,11 +334,7 @@ class MinesweeperClient:
         exact: bool = False,
         timeout: float | None = None,
     ) -> list[PlayerSearchResult]:
-        """Search public players by name via SearchUserWS (role='main').
-
-        Note: The server does not support pagination and caps results at 10;
-        ``limit`` slices the returned list client-side.
-        """
+        """Search public players by name via SearchUserWS (role='main')."""
         query = name.strip()
         if not query:
             raise ValidationError("Player search query must not be empty")
@@ -350,10 +375,7 @@ class MinesweeperClient:
         timeout: float | None = None,
         use_cache: bool = True,
     ) -> PlayerProfile | None:
-        """Fetch a public player profile via GetUserDetailDataWS (role='main').
-
-        Returns ``None`` if the response contains no user record.
-        """
+        """Fetch a public player profile via GetUserDetailDataWS (role='main')."""
         require_positive_int(user_id, "user_id")
 
         ttl = self.config.profile_cache_ttl
@@ -410,11 +432,7 @@ class MinesweeperClient:
         use_cache: bool = True,
         return_exceptions: bool = False,
     ) -> list[PlayerProfile | None | BaseException]:
-        """Fetch multiple public player profiles preserving input order.
-
-        Deduplicates identical IDs within the batch, enforces ``max_concurrency``
-        with an ``asyncio.Semaphore``, and isolates per-query failures.
-        """
+        """Fetch multiple public player profiles preserving input order."""
         if max_concurrency < 1:
             raise ValidationError("max_concurrency must be >= 1")
         if not user_ids:
@@ -423,7 +441,6 @@ class MinesweeperClient:
             require_positive_int(uid, "user_id")
 
         unique_ids = list(dict.fromkeys(user_ids))
-        # Ensure main connection is established before launching concurrent lookups
         conn = self.roles.get_connection("main")
         if conn is None or not conn.transport.connected or not conn.authorized:
             await self.connect_role("main")

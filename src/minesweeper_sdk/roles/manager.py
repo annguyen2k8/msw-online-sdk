@@ -10,7 +10,9 @@ from ..events.dispatcher import EventDispatcher
 from ..exceptions import ConfigError
 from ..models import RoleStatus
 from ..rpc.correlation import PendingRequestTracker
+from ..server_selection import ServerSelector
 from .connection import RoleConnection
+from .server_selection import RoleFailoverManager
 
 KNOWN_ROLES = ("main", "chat", "game", "watcher", "hint")
 
@@ -32,6 +34,19 @@ class RoleManager:
         self._events = event_dispatcher
         self._connections: dict[str, RoleConnection] = {}
         self._connect_locks: dict[str, asyncio.Lock] = {r: asyncio.Lock() for r in KNOWN_ROLES}
+        sel = config.server_selection
+        self.server_selector = ServerSelector(
+            protocol_root=config.protocol_root,
+            mode=sel.mode,
+            preferred_server=sel.preferred_server,
+            probe_count=sel.probe_count,
+            probe_timeout=sel.probe_timeout,
+            probe_kind=sel.probe_kind,
+            failure_threshold=sel.failure_threshold,
+            switch_margin_ms=sel.switch_margin_ms,
+            cooldown_seconds=sel.cooldown_seconds,
+        )
+        self.failover = RoleFailoverManager(config=config, selector=self.server_selector, tracker=tracker)
 
     def resolve_node_for_role(self, role: str, explicit_node: str | None = None) -> str:
         if role not in KNOWN_ROLES:
@@ -53,6 +68,9 @@ class RoleManager:
         if role == "watcher":
             return "watcher1"
         raise ConfigError("Role 'game' requires an explicit regional node (e.g. 'lon2')")
+
+    async def select_node(self, role: str, http_session: aiohttp.ClientSession, *, current_node: str | None = None):
+        return await self.failover.select_node(http_session, role, current_node=current_node)
 
     async def connect_role(
         self,
@@ -84,9 +102,24 @@ class RoleManager:
                 tracker=self._tracker,
                 event_dispatcher=self._events,
             )
-            await conn.connect(http_session, wait_authorized=wait_authorized)
+            try:
+                await conn.connect(http_session, wait_authorized=wait_authorized)
+            except Exception:
+                self.server_selector.mark_failure(resolved_node)
+                raise
             self._connections[role] = conn
+            self.server_selector.clear_failure(resolved_node)
             return conn
+
+    async def maybe_failover(self, role: str, http_session: aiohttp.ClientSession):
+        conn = self._connections.get(role)
+        current = conn.node if conn is not None else None
+        return await self.failover.maybe_failover(
+            role=role,
+            current_node=current,
+            http_session=http_session,
+            connect_fn=lambda r, node=None: self.connect_role(r, http_session, node=node),
+        )
 
     def get_connection(self, role: str) -> RoleConnection | None:
         return self._connections.get(role)
