@@ -22,7 +22,6 @@ async def run_verification(*, guest_only: bool) -> dict[str, str]:
         "6_ticket_refresh": "NOT_TESTED",
         "7_logout_and_socket_close": "NOT_TESTED",
         "8_reinitialize_guest": "NOT_TESTED",
-        "9_cache_invalidation": "NOT_TESTED",
     }
 
     cfg = ClientConfig(auth=AuthConfig(device_id="live043"))

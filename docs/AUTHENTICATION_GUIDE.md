@@ -84,7 +84,7 @@ asyncio.run(main())
 
 - **Session metadata (`SessionInfo`)**: Includes non-secret fields `active`, `authenticated`, `guest`, `user_id`, `username`, `device_id`, `session_id` (server integer `sessionId`), `ticket_expires_at_ms`, `expired`, `revoked`, `is_premium`, `is_pro`, `main_node`, and `hint_node`. Secret `session_token` and `ticket` values are never included in `SessionInfo`, `repr()`, or logs.
 - **In-memory default**: By default, sessions exist **only in memory** for the lifetime of the `MinesweeperClient` instance; `await client.close()` wipes all tokens and tickets.
-- **Opt-in persistence**: Call `client.auth.save_session(path)` (or `save_session_file(...)`) after authentication completes to store only `device_id` and `session_token` with `0o600` file permissions.
+- **Opt-in persistence**: Call `client.auth.save_session(path)` (or `save_session_file(...)`) after authentication completes to store only `device_id` and `session_token` with `0o600` file permissions. Server preference persistence is separate (`ServerSelectionConfig.persist_preference/preference_file`) and never stores auth secrets.
 - **Opt-in restoration without login/OTP**:
   ```python
   client = await MinesweeperClient.from_session_file("~/.config/minesweeper-sdk/session.json")
@@ -94,6 +94,28 @@ asyncio.run(main())
   ```
   If the saved token is expired or revoked, `from_session_file()` / `client.auth.restore_session()` raises `SessionExpiredError` instead of falling back to a guest session.
 - In `examples/auth/authenticated_quickstart.py`, pass `--session-file PATH --save-session` to save after login, and `--restore-session PATH` on subsequent runs to restore without username/password/OTP.
+
+### 5.1. Game Server Selection with Auth
+
+Game server selection is a **game-role** concern (`selectable node = role=="game" && continent!=null`). It must not fabricate server-change RPCs and must not assume session portability across servers.
+
+```python
+from minesweeper_sdk import ClientConfig, MinesweeperClient, ServerSelectionConfig
+
+cfg = ClientConfig(server_selection=ServerSelectionConfig(mode="manual", preferred_server="lon2"))
+async with MinesweeperClient(cfg) as client:
+    # Set preference before auth/connect as needed (no fake RPC).
+    await client.set_game_server("_best", apply=False)
+
+    info = await client.auth.login(username, password)
+    # Main/hint endpoints are resolved by verified role mapping from user_id;
+    # game server is selected separately when connecting role "game".
+    await client.connect_role("game")
+```
+
+- `from_session_file(..., game_server=..., apply_server=False, connect_role=...)` can set preference before restore and connect a role after restore.
+- `connect(role=..., session_file=..., game_server=...)` can set preference before session restore/initialize and role connect.
+- `set_game_server(..., apply=True)` performs controlled reinit only; on apply failure it emits `server_selection_apply_failed` with `session_portability="UNKNOWN"` and does not delete credentials/session.
 
 ## 6. Refresh & Logout
 

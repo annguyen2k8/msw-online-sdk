@@ -2,7 +2,7 @@
 
 ## `MinesweeperClient(config: ClientConfig | None = None)`
 
-- `async classmethod from_session_file(path, *, config=None) -> MinesweeperClient`: Opt-in factory that loads `device_id` and `session_token` via `load_session_file()`, calls `GET /authorize`, and returns an authenticated client without prompting for login/OTP (raises `SessionExpiredError` instead of falling back to guest if expired/revoked).
+- `async classmethod from_session_file(path, *, config=None, game_server=None, persist_server=None, apply_server=False, user_lat=None, user_lon=None, user_country=None, maintenance_for=None, connect_role=None) -> MinesweeperClient`: Opt-in factory that loads `device_id` and `session_token` via `load_session_file()`, calls `GET /authorize`, and returns an authenticated client without prompting for login/OTP (raises `SessionExpiredError` instead of falling back to guest if expired/revoked). If `game_server` is provided, preference is set safely (resolved after restore when user_id is available); `connect_role` connects a role after restore.
 
 ### Core Lifecycle & Metadata
 - `capabilities -> CapabilitySummary`: Offline summary of total controllers (`250`), safe public controllers (`92`), runtime-verified controllers (`40`), events (`47` typed, `9` protocol), and session state.
@@ -32,7 +32,7 @@
   - `get_pending_2fa_challenge() -> TwoFactorChallenge | None`: Return current in-memory 2FA challenge metadata with redacted token.
   - `async refresh() -> SessionInfo`: Refresh the active session ticket via `GET /authorize`.
   - `async logout() -> None`: Disconnect all role WebSockets and wipe in-memory session state.
-- `async connect(*, role="main", session_file=None) -> SessionInfo`: Unified one-step bootstrap that initializes/restores a session and connects the requested role.
+- `async connect(*, role="main", session_file=None, game_server=None, user_lat=None, user_lon=None, user_country=None, maintenance_for=None, persist_server=None, apply_server=False) -> SessionInfo`: Unified one-step bootstrap that optionally sets game server preference, initializes/restores a session, and connects the requested role. Game server selection affects game-role context only; auth endpoint resolution remains role-based/verified.
 - `async connect_role(role: str = "main", *, node: str | None = None)`: Open and authorize a WebSocket connection for the given role. Explicit `node` always wins. For `role="game"` with no explicit node, SDK resolves selected game server using preference/policy; if unresolved, it raises `ConfigError` (no guessing).
 - `async call_rpc(controller: str, params: Any = None, *, node: str | None = None, expect_response: bool = True, timeout: float | None = None) -> RPCResponse | None`: Validate safety and request schema, apply the `125ms` non-game rate limit, and correlate `ApiEvent`/`SkipEvent` responses. `ClientConfig.request_timeout` is the default for RPC/auth correlation; per-call `timeout` overrides it. On `RPCTimeoutError`/`ConnectionClosedError`, SDK does not auto-failover or resend ambiguous/state-changing requests; it re-raises.
 - `async close()`: Idempotently close all role WebSockets, clear profile cache, wipe in-memory session tokens/tickets, and close the HTTP session.

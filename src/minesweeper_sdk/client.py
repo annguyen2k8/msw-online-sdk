@@ -151,15 +151,58 @@ class MinesweeperClient:
         path: str | Path,
         *,
         config: ClientConfig | None = None,
+        game_server: str | None = None,
+        persist_server: bool | None = None,
+        apply_server: bool = False,
+        user_lat: float | None = None,
+        user_lon: float | None = None,
+        user_country: str | None = None,
+        maintenance_for: set[str] | None = None,
+        connect_role: str | None = None,
     ) -> "MinesweeperClient":
-        """Create and authenticate a MinesweeperClient from an opt-in session file."""
+        """Create and authenticate a MinesweeperClient from an opt-in session file.
+
+        If `game_server` is provided, the selectable game server preference is set
+        before session restoration. Applying a server reinitializes role context
+        only; session portability across servers is UNKNOWN and not assumed.
+        If `connect_role` is provided, the role is connected after successful restore.
+        """
         stored = load_session_file(path)
         base_cfg = config or ClientConfig()
         effective_cfg = replace(base_cfg, auth=stored.to_auth_config(auto_authorize=False))
         client = cls(effective_cfg)
         try:
             client._ensure_http_session()
+            if game_server is not None:
+                # Set preference before restore; instance resolution may require user_id.
+                # We do not guess instance when user_id is unknown.
+                if not isinstance(game_server, str) or not game_server.strip():
+                    raise ValidationError("server must be a non-empty string")
+                server = game_server.strip()
+                if server != BEST_SENTINEL:
+                    node = client.game_server_catalog.get(server)
+                    if node is None or not node.selectable:
+                        raise ValidationError(f"server '{server}' is not a selectable game node")
+                client._server_preference = server
+                client.server_selection_policy.preferred_server = None if server == BEST_SENTINEL else server
+                do_persist = client.config.server_selection.persist_preference if persist_server is None else persist_server
+                if do_persist:
+                    client._server_preference_store.save(server)
+                client._server_preference_needs_apply = True
             await client.auth.restore_session(path)
+            if game_server is not None:
+                # Resolve now that user_id may be known; apply only when explicitly requested.
+                await client.set_game_server(
+                    client._server_preference,
+                    persist=False,
+                    apply=apply_server,
+                    user_lat=user_lat,
+                    user_lon=user_lon,
+                    user_country=user_country,
+                    maintenance_for=maintenance_for,
+                )
+            if connect_role is not None:
+                await client.connect_role(connect_role)
             return client
         except BaseException:
             await client.close()
@@ -320,8 +363,30 @@ class MinesweeperClient:
         *,
         role: str = "main",
         session_file: str | Path | None = None,
+        game_server: str | None = None,
+        user_lat: float | None = None,
+        user_lon: float | None = None,
+        user_country: str | None = None,
+        maintenance_for: set[str] | None = None,
+        persist_server: bool | None = None,
+        apply_server: bool = False,
     ) -> SessionInfo:
-        """Unified one-step bootstrap: authorize/restore session and connect role."""
+        """Unified one-step bootstrap: optionally set game server, authorize/restore session, connect role.
+
+        Game server selection is for the "game" role only. Setting it here updates
+        preference before role connection; it does not fabricate RPCs and does not
+        assume session portability across servers.
+        """
+        if game_server is not None:
+            await self.set_game_server(
+                game_server,
+                persist=persist_server,
+                apply=apply_server,
+                user_lat=user_lat,
+                user_lon=user_lon,
+                user_country=user_country,
+                maintenance_for=maintenance_for,
+            )
         if session_file is not None:
             await self.auth.restore_session(session_file)
         elif not self.auth.state.is_active:
@@ -409,14 +474,26 @@ class MinesweeperClient:
         if do_persist:
             self._server_preference_store.save(server)
         self._server_preference_needs_apply = True
-        decision = await self.select_server(
-            "game",
-            current_node=server,
-            user_lat=user_lat,
-            user_lon=user_lon,
-            user_country=user_country,
-            maintenance_for=maintenance_for,
-        )
+        session = self._ensure_http_session()
+        if server == BEST_SENTINEL:
+            decision = await self.server_selection_policy.select_best(
+                session,
+                user_id=self.auth.state.user_id,
+                user_lat=user_lat,
+                user_lon=user_lon,
+                user_country=user_country,
+                maintenance_for=maintenance_for,
+                current_node=self.roles.selected_game_node,
+            )
+        else:
+            decision = await self.server_selection_policy.select_manual_or_preferred(
+                session,
+                user_id=self.auth.state.user_id,
+                requested_server=server,
+                maintenance_for=maintenance_for,
+            )
+        if decision.selected_node and decision.resolved_instance:
+            self.roles.set_selected_game_node(decision.selected_node, resolved_instance=decision.resolved_instance)
         if apply and decision.selected_node and decision.resolved_instance:
             await self.reinitialize_server_context("game", reason="set_game_server(apply=True)")
             if self.auth.state.is_active:

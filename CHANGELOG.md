@@ -10,6 +10,11 @@
 - Organized tests into `tests/unit/`, `tests/integration/`, `tests/protocol/`, and `tests/fixtures/`.
 - Updated `pyproject.toml`, `.gitignore`, `scripts/*.py`, internal markdown links, and added `tests/protocol/test_repo_layout_and_protocol.py`.
 
+### Authentication + server selection (unreleased)
+- Added `connect()` and `from_session_file()` optional game server selection parameters (`game_server`, `apply_server`, `persist_server`, geo/maintenance hints, `connect_role` on restore) for safe auth/bootstrap integration.
+- `set_game_server()` now resolves explicit/manual node selections directly (not routed through best-mode geolocation) while preserving controlled reinit and no session-portability assumptions.
+- Added auth+server selection integration tests and updated examples/docs.
+
 ### Authentication reliability (unreleased)
 - Added configurable per-call `timeout` for `client.auth.login()`, `client.auth.complete_2fa()`, and `client.auth.resend_2fa()` (backward compatible; defaults to `ClientConfig.request_timeout`).
 - Added ambiguous 2FA verification recovery: `RPCTimeoutError`/`ConnectionClosedError`/`TransportError` during `complete_2fa()` do not auto-resubmit OTP and preserve the pending challenge in the same client/process for manual recovery.

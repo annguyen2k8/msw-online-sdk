@@ -29,7 +29,9 @@ async def main() -> None:
             ep = client.role_endpoint_resolver.resolve(role, user_id=12)
             print(role, "->", ep.node_id, ep.verified, ep.reason)
 
-        # Safe preference change (no fake RPC, no session file writes unless persist=True)
+        # Safe preference change (no fake RPC, no session file writes unless persist=True).
+        # For auth flows: set preference before connect/login if you need game-role context;
+        # session portability across servers is UNKNOWN and not auto-assumed.
         decision = await client.set_game_server("_best", persist=False, apply=False)
         print("preference:", client.server_preference, "fallback_required:", decision.fallback_required)
 

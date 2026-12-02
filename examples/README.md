@@ -22,3 +22,5 @@ Examples are organized by domain. All scripts can be run from the repository roo
 ## Ecosystem Domains (`examples/domains/`)
 - [`domains/ecosystem_overview.py`](domains/ecosystem_overview.py) — Multi-domain public read-only overview (leaderboards, marketplace, quests, arena, equipment, events)
 - [`domains/marketplace_and_leaderboards.py`](domains/marketplace_and_leaderboards.py) — Query marketplace trades, best players, and arena leaderboards
+- [`domains/server_selection.py`](domains/server_selection.py) — Catalog/role endpoint resolution and safe game server preference selection
+- [`domains/server_selection_live_diagnostic.py`](domains/server_selection_live_diagnostic.py) — Read-only live `/ping` diagnostic and optional static `_best` ranking

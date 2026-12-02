@@ -8,6 +8,9 @@ from minesweeper_sdk import AuthConfig, ClientConfig, MinesweeperClient
 async def main() -> None:
     cfg = ClientConfig(auth=AuthConfig(device_id="demo001"))
     async with MinesweeperClient(cfg) as client:
+        # Optional: set/select a game server preference before game-role operations.
+        # This does not change auth endpoints and does not fabricate server-change RPCs.
+        client.server_selection_policy  # access to confirm selection stack is available
         info = await client.auth.initialize()
         print("Initialized:", info)
 

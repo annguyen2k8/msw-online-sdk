@@ -20,7 +20,6 @@ import aiohttp
 
 from minesweeper_sdk.config import ClientConfig
 from minesweeper_sdk.server_selection import (
-    BEST_SENTINEL,
     CONTINENT_ORDER,
     GameServerCatalog,
     GameServerNode,

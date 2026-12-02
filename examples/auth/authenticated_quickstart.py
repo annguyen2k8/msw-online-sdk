@@ -64,6 +64,17 @@ async def main() -> None:
         help="Opt-in path to restore an authenticated session via MinesweeperClient.from_session_file() without login/OTP.",
     )
     parser.add_argument(
+        "--game-server",
+        type=str,
+        default=None,
+        help="Optional selectable game server preference (_best or node id). Applied as preference only unless --apply-game-server.",
+    )
+    parser.add_argument(
+        "--apply-game-server",
+        action="store_true",
+        help="Apply selected game server context (controlled reinit/reconnect only; no fake RPC, session portability UNKNOWN).",
+    )
+    parser.add_argument(
         "--session-file",
         type=Path,
         default=None,
@@ -80,7 +91,11 @@ async def main() -> None:
     restore_path = args.restore_session
     if restore_path is not None:
         try:
-            client = await MinesweeperClient.from_session_file(restore_path)
+            client = await MinesweeperClient.from_session_file(
+                restore_path,
+                game_server=args.game_server,
+                apply_server=args.apply_game_server,
+            )
         except SessionExpiredError as exc:
             print(f"Session expired or revoked (no guest fallback): {exc}")
             return
@@ -91,11 +106,16 @@ async def main() -> None:
             print(f"Session restoration failed: {exc}")
             return
         async with client:
+            if args.game_server:
+                print(f"Game server preference: {client.server_preference} (selected={client.selected_game_server}, resolved={client.resolved_game_instance})")
             await _run_authenticated_checks(client, client.auth.get_session_info())
         return
 
     cfg = ClientConfig(auth=AuthConfig(device_id="demo001"))
     async with MinesweeperClient(cfg) as client:
+        if args.game_server:
+            decision = await client.set_game_server(args.game_server, apply=args.apply_game_server)
+            print(f"Game server preference: {client.server_preference} (selected={decision.selected_node}, resolved={decision.resolved_instance}, fallback_required={decision.fallback_required})")
         info = None
         if args.session_file and args.session_file.exists():
             try:
