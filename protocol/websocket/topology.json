@@ -1,0 +1,703 @@
+{
+  "generated_at": "2026-11-26T18:12:00Z",
+  "source": "assets/index-1064.js (fe.a93.production)",
+  "total_nodes": 76,
+  "roles": {
+    "main": 10,
+    "assist": 10,
+    "http": 4,
+    "worker": 1,
+    "watcher": 1,
+    "chat": 1,
+    "hint": 4,
+    "factory": 4,
+    "command": 1,
+    "game": 40
+  },
+  "nodes": [
+    {
+      "id": "production",
+      "hostname": "production.minesweeper.online",
+      "role": "main",
+      "port": 3001,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "main2",
+      "hostname": "main2.minesweeper.online",
+      "role": "main",
+      "port": 3002,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "main3",
+      "hostname": "main3.minesweeper.online",
+      "role": "main",
+      "port": 3003,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "main4",
+      "hostname": "main4.minesweeper.online",
+      "role": "main",
+      "port": 3004,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "main5",
+      "hostname": "main5.minesweeper.online",
+      "role": "main",
+      "port": 3005,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "main6",
+      "hostname": "main6.minesweeper.online",
+      "role": "main",
+      "port": 3006,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "main7",
+      "hostname": "main7.minesweeper.online",
+      "role": "main",
+      "port": 3007,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "main8",
+      "hostname": "main8.minesweeper.online",
+      "role": "main",
+      "port": 3008,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "main9",
+      "hostname": "main9.minesweeper.online",
+      "role": "main",
+      "port": 3009,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "main10",
+      "hostname": "main10.minesweeper.online",
+      "role": "main",
+      "port": 3010,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "assist1",
+      "hostname": "assist1.minesweeper.online",
+      "role": "assist",
+      "port": 3101,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "assist2",
+      "hostname": "assist2.minesweeper.online",
+      "role": "assist",
+      "port": 3102,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "assist3",
+      "hostname": "assist3.minesweeper.online",
+      "role": "assist",
+      "port": 3103,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "assist4",
+      "hostname": "assist4.minesweeper.online",
+      "role": "assist",
+      "port": 3104,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "assist5",
+      "hostname": "assist5.minesweeper.online",
+      "role": "assist",
+      "port": 3105,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "assist6",
+      "hostname": "assist6.minesweeper.online",
+      "role": "assist",
+      "port": 3106,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "assist7",
+      "hostname": "assist7.minesweeper.online",
+      "role": "assist",
+      "port": 3107,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "assist8",
+      "hostname": "assist8.minesweeper.online",
+      "role": "assist",
+      "port": 3108,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "assist9",
+      "hostname": "assist9.minesweeper.online",
+      "role": "assist",
+      "port": 3109,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "assist10",
+      "hostname": "assist10.minesweeper.online",
+      "role": "assist",
+      "port": 3110,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "http1",
+      "hostname": "http1.minesweeper.online",
+      "role": "http",
+      "port": 3201,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "http2",
+      "hostname": "http2.minesweeper.online",
+      "role": "http",
+      "port": 3202,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "http3",
+      "hostname": "http3.minesweeper.online",
+      "role": "http",
+      "port": 3203,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "http4",
+      "hostname": "http4.minesweeper.online",
+      "role": "http",
+      "port": 3204,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "worker1",
+      "hostname": "worker1.minesweeper.online",
+      "role": "worker",
+      "port": 4001,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "watcher1",
+      "hostname": "watcher1.minesweeper.online",
+      "role": "watcher",
+      "port": 7001,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "chat1",
+      "hostname": "chat1.minesweeper.online",
+      "role": "chat",
+      "port": 8001,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "hint1",
+      "hostname": "hint1.minesweeper.online",
+      "role": "hint",
+      "port": 8501,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "hint2",
+      "hostname": "hint2.minesweeper.online",
+      "role": "hint",
+      "port": 8502,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "hint3",
+      "hostname": "hint3.minesweeper.online",
+      "role": "hint",
+      "port": 8503,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "hint4",
+      "hostname": "hint4.minesweeper.online",
+      "role": "hint",
+      "port": 8504,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "factory1",
+      "hostname": "factory1.minesweeper.online",
+      "role": "factory",
+      "port": 9001,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "factory2",
+      "hostname": "factory2.minesweeper.online",
+      "role": "factory",
+      "port": 9002,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "factory3",
+      "hostname": "factory3.minesweeper.online",
+      "role": "factory",
+      "port": 9003,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "factory4",
+      "hostname": "factory4.minesweeper.online",
+      "role": "factory",
+      "port": 9004,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "command1",
+      "hostname": "command1.minesweeper.online",
+      "role": "command",
+      "port": 0,
+      "country": null,
+      "name": null,
+      "continent": null
+    },
+    {
+      "id": "lon2",
+      "hostname": "lon2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "GB",
+      "name": "United Kingdom",
+      "continent": "EU"
+    },
+    {
+      "id": "ams2",
+      "hostname": "ams2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "NL",
+      "name": "Netherlands",
+      "continent": "EU"
+    },
+    {
+      "id": "par1",
+      "hostname": "par1.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "FR",
+      "name": "France",
+      "continent": "EU"
+    },
+    {
+      "id": "mad3",
+      "hostname": "mad3.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "ES",
+      "name": "Spain",
+      "continent": "EU"
+    },
+    {
+      "id": "fran2",
+      "hostname": "fran2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "DE",
+      "name": "Germany",
+      "continent": "EU"
+    },
+    {
+      "id": "fran3",
+      "hostname": "fran3.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "DE",
+      "name": "Germany (2)",
+      "continent": null
+    },
+    {
+      "id": "stock2",
+      "hostname": "stock2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "SE",
+      "name": "Sweden",
+      "continent": "EU"
+    },
+    {
+      "id": "war2",
+      "hostname": "war2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "PL",
+      "name": "Poland",
+      "continent": "EU"
+    },
+    {
+      "id": "war3",
+      "hostname": "war3.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "PL",
+      "name": "Poland (2)",
+      "continent": null
+    },
+    {
+      "id": "rig1",
+      "hostname": "rig1.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "LV",
+      "name": "Latvia",
+      "continent": "EU"
+    },
+    {
+      "id": "mos4",
+      "hostname": "mos4.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "RU",
+      "name": "Russia, \\u041C\\u0441\\u043A",
+      "continent": "EU"
+    },
+    {
+      "id": "nsb1",
+      "hostname": "nsb1.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "RU",
+      "name": "Russia, \\u041D\\u0441\\u043A",
+      "continent": "EU"
+    },
+    {
+      "id": "seat3",
+      "hostname": "seat3.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "US",
+      "name": "USA, Seattle",
+      "continent": "NA"
+    },
+    {
+      "id": "los2",
+      "hostname": "los2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "US",
+      "name": "USA, Los Angeles",
+      "continent": "NA"
+    },
+    {
+      "id": "los3",
+      "hostname": "los3.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "US",
+      "name": "USA, Los Angeles (2)",
+      "continent": null
+    },
+    {
+      "id": "chic2",
+      "hostname": "chic2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "US",
+      "name": "USA, Chicago",
+      "continent": "NA"
+    },
+    {
+      "id": "chic3",
+      "hostname": "chic3.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "US",
+      "name": "USA, Chicago (2)",
+      "continent": null
+    },
+    {
+      "id": "dal2",
+      "hostname": "dal2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "US",
+      "name": "USA, Dallas",
+      "continent": "NA"
+    },
+    {
+      "id": "dal3",
+      "hostname": "dal3.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "US",
+      "name": "USA, Dallas (2)",
+      "continent": null
+    },
+    {
+      "id": "new1",
+      "hostname": "new1.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "US",
+      "name": "USA, New York",
+      "continent": "NA"
+    },
+    {
+      "id": "new2",
+      "hostname": "new2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "US",
+      "name": "USA, New York (2)",
+      "continent": null
+    },
+    {
+      "id": "atl1",
+      "hostname": "atl1.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "US",
+      "name": "USA, Atlanta",
+      "continent": "NA"
+    },
+    {
+      "id": "miam1",
+      "hostname": "miam1.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "US",
+      "name": "USA, Miami",
+      "continent": "NA"
+    },
+    {
+      "id": "sanp3",
+      "hostname": "sanp3.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "BR",
+      "name": "Brazil",
+      "continent": "SA"
+    },
+    {
+      "id": "tel3",
+      "hostname": "tel3.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "IL",
+      "name": "Israel",
+      "continent": "AS"
+    },
+    {
+      "id": "mum2",
+      "hostname": "mum2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "IN",
+      "name": "India",
+      "continent": "AS"
+    },
+    {
+      "id": "hong5",
+      "hostname": "hong5.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "CN",
+      "name": "China",
+      "continent": "AS"
+    },
+    {
+      "id": "sing2",
+      "hostname": "sing2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "SG",
+      "name": "Singapore",
+      "continent": "AS"
+    },
+    {
+      "id": "sing3",
+      "hostname": "sing3.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "SG",
+      "name": "Singapore (2)",
+      "continent": null
+    },
+    {
+      "id": "tok2",
+      "hostname": "tok2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "JP",
+      "name": "Japan",
+      "continent": "AS"
+    },
+    {
+      "id": "tok3",
+      "hostname": "tok3.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "JP",
+      "name": "Japan (2)",
+      "continent": null
+    },
+    {
+      "id": "tok4",
+      "hostname": "tok4.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "JP",
+      "name": "Japan (3)",
+      "continent": null
+    },
+    {
+      "id": "seo5",
+      "hostname": "seo5.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "KR",
+      "name": "Korea",
+      "continent": "AS"
+    },
+    {
+      "id": "seo2",
+      "hostname": "seo2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "KR",
+      "name": "Korea (2)",
+      "continent": null
+    },
+    {
+      "id": "seo3",
+      "hostname": "seo3.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "KR",
+      "name": "Korea (3)",
+      "continent": null
+    },
+    {
+      "id": "syd2",
+      "hostname": "syd2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "AU",
+      "name": "Australia",
+      "continent": "AU"
+    },
+    {
+      "id": "joh2",
+      "hostname": "joh2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "ZA",
+      "name": "South Africa",
+      "continent": "AF"
+    },
+    {
+      "id": "tor1",
+      "hostname": "tor1.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "CA",
+      "name": "Canada",
+      "continent": "NA"
+    },
+    {
+      "id": "tor2",
+      "hostname": "tor2.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "CA",
+      "name": "Canada (2)",
+      "continent": null
+    },
+    {
+      "id": "sant1",
+      "hostname": "sant1.minesweeper.online",
+      "role": "game",
+      "port": 443,
+      "country": "CL",
+      "name": "Chile",
+      "continent": "SA"
+    }
+  ]
+}

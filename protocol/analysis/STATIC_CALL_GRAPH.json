@@ -1,0 +1,3617 @@
+[
+  {
+    "controller": "TrackViewWS",
+    "minified_class": "Un",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 110159,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetUserDetailDataWS",
+    "minified_class": "hr",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 734569,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 884338,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetRanksTableWS",
+    "minified_class": "Ln",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 135931,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CheckActiveArenaWS",
+    "minified_class": "br",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 140345,
+        "arg_count": 1,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 530693,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetWheelDataWS",
+    "minified_class": "Fn",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 515022,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "JoinQueueWS",
+    "minified_class": "Hn",
+    "role": "watcher",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 155187,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "QuitDuelWS",
+    "minified_class": "_r",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 154345,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 155517,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetActiveDuelWS",
+    "minified_class": "Ra",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 155605,
+        "arg_count": 1,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 155705,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ActualiseQueueWS",
+    "minified_class": "Wn",
+    "role": "watcher",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 155045,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "LeaveQueueWS",
+    "minified_class": "zn",
+    "role": "watcher",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 155323,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetPvpDataWS",
+    "minified_class": "Vn",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 156390,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "SearchUserWS",
+    "minified_class": "ka",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 168640,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 169908,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetUserInfoWS",
+    "minified_class": "ki",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 171192,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 255879,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 961092,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CreateLobbyWS",
+    "minified_class": "$n",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 176932,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetRewardsTableWS",
+    "minified_class": "Xn",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 178062,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetDifficultyWS",
+    "minified_class": "Yn",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 179709,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetMinesLimitWS",
+    "minified_class": "Zn",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 184166,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetAllEventsWS",
+    "minified_class": "Jn",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 190989,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FetchUserStatTableWS",
+    "minified_class": "Oe",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "table_a64_binding",
+        "offset": 194215,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 360786,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1041626,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1051743,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1054026,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1055079,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1056107,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1058040,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1063621,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1064803,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1066302,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1067350,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1068442,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1069198,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1070345,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1071600,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1072312,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1073083,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "table_a64_binding",
+        "offset": 1074203,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "BuyEventShopSlotWS",
+    "minified_class": "no",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 233115,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ChangeEventShopGemWS",
+    "minified_class": "po",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 488478,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ChangeEventShopPropertyWS",
+    "minified_class": "lo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 488322,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetEventShopDataWS",
+    "minified_class": "co",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 481663,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "BoostItemWS",
+    "minified_class": "mo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 237267,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "DisassembleItemWS",
+    "minified_class": "fo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 240486,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "BuyStoreSlotWS",
+    "minified_class": "go",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 242836,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "RefreshStoreSlotsWS",
+    "minified_class": "_o",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 244324,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "UpgradeItemWS",
+    "minified_class": "vo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 253644,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetBurnDataWS",
+    "minified_class": "yo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 254032,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "BurnItemWS",
+    "minified_class": "xo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 255600,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "SaveTradeWS",
+    "minified_class": "Co",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 261693,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CancelTradeWS",
+    "minified_class": "Cr",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 261912,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 293323,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetNewTradeDataWS",
+    "minified_class": "Eo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 257835,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CheckExchangesExistWS",
+    "minified_class": "Io",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 262340,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "SetExchangesAsViewedWS",
+    "minified_class": "Ro",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 268744,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CancelExchangeWS",
+    "minified_class": "Ir",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 268348,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 858678,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CheckSuccessExchangesWS",
+    "minified_class": "Ao",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 268412,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FetchExchangeTableWS",
+    "minified_class": "So",
+    "role": "main",
+    "call_sites": []
+  },
+  {
+    "controller": "BuyTradeWS",
+    "minified_class": "Rr",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 275813,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 283720,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetBestOfferTradeWS",
+    "minified_class": "Mo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 275551,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetTradeDetailDataWS",
+    "minified_class": "kr",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 276909,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 279779,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CheckSuccessTradesWS",
+    "minified_class": "qo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 293410,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CollectTradeWS",
+    "minified_class": "Po",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 293252,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FetchTradeTableWS",
+    "minified_class": "Da",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 288353,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "VoteGuideWS",
+    "minified_class": "Oo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 349347,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetGuidesWS",
+    "minified_class": "Bo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 347425,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetHofTableWS",
+    "minified_class": "Fo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 349607,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetScoresTableWS",
+    "minified_class": "Ho",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 353508,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminGetEloDataWS",
+    "minified_class": "Wo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 364626,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetAuthCodeWS",
+    "minified_class": "zo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 370814,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "UpdateProfileWS",
+    "minified_class": "Mi",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 369713,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 842053,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 883327,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "SaveTalentsWS",
+    "minified_class": "Vo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 415847,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ResetTalentsWS",
+    "minified_class": "Qo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 372936,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "DisenchantCustomTalentWS",
+    "minified_class": "Ko",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 374797,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "UpgradeCustomTalentWS",
+    "minified_class": "Xo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 379198,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "BuyTalentSlotWS",
+    "minified_class": "Zo",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 381246,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "BuyTalentCoinsWS",
+    "minified_class": "ep",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 384330,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetMercySystemWS",
+    "minified_class": "Tr",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 387185,
+        "arg_count": 1,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 426465,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GenerateCustomTalentWS",
+    "minified_class": "Dr",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 387332,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 1008623,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "BuyEssenceWS",
+    "minified_class": "sp",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 390441,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetCustomTalentsDataWS",
+    "minified_class": "qr",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 396488,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 1009021,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "SaveCustomTalentsWS",
+    "minified_class": "rp",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 404893,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ExchangeTalentCoinWS",
+    "minified_class": "ap",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 406877,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetTalentsDataWS",
+    "minified_class": "np",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 407491,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetTalentPointsTableWS",
+    "minified_class": "op",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 416758,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetHelpPageWS",
+    "minified_class": "pp",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 427969,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "UnblockUserWS",
+    "minified_class": "lp",
+    "role": "chat",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 443726,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "RemoveMessageWS",
+    "minified_class": "dp",
+    "role": "chat",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 443297,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "ReportChatAbuseWS",
+    "minified_class": "cp",
+    "role": "chat",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 443850,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "MarkMessageWS",
+    "minified_class": "mp",
+    "role": "chat",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 443422,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "CreateChannelWS",
+    "minified_class": "Zi",
+    "role": "chat",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 443510,
+        "arg_count": 1,
+        "has_callback": false
+      },
+      {
+        "type": "direct_new",
+        "offset": 468002,
+        "arg_count": 1,
+        "has_callback": false
+      },
+      {
+        "type": "direct_new",
+        "offset": 468088,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "AprilBanWS",
+    "minified_class": "up",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 443944,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "BlockUserWS",
+    "minified_class": "fp",
+    "role": "chat",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 443668,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "GetContactsWS",
+    "minified_class": "hp",
+    "role": "chat",
+    "call_sites": [
+      {
+        "type": "direct_new_noparen",
+        "offset": 445117,
+        "arg_count": 0,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "SetChannelFavoriteWS",
+    "minified_class": "gp",
+    "role": "chat",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 449136,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "UpdateUserStorageWS",
+    "minified_class": "_p",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 449906,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CloseChannelWS",
+    "minified_class": "yp",
+    "role": "chat",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 453927,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "LoadMoreWS",
+    "minified_class": "xp",
+    "role": "chat",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 455874,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "SendMessageWS",
+    "minified_class": "ja",
+    "role": "chat",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 464643,
+        "arg_count": 1,
+        "has_callback": false
+      },
+      {
+        "type": "direct_new",
+        "offset": 467495,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "ViewChannelWS",
+    "minified_class": "wp",
+    "role": "chat",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 464718,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "InitChatWS",
+    "minified_class": "Cp",
+    "role": "chat",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 461277,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "EquipItemWS",
+    "minified_class": "Up",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 481297,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ToggleStoreLockWS",
+    "minified_class": "Gp",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 480304,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetEquipmentDataWS",
+    "minified_class": "Np",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 469889,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "UnequipItemWS",
+    "minified_class": "Lp",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 481360,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CheckEventCompensationWS",
+    "minified_class": "Op",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 489007,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetRecapWS",
+    "minified_class": "Fp",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 492610,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "UpdateRecapWS",
+    "minified_class": "Hp",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 496267,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CheckPvpSeasonRewardWS",
+    "minified_class": "zp",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 510466,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "SpinWheelWS",
+    "minified_class": "Qp",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 519246,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "StartArenaWS",
+    "minified_class": "jp",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 529361,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetArenaDataWS",
+    "minified_class": "$p",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 530929,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FinishArenaWS",
+    "minified_class": "Xp",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 536905,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CheckArenaFinishedWS",
+    "minified_class": "Yp",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 536814,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetDuelInfoWS",
+    "minified_class": "Lr",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 541645,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 1132235,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ObserveDuelWS",
+    "minified_class": "$a",
+    "role": "game",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 543514,
+        "arg_count": 1,
+        "has_callback": false
+      },
+      {
+        "type": "direct_new",
+        "offset": 543702,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "GetPvpGameDataWS",
+    "minified_class": "Jp",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 546637,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetSendFriendQuestDataWS",
+    "minified_class": "rl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 550726,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "SendFriendQuestWS",
+    "minified_class": "al",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 554553,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "SetFriendFavoriteWS",
+    "minified_class": "nl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 554385,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ReplaceQuestWS",
+    "minified_class": "Xa",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 575122,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 575247,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ParticipateInGlobalQuestWS",
+    "minified_class": "pl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 574908,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "UpdateAllowFriendQuestsWS",
+    "minified_class": "ll",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 574142,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "DeleteFriendQuestWS",
+    "minified_class": "dl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 575012,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CollectQuestWS",
+    "minified_class": "ml",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 574455,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CollectSentFriendQuestWS",
+    "minified_class": "ul",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 574384,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CollectDailyLoginRewardWS",
+    "minified_class": "fl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 574520,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "DowngradeQuestWS",
+    "minified_class": "hl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 575711,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetQuestsWS",
+    "minified_class": "gl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 556168,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetGlobalQuestPositionsWS",
+    "minified_class": "bl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 573719,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminAddWebsiteIpBanWS",
+    "minified_class": "_l",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 586294,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminRemoveWebsiteIpBanWS",
+    "minified_class": "vl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 586565,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminAddChatIpBanWS",
+    "minified_class": "yl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 586121,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminRemoveChatIpBanWS",
+    "minified_class": "xl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 586428,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminGetIpDataWS",
+    "minified_class": "wl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 579094,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminReportWS",
+    "minified_class": "Cl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 589497,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AnalyseBoardWS",
+    "minified_class": "El",
+    "role": "hint",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 593766,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CreateInvoiceWS",
+    "minified_class": "Hs",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 635725,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 638140,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 641044,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 672379,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 955765,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetRatesGraphDataWS",
+    "minified_class": "Il",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 622626,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetWorthGraphDataWS",
+    "minified_class": "Rl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 622518,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ChangeSpecialOfferProductWS",
+    "minified_class": "Tl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 644228,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CheckSpecialOffersWS",
+    "minified_class": "Dl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 641639,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "MakeVipPurchaseWS",
+    "minified_class": "ql",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 649973,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ChangeShopPropertyWS",
+    "minified_class": "Ul",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 661960,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ChangeShopGemWS",
+    "minified_class": "Gl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 662105,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetShopDataWS",
+    "minified_class": "Nl",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 650996,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "InitBillingWS",
+    "minified_class": "Ll",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 665164,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetWatchersWS",
+    "minified_class": "zl",
+    "role": "game",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 713583,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "EnterGameWS",
+    "minified_class": "$l",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 729276,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "RequestHintWS",
+    "minified_class": "Xl",
+    "role": "game",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 716770,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "ToggleHintWS",
+    "minified_class": "Yl",
+    "role": "game",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 717156,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "TrackPromoWS",
+    "minified_class": "td",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 722215,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ReportFailWS",
+    "minified_class": "Ja",
+    "role": "game",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 725849,
+        "arg_count": 1,
+        "has_callback": false
+      },
+      {
+        "type": "direct_new",
+        "offset": 725952,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "NewGameWS",
+    "minified_class": "sd",
+    "role": "game",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 727741,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "JoinGameWS",
+    "minified_class": "id",
+    "role": "game",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 729491,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "StartWatchWS",
+    "minified_class": "rd",
+    "role": "watcher",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 733346,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CancelWatchWS",
+    "minified_class": "ad",
+    "role": "watcher",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 733460,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetPlayersOnlineCountWS",
+    "minified_class": "tn",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 733234,
+        "arg_count": 1,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 733283,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "LeaveGameWS",
+    "minified_class": "nd",
+    "role": "game",
+    "call_sites": [
+      {
+        "type": "direct_new_noparen",
+        "offset": 733507,
+        "arg_count": 0,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "FetchPlayersOnlineTableWS",
+    "minified_class": "od",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "table_a64_binding",
+        "offset": 730251,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminAddChatBanWS",
+    "minified_class": "pd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 743736,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminGetChatBansWS",
+    "minified_class": "ld",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 740597,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminExchangeUnbanWS",
+    "minified_class": "dd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 745802,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminExchangeBanWS",
+    "minified_class": "cd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 745726,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminMarketUnbanWS",
+    "minified_class": "ud",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 747777,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminMarketBanWS",
+    "minified_class": "fd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 747701,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminResetTalentsWS",
+    "minified_class": "gd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 767977,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminCancelAccountDeletionWS",
+    "minified_class": "bd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 767195,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminGetDataWS",
+    "minified_class": "_d",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 750866,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminAddPremiumWS",
+    "minified_class": "vd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 767379,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminCancelExchangesWS",
+    "minified_class": "yd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 767751,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminResetPasswordWS",
+    "minified_class": "xd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 768528,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminResetLoginMethodsWS",
+    "minified_class": "wd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 768257,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminSetShadowWS",
+    "minified_class": "Cd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 762449,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminRemoveShadowWS",
+    "minified_class": "Ed",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 764160,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetSessionsWS",
+    "minified_class": "Id",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 768946,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "TerminateSessionWS",
+    "minified_class": "Rd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 769090,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminGetParametersWS",
+    "minified_class": "kd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 771414,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminSetParameterWS",
+    "minified_class": "Sd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 772810,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminGetSameDevicesWS",
+    "minified_class": "sn",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 773647,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 775046,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminClearAntiCheatLogWS",
+    "minified_class": "Dd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 778112,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminGetAntiCheatLogWS",
+    "minified_class": "an",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 776497,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 778724,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminGetMarketLogWS",
+    "minified_class": "Md",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 784843,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminResetPublicInfoWS",
+    "minified_class": "qd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 787469,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminGetUsernameChangelogsWS",
+    "minified_class": "Pd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 786284,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminResetUsernameWS",
+    "minified_class": "Ud",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 787292,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetArenaDetailDataWS",
+    "minified_class": "Gd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 787829,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetAllChampsWS",
+    "minified_class": "Nd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 791505,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "SignInWS",
+    "minified_class": "Or",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 801812,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 869855,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "User2faWS",
+    "minified_class": "Br",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 799143,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 878540,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetChampArenaDataWS",
+    "minified_class": "Od",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 802659,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CheckChampRewardWS",
+    "minified_class": "Bd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 803639,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CheckChampRewardIssuedWS",
+    "minified_class": "Hd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 839875,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FetchChampBestResultTableWS",
+    "minified_class": "Wd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "table_a64_binding",
+        "offset": 805033,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetChampLobbiesWS",
+    "minified_class": "Fr",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 830788,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 832394,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ChangeLobbyWS",
+    "minified_class": "Bi",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 832107,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 834257,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 972610,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "StartHauntedFortuneWS",
+    "minified_class": "Vd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 839730,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetHauntedBoardsWS",
+    "minified_class": "Qd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 835302,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "LeaveHauntedGameWS",
+    "minified_class": "jd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 836172,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetConvertLogWS",
+    "minified_class": "Kd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 843046,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetUserItemsWS",
+    "minified_class": "Qr",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 844836,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 1151822,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ConfirmExchangeWS",
+    "minified_class": "Zd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 859188,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ReportUserAbuseWS",
+    "minified_class": "jr",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 860507,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 903191,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "SaveExchangeWS",
+    "minified_class": "Jd",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 860276,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetExchangeDetailDataWS",
+    "minified_class": "ec",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 848498,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetNewExchangeDataWS",
+    "minified_class": "tc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 848561,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "SendPasswordResetEmailWS",
+    "minified_class": "sc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 867146,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CheckPasswordResetHashWS",
+    "minified_class": "ic",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 871274,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "UsePasswordResetHashWS",
+    "minified_class": "rc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 872868,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "DeleteAccountWS",
+    "minified_class": "ac",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 874560,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetSocialAccountsWS",
+    "minified_class": "oc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 875980,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "UnlinkSocialAccountWS",
+    "minified_class": "pc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 877621,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetGameSeriesWS",
+    "minified_class": "lc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 904160,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetServersStatsWS",
+    "minified_class": "dc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 908767,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetSkillPointsTableWS",
+    "minified_class": "mc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 910229,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminGetTeamMembersWS",
+    "minified_class": "fc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 911735,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CheckSeasonRewardWS",
+    "minified_class": "bc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 913830,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GenerateTokenWS",
+    "minified_class": "vc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 923238,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetEmcDataWS",
+    "minified_class": "yc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 927894,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ReplaceClubQuestWS",
+    "minified_class": "xc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 925260,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetEqQualityWS",
+    "minified_class": "Cc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 928136,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FetchNftTableWS",
+    "minified_class": "Ec",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "table_a64_binding",
+        "offset": 926892,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetEconomyDataWS",
+    "minified_class": "kc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 940338,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FetchUserWorthTableWS",
+    "minified_class": "Sc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "table_a64_binding",
+        "offset": 931456,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "PayWithWalletWS",
+    "minified_class": "Dc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 950653,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminMakePaymentWS",
+    "minified_class": "Mc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 951410,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetInvoiceDetailDataWS",
+    "minified_class": "qc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 945648,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetInvoicesWS",
+    "minified_class": "Pc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 951725,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CheckPaidInvoiceWS",
+    "minified_class": "Uc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new_noparen",
+        "offset": 956565,
+        "arg_count": 0,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "AdminMakeTransferWS",
+    "minified_class": "Nc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 964596,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetPlayersOnlineMapWS",
+    "minified_class": "Lc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 967136,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "SyncLobbyStateWS",
+    "minified_class": "Oc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 973835,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetLobbyDataWS",
+    "minified_class": "Bc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 968858,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminGetDeviceDataWS",
+    "minified_class": "Fc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 975218,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CreateWithdrawalWS",
+    "minified_class": "Hc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 982914,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetWalletDataWS",
+    "minified_class": "zc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 983272,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminGetTalentStatsWS",
+    "minified_class": "Qc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 987666,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminAddRoyaleIpWS",
+    "minified_class": "Kc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 994088,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminGetRoyaleIpsWS",
+    "minified_class": "$c",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 992747,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminDeleteRoyaleIpWS",
+    "minified_class": "Xc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 994232,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "CancelWithdrawalWS",
+    "minified_class": "Zc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 996830,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminSuccessWithdrawalWS",
+    "minified_class": "Jc",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 997006,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetWithdrawalDetailDataWS",
+    "minified_class": "em",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 994874,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminRejectWithdrawalWS",
+    "minified_class": "tm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 996918,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminUndoDisenchantWS",
+    "minified_class": "sm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1006792,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetCustomTalentDetailDataWS",
+    "minified_class": "im",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1003413,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetInitiationDataWS",
+    "minified_class": "rm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1007152,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FetchArenaTableWS",
+    "minified_class": "nm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "table_a64_binding",
+        "offset": 1012681,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FetchChatMessageTableWS",
+    "minified_class": "om",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "table_a64_binding",
+        "offset": 1014670,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "AdminDeleteGameWS",
+    "minified_class": "pm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1022595,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FetchUserResultMyTableWS",
+    "minified_class": "lm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "table_a64_binding",
+        "offset": 1016834,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FetchUserResultNewsTableWS",
+    "minified_class": "dm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "table_a64_binding",
+        "offset": 1025346,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FetchQuestTableWS",
+    "minified_class": "cm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "table_a64_binding",
+        "offset": 1029607,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FetchBestResultTableWS",
+    "minified_class": "um",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "table_a64_binding",
+        "offset": 1031485,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FetchLevelStatTableWS",
+    "minified_class": "fm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "table_a64_binding",
+        "offset": 1035595,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetStatAggregateWS",
+    "minified_class": "hm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1036741,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "FetchArenaBestResultTableWS",
+    "minified_class": "bm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "table_a64_binding",
+        "offset": 1061049,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "SaveNftWS",
+    "minified_class": "_m",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1097740,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetNftWS",
+    "minified_class": "vm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1090475,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "VerifyGameStateWS",
+    "minified_class": "ci",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1101974,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 1208257,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 1208410,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 1209043,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 1209248,
+        "arg_count": 2,
+        "has_callback": true
+      },
+      {
+        "type": "direct_new",
+        "offset": 1209580,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "BuyGameHintWS",
+    "minified_class": "ym",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1142267,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ReportGameAbuseWS",
+    "minified_class": "xm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1145887,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "ChangeHiddenModeWS",
+    "minified_class": "Cm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1182994,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetMarketPriceWS",
+    "minified_class": "Im",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1201599,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetEstPriceWS",
+    "minified_class": "Rm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1201764,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GetItemsPriceWS",
+    "minified_class": "Am",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1201850,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "VerifyGmWS",
+    "minified_class": "km",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1209753,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "GameClickWS",
+    "minified_class": "ya",
+    "role": "game",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1214628,
+        "arg_count": 1,
+        "has_callback": false
+      },
+      {
+        "type": "direct_new",
+        "offset": 1215061,
+        "arg_count": 1,
+        "has_callback": false
+      },
+      {
+        "type": "direct_new",
+        "offset": 1215234,
+        "arg_count": 1,
+        "has_callback": false
+      }
+    ]
+  },
+  {
+    "controller": "CheckMaintenanceWS",
+    "minified_class": "Nm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1226908,
+        "arg_count": 1,
+        "has_callback": true
+      }
+    ]
+  },
+  {
+    "controller": "UseAuthCodeWS",
+    "minified_class": "Fm",
+    "role": "main",
+    "call_sites": [
+      {
+        "type": "direct_new",
+        "offset": 1231289,
+        "arg_count": 2,
+        "has_callback": true
+      }
+    ]
+  }
+]

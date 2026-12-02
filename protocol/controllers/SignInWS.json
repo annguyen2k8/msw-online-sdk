@@ -1,0 +1,47 @@
+{
+  "controller": "SignInWS",
+  "minified_class": "Or",
+  "rpc_method": "SignInWS",
+  "role": "main",
+  "category": "general",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": true,
+    "sensitiveRequest": true
+  },
+  "source_location": "assets/index-1064.js@795145",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 801812,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "direct_new",
+      "offset": 869855,
+      "arg_count": 2,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "expression",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "runtime_verification": {
+    "status": "static-only",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "partial",
+  "confidence": "medium"
+}

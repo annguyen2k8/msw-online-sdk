@@ -1,0 +1,240 @@
+{
+  "count": 47,
+  "events": [
+    {
+      "minified_class": "Mn",
+      "event_name": "NotFoundEvent",
+      "body": "name=\"NotFoundEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Qn",
+      "event_name": "DuelCreatedEvent",
+      "body": "name=\"DuelCreatedEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "jn",
+      "event_name": "DuelReconnectEvent",
+      "body": "name=\"DuelReconnectEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "ko",
+      "event_name": "SuccessExchangesEvent",
+      "body": "name=\"SuccessExchangesEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "To",
+      "event_name": "ExchangeBanEvent",
+      "body": "name=\"ExchangeBanEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Uo",
+      "event_name": "SuccessTradesEvent",
+      "body": "name=\"SuccessTradesEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Go",
+      "event_name": "MarketDisabledEvent",
+      "body": "name=\"MarketDisabledEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "No",
+      "event_name": "MarketBanEvent",
+      "body": "name=\"MarketBanEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "bp",
+      "event_name": "ContactsEvent",
+      "body": "name=\"ContactsEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Ep",
+      "event_name": "InitChatEvent",
+      "body": "name=\"InitChatEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Ip",
+      "event_name": "ChatLoadMoreEvent",
+      "body": "name=\"ChatLoadMoreEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Rp",
+      "event_name": "RemoveMessageEvent",
+      "body": "name=\"RemoveMessageEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Ap",
+      "event_name": "MarkMessageEvent",
+      "body": "name=\"MarkMessageEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "kp",
+      "event_name": "NewChannelEvent",
+      "body": "name=\"NewChannelEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Sp",
+      "event_name": "ChatIpBanEvent",
+      "body": "name=\"ChatIpBanEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Tp",
+      "event_name": "ChatUserBanEvent",
+      "body": "name=\"ChatUserBanEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Dp",
+      "event_name": "ChatWaitEvent",
+      "body": "name=\"ChatWaitEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Mp",
+      "event_name": "NewMessageEvent",
+      "body": "name=\"NewMessageEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "qp",
+      "event_name": "ChatGlobalBanEvent",
+      "body": "name=\"ChatGlobalBanEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Pp",
+      "event_name": "ChatGmNoticeEvent",
+      "body": "name=\"ChatGmNoticeEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Wp",
+      "event_name": "StatisticsDisabledEvent",
+      "body": "name=\"StatisticsDisabledEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "el",
+      "event_name": "InitGame2Event",
+      "body": "name=\"InitGame2Event\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "tl",
+      "event_name": "Game2ClickEvent",
+      "body": "name=\"Game2ClickEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "cl",
+      "event_name": "QuestCompletedEvent",
+      "body": "name=\"QuestCompletedEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Ml",
+      "event_name": "NewSpecialOfferEvent",
+      "body": "name=\"NewSpecialOfferEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Ol",
+      "event_name": "PaymentUnavailableEvent",
+      "body": "name=\"PaymentUnavailableEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Fl",
+      "event_name": "GameResultEvent",
+      "body": "name=\"GameResultEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Vl",
+      "event_name": "GameWatchersEvent",
+      "body": "name=\"GameWatchersEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Ql",
+      "event_name": "InitGameEvent",
+      "body": "name=\"InitGameEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "jl",
+      "event_name": "JoinGameEvent",
+      "body": "name=\"JoinGameEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Kl",
+      "event_name": "EnterGameEvent",
+      "body": "name=\"EnterGameEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Zl",
+      "event_name": "GameHintEvent",
+      "body": "name=\"GameHintEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Jl",
+      "event_name": "GameHintsNotAllowedEvent",
+      "body": "name=\"GameHintsNotAllowedEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Em",
+      "event_name": "ApiEvent",
+      "body": "name=\"ApiEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "va",
+      "event_name": "SkipEvent",
+      "body": "name=\"SkipEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Sm",
+      "event_name": "GameClickEvent",
+      "body": "name=\"GameClickEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Tm",
+      "event_name": "DuelStartEvent",
+      "body": "name=\"DuelStartEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Dm",
+      "event_name": "GameNewTicketEvent",
+      "body": "name=\"GameNewTicketEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Mm",
+      "event_name": "GameNotFoundEvent",
+      "body": "name=\"GameNotFoundEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "qm",
+      "event_name": "GameLockEvent",
+      "body": "name=\"GameLockEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Pm",
+      "event_name": "StartNewGameSameLevelEvent",
+      "body": "name=\"StartNewGameSameLevelEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Um",
+      "event_name": "GameReloadEvent",
+      "body": "name=\"GameReloadEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "zm",
+      "event_name": "OldVersionEvent",
+      "body": "name=\"OldVersionEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Vm",
+      "event_name": "TooManyRequestsEvent",
+      "body": "name=\"TooManyRequestsEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Qm",
+      "event_name": "GameDdosEvent",
+      "body": "name=\"GameDdosEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "Km",
+      "event_name": "InvoicePaidEvent",
+      "body": "name=\"InvoicePaidEvent\";constructor(t){super(t)"
+    },
+    {
+      "minified_class": "$m",
+      "event_name": "GameMaintenanceEvent",
+      "body": "name=\"GameMaintenanceEvent\";constructor(t){super(t)"
+    }
+  ]
+}

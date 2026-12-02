@@ -1,0 +1,41 @@
+{
+  "controller": "FetchNftTableWS",
+  "minified_class": "Ec",
+  "rpc_method": "FetchNftTableWS",
+  "role": "main",
+  "category": "economy_and_payments",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@926774",
+  "call_sites": [
+    {
+      "type": "table_a64_binding",
+      "offset": 926892,
+      "arg_count": 2,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "runtime_verification": {
+    "status": "static-only",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "partial",
+  "confidence": "medium"
+}

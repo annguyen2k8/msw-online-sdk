@@ -1,0 +1,50 @@
+{
+  "controller": "GetEventShopDataWS",
+  "minified_class": "co",
+  "rpc_method": "GetEventShopDataWS",
+  "role": "main",
+  "category": "economy_and_payments",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@233438",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 481663,
+      "arg_count": 1,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "resourceType": "verified",
+      "userItems": "verified",
+      "bonuses": "verified",
+      "shopSlots": "verified",
+      "pack2Percents": "verified",
+      "pack3Percents": "verified",
+      "isFreeResetAvailable": "verified"
+    }
+  },
+  "runtime_verification": {
+    "status": "runtime-response-verified",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

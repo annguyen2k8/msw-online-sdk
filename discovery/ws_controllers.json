@@ -1,0 +1,2006 @@
+{
+  "base_class": null,
+  "count": 250,
+  "controllers": [
+    {
+      "minified_class": "Un",
+      "role": "main",
+      "controller": "TrackViewWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"TrackViewWS\";skipRateLimit=!0;constructor(t,s){super(t,s)",
+      "offset": 109930
+    },
+    {
+      "minified_class": "hr",
+      "role": "main",
+      "controller": "GetUserDetailDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetUserDetailDataWS\";constructor(t,s){super(t,s)",
+      "offset": 120981
+    },
+    {
+      "minified_class": "Ln",
+      "role": "main",
+      "controller": "GetRanksTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetRanksTableWS\";constructor(t){super(t)",
+      "offset": 135599
+    },
+    {
+      "minified_class": "br",
+      "role": "main",
+      "controller": "CheckActiveArenaWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"CheckActiveArenaWS\";skipRateLimit=!0;limitedFunctionality=!0;constructor(t){super(t)",
+      "offset": 140162
+    },
+    {
+      "minified_class": "Fn",
+      "role": "main",
+      "controller": "GetWheelDataWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"GetWheelDataWS\";skipRateLimit=!0;constructor(t,s){super(t,s)",
+      "offset": 145785
+    },
+    {
+      "minified_class": "Hn",
+      "role": "watcher",
+      "controller": "JoinQueueWS",
+      "skipRateLimit": false,
+      "body": "role=\"watcher\";controller=\"JoinQueueWS\";constructor(t,s){super(t,s)",
+      "offset": 145895
+    },
+    {
+      "minified_class": "_r",
+      "role": "main",
+      "controller": "QuitDuelWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"QuitDuelWS\";constructor(t,s){super(t,s)",
+      "offset": 151552
+    },
+    {
+      "minified_class": "Ra",
+      "role": "main",
+      "controller": "GetActiveDuelWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"GetActiveDuelWS\";skipRateLimit=!0;constructor(t){super(t)",
+      "offset": 154392
+    },
+    {
+      "minified_class": "Wn",
+      "role": "watcher",
+      "controller": "ActualiseQueueWS",
+      "skipRateLimit": true,
+      "body": "role=\"watcher\";controller=\"ActualiseQueueWS\";skipRateLimit=!0;constructor(t){super(t)",
+      "offset": 154499
+    },
+    {
+      "minified_class": "zn",
+      "role": "watcher",
+      "controller": "LeaveQueueWS",
+      "skipRateLimit": false,
+      "body": "role=\"watcher\";controller=\"LeaveQueueWS\";constructor(t){super(t)",
+      "offset": 154610
+    },
+    {
+      "minified_class": "Vn",
+      "role": "main",
+      "controller": "GetPvpDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetPvpDataWS\";constructor(t){super(t)",
+      "offset": 154700
+    },
+    {
+      "minified_class": "ka",
+      "role": "main",
+      "controller": "SearchUserWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"SearchUserWS\";constructor(t,s){super(t,s)",
+      "offset": 168360
+    },
+    {
+      "minified_class": "ki",
+      "role": "main",
+      "controller": "GetUserInfoWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetUserInfoWS\";constructor(t,s){super(t,s)",
+      "offset": 170258
+    },
+    {
+      "minified_class": "$n",
+      "role": "main",
+      "controller": "CreateLobbyWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CreateLobbyWS\";constructor(t,s){super(t,s)",
+      "offset": 171284
+    },
+    {
+      "minified_class": "Xn",
+      "role": "main",
+      "controller": "GetRewardsTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetRewardsTableWS\";constructor(t,s){super(t,s)",
+      "offset": 176985
+    },
+    {
+      "minified_class": "Yn",
+      "role": "main",
+      "controller": "GetDifficultyWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"GetDifficultyWS\";skipRateLimit=!0;limitedFunctionality=!0;constructor(t,s){super(t,s)",
+      "offset": 178933
+    },
+    {
+      "minified_class": "Zn",
+      "role": "main",
+      "controller": "GetMinesLimitWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"GetMinesLimitWS\";skipRateLimit=!0;limitedFunctionality=!0;constructor(t,s){super(t,s)",
+      "offset": 181490
+    },
+    {
+      "minified_class": "Jn",
+      "role": "main",
+      "controller": "GetAllEventsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetAllEventsWS\";constructor(t){super(t)",
+      "offset": 190708
+    },
+    {
+      "minified_class": "Oe",
+      "role": "main",
+      "controller": "FetchUserStatTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchUserStatTableWS\";constructor(t,s){super(t,s)",
+      "offset": 192449
+    },
+    {
+      "minified_class": "no",
+      "role": "main",
+      "controller": "BuyEventShopSlotWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"BuyEventShopSlotWS\";constructor(t,s){super(t,s)",
+      "offset": 229458
+    },
+    {
+      "minified_class": "po",
+      "role": "main",
+      "controller": "ChangeEventShopGemWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ChangeEventShopGemWS\";constructor(t,s){super(t,s)",
+      "offset": 233235
+    },
+    {
+      "minified_class": "lo",
+      "role": "main",
+      "controller": "ChangeEventShopPropertyWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ChangeEventShopPropertyWS\";constructor(t,s){super(t,s)",
+      "offset": 233334
+    },
+    {
+      "minified_class": "co",
+      "role": "main",
+      "controller": "GetEventShopDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetEventShopDataWS\";constructor(t){super(t)",
+      "offset": 233438
+    },
+    {
+      "minified_class": "mo",
+      "role": "main",
+      "controller": "BoostItemWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"BoostItemWS\";constructor(t,s){super(t,s)",
+      "offset": 233531
+    },
+    {
+      "minified_class": "fo",
+      "role": "main",
+      "controller": "DisassembleItemWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"DisassembleItemWS\";constructor(t,s){super(t,s)",
+      "offset": 237379
+    },
+    {
+      "minified_class": "go",
+      "role": "main",
+      "controller": "BuyStoreSlotWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"BuyStoreSlotWS\";constructor(t,s){super(t,s)",
+      "offset": 240578
+    },
+    {
+      "minified_class": "_o",
+      "role": "main",
+      "controller": "RefreshStoreSlotsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"RefreshStoreSlotsWS\";constructor(t,s){super(t,s)",
+      "offset": 243011
+    },
+    {
+      "minified_class": "vo",
+      "role": "main",
+      "controller": "UpgradeItemWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"UpgradeItemWS\";constructor(t,s){super(t,s)",
+      "offset": 244406
+    },
+    {
+      "minified_class": "yo",
+      "role": "main",
+      "controller": "GetBurnDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetBurnDataWS\";constructor(t,s){super(t,s)",
+      "offset": 253751
+    },
+    {
+      "minified_class": "xo",
+      "role": "main",
+      "controller": "BurnItemWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"BurnItemWS\";constructor(t,s){super(t,s)",
+      "offset": 253843
+    },
+    {
+      "minified_class": "Co",
+      "role": "main",
+      "controller": "SaveTradeWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"SaveTradeWS\";constructor(t,s){super(t,s)",
+      "offset": 256439
+    },
+    {
+      "minified_class": "Cr",
+      "role": "main",
+      "controller": "CancelTradeWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CancelTradeWS\";constructor(t,s){super(t,s)",
+      "offset": 256529
+    },
+    {
+      "minified_class": "Eo",
+      "role": "main",
+      "controller": "GetNewTradeDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetNewTradeDataWS\";constructor(t,s){super(t,s)",
+      "offset": 256621
+    },
+    {
+      "minified_class": "Io",
+      "role": "main",
+      "controller": "CheckExchangesExistWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CheckExchangesExistWS\";constructor(t){super(t)",
+      "offset": 262008
+    },
+    {
+      "minified_class": "Ro",
+      "role": "main",
+      "controller": "SetExchangesAsViewedWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"SetExchangesAsViewedWS\";constructor(t){super(t)",
+      "offset": 264069
+    },
+    {
+      "minified_class": "Ir",
+      "role": "main",
+      "controller": "CancelExchangeWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CancelExchangeWS\";constructor(t,s){super(t,s)",
+      "offset": 264166
+    },
+    {
+      "minified_class": "Ao",
+      "role": "main",
+      "controller": "CheckSuccessExchangesWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"CheckSuccessExchangesWS\";skipRateLimit=!0;constructor(t){super(t)",
+      "offset": 264261
+    },
+    {
+      "minified_class": "So",
+      "role": "main",
+      "controller": "FetchExchangeTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchExchangeTableWS\";constructor(t,s){super(t,s)",
+      "offset": 264454
+    },
+    {
+      "minified_class": "Rr",
+      "role": "main",
+      "controller": "BuyTradeWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"BuyTradeWS\";constructor(t,s){super(t,s)",
+      "offset": 268950
+    },
+    {
+      "minified_class": "Mo",
+      "role": "main",
+      "controller": "GetBestOfferTradeWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetBestOfferTradeWS\";constructor(t,s){super(t,s)",
+      "offset": 269627
+    },
+    {
+      "minified_class": "kr",
+      "role": "main",
+      "controller": "GetTradeDetailDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetTradeDetailDataWS\";constructor(t,s){super(t,s)",
+      "offset": 276593
+    },
+    {
+      "minified_class": "qo",
+      "role": "main",
+      "controller": "CheckSuccessTradesWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"CheckSuccessTradesWS\";skipRateLimit=!0;constructor(t){super(t)",
+      "offset": 284030
+    },
+    {
+      "minified_class": "Po",
+      "role": "main",
+      "controller": "CollectTradeWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CollectTradeWS\";constructor(t,s){super(t,s)",
+      "offset": 284142
+    },
+    {
+      "minified_class": "Da",
+      "role": "main",
+      "controller": "FetchTradeTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchTradeTableWS\";constructor(t,s){super(t,s)",
+      "offset": 284310
+    },
+    {
+      "minified_class": "Oo",
+      "role": "main",
+      "controller": "VoteGuideWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"VoteGuideWS\";constructor(t,s){super(t,s)",
+      "offset": 346982
+    },
+    {
+      "minified_class": "Bo",
+      "role": "main",
+      "controller": "GetGuidesWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetGuidesWS\";constructor(t){super(t)",
+      "offset": 347072
+    },
+    {
+      "minified_class": "Fo",
+      "role": "main",
+      "controller": "GetHofTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetHofTableWS\";constructor(t){super(t)",
+      "offset": 349394
+    },
+    {
+      "minified_class": "Ho",
+      "role": "main",
+      "controller": "GetScoresTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetScoresTableWS\";constructor(t,s){super(t,s)",
+      "offset": 353029
+    },
+    {
+      "minified_class": "Wo",
+      "role": "main",
+      "controller": "AdminGetEloDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminGetEloDataWS\";constructor(t,s){super(t,s)",
+      "offset": 360666
+    },
+    {
+      "minified_class": "zo",
+      "role": "main",
+      "controller": "GetAuthCodeWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetAuthCodeWS\";constructor(t){super(t)",
+      "offset": 365489
+    },
+    {
+      "minified_class": "Mi",
+      "role": "main",
+      "controller": "UpdateProfileWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"UpdateProfileWS\";sensitiveRequest=!0;constructor(t,s){super(t,s)",
+      "offset": 366575
+    },
+    {
+      "minified_class": "Vo",
+      "role": "main",
+      "controller": "SaveTalentsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"SaveTalentsWS\";constructor(t,s){super(t,s)",
+      "offset": 371017
+    },
+    {
+      "minified_class": "Qo",
+      "role": "main",
+      "controller": "ResetTalentsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ResetTalentsWS\";constructor(t,s){super(t,s)",
+      "offset": 371109
+    },
+    {
+      "minified_class": "Ko",
+      "role": "main",
+      "controller": "DisenchantCustomTalentWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"DisenchantCustomTalentWS\";constructor(t,s){super(t,s)",
+      "offset": 373001
+    },
+    {
+      "minified_class": "Xo",
+      "role": "main",
+      "controller": "UpgradeCustomTalentWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"UpgradeCustomTalentWS\";constructor(t,s){super(t,s)",
+      "offset": 376092
+    },
+    {
+      "minified_class": "Zo",
+      "role": "main",
+      "controller": "BuyTalentSlotWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"BuyTalentSlotWS\";constructor(t){super(t)",
+      "offset": 379281
+    },
+    {
+      "minified_class": "ep",
+      "role": "main",
+      "controller": "BuyTalentCoinsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"BuyTalentCoinsWS\";constructor(t,s){super(t,s)",
+      "offset": 381308
+    },
+    {
+      "minified_class": "Tr",
+      "role": "main",
+      "controller": "GetMercySystemWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetMercySystemWS\";constructor(t){super(t)",
+      "offset": 384403
+    },
+    {
+      "minified_class": "Dr",
+      "role": "main",
+      "controller": "GenerateCustomTalentWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GenerateCustomTalentWS\";constructor(t,s){super(t,s)",
+      "offset": 384494
+    },
+    {
+      "minified_class": "sp",
+      "role": "main",
+      "controller": "BuyEssenceWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"BuyEssenceWS\";constructor(t,s){super(t,s)",
+      "offset": 387538
+    },
+    {
+      "minified_class": "qr",
+      "role": "main",
+      "controller": "GetCustomTalentsDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetCustomTalentsDataWS\";constructor(t,s){super(t,s)",
+      "offset": 395602
+    },
+    {
+      "minified_class": "rp",
+      "role": "main",
+      "controller": "SaveCustomTalentsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"SaveCustomTalentsWS\";constructor(t,s){super(t,s)",
+      "offset": 395703
+    },
+    {
+      "minified_class": "ap",
+      "role": "main",
+      "controller": "ExchangeTalentCoinWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ExchangeTalentCoinWS\";constructor(t,s){super(t,s)",
+      "offset": 404986
+    },
+    {
+      "minified_class": "np",
+      "role": "main",
+      "controller": "GetTalentsDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetTalentsDataWS\";constructor(t){super(t)",
+      "offset": 406917
+    },
+    {
+      "minified_class": "op",
+      "role": "main",
+      "controller": "GetTalentPointsTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetTalentPointsTableWS\";constructor(t){super(t)",
+      "offset": 416302
+    },
+    {
+      "minified_class": "pp",
+      "role": "main",
+      "controller": "GetHelpPageWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetHelpPageWS\";constructor(t,s){super(t,s)",
+      "offset": 426608
+    },
+    {
+      "minified_class": "lp",
+      "role": "chat",
+      "controller": "UnblockUserWS",
+      "skipRateLimit": false,
+      "body": "role=\"chat\";controller=\"UnblockUserWS\";constructor(t){super(t)",
+      "offset": 431196
+    },
+    {
+      "minified_class": "dp",
+      "role": "chat",
+      "controller": "RemoveMessageWS",
+      "skipRateLimit": false,
+      "body": "role=\"chat\";controller=\"RemoveMessageWS\";constructor(t){super(t)",
+      "offset": 431284
+    },
+    {
+      "minified_class": "cp",
+      "role": "chat",
+      "controller": "ReportChatAbuseWS",
+      "skipRateLimit": false,
+      "body": "role=\"chat\";controller=\"ReportChatAbuseWS\";constructor(t){super(t)",
+      "offset": 431374
+    },
+    {
+      "minified_class": "mp",
+      "role": "chat",
+      "controller": "MarkMessageWS",
+      "skipRateLimit": false,
+      "body": "role=\"chat\";controller=\"MarkMessageWS\";constructor(t){super(t)",
+      "offset": 431466
+    },
+    {
+      "minified_class": "Zi",
+      "role": "chat",
+      "controller": "CreateChannelWS",
+      "skipRateLimit": false,
+      "body": "role=\"chat\";controller=\"CreateChannelWS\";constructor(t){super(t)",
+      "offset": 431554
+    },
+    {
+      "minified_class": "up",
+      "role": "main",
+      "controller": "AprilBanWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AprilBanWS\";constructor(t,s){super(t,s)",
+      "offset": 431644
+    },
+    {
+      "minified_class": "fp",
+      "role": "chat",
+      "controller": "BlockUserWS",
+      "skipRateLimit": false,
+      "body": "role=\"chat\";controller=\"BlockUserWS\";constructor(t){super(t)",
+      "offset": 431733
+    },
+    {
+      "minified_class": "hp",
+      "role": "chat",
+      "controller": "GetContactsWS",
+      "skipRateLimit": false,
+      "body": "role=\"chat\";controller=\"GetContactsWS\";constructor(){super()",
+      "offset": 444583
+    },
+    {
+      "minified_class": "gp",
+      "role": "chat",
+      "controller": "SetChannelFavoriteWS",
+      "skipRateLimit": false,
+      "body": "role=\"chat\";controller=\"SetChannelFavoriteWS\";constructor(t){super(t)",
+      "offset": 444669
+    },
+    {
+      "minified_class": "_p",
+      "role": "main",
+      "controller": "UpdateUserStorageWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"UpdateUserStorageWS\";constructor(t,s){super(t,s)",
+      "offset": 449453
+    },
+    {
+      "minified_class": "yp",
+      "role": "chat",
+      "controller": "CloseChannelWS",
+      "skipRateLimit": false,
+      "body": "role=\"chat\";controller=\"CloseChannelWS\";constructor(t){super(t)",
+      "offset": 450937
+    },
+    {
+      "minified_class": "xp",
+      "role": "chat",
+      "controller": "LoadMoreWS",
+      "skipRateLimit": false,
+      "body": "role=\"chat\";controller=\"LoadMoreWS\";constructor(t){super(t)",
+      "offset": 454180
+    },
+    {
+      "minified_class": "ja",
+      "role": "chat",
+      "controller": "SendMessageWS",
+      "skipRateLimit": false,
+      "body": "role=\"chat\";controller=\"SendMessageWS\";sensitiveRequest=!0;constructor(t){super(t)",
+      "offset": 459487
+    },
+    {
+      "minified_class": "wp",
+      "role": "chat",
+      "controller": "ViewChannelWS",
+      "skipRateLimit": false,
+      "body": "role=\"chat\";controller=\"ViewChannelWS\";constructor(t){super(t)",
+      "offset": 459942
+    },
+    {
+      "minified_class": "Cp",
+      "role": "chat",
+      "controller": "InitChatWS",
+      "skipRateLimit": false,
+      "body": "role=\"chat\";controller=\"InitChatWS\";constructor(t){super(t)",
+      "offset": 460030
+    },
+    {
+      "minified_class": "Up",
+      "role": "main",
+      "controller": "EquipItemWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"EquipItemWS\";constructor(t,s){super(t,s)",
+      "offset": 469185
+    },
+    {
+      "minified_class": "Gp",
+      "role": "main",
+      "controller": "ToggleStoreLockWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ToggleStoreLockWS\";constructor(t,s){super(t,s)",
+      "offset": 469275
+    },
+    {
+      "minified_class": "Np",
+      "role": "main",
+      "controller": "GetEquipmentDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetEquipmentDataWS\";constructor(t){super(t)",
+      "offset": 469371
+    },
+    {
+      "minified_class": "Lp",
+      "role": "main",
+      "controller": "UnequipItemWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"UnequipItemWS\";constructor(t,s){super(t,s)",
+      "offset": 469464
+    },
+    {
+      "minified_class": "Op",
+      "role": "main",
+      "controller": "CheckEventCompensationWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CheckEventCompensationWS\";constructor(t){super(t)",
+      "offset": 488796
+    },
+    {
+      "minified_class": "Fp",
+      "role": "main",
+      "controller": "GetRecapWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetRecapWS\";constructor(t,s){super(t,s)",
+      "offset": 492245
+    },
+    {
+      "minified_class": "Hp",
+      "role": "main",
+      "controller": "UpdateRecapWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"UpdateRecapWS\";constructor(t,s){super(t,s)",
+      "offset": 492334
+    },
+    {
+      "minified_class": "zp",
+      "role": "main",
+      "controller": "CheckPvpSeasonRewardWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"CheckPvpSeasonRewardWS\";skipRateLimit=!0;constructor(t){super(t)",
+      "offset": 510232
+    },
+    {
+      "minified_class": "Qp",
+      "role": "main",
+      "controller": "SpinWheelWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"SpinWheelWS\";constructor(t){super(t)",
+      "offset": 514232
+    },
+    {
+      "minified_class": "jp",
+      "role": "main",
+      "controller": "StartArenaWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"StartArenaWS\";constructor(t,s){super(t,s)",
+      "offset": 523966
+    },
+    {
+      "minified_class": "$p",
+      "role": "main",
+      "controller": "GetArenaDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetArenaDataWS\";constructor(t){super(t)",
+      "offset": 529519
+    },
+    {
+      "minified_class": "Xp",
+      "role": "main",
+      "controller": "FinishArenaWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FinishArenaWS\";constructor(t,s){super(t,s)",
+      "offset": 529608
+    },
+    {
+      "minified_class": "Yp",
+      "role": "main",
+      "controller": "CheckArenaFinishedWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"CheckArenaFinishedWS\";skipRateLimit=!0;limitedFunctionality=!0;constructor(t,s){super(t,s)",
+      "offset": 529700
+    },
+    {
+      "minified_class": "Lr",
+      "role": "main",
+      "controller": "GetDuelInfoWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetDuelInfoWS\";limitedFunctionality=!0;constructor(t,s){super(t,s)",
+      "offset": 540187
+    },
+    {
+      "minified_class": "$a",
+      "role": "game",
+      "controller": "ObserveDuelWS",
+      "skipRateLimit": false,
+      "body": "role=\"game\";controller=\"ObserveDuelWS\";constructor(t){super(t)",
+      "offset": 540303
+    },
+    {
+      "minified_class": "Jp",
+      "role": "main",
+      "controller": "GetPvpGameDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetPvpGameDataWS\";constructor(t,s){super(t,s)",
+      "offset": 546291
+    },
+    {
+      "minified_class": "rl",
+      "role": "main",
+      "controller": "GetSendFriendQuestDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetSendFriendQuestDataWS\";constructor(t,s){super(t,s)",
+      "offset": 549346
+    },
+    {
+      "minified_class": "al",
+      "role": "main",
+      "controller": "SendFriendQuestWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"SendFriendQuestWS\";constructor(t,s){super(t,s)",
+      "offset": 549449
+    },
+    {
+      "minified_class": "nl",
+      "role": "main",
+      "controller": "SetFriendFavoriteWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"SetFriendFavoriteWS\";constructor(t,s){super(t,s)",
+      "offset": 549545
+    },
+    {
+      "minified_class": "Xa",
+      "role": "main",
+      "controller": "ReplaceQuestWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ReplaceQuestWS\";constructor(t,s){super(t,s)",
+      "offset": 554725
+    },
+    {
+      "minified_class": "pl",
+      "role": "main",
+      "controller": "ParticipateInGlobalQuestWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ParticipateInGlobalQuestWS\";constructor(t,s){super(t,s)",
+      "offset": 554818
+    },
+    {
+      "minified_class": "ll",
+      "role": "main",
+      "controller": "UpdateAllowFriendQuestsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"UpdateAllowFriendQuestsWS\";constructor(t,s){super(t,s)",
+      "offset": 554923
+    },
+    {
+      "minified_class": "dl",
+      "role": "main",
+      "controller": "DeleteFriendQuestWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"DeleteFriendQuestWS\";constructor(t,s){super(t,s)",
+      "offset": 555027
+    },
+    {
+      "minified_class": "ml",
+      "role": "main",
+      "controller": "CollectQuestWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CollectQuestWS\";constructor(t,s){super(t,s)",
+      "offset": 555201
+    },
+    {
+      "minified_class": "ul",
+      "role": "main",
+      "controller": "CollectSentFriendQuestWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CollectSentFriendQuestWS\";constructor(t,s){super(t,s)",
+      "offset": 555294
+    },
+    {
+      "minified_class": "fl",
+      "role": "main",
+      "controller": "CollectDailyLoginRewardWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CollectDailyLoginRewardWS\";constructor(t){super(t)",
+      "offset": 555397
+    },
+    {
+      "minified_class": "hl",
+      "role": "main",
+      "controller": "DowngradeQuestWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"DowngradeQuestWS\";constructor(t,s){super(t,s)",
+      "offset": 555497
+    },
+    {
+      "minified_class": "gl",
+      "role": "main",
+      "controller": "GetQuestsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetQuestsWS\";constructor(t){super(t)",
+      "offset": 555592
+    },
+    {
+      "minified_class": "bl",
+      "role": "main",
+      "controller": "GetGlobalQuestPositionsWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"GetGlobalQuestPositionsWS\";skipRateLimit=!0;constructor(t,s){super(t,s)",
+      "offset": 555678
+    },
+    {
+      "minified_class": "_l",
+      "role": "main",
+      "controller": "AdminAddWebsiteIpBanWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminAddWebsiteIpBanWS\";constructor(t,s){super(t,s)",
+      "offset": 578373
+    },
+    {
+      "minified_class": "vl",
+      "role": "main",
+      "controller": "AdminRemoveWebsiteIpBanWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminRemoveWebsiteIpBanWS\";constructor(t,s){super(t,s)",
+      "offset": 578474
+    },
+    {
+      "minified_class": "yl",
+      "role": "main",
+      "controller": "AdminAddChatIpBanWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminAddChatIpBanWS\";constructor(t,s){super(t,s)",
+      "offset": 578578
+    },
+    {
+      "minified_class": "xl",
+      "role": "main",
+      "controller": "AdminRemoveChatIpBanWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminRemoveChatIpBanWS\";constructor(t,s){super(t,s)",
+      "offset": 578676
+    },
+    {
+      "minified_class": "wl",
+      "role": "main",
+      "controller": "AdminGetIpDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminGetIpDataWS\";constructor(t,s){super(t,s)",
+      "offset": 578777
+    },
+    {
+      "minified_class": "Cl",
+      "role": "main",
+      "controller": "AdminReportWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminReportWS\";constructor(t,s){super(t,s)",
+      "offset": 586605
+    },
+    {
+      "minified_class": "El",
+      "role": "hint",
+      "controller": "AnalyseBoardWS",
+      "skipRateLimit": false,
+      "body": "role=\"hint\";controller=\"AnalyseBoardWS\";constructor(t,s){super(t,s)",
+      "offset": 593369
+    },
+    {
+      "minified_class": "Hs",
+      "role": "main",
+      "controller": "CreateInvoiceWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CreateInvoiceWS\";constructor(t,s){super(t,s)",
+      "offset": 604577
+    },
+    {
+      "minified_class": "Il",
+      "role": "main",
+      "controller": "GetRatesGraphDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetRatesGraphDataWS\";constructor(t,s){super(t,s)",
+      "offset": 620694
+    },
+    {
+      "minified_class": "Rl",
+      "role": "main",
+      "controller": "GetWorthGraphDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetWorthGraphDataWS\";constructor(t,s){super(t,s)",
+      "offset": 620792
+    },
+    {
+      "minified_class": "Tl",
+      "role": "main",
+      "controller": "ChangeSpecialOfferProductWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ChangeSpecialOfferProductWS\";constructor(t,s){super(t,s)",
+      "offset": 641288
+    },
+    {
+      "minified_class": "Dl",
+      "role": "main",
+      "controller": "CheckSpecialOffersWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"CheckSpecialOffersWS\";skipRateLimit=!0;constructor(t){super(t)",
+      "offset": 641394
+    },
+    {
+      "minified_class": "ql",
+      "role": "main",
+      "controller": "MakeVipPurchaseWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"MakeVipPurchaseWS\";constructor(t,s){super(t,s)",
+      "offset": 644368
+    },
+    {
+      "minified_class": "Ul",
+      "role": "main",
+      "controller": "ChangeShopPropertyWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ChangeShopPropertyWS\";constructor(t,s){super(t,s)",
+      "offset": 650095
+    },
+    {
+      "minified_class": "Gl",
+      "role": "main",
+      "controller": "ChangeShopGemWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ChangeShopGemWS\";constructor(t,s){super(t,s)",
+      "offset": 650194
+    },
+    {
+      "minified_class": "Nl",
+      "role": "main",
+      "controller": "GetShopDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetShopDataWS\";constructor(t){super(t)",
+      "offset": 650288
+    },
+    {
+      "minified_class": "Ll",
+      "role": "main",
+      "controller": "InitBillingWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"InitBillingWS\";constructor(t){super(t)",
+      "offset": 664940
+    },
+    {
+      "minified_class": "zl",
+      "role": "game",
+      "controller": "GetWatchersWS",
+      "skipRateLimit": false,
+      "body": "role=\"game\";controller=\"GetWatchersWS\";constructor(t){super(t)",
+      "offset": 713060
+    },
+    {
+      "minified_class": "$l",
+      "role": "main",
+      "controller": "EnterGameWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"EnterGameWS\";limitedFunctionality=!0;constructor(t,s){super(t,s)",
+      "offset": 714530
+    },
+    {
+      "minified_class": "Xl",
+      "role": "game",
+      "controller": "RequestHintWS",
+      "skipRateLimit": false,
+      "body": "role=\"game\";controller=\"RequestHintWS\";constructor(t){super(t)",
+      "offset": 716208
+    },
+    {
+      "minified_class": "Yl",
+      "role": "game",
+      "controller": "ToggleHintWS",
+      "skipRateLimit": false,
+      "body": "role=\"game\";controller=\"ToggleHintWS\";constructor(t){super(t)",
+      "offset": 716296
+    },
+    {
+      "minified_class": "td",
+      "role": "main",
+      "controller": "TrackPromoWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"TrackPromoWS\";skipRateLimit=!0;constructor(t,s){super(t,s)",
+      "offset": 717255
+    },
+    {
+      "minified_class": "Ja",
+      "role": "game",
+      "controller": "ReportFailWS",
+      "skipRateLimit": false,
+      "body": "role=\"game\";controller=\"ReportFailWS\";constructor(t){super(t)",
+      "offset": 725207
+    },
+    {
+      "minified_class": "sd",
+      "role": "game",
+      "controller": "NewGameWS",
+      "skipRateLimit": false,
+      "body": "role=\"game\";controller=\"NewGameWS\";constructor(t){super(t)",
+      "offset": 726128
+    },
+    {
+      "minified_class": "id",
+      "role": "game",
+      "controller": "JoinGameWS",
+      "skipRateLimit": false,
+      "body": "role=\"game\";controller=\"JoinGameWS\";constructor(t){super(t)",
+      "offset": 726212
+    },
+    {
+      "minified_class": "rd",
+      "role": "watcher",
+      "controller": "StartWatchWS",
+      "skipRateLimit": false,
+      "body": "role=\"watcher\";controller=\"StartWatchWS\";constructor(t,s){super(t,s)",
+      "offset": 729737
+    },
+    {
+      "minified_class": "ad",
+      "role": "watcher",
+      "controller": "CancelWatchWS",
+      "skipRateLimit": false,
+      "body": "role=\"watcher\";controller=\"CancelWatchWS\";constructor(t){super(t)",
+      "offset": 729831
+    },
+    {
+      "minified_class": "tn",
+      "role": "main",
+      "controller": "GetPlayersOnlineCountWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"GetPlayersOnlineCountWS\";skipRateLimit=!0;constructor(t){super(t)",
+      "offset": 729922
+    },
+    {
+      "minified_class": "nd",
+      "role": "game",
+      "controller": "LeaveGameWS",
+      "skipRateLimit": false,
+      "body": "role=\"game\";controller=\"LeaveGameWS\";constructor(){super()",
+      "offset": 730037
+    },
+    {
+      "minified_class": "od",
+      "role": "main",
+      "controller": "FetchPlayersOnlineTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchPlayersOnlineTableWS\";constructor(t,s){super(t,s)",
+      "offset": 730121
+    },
+    {
+      "minified_class": "pd",
+      "role": "main",
+      "controller": "AdminAddChatBanWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminAddChatBanWS\";constructor(t,s){super(t,s)",
+      "offset": 740305
+    },
+    {
+      "minified_class": "ld",
+      "role": "main",
+      "controller": "AdminGetChatBansWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminGetChatBansWS\";constructor(t,s){super(t,s)",
+      "offset": 740401
+    },
+    {
+      "minified_class": "dd",
+      "role": "main",
+      "controller": "AdminExchangeUnbanWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminExchangeUnbanWS\";constructor(t,s){super(t,s)",
+      "offset": 743893
+    },
+    {
+      "minified_class": "cd",
+      "role": "main",
+      "controller": "AdminExchangeBanWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminExchangeBanWS\";constructor(t,s){super(t,s)",
+      "offset": 743992
+    },
+    {
+      "minified_class": "ud",
+      "role": "main",
+      "controller": "AdminMarketUnbanWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminMarketUnbanWS\";constructor(t,s){super(t,s)",
+      "offset": 745873
+    },
+    {
+      "minified_class": "fd",
+      "role": "main",
+      "controller": "AdminMarketBanWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminMarketBanWS\";constructor(t,s){super(t,s)",
+      "offset": 745970
+    },
+    {
+      "minified_class": "gd",
+      "role": "main",
+      "controller": "AdminResetTalentsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminResetTalentsWS\";constructor(t,s){super(t,s)",
+      "offset": 749743
+    },
+    {
+      "minified_class": "bd",
+      "role": "main",
+      "controller": "AdminCancelAccountDeletionWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminCancelAccountDeletionWS\";constructor(t,s){super(t,s)",
+      "offset": 749841
+    },
+    {
+      "minified_class": "_d",
+      "role": "main",
+      "controller": "AdminGetDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminGetDataWS\";constructor(t,s){super(t,s)",
+      "offset": 749948
+    },
+    {
+      "minified_class": "vd",
+      "role": "main",
+      "controller": "AdminAddPremiumWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminAddPremiumWS\";constructor(t,s){super(t,s)",
+      "offset": 750041
+    },
+    {
+      "minified_class": "yd",
+      "role": "main",
+      "controller": "AdminCancelExchangesWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminCancelExchangesWS\";constructor(t,s){super(t,s)",
+      "offset": 750137
+    },
+    {
+      "minified_class": "xd",
+      "role": "main",
+      "controller": "AdminResetPasswordWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminResetPasswordWS\";constructor(t,s){super(t,s)",
+      "offset": 750238
+    },
+    {
+      "minified_class": "wd",
+      "role": "main",
+      "controller": "AdminResetLoginMethodsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminResetLoginMethodsWS\";constructor(t,s){super(t,s)",
+      "offset": 750337
+    },
+    {
+      "minified_class": "Cd",
+      "role": "main",
+      "controller": "AdminSetShadowWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminSetShadowWS\";constructor(t,s){super(t,s)",
+      "offset": 750440
+    },
+    {
+      "minified_class": "Ed",
+      "role": "main",
+      "controller": "AdminRemoveShadowWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminRemoveShadowWS\";constructor(t,s){super(t,s)",
+      "offset": 750535
+    },
+    {
+      "minified_class": "Id",
+      "role": "main",
+      "controller": "GetSessionsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetSessionsWS\";constructor(t){super(t)",
+      "offset": 768570
+    },
+    {
+      "minified_class": "Rd",
+      "role": "main",
+      "controller": "TerminateSessionWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"TerminateSessionWS\";closesSession=!0;constructor(t,s){super(t,s)",
+      "offset": 768658
+    },
+    {
+      "minified_class": "kd",
+      "role": "main",
+      "controller": "AdminGetParametersWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminGetParametersWS\";constructor(t){super(t)",
+      "offset": 770982
+    },
+    {
+      "minified_class": "Sd",
+      "role": "main",
+      "controller": "AdminSetParameterWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminSetParameterWS\";constructor(t,s){super(t,s)",
+      "offset": 771077
+    },
+    {
+      "minified_class": "sn",
+      "role": "main",
+      "controller": "AdminGetSameDevicesWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminGetSameDevicesWS\";constructor(t,s){super(t,s)",
+      "offset": 772841
+    },
+    {
+      "minified_class": "Dd",
+      "role": "main",
+      "controller": "AdminClearAntiCheatLogWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminClearAntiCheatLogWS\";constructor(t,s){super(t,s)",
+      "offset": 775459
+    },
+    {
+      "minified_class": "an",
+      "role": "main",
+      "controller": "AdminGetAntiCheatLogWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminGetAntiCheatLogWS\";constructor(t,s){super(t,s)",
+      "offset": 775562
+    },
+    {
+      "minified_class": "Md",
+      "role": "main",
+      "controller": "AdminGetMarketLogWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminGetMarketLogWS\";constructor(t,s){super(t,s)",
+      "offset": 784467
+    },
+    {
+      "minified_class": "qd",
+      "role": "main",
+      "controller": "AdminResetPublicInfoWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminResetPublicInfoWS\";constructor(t,s){super(t,s)",
+      "offset": 785782
+    },
+    {
+      "minified_class": "Pd",
+      "role": "main",
+      "controller": "AdminGetUsernameChangelogsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminGetUsernameChangelogsWS\";constructor(t,s){super(t,s)",
+      "offset": 785883
+    },
+    {
+      "minified_class": "Ud",
+      "role": "main",
+      "controller": "AdminResetUsernameWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminResetUsernameWS\";constructor(t,s){super(t,s)",
+      "offset": 785990
+    },
+    {
+      "minified_class": "Gd",
+      "role": "main",
+      "controller": "GetArenaDetailDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetArenaDetailDataWS\";constructor(t,s){super(t,s)",
+      "offset": 787513
+    },
+    {
+      "minified_class": "Nd",
+      "role": "main",
+      "controller": "GetAllChampsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetAllChampsWS\";constructor(t){super(t)",
+      "offset": 791228
+    },
+    {
+      "minified_class": "Or",
+      "role": "main",
+      "controller": "SignInWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"SignInWS\";closesSession=!0;sensitiveRequest=!0;constructor(t,s){super(t,s)",
+      "offset": 795145
+    },
+    {
+      "minified_class": "Br",
+      "role": "main",
+      "controller": "User2faWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"User2faWS\";closesSession=!0;sensitiveRequest=!0;constructor(t,s){super(t,s)",
+      "offset": 795269
+    },
+    {
+      "minified_class": "Od",
+      "role": "main",
+      "controller": "GetChampArenaDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetChampArenaDataWS\";constructor(t){super(t)",
+      "offset": 802415
+    },
+    {
+      "minified_class": "Bd",
+      "role": "main",
+      "controller": "CheckChampRewardWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CheckChampRewardWS\";constructor(t){super(t)",
+      "offset": 803440
+    },
+    {
+      "minified_class": "Hd",
+      "role": "main",
+      "controller": "CheckChampRewardIssuedWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CheckChampRewardIssuedWS\";constructor(t){super(t)",
+      "offset": 804804
+    },
+    {
+      "minified_class": "Wd",
+      "role": "main",
+      "controller": "FetchChampBestResultTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchChampBestResultTableWS\";constructor(t,s){super(t,s)",
+      "offset": 804903
+    },
+    {
+      "minified_class": "Fr",
+      "role": "main",
+      "controller": "GetChampLobbiesWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetChampLobbiesWS\";constructor(t,s){super(t,s)",
+      "offset": 829199
+    },
+    {
+      "minified_class": "Bi",
+      "role": "main",
+      "controller": "ChangeLobbyWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ChangeLobbyWS\";constructor(t,s){super(t,s)",
+      "offset": 829295
+    },
+    {
+      "minified_class": "Vd",
+      "role": "main",
+      "controller": "StartHauntedFortuneWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"StartHauntedFortuneWS\";constructor(t,s){super(t,s)",
+      "offset": 834401
+    },
+    {
+      "minified_class": "Qd",
+      "role": "main",
+      "controller": "GetHauntedBoardsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetHauntedBoardsWS\";constructor(t,s){super(t,s)",
+      "offset": 834501
+    },
+    {
+      "minified_class": "jd",
+      "role": "main",
+      "controller": "LeaveHauntedGameWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"LeaveHauntedGameWS\";constructor(t,s){super(t,s)",
+      "offset": 834598
+    },
+    {
+      "minified_class": "Kd",
+      "role": "main",
+      "controller": "GetConvertLogWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetConvertLogWS\";constructor(t){super(t)",
+      "offset": 842760
+    },
+    {
+      "minified_class": "Qr",
+      "role": "main",
+      "controller": "GetUserItemsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetUserItemsWS\";limitedFunctionality=!0;constructor(t,s){super(t,s)",
+      "offset": 843905
+    },
+    {
+      "minified_class": "Zd",
+      "role": "main",
+      "controller": "ConfirmExchangeWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ConfirmExchangeWS\";constructor(t,s){super(t,s)",
+      "offset": 847577
+    },
+    {
+      "minified_class": "jr",
+      "role": "main",
+      "controller": "ReportUserAbuseWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ReportUserAbuseWS\";constructor(t,s){super(t,s)",
+      "offset": 847673
+    },
+    {
+      "minified_class": "Jd",
+      "role": "main",
+      "controller": "SaveExchangeWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"SaveExchangeWS\";constructor(t,s){super(t,s)",
+      "offset": 847769
+    },
+    {
+      "minified_class": "ec",
+      "role": "main",
+      "controller": "GetExchangeDetailDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetExchangeDetailDataWS\";constructor(t,s){super(t,s)",
+      "offset": 847862
+    },
+    {
+      "minified_class": "tc",
+      "role": "main",
+      "controller": "GetNewExchangeDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetNewExchangeDataWS\";constructor(t,s){super(t,s)",
+      "offset": 847964
+    },
+    {
+      "minified_class": "sc",
+      "role": "main",
+      "controller": "SendPasswordResetEmailWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"SendPasswordResetEmailWS\";sensitiveRequest=!0;constructor(t,s){super(t,s)",
+      "offset": 865670
+    },
+    {
+      "minified_class": "ic",
+      "role": "main",
+      "controller": "CheckPasswordResetHashWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CheckPasswordResetHashWS\";sensitiveRequest=!0;constructor(t,s){super(t,s)",
+      "offset": 870463
+    },
+    {
+      "minified_class": "rc",
+      "role": "main",
+      "controller": "UsePasswordResetHashWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"UsePasswordResetHashWS\";sensitiveRequest=!0;constructor(t,s){super(t,s)",
+      "offset": 870586
+    },
+    {
+      "minified_class": "ac",
+      "role": "main",
+      "controller": "DeleteAccountWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"DeleteAccountWS\";constructor(t){super(t)",
+      "offset": 873161
+    },
+    {
+      "minified_class": "oc",
+      "role": "main",
+      "controller": "GetSocialAccountsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetSocialAccountsWS\";constructor(t){super(t)",
+      "offset": 874595
+    },
+    {
+      "minified_class": "pc",
+      "role": "main",
+      "controller": "UnlinkSocialAccountWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"UnlinkSocialAccountWS\";constructor(t,s){super(t,s)",
+      "offset": 874689
+    },
+    {
+      "minified_class": "lc",
+      "role": "main",
+      "controller": "GetGameSeriesWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetGameSeriesWS\";constructor(t,s){super(t,s)",
+      "offset": 903779
+    },
+    {
+      "minified_class": "dc",
+      "role": "main",
+      "controller": "GetServersStatsWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"GetServersStatsWS\";skipRateLimit=!0;constructor(t,s){super(t,s)",
+      "offset": 906409
+    },
+    {
+      "minified_class": "mc",
+      "role": "main",
+      "controller": "GetSkillPointsTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetSkillPointsTableWS\";constructor(t,s){super(t,s)",
+      "offset": 909903
+    },
+    {
+      "minified_class": "fc",
+      "role": "main",
+      "controller": "AdminGetTeamMembersWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminGetTeamMembersWS\";constructor(t){super(t)",
+      "offset": 911419
+    },
+    {
+      "minified_class": "bc",
+      "role": "main",
+      "controller": "CheckSeasonRewardWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"CheckSeasonRewardWS\";skipRateLimit=!0;constructor(t){super(t)",
+      "offset": 913564
+    },
+    {
+      "minified_class": "vc",
+      "role": "main",
+      "controller": "GenerateTokenWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GenerateTokenWS\";constructor(t,s){super(t,s)",
+      "offset": 921456
+    },
+    {
+      "minified_class": "yc",
+      "role": "main",
+      "controller": "GetEmcDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetEmcDataWS\";constructor(t){super(t)",
+      "offset": 923342
+    },
+    {
+      "minified_class": "xc",
+      "role": "main",
+      "controller": "ReplaceClubQuestWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ReplaceClubQuestWS\";constructor(t,s){super(t,s)",
+      "offset": 923429
+    },
+    {
+      "minified_class": "Cc",
+      "role": "main",
+      "controller": "GetEqQualityWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetEqQualityWS\";constructor(t){super(t)",
+      "offset": 926685
+    },
+    {
+      "minified_class": "Ec",
+      "role": "main",
+      "controller": "FetchNftTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchNftTableWS\";constructor(t,s){super(t,s)",
+      "offset": 926774
+    },
+    {
+      "minified_class": "kc",
+      "role": "main",
+      "controller": "GetEconomyDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetEconomyDataWS\";constructor(t){super(t)",
+      "offset": 931241
+    },
+    {
+      "minified_class": "Sc",
+      "role": "main",
+      "controller": "FetchUserWorthTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchUserWorthTableWS\";constructor(t,s){super(t,s)",
+      "offset": 931332
+    },
+    {
+      "minified_class": "Dc",
+      "role": "main",
+      "controller": "PayWithWalletWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"PayWithWalletWS\";constructor(t,s){super(t,s)",
+      "offset": 945161
+    },
+    {
+      "minified_class": "Mc",
+      "role": "main",
+      "controller": "AdminMakePaymentWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminMakePaymentWS\";constructor(t,s){super(t,s)",
+      "offset": 945255
+    },
+    {
+      "minified_class": "qc",
+      "role": "main",
+      "controller": "GetInvoiceDetailDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetInvoiceDetailDataWS\";sensitiveRequest=!0;constructor(t,s){super(t,s)",
+      "offset": 945352
+    },
+    {
+      "minified_class": "Pc",
+      "role": "main",
+      "controller": "GetInvoicesWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetInvoicesWS\";constructor(t,s){super(t,s)",
+      "offset": 951457
+    },
+    {
+      "minified_class": "Uc",
+      "role": "main",
+      "controller": "CheckPaidInvoiceWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CheckPaidInvoiceWS\";constructor(){super()",
+      "offset": 955981
+    },
+    {
+      "minified_class": "Nc",
+      "role": "main",
+      "controller": "AdminMakeTransferWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminMakeTransferWS\";constructor(t,s){super(t,s)",
+      "offset": 960756
+    },
+    {
+      "minified_class": "Lc",
+      "role": "main",
+      "controller": "GetPlayersOnlineMapWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetPlayersOnlineMapWS\";constructor(t){super(t)",
+      "offset": 964735
+    },
+    {
+      "minified_class": "Oc",
+      "role": "main",
+      "controller": "SyncLobbyStateWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"SyncLobbyStateWS\";skipRateLimit=!0;constructor(t,s){super(t,s)",
+      "offset": 968312
+    },
+    {
+      "minified_class": "Bc",
+      "role": "main",
+      "controller": "GetLobbyDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetLobbyDataWS\";constructor(t,s){super(t,s)",
+      "offset": 968424
+    },
+    {
+      "minified_class": "Fc",
+      "role": "main",
+      "controller": "AdminGetDeviceDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminGetDeviceDataWS\";constructor(t,s){super(t,s)",
+      "offset": 974901
+    },
+    {
+      "minified_class": "Hc",
+      "role": "main",
+      "controller": "CreateWithdrawalWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CreateWithdrawalWS\";sensitiveRequest=!0;constructor(t,s){super(t,s)",
+      "offset": 980039
+    },
+    {
+      "minified_class": "zc",
+      "role": "main",
+      "controller": "GetWalletDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetWalletDataWS\";constructor(t){super(t)",
+      "offset": 983008
+    },
+    {
+      "minified_class": "Qc",
+      "role": "main",
+      "controller": "AdminGetTalentStatsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminGetTalentStatsWS\";constructor(t,s){super(t,s)",
+      "offset": 986706
+    },
+    {
+      "minified_class": "Kc",
+      "role": "main",
+      "controller": "AdminAddRoyaleIpWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminAddRoyaleIpWS\";constructor(t,s){super(t,s)",
+      "offset": 992226
+    },
+    {
+      "minified_class": "$c",
+      "role": "main",
+      "controller": "AdminGetRoyaleIpsWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminGetRoyaleIpsWS\";constructor(t){super(t)",
+      "offset": 992323
+    },
+    {
+      "minified_class": "Xc",
+      "role": "main",
+      "controller": "AdminDeleteRoyaleIpWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminDeleteRoyaleIpWS\";constructor(t,s){super(t,s)",
+      "offset": 992417
+    },
+    {
+      "minified_class": "Zc",
+      "role": "main",
+      "controller": "CancelWithdrawalWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"CancelWithdrawalWS\";constructor(t,s){super(t,s)",
+      "offset": 994270
+    },
+    {
+      "minified_class": "Jc",
+      "role": "main",
+      "controller": "AdminSuccessWithdrawalWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminSuccessWithdrawalWS\";constructor(t,s){super(t,s)",
+      "offset": 994367
+    },
+    {
+      "minified_class": "em",
+      "role": "main",
+      "controller": "GetWithdrawalDetailDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetWithdrawalDetailDataWS\";sensitiveRequest=!0;constructor(t,s){super(t,s)",
+      "offset": 994470
+    },
+    {
+      "minified_class": "tm",
+      "role": "main",
+      "controller": "AdminRejectWithdrawalWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminRejectWithdrawalWS\";constructor(t,s){super(t,s)",
+      "offset": 994594
+    },
+    {
+      "minified_class": "sm",
+      "role": "main",
+      "controller": "AdminUndoDisenchantWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminUndoDisenchantWS\";constructor(t,s){super(t,s)",
+      "offset": 1002998
+    },
+    {
+      "minified_class": "im",
+      "role": "main",
+      "controller": "GetCustomTalentDetailDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetCustomTalentDetailDataWS\";constructor(t,s){super(t,s)",
+      "offset": 1003098
+    },
+    {
+      "minified_class": "rm",
+      "role": "main",
+      "controller": "GetInitiationDataWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetInitiationDataWS\";constructor(t){super(t)",
+      "offset": 1006845
+    },
+    {
+      "minified_class": "nm",
+      "role": "main",
+      "controller": "FetchArenaTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchArenaTableWS\";constructor(t,s){super(t,s)",
+      "offset": 1012561
+    },
+    {
+      "minified_class": "om",
+      "role": "main",
+      "controller": "FetchChatMessageTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchChatMessageTableWS\";constructor(t,s){super(t,s)",
+      "offset": 1014544
+    },
+    {
+      "minified_class": "pm",
+      "role": "main",
+      "controller": "AdminDeleteGameWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"AdminDeleteGameWS\";constructor(t,s){super(t,s)",
+      "offset": 1016611
+    },
+    {
+      "minified_class": "lm",
+      "role": "main",
+      "controller": "FetchUserResultMyTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchUserResultMyTableWS\";constructor(t,s){super(t,s)",
+      "offset": 1016707
+    },
+    {
+      "minified_class": "dm",
+      "role": "main",
+      "controller": "FetchUserResultNewsTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchUserResultNewsTableWS\";constructor(t,s){super(t,s)",
+      "offset": 1025217
+    },
+    {
+      "minified_class": "cm",
+      "role": "main",
+      "controller": "FetchQuestTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchQuestTableWS\";constructor(t,s){super(t,s)",
+      "offset": 1029487
+    },
+    {
+      "minified_class": "um",
+      "role": "main",
+      "controller": "FetchBestResultTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchBestResultTableWS\";constructor(t,s){super(t,s)",
+      "offset": 1031360
+    },
+    {
+      "minified_class": "fm",
+      "role": "main",
+      "controller": "FetchLevelStatTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchLevelStatTableWS\";constructor(t,s){super(t,s)",
+      "offset": 1035374
+    },
+    {
+      "minified_class": "hm",
+      "role": "main",
+      "controller": "GetStatAggregateWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetStatAggregateWS\";constructor(t,s){super(t,s)",
+      "offset": 1035474
+    },
+    {
+      "minified_class": "bm",
+      "role": "main",
+      "controller": "FetchArenaBestResultTableWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"FetchArenaBestResultTableWS\";constructor(t,s){super(t,s)",
+      "offset": 1060919
+    },
+    {
+      "minified_class": "_m",
+      "role": "main",
+      "controller": "SaveNftWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"SaveNftWS\";constructor(t,s){super(t,s)",
+      "offset": 1089993
+    },
+    {
+      "minified_class": "vm",
+      "role": "main",
+      "controller": "GetNftWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"GetNftWS\";constructor(t,s){super(t,s)",
+      "offset": 1090081
+    },
+    {
+      "minified_class": "ci",
+      "role": "main",
+      "controller": "VerifyGameStateWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"VerifyGameStateWS\";sensitiveRequest=!0;constructor(t,s){super(t,s)",
+      "offset": 1099547
+    },
+    {
+      "minified_class": "ym",
+      "role": "main",
+      "controller": "BuyGameHintWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"BuyGameHintWS\";limitedFunctionality=!0;constructor(t,s){super(t,s)",
+      "offset": 1139506
+    },
+    {
+      "minified_class": "xm",
+      "role": "main",
+      "controller": "ReportGameAbuseWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ReportGameAbuseWS\";constructor(t,s){super(t,s)",
+      "offset": 1143719
+    },
+    {
+      "minified_class": "Cm",
+      "role": "main",
+      "controller": "ChangeHiddenModeWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"ChangeHiddenModeWS\";constructor(t,s){super(t,s)",
+      "offset": 1156313
+    },
+    {
+      "minified_class": "Im",
+      "role": "main",
+      "controller": "GetMarketPriceWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"GetMarketPriceWS\";skipRateLimit=!0;constructor(t,s){super(t,s)",
+      "offset": 1201170
+    },
+    {
+      "minified_class": "Rm",
+      "role": "main",
+      "controller": "GetEstPriceWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"GetEstPriceWS\";skipRateLimit=!0;constructor(t,s){super(t,s)",
+      "offset": 1201282
+    },
+    {
+      "minified_class": "Am",
+      "role": "main",
+      "controller": "GetItemsPriceWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"GetItemsPriceWS\";skipRateLimit=!0;constructor(t,s){super(t,s)",
+      "offset": 1201391
+    },
+    {
+      "minified_class": "km",
+      "role": "main",
+      "controller": "VerifyGmWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"VerifyGmWS\";skipRateLimit=!0;constructor(t){super(t)",
+      "offset": 1207917
+    },
+    {
+      "minified_class": "ya",
+      "role": "game",
+      "controller": "GameClickWS",
+      "skipRateLimit": false,
+      "body": "role=\"game\";controller=\"GameClickWS\";constructor(t){super(t)",
+      "offset": 1209824
+    },
+    {
+      "minified_class": "Nm",
+      "role": "main",
+      "controller": "CheckMaintenanceWS",
+      "skipRateLimit": true,
+      "body": "role=\"main\";controller=\"CheckMaintenanceWS\";skipRateLimit=!0;limitedFunctionality=!0;constructor(t){super(t)",
+      "offset": 1226604
+    },
+    {
+      "minified_class": "Fm",
+      "role": "main",
+      "controller": "UseAuthCodeWS",
+      "skipRateLimit": false,
+      "body": "role=\"main\";controller=\"UseAuthCodeWS\";closesSession=!0;sensitiveRequest=!0;constructor(t,s){super(t,s)",
+      "offset": 1229532
+    }
+  ]
+}

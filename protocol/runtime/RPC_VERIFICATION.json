@@ -1,0 +1,2093 @@
+{
+  "total_static_controllers": 250,
+  "classification_counts": {
+    "static-only": 238,
+    "runtime-response-verified": 5,
+    "runtime-invoked": 7
+  },
+  "unresolved_runtime_controllers": [],
+  "controllers": [
+    {
+      "controller": "TrackViewWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetUserDetailDataWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetRanksTableWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "runtime-response-verified",
+      "invocations": [
+        {
+          "node": "main5",
+          "req_id": 1001,
+          "req_type": "NoneType"
+        }
+      ],
+      "response_handlers": [
+        "ApiEvent"
+      ]
+    },
+    {
+      "controller": "CheckActiveArenaWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "runtime-response-verified",
+      "invocations": [
+        {
+          "node": "main5",
+          "req_id": 1002,
+          "req_type": "NoneType"
+        }
+      ],
+      "response_handlers": [
+        "ApiEvent"
+      ]
+    },
+    {
+      "controller": "GetWheelDataWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "JoinQueueWS",
+      "role": "watcher",
+      "category": "spectator_and_queue",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "QuitDuelWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetActiveDuelWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "runtime-response-verified",
+      "invocations": [
+        {
+          "node": "main5",
+          "req_id": 1003,
+          "req_type": "NoneType"
+        }
+      ],
+      "response_handlers": [
+        "ApiEvent"
+      ]
+    },
+    {
+      "controller": "ActualiseQueueWS",
+      "role": "watcher",
+      "category": "spectator_and_queue",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "LeaveQueueWS",
+      "role": "watcher",
+      "category": "spectator_and_queue",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetPvpDataWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "runtime-response-verified",
+      "invocations": [
+        {
+          "node": "main5",
+          "req_id": 1004,
+          "req_type": "NoneType"
+        }
+      ],
+      "response_handlers": [
+        "ApiEvent"
+      ]
+    },
+    {
+      "controller": "SearchUserWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetUserInfoWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CreateLobbyWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetRewardsTableWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetDifficultyWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetMinesLimitWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetAllEventsWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "runtime-invoked",
+      "invocations": [
+        {
+          "node": "main5",
+          "req_id": 1005,
+          "req_type": "NoneType"
+        }
+      ],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchUserStatTableWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "BuyEventShopSlotWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ChangeEventShopGemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ChangeEventShopPropertyWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetEventShopDataWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "BoostItemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "DisassembleItemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "BuyStoreSlotWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "RefreshStoreSlotsWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "UpgradeItemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetBurnDataWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "BurnItemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "SaveTradeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CancelTradeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetNewTradeDataWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CheckExchangesExistWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "SetExchangesAsViewedWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CancelExchangeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CheckSuccessExchangesWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchExchangeTableWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "BuyTradeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetBestOfferTradeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetTradeDetailDataWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CheckSuccessTradesWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CollectTradeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchTradeTableWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "VoteGuideWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetGuidesWS",
+      "role": "main",
+      "category": "general",
+      "classification": "runtime-invoked",
+      "invocations": [
+        {
+          "node": "main5",
+          "req_id": 1006,
+          "req_type": "NoneType"
+        }
+      ],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetHofTableWS",
+      "role": "main",
+      "category": "general",
+      "classification": "runtime-invoked",
+      "invocations": [
+        {
+          "node": "main5",
+          "req_id": 1007,
+          "req_type": "NoneType"
+        }
+      ],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetScoresTableWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminGetEloDataWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetAuthCodeWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "UpdateProfileWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "SaveTalentsWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ResetTalentsWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "DisenchantCustomTalentWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "UpgradeCustomTalentWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "BuyTalentSlotWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "BuyTalentCoinsWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetMercySystemWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GenerateCustomTalentWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "BuyEssenceWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetCustomTalentsDataWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "SaveCustomTalentsWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ExchangeTalentCoinWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetTalentsDataWS",
+      "role": "main",
+      "category": "general",
+      "classification": "runtime-invoked",
+      "invocations": [
+        {
+          "node": "main5",
+          "req_id": 1009,
+          "req_type": "NoneType"
+        }
+      ],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetTalentPointsTableWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetHelpPageWS",
+      "role": "main",
+      "category": "general",
+      "classification": "runtime-invoked",
+      "invocations": [
+        {
+          "node": "main5",
+          "req_id": 1008,
+          "req_type": "dict"
+        }
+      ],
+      "response_handlers": []
+    },
+    {
+      "controller": "UnblockUserWS",
+      "role": "chat",
+      "category": "chat",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "RemoveMessageWS",
+      "role": "chat",
+      "category": "chat",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ReportChatAbuseWS",
+      "role": "chat",
+      "category": "chat",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "MarkMessageWS",
+      "role": "chat",
+      "category": "chat",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CreateChannelWS",
+      "role": "chat",
+      "category": "chat",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AprilBanWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "BlockUserWS",
+      "role": "chat",
+      "category": "chat",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetContactsWS",
+      "role": "chat",
+      "category": "chat",
+      "classification": "runtime-response-verified",
+      "invocations": [
+        {
+          "node": "chat1",
+          "req_id": 1001,
+          "req_type": "NoneType"
+        }
+      ],
+      "response_handlers": [
+        "ApiEvent"
+      ]
+    },
+    {
+      "controller": "SetChannelFavoriteWS",
+      "role": "chat",
+      "category": "chat",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "UpdateUserStorageWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CloseChannelWS",
+      "role": "chat",
+      "category": "chat",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "LoadMoreWS",
+      "role": "chat",
+      "category": "chat",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "SendMessageWS",
+      "role": "chat",
+      "category": "chat",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ViewChannelWS",
+      "role": "chat",
+      "category": "chat",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "InitChatWS",
+      "role": "chat",
+      "category": "chat",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "EquipItemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ToggleStoreLockWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetEquipmentDataWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "UnequipItemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CheckEventCompensationWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetRecapWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "UpdateRecapWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CheckPvpSeasonRewardWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "SpinWheelWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "StartArenaWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetArenaDataWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "runtime-invoked",
+      "invocations": [
+        {
+          "node": "main5",
+          "req_id": 1010,
+          "req_type": "NoneType"
+        }
+      ],
+      "response_handlers": []
+    },
+    {
+      "controller": "FinishArenaWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CheckArenaFinishedWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetDuelInfoWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ObserveDuelWS",
+      "role": "game",
+      "category": "gameplay",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetPvpGameDataWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetSendFriendQuestDataWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "SendFriendQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "SetFriendFavoriteWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ReplaceQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ParticipateInGlobalQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "UpdateAllowFriendQuestsWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "DeleteFriendQuestWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CollectQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CollectSentFriendQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CollectDailyLoginRewardWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "DowngradeQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetQuestsWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "runtime-invoked",
+      "invocations": [
+        {
+          "node": "main5",
+          "req_id": 1011,
+          "req_type": "NoneType"
+        }
+      ],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetGlobalQuestPositionsWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminAddWebsiteIpBanWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminRemoveWebsiteIpBanWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminAddChatIpBanWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminRemoveChatIpBanWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminGetIpDataWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminReportWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AnalyseBoardWS",
+      "role": "hint",
+      "category": "hints",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CreateInvoiceWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetRatesGraphDataWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetWorthGraphDataWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ChangeSpecialOfferProductWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CheckSpecialOffersWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "MakeVipPurchaseWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ChangeShopPropertyWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ChangeShopGemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetShopDataWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "InitBillingWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetWatchersWS",
+      "role": "game",
+      "category": "gameplay",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "EnterGameWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "RequestHintWS",
+      "role": "game",
+      "category": "gameplay",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ToggleHintWS",
+      "role": "game",
+      "category": "gameplay",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "TrackPromoWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ReportFailWS",
+      "role": "game",
+      "category": "gameplay",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "NewGameWS",
+      "role": "game",
+      "category": "gameplay",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "JoinGameWS",
+      "role": "game",
+      "category": "gameplay",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "StartWatchWS",
+      "role": "watcher",
+      "category": "spectator_and_queue",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CancelWatchWS",
+      "role": "watcher",
+      "category": "spectator_and_queue",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetPlayersOnlineCountWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "LeaveGameWS",
+      "role": "game",
+      "category": "gameplay",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchPlayersOnlineTableWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminAddChatBanWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminGetChatBansWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminExchangeUnbanWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminExchangeBanWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminMarketUnbanWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminMarketBanWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminResetTalentsWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminCancelAccountDeletionWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminGetDataWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminAddPremiumWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminCancelExchangesWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminResetPasswordWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminResetLoginMethodsWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminSetShadowWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminRemoveShadowWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetSessionsWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "TerminateSessionWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminGetParametersWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminSetParameterWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminGetSameDevicesWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminClearAntiCheatLogWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminGetAntiCheatLogWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminGetMarketLogWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminResetPublicInfoWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminGetUsernameChangelogsWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminResetUsernameWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetArenaDetailDataWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetAllChampsWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "SignInWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "User2faWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetChampArenaDataWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CheckChampRewardWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CheckChampRewardIssuedWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchChampBestResultTableWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetChampLobbiesWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ChangeLobbyWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "StartHauntedFortuneWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetHauntedBoardsWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "LeaveHauntedGameWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetConvertLogWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetUserItemsWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ConfirmExchangeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ReportUserAbuseWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "SaveExchangeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetExchangeDetailDataWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetNewExchangeDataWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "SendPasswordResetEmailWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CheckPasswordResetHashWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "UsePasswordResetHashWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "DeleteAccountWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetSocialAccountsWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "UnlinkSocialAccountWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetGameSeriesWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetServersStatsWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetSkillPointsTableWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminGetTeamMembersWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CheckSeasonRewardWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GenerateTokenWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetEmcDataWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ReplaceClubQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetEqQualityWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchNftTableWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetEconomyDataWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchUserWorthTableWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "PayWithWalletWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminMakePaymentWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetInvoiceDetailDataWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetInvoicesWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CheckPaidInvoiceWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminMakeTransferWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetPlayersOnlineMapWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "SyncLobbyStateWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetLobbyDataWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminGetDeviceDataWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CreateWithdrawalWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetWalletDataWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminGetTalentStatsWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminAddRoyaleIpWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminGetRoyaleIpsWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminDeleteRoyaleIpWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CancelWithdrawalWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminSuccessWithdrawalWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetWithdrawalDetailDataWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminRejectWithdrawalWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminUndoDisenchantWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetCustomTalentDetailDataWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetInitiationDataWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchArenaTableWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchChatMessageTableWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "AdminDeleteGameWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchUserResultMyTableWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchUserResultNewsTableWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchQuestTableWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchBestResultTableWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchLevelStatTableWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetStatAggregateWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "FetchArenaBestResultTableWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "SaveNftWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetNftWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "VerifyGameStateWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "BuyGameHintWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ReportGameAbuseWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "ChangeHiddenModeWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetMarketPriceWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetEstPriceWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GetItemsPriceWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "VerifyGmWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "GameClickWS",
+      "role": "game",
+      "category": "gameplay",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "CheckMaintenanceWS",
+      "role": "main",
+      "category": "general",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    },
+    {
+      "controller": "UseAuthCodeWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "classification": "static-only",
+      "invocations": [],
+      "response_handlers": []
+    }
+  ]
+}

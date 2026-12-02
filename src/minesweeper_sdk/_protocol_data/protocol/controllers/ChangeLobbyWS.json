@@ -1,0 +1,74 @@
+{
+  "controller": "ChangeLobbyWS",
+  "minified_class": "Bi",
+  "rpc_method": "ChangeLobbyWS",
+  "role": "main",
+  "category": "competitive_and_events",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@829295",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 832107,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "direct_new",
+      "offset": 834257,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "direct_new",
+      "offset": 972610,
+      "arg_count": 2,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "code": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.c97"
+      },
+      "champId": {
+        "type": "nullable",
+        "nullable": true,
+        "sample_expr": "null"
+      },
+      "champSlot": {
+        "type": "nullable",
+        "nullable": true,
+        "sample_expr": "null"
+      },
+      "state": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "runtime_verification": {
+    "status": "static-only",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

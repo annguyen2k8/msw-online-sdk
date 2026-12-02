@@ -1,0 +1,862 @@
+{
+  "captured_at": "2026-11-26T18:30:28.190Z",
+  "tool": "aiohttp/3.14.5",
+  "total_frames": 51,
+  "by_direction": {
+    "S->C": 25,
+    "C->S": 26
+  },
+  "by_eio_packet": {
+    "OPEN": 5,
+    "MESSAGE": 42,
+    "PING": 2,
+    "PONG": 2
+  },
+  "by_sio_packet": {
+    "null": 9,
+    "CONNECT": 10,
+    "EVENT": 25,
+    "ACK": 2,
+    "DISCONNECT": 5
+  },
+  "by_node": {
+    "main5": 31,
+    "chat1": 8,
+    "watcher1": 5,
+    "lon2": 7
+  },
+  "frames": [
+    {
+      "frame_id": 1,
+      "timestamp": "2026-11-26T18:29:48.821Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "OPEN",
+      "sio_packet": null,
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "sid": "str",
+        "upgrades": [],
+        "pingInterval": "int",
+        "pingTimeout": "int",
+        "maxPayload": "int"
+      }
+    },
+    {
+      "frame_id": 2,
+      "timestamp": "2026-11-26T18:29:48.831Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "CONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "ticket": "str",
+        "session": "str"
+      }
+    },
+    {
+      "frame_id": 3,
+      "timestamp": "2026-11-26T18:29:49.162Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "CONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "sid": "str"
+      }
+    },
+    {
+      "frame_id": 4,
+      "timestamp": "2026-11-26T18:29:50.141Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "authorized",
+      "correlation_id": null,
+      "payload_structure": {
+        "ticket": "str",
+        "sessionId": "str",
+        "ticketExpiresAt": "int"
+      }
+    },
+    {
+      "frame_id": 5,
+      "timestamp": "2026-11-26T18:29:50.142Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "p",
+      "correlation_id": null,
+      "payload_structure": null
+    },
+    {
+      "frame_id": 6,
+      "timestamp": "2026-11-26T18:29:50.474Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "ACK",
+      "namespace": "/",
+      "event_or_rpc": "ack",
+      "correlation_id": 0,
+      "payload_structure": []
+    },
+    {
+      "frame_id": 7,
+      "timestamp": "2026-11-26T18:29:50.475Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "request:GetRanksTableWS",
+      "correlation_id": 1001,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 8,
+      "timestamp": "2026-11-26T18:29:51.167Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "response:ApiEvent",
+      "correlation_id": 1001,
+      "payload_structure": [
+        {
+          "ranksCount": {
+            "count100": "int",
+            "count200": "int",
+            "count300": "int",
+            "count400": "int",
+            "count500": "int",
+            "count600": "int",
+            "count700": "int",
+            "count800": "int",
+            "count900": "int",
+            "count1000": "int",
+            "count1100": "int",
+            "count1200": "int",
+            "count1": "int"
+          }
+        }
+      ]
+    },
+    {
+      "frame_id": 9,
+      "timestamp": "2026-11-26T18:29:51.419Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "request:CheckActiveArenaWS",
+      "correlation_id": 1002,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 10,
+      "timestamp": "2026-11-26T18:29:51.867Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "response:ApiEvent",
+      "correlation_id": 1002,
+      "payload_structure": [
+        {
+          "activeArenaId": "NoneType",
+          "activeArenaExpired": "bool"
+        }
+      ]
+    },
+    {
+      "frame_id": 11,
+      "timestamp": "2026-11-26T18:29:52.119Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "request:GetActiveDuelWS",
+      "correlation_id": 1003,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 12,
+      "timestamp": "2026-11-26T18:29:52.587Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "response:ApiEvent",
+      "correlation_id": 1003,
+      "payload_structure": [
+        {
+          "activeDuelId": "NoneType",
+          "activeLobbyCode": "NoneType",
+          "activeServer": "NoneType"
+        }
+      ]
+    },
+    {
+      "frame_id": 13,
+      "timestamp": "2026-11-26T18:29:52.847Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "request:GetPvpDataWS",
+      "correlation_id": 1004,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 14,
+      "timestamp": "2026-11-26T18:29:52.847Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "PING",
+      "sio_packet": null,
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 15,
+      "timestamp": "2026-11-26T18:29:52.848Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "PONG",
+      "sio_packet": null,
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 16,
+      "timestamp": "2026-11-26T18:29:53.260Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "response:ApiEvent",
+      "correlation_id": 1004,
+      "payload_structure": [
+        {
+          "activeDuelId": "NoneType",
+          "activeLobbyCode": "NoneType",
+          "activeServer": "NoneType",
+          "mmr": "NoneType"
+        }
+      ]
+    },
+    {
+      "frame_id": 17,
+      "timestamp": "2026-11-26T18:29:53.512Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "request:GetAllEventsWS",
+      "correlation_id": 1005,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 18,
+      "timestamp": "2026-11-26T18:29:55.266Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "request:GetGuidesWS",
+      "correlation_id": 1006,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 19,
+      "timestamp": "2026-11-26T18:29:57.021Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "request:GetHofTableWS",
+      "correlation_id": 1007,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 20,
+      "timestamp": "2026-11-26T18:29:58.774Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "request:GetHelpPageWS",
+      "correlation_id": 1008,
+      "payload_structure": {
+        "lang": "str",
+        "page": "str"
+      }
+    },
+    {
+      "frame_id": 21,
+      "timestamp": "2026-11-26T18:30:00.528Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "request:GetTalentsDataWS",
+      "correlation_id": 1009,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 22,
+      "timestamp": "2026-11-26T18:30:02.284Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "request:GetArenaDataWS",
+      "correlation_id": 1010,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 23,
+      "timestamp": "2026-11-26T18:30:04.040Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "request:GetQuestsWS",
+      "correlation_id": 1011,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 24,
+      "timestamp": "2026-11-26T18:30:05.796Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "DISCONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 25,
+      "timestamp": "2026-11-26T18:30:17.334Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "OPEN",
+      "sio_packet": null,
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "sid": "str",
+        "upgrades": [],
+        "pingInterval": "int",
+        "pingTimeout": "int",
+        "maxPayload": "int"
+      }
+    },
+    {
+      "frame_id": 26,
+      "timestamp": "2026-11-26T18:30:17.336Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "CONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "ticket": "str",
+        "session": "str"
+      }
+    },
+    {
+      "frame_id": 27,
+      "timestamp": "2026-11-26T18:30:17.336Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "PING",
+      "sio_packet": null,
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 28,
+      "timestamp": "2026-11-26T18:30:17.337Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "PONG",
+      "sio_packet": null,
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 29,
+      "timestamp": "2026-11-26T18:30:17.761Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "CONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "sid": "str"
+      }
+    },
+    {
+      "frame_id": 30,
+      "timestamp": "2026-11-26T18:30:17.761Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "authorized",
+      "correlation_id": null,
+      "payload_structure": {
+        "ticket": "str",
+        "sessionId": "str",
+        "ticketExpiresAt": "int"
+      }
+    },
+    {
+      "frame_id": 31,
+      "timestamp": "2026-11-26T18:30:17.762Z",
+      "node": "main5",
+      "role": "main",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "DISCONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 32,
+      "timestamp": "2026-11-26T18:30:19.900Z",
+      "node": "chat1",
+      "role": "chat",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "OPEN",
+      "sio_packet": null,
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "sid": "str",
+        "upgrades": [],
+        "pingInterval": "int",
+        "pingTimeout": "int",
+        "maxPayload": "int"
+      }
+    },
+    {
+      "frame_id": 33,
+      "timestamp": "2026-11-26T18:30:19.901Z",
+      "node": "chat1",
+      "role": "chat",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "CONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "ticket": "str",
+        "session": "str"
+      }
+    },
+    {
+      "frame_id": 34,
+      "timestamp": "2026-11-26T18:30:21.313Z",
+      "node": "chat1",
+      "role": "chat",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "CONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "sid": "str"
+      }
+    },
+    {
+      "frame_id": 35,
+      "timestamp": "2026-11-26T18:30:21.313Z",
+      "node": "chat1",
+      "role": "chat",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "authorized",
+      "correlation_id": null,
+      "payload_structure": {
+        "ticket": "str",
+        "sessionId": "str",
+        "ticketExpiresAt": "int"
+      }
+    },
+    {
+      "frame_id": 36,
+      "timestamp": "2026-11-26T18:30:21.315Z",
+      "node": "chat1",
+      "role": "chat",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "request:GetContactsWS",
+      "correlation_id": 1001,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 37,
+      "timestamp": "2026-11-26T18:30:21.700Z",
+      "node": "chat1",
+      "role": "chat",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "response:ContactsEvent",
+      "correlation_id": null,
+      "payload_structure": [
+        []
+      ]
+    },
+    {
+      "frame_id": 38,
+      "timestamp": "2026-11-26T18:30:21.700Z",
+      "node": "chat1",
+      "role": "chat",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "response:ApiEvent",
+      "correlation_id": 1001,
+      "payload_structure": [
+        "NoneType"
+      ]
+    },
+    {
+      "frame_id": 39,
+      "timestamp": "2026-11-26T18:30:21.952Z",
+      "node": "chat1",
+      "role": "chat",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "DISCONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 40,
+      "timestamp": "2026-11-26T18:30:23.639Z",
+      "node": "watcher1",
+      "role": "watcher",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "OPEN",
+      "sio_packet": null,
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "sid": "str",
+        "upgrades": [],
+        "pingInterval": "int",
+        "pingTimeout": "int",
+        "maxPayload": "int"
+      }
+    },
+    {
+      "frame_id": 41,
+      "timestamp": "2026-11-26T18:30:23.640Z",
+      "node": "watcher1",
+      "role": "watcher",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "CONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "ticket": "str",
+        "session": "str"
+      }
+    },
+    {
+      "frame_id": 42,
+      "timestamp": "2026-11-26T18:30:23.971Z",
+      "node": "watcher1",
+      "role": "watcher",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "CONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "sid": "str"
+      }
+    },
+    {
+      "frame_id": 43,
+      "timestamp": "2026-11-26T18:30:23.972Z",
+      "node": "watcher1",
+      "role": "watcher",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "authorized",
+      "correlation_id": null,
+      "payload_structure": {
+        "ticket": "str",
+        "sessionId": "str",
+        "ticketExpiresAt": "int"
+      }
+    },
+    {
+      "frame_id": 44,
+      "timestamp": "2026-11-26T18:30:23.972Z",
+      "node": "watcher1",
+      "role": "watcher",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "DISCONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": "NoneType"
+    },
+    {
+      "frame_id": 45,
+      "timestamp": "2026-11-26T18:30:26.672Z",
+      "node": "lon2",
+      "role": "game",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "OPEN",
+      "sio_packet": null,
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "sid": "str",
+        "upgrades": [],
+        "pingInterval": "int",
+        "pingTimeout": "int",
+        "maxPayload": "int"
+      }
+    },
+    {
+      "frame_id": 46,
+      "timestamp": "2026-11-26T18:30:26.673Z",
+      "node": "lon2",
+      "role": "game",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "CONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "ticket": "str",
+        "session": "str"
+      }
+    },
+    {
+      "frame_id": 47,
+      "timestamp": "2026-11-26T18:30:27.067Z",
+      "node": "lon2",
+      "role": "game",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "CONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": {
+        "sid": "str"
+      }
+    },
+    {
+      "frame_id": 48,
+      "timestamp": "2026-11-26T18:30:27.340Z",
+      "node": "lon2",
+      "role": "game",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "authorized",
+      "correlation_id": null,
+      "payload_structure": {
+        "ticket": "str",
+        "sessionId": "str",
+        "ticketExpiresAt": "int"
+      }
+    },
+    {
+      "frame_id": 49,
+      "timestamp": "2026-11-26T18:30:27.341Z",
+      "node": "lon2",
+      "role": "game",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "EVENT",
+      "namespace": "/",
+      "event_or_rpc": "p",
+      "correlation_id": null,
+      "payload_structure": null
+    },
+    {
+      "frame_id": 50,
+      "timestamp": "2026-11-26T18:30:27.672Z",
+      "node": "lon2",
+      "role": "game",
+      "direction": "S->C",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "ACK",
+      "namespace": "/",
+      "event_or_rpc": "ack",
+      "correlation_id": 0,
+      "payload_structure": []
+    },
+    {
+      "frame_id": 51,
+      "timestamp": "2026-11-26T18:30:27.672Z",
+      "node": "lon2",
+      "role": "game",
+      "direction": "C->S",
+      "frame_type": "TEXT",
+      "eio_packet": "MESSAGE",
+      "sio_packet": "DISCONNECT",
+      "namespace": "/",
+      "event_or_rpc": null,
+      "correlation_id": null,
+      "payload_structure": "NoneType"
+    }
+  ]
+}

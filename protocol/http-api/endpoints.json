@@ -1,0 +1,193 @@
+{
+  "generated_at": "2026-11-26T18:12:00Z",
+  "count": 11,
+  "endpoints": [
+    {
+      "id": "http-home",
+      "method": "GET",
+      "url": "https://minesweeper.online/",
+      "path": "/",
+      "category": "document_ssr",
+      "auth_required": false,
+      "status": "verified",
+      "confidence": "high",
+      "observed_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "evidence": [
+        "evidence/LIVE_VERIFIED/homepage.html",
+        "evidence/LIVE_VERIFIED/homepage_headers.txt"
+      ],
+      "notes": "Serves main HTML document with SSR #homepage block, inline /authorize bootstrap, and SPA shell."
+    },
+    {
+      "id": "http-spa-fallback",
+      "method": "GET",
+      "url": "https://minesweeper.online/<spa-route>",
+      "path": "/<spa-route>",
+      "category": "spa_shell",
+      "auth_required": false,
+      "status": "verified",
+      "confidence": "high",
+      "observed_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "evidence": [
+        "assets/index-1064.js (r202)",
+        "curl probe on /new-game, /ranking, /help/gameplay, /logout"
+      ],
+      "notes": "Returns 30,555-byte SPA shell HTML for client-side routes."
+    },
+    {
+      "id": "http-authorize",
+      "method": "GET",
+      "url": "https://minesweeper.online/authorize",
+      "path": "/authorize",
+      "category": "authentication_bootstrap",
+      "query_params": [
+        "s (session token)",
+        "d (device id _di)",
+        "f (client fingerprint: lang_tz_sw_sh_ow_oh_iw_ih_dpr)"
+      ],
+      "auth_required": false,
+      "status": "verified",
+      "confidence": "high",
+      "observed_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "sets_cookie": "connect.sid (HttpOnly)",
+      "evidence": [
+        "evidence/LIVE_VERIFIED/homepage.html (inline script 0)",
+        "evidence/LIVE_VERIFIED/authorize_redacted.json",
+        "evidence/LIVE_VERIFIED/authorize_headers.txt"
+      ],
+      "notes": "Bootstraps guest or authenticated session, issues Socket.IO ticket and session token."
+    },
+    {
+      "id": "http-ping-root",
+      "method": "GET",
+      "url": "https://minesweeper.online/ping",
+      "path": "/ping",
+      "category": "healthcheck",
+      "auth_required": false,
+      "status": "verified",
+      "confidence": "high",
+      "observed_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "response_body": "OK",
+      "evidence": [
+        "curl probe on https://minesweeper.online/ping"
+      ]
+    },
+    {
+      "id": "http-ping-subdomain",
+      "method": "GET",
+      "url": "https://<node>.minesweeper.online/ping",
+      "path": "/ping",
+      "category": "latency_and_healthcheck",
+      "auth_required": false,
+      "status": "verified",
+      "confidence": "high",
+      "observed_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "response_body": "OK",
+      "evidence": [
+        "assets/index-1064.js (ps.h39)",
+        "curl probes on main1, assist1, watcher1, chat1, hint1, lon2, new1, tok2 (200 OK); http1 (301 -> minesweeper.online/ping)"
+      ]
+    },
+    {
+      "id": "http-socketio-polling",
+      "method": "GET/POST",
+      "url": "https://<node>.minesweeper.online/mine-websocket/?EIO=4&transport=polling",
+      "path": "/mine-websocket/",
+      "category": "realtime_transport",
+      "query_params": [
+        "EIO=4",
+        "transport=polling|websocket",
+        "sid (subsequent requests)"
+      ],
+      "auth_required": false,
+      "status": "verified",
+      "confidence": "high",
+      "observed_status": 200,
+      "content_type": "text/plain; charset=UTF-8",
+      "evidence": [
+        "assets/index-1064.js (js.c176)",
+        "evidence/LIVE_VERIFIED/socketio_handshake_headers.txt"
+      ]
+    },
+    {
+      "id": "http-robots",
+      "method": "GET",
+      "url": "https://minesweeper.online/robots.txt",
+      "path": "/robots.txt",
+      "category": "metadata",
+      "auth_required": false,
+      "status": "verified",
+      "confidence": "high",
+      "observed_status": 200,
+      "evidence": [
+        "evidence/LIVE_VERIFIED/robots.txt",
+        "evidence/LIVE_VERIFIED/robots_headers.txt"
+      ]
+    },
+    {
+      "id": "http-sitemap",
+      "method": "GET",
+      "url": "https://minesweeper.online/sitemap.xml",
+      "path": "/sitemap.xml",
+      "category": "metadata",
+      "auth_required": false,
+      "status": "verified",
+      "confidence": "high",
+      "observed_status": 200,
+      "evidence": [
+        "evidence/LIVE_VERIFIED/sitemap.xml",
+        "evidence/LIVE_VERIFIED/sitemap_headers.txt"
+      ]
+    },
+    {
+      "id": "http-manifest",
+      "method": "GET",
+      "url": "https://minesweeper.online/img/manifest/en.webmanifest",
+      "path": "/img/manifest/en.webmanifest",
+      "category": "pwa_manifest",
+      "auth_required": false,
+      "status": "verified",
+      "confidence": "high",
+      "observed_status": 200,
+      "evidence": [
+        "assets/en.webmanifest"
+      ]
+    },
+    {
+      "id": "http-browserconfig",
+      "method": "GET",
+      "url": "https://minesweeper.online/img/icons2/browserconfig.xml",
+      "path": "/img/icons2/browserconfig.xml",
+      "category": "metadata",
+      "auth_required": false,
+      "status": "verified",
+      "confidence": "high",
+      "observed_status": 200,
+      "evidence": [
+        "assets/browserconfig.xml"
+      ]
+    },
+    {
+      "id": "http-static-bundles",
+      "method": "GET",
+      "url": "https://minesweeper.online/js/{vendor,en,index}-1064.js & /css/styles-1064.css",
+      "path": "/js/*-1064.js, /css/styles-1064.css",
+      "category": "static_assets",
+      "auth_required": false,
+      "status": "verified",
+      "confidence": "high",
+      "observed_status": 200,
+      "evidence": [
+        "assets/vendor-1064.js",
+        "assets/en-1064.js",
+        "assets/index-1064.js",
+        "assets/styles-1064.css"
+      ]
+    }
+  ]
+}

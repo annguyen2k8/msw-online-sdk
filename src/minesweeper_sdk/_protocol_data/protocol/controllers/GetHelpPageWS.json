@@ -1,0 +1,60 @@
+{
+  "controller": "GetHelpPageWS",
+  "minified_class": "pp",
+  "rpc_method": "GetHelpPageWS",
+  "role": "main",
+  "category": "general",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@426608",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 427969,
+      "arg_count": 2,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "page": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.p24"
+      },
+      "lang": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "b.l39"
+      }
+    },
+    "evidence_label": "runtime-observed"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified"
+  },
+  "runtime_verification": {
+    "status": "runtime-response-verified",
+    "run2_classification": "runtime-invoked",
+    "selective_6s_check": {
+      "status": "runtime-response-verified",
+      "request_sent": {
+        "lang": "en",
+        "page": "gameplay"
+      },
+      "response_event": "ApiEvent",
+      "payload_type": "dict"
+    }
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

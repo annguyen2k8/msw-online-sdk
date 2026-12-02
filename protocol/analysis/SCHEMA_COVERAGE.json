@@ -1,0 +1,18 @@
+{
+  "total_controllers": 250,
+  "mapping_completeness": {
+    "complete": 226,
+    "partial": 24
+  },
+  "communication_classification": {
+    "event-subscription": 3,
+    "fire-and-forget": 22,
+    "request-response": 225
+  },
+  "runtime_verification": {
+    "runtime-response-verified": 40,
+    "static-only": 210
+  },
+  "typed_events_total": 47,
+  "protocol_events_total": 9
+}

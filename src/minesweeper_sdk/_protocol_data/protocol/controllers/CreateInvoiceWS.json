@@ -1,0 +1,121 @@
+{
+  "controller": "CreateInvoiceWS",
+  "minified_class": "Hs",
+  "rpc_method": "CreateInvoiceWS",
+  "role": "main",
+  "category": "economy_and_payments",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@604577",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 635725,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "direct_new",
+      "offset": 638140,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "direct_new",
+      "offset": 641044,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "direct_new",
+      "offset": 672379,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "direct_new",
+      "offset": 955765,
+      "arg_count": 2,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "product": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "productName": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "paymentMethod": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "ft.g140()"
+      },
+      "currency": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "N.u111"
+      },
+      "lang": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "b.l39"
+      },
+      "coins": {
+        "type": "number",
+        "nullable": false,
+        "sample_expr": "0"
+      },
+      "itemType": {
+        "type": "nullable",
+        "nullable": true,
+        "sample_expr": "null"
+      },
+      "itemAmount": {
+        "type": "number",
+        "nullable": false,
+        "sample_expr": "0"
+      },
+      "slotId": {
+        "type": "nullable",
+        "nullable": true,
+        "sample_expr": "null"
+      },
+      "specialOfferId": {
+        "type": "nullable",
+        "nullable": true,
+        "sample_expr": "null"
+      },
+      "isDiscount": {
+        "type": "boolean",
+        "nullable": false,
+        "sample_expr": "!1"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "runtime_verification": {
+    "status": "static-only",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

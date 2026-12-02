@@ -1,0 +1,70 @@
+{
+  "target": "https://minesweeper.online/",
+  "generated_at": "2026-11-26T18:12:00Z",
+  "client_build": 1064,
+  "summary": {
+    "http_endpoints": 11,
+    "ws_rpc_controllers": 250,
+    "ws_typed_events": 47,
+    "ws_protocol_events": 9,
+    "spa_routes": 204,
+    "sitemap_urls": 280,
+    "server_nodes": 76,
+    "compiled_enums": 2
+  },
+  "artifacts": {
+    "http_endpoints": "protocol/http-api/endpoints.json",
+    "ws_controllers": "protocol/websocket/controllers.json",
+    "ws_events": "protocol/websocket/events.json",
+    "server_topology": "protocol/websocket/topology.json",
+    "routes": "protocol/routers/routes.json",
+    "schemas": "protocol/schemas/schemas.json"
+  },
+  "runtime_verification": {
+    "captured_at": "2026-11-26T18:30:28.190Z",
+    "frames_captured": 51,
+    "nodes_verified": [
+      "main5",
+      "chat1",
+      "watcher1",
+      "lon2"
+    ],
+    "controllers_runtime_response_verified": 5,
+    "controllers_runtime_invoked": 7,
+    "controllers_static_only": 238,
+    "controllers_unresolved": 0,
+    "typed_events_confirmed": 2,
+    "protocol_events_confirmed": 6,
+    "unknown_message_types": 0,
+    "artifacts": {
+      "environment_audit": "protocol/runtime/environment_audit.json",
+      "raw_capture_redacted": "evidence/LIVE_VERIFIED/raw_capture_redacted.json",
+      "frame_inventory": "protocol/runtime/FRAME_INVENTORY.json",
+      "rpc_verification": "protocol/runtime/RPC_VERIFICATION.json",
+      "event_verification": "protocol/runtime/EVENT_VERIFICATION.json"
+    }
+  },
+  "protocol_catalog": {
+    "total_controllers": 250,
+    "mapping_completeness": {
+      "complete": 226,
+      "partial": 24,
+      "unresolved": 0
+    },
+    "communication_classification": {
+      "event-subscription": 3,
+      "fire-and-forget": 22,
+      "request-response": 225
+    },
+    "combined_runtime_verification": {
+      "runtime-response-verified": 40,
+      "static-only": 210
+    },
+    "artifacts": {
+      "request_schemas": "protocol/REQUEST_SCHEMAS.json",
+      "response_schemas": "protocol/RESPONSE_SCHEMAS.json",
+      "event_catalog": "protocol/EVENT_CATALOG.json",
+      "schema_coverage": "protocol/analysis/SCHEMA_COVERAGE.json"
+    }
+  }
+}

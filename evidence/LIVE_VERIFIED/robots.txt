@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /chat
+Disallow: /chat-history
+Disallow: */password-reset/*
+Disallow: */invoice/*
+Sitemap: https://minesweeper.online/sitemap.xml

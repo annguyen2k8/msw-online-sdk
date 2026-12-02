@@ -1,0 +1,62 @@
+{
+  "controller": "AdminReportWS",
+  "minified_class": "Cl",
+  "rpc_method": "AdminReportWS",
+  "role": "main",
+  "category": "moderation_and_admin",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@586605",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 589497,
+      "arg_count": 2,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userIds": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u88?this.u88.join(\",\"):this.u25.id+\"\""
+      },
+      "gameId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.g105"
+      },
+      "comment": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      },
+      "banIp": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "runtime_verification": {
+    "status": "static-only",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

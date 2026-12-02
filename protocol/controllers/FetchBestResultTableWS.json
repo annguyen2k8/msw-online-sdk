@@ -1,0 +1,46 @@
+{
+  "controller": "FetchBestResultTableWS",
+  "minified_class": "um",
+  "rpc_method": "FetchBestResultTableWS",
+  "role": "main",
+  "category": "profiles_and_leaderboards",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@1031360",
+  "call_sites": [
+    {
+      "type": "table_a64_binding",
+      "offset": 1031485,
+      "arg_count": 2,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "url": "verified",
+      "rows": "verified",
+      "initData": "verified"
+    }
+  },
+  "runtime_verification": {
+    "status": "runtime-response-verified",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "partial",
+  "confidence": "high"
+}

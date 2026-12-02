@@ -1,0 +1,129 @@
+# Changelog
+
+## Unreleased — Repository Reorganization (`src/` Layout)
+- Migrated Python SDK package to standard `src/` layout (`src/minesweeper_sdk/`) while preserving `minesweeper_sdk` import name and bundled `_protocol_data/` for standalone wheel/sdist installs.
+- Consolidated normalized protocol definitions (`http-api/`, `websocket/`, `routers/`, `schemas/`, and `runtime/` metadata JSONs) under `protocol/`.
+- Consolidated discovery snippets, `inventory.json`, `FEATURE_MAP.*`, and `COVERAGE_MATRIX.md` under `discovery/`.
+- Classified protocol evidence under `evidence/STATIC_VERIFIED/`, `evidence/MOCK_VERIFIED/`, and `evidence/LIVE_VERIFIED/`.
+- Separated user-facing documentation (`docs/`) from internal reconnaissance, protocol, and audit reports (`docs/reports/`), and added `docs/README.md`.
+- Organized runnable examples by domain under `examples/` (`auth/`, `player/`, `events/`, `domains/`, plus `examples/offline_capabilities.py`).
+- Organized tests into `tests/unit/`, `tests/integration/`, `tests/protocol/`, and `tests/fixtures/`.
+- Updated `pyproject.toml`, `.gitignore`, `scripts/*.py`, internal markdown links, and added `tests/protocol/test_repo_layout_and_protocol.py`.
+
+## 0.10.0 (2026-11-27)
+- Expanded read-only domain coverage with 9 `SCHEMA_KNOWN` endpoints backed by `assets/index-1064.js` and `protocol/controllers/*.json` (without guessing unverified fields):
+  - `ArenaService.get_arena_detail(arena_id)` (`GetArenaDetailDataWS`)
+  - `MarketplaceService.get_trade_detail(trade_id, *, visit=False)` (`GetTradeDetailDataWS`) and `get_exchange_detail(exchange_id)` (`GetExchangeDetailDataWS`)
+  - `ChampionshipService.check_champ_reward()` (`CheckChampRewardWS`)
+  - `EventsService.get_convert_log()` (`GetConvertLogWS`)
+  - `EquipmentService.get_custom_talent_detail(talent_id)` (`GetCustomTalentDetailDataWS`)
+  - `MultiplayerService.get_duel_info(duel_id)` (`GetDuelInfoWS`), `get_lobby_data(code)` (`GetLobbyDataWS`), and `get_pvp_game_data(game_id)` (`GetPvpGameDataWS`)
+- Re-audited all 250 controllers in `ecosystem/COVERAGE_MATRIX.md` with explicit classifications (`LIVE_VERIFIED`, `IMPLEMENTED`, `SCHEMA_KNOWN`, `BLOCKED`, `UNSUPPORTED`).
+- Added validation and mock tests in `tests/test_v010_coverage.py` and updated `API_REFERENCE.md`.
+
+## 0.9.0 (2026-11-27)
+- Hardened runtime lifecycle:
+  - Added per-role `asyncio.Lock` in `RoleManager.connect_role()` to prevent concurrent connection races and leaked sockets.
+  - Added `conn.authorized` readiness checks in `MinesweeperClient.call_rpc()` and `get_player_profiles()`.
+  - Ensured `MinesweeperClient.close()` fails any remaining pending RPC futures with `ConnectionClosedError` and clears subscribers.
+- Hardened `EventDispatcher`:
+  - Added `overflow_policy` (`"drop_oldest"`, `"drop_newest"`, `"raise"` raising `StreamOverflowError`) to `stream()`.
+  - Added observable counters (`dispatched_count`, `dropped_count`, `overflow_count`) and optional `on_overflow` callback, plus idempotent `unsubscribe()` guards.
+- Added lightweight non-secret `client.diagnostics -> ClientDiagnostics` observability snapshot (including cache hits/misses, active roles, pending RPCs, and event counters).
+- Added deterministic reliability, overflow, concurrency, and bounded stress tests in `tests/test_v090_reliability.py`.
+
+## 0.8.0 (2026-11-27)
+- Added unified `await client.connect(role="main", session_file=...)` one-step bootstrap helper.
+- Added domain-scoped event subscriptions (`EventDispatcher.subscribe_domain()`) and bounded async event streaming (`EventDispatcher.stream()`) with automatic unsubscribe/cancellation cleanup.
+- Expanded official `minesweeper-sdk` CLI (`minesweeper_sdk/__main__.py`) with `info`, `auth status`, `session inspect`, `players search`, `player profile`, `leaderboards online`, `events monitor`, structured `--json` output, and consistent exit codes while keeping `inspect` backward compatible.
+- Added v0.8.0 DX, event-stream, and CLI tests in `tests/test_v080_dx_and_cli.py`, and updated `README.md` and `API_REFERENCE.md`.
+
+## 0.7.0 (2026-11-27)
+- Verified and implemented `EquipmentService.get_skill_points_table(skill_type="mastery") -> SkillPointsTable | None` (`GetSkillPointsTableWS`, `LIVE_VERIFIED` for `"mastery"` and `"ws"`), bringing total live-verified controllers to 55.
+- Added `EVENT_DOMAIN_MAP`, `PushEvent.domain`, subscriber leak cleanup on `unsubscribe()`, `EventDispatcher.subscriber_count`, and optional consecutive-duplicate suppression (`deduplicate_consecutive=True`).
+- Added `mypy>=1.10` and strict `[tool.mypy]` configuration in `pyproject.toml`, resolving all static type-checking errors across all 48 modules in `minesweeper_sdk`.
+- Added model/export/event contract tests in `tests/test_v070_models_and_events.py`, passive event monitor example `examples/event_monitor.py`, and updated `ecosystem/COVERAGE_MATRIX.md`.
+
+## 0.6.0 (2026-11-27)
+- Added 14 newly live-verified read-only & authenticated domain APIs with typed models:
+  - `AccountService`: `get_user_info()` (`GetUserInfoWS`), `get_sessions() -> list[UserSessionRecord]` (`GetSessionsWS`), `get_wallet_data() -> WalletSummary | None` (`GetWalletDataWS`).
+  - `LeaderboardsService`: `get_players_online_map() -> OnlinePlayersMap | None` (`GetPlayersOnlineMapWS`), `get_servers_stats() -> ServerStats | None` (`GetServersStatsWS`), `check_maintenance() -> MaintenanceStatus | None` (`CheckMaintenanceWS`), `get_stat_aggregate()` (`GetStatAggregateWS`), `get_rewards_table()` (`GetRewardsTableWS`), `check_season_reward()` (`CheckSeasonRewardWS`).
+  - `MarketplaceService`: `get_economy_data() -> EconomyOverview | None` (`GetEconomyDataWS`).
+  - `EquipmentService`: `get_equipment_quality() -> EquipmentQualityInfo | None` (`GetEqQualityWS`), `get_user_items() -> UserItemsInventory | None` (`GetUserItemsWS`), `get_custom_talents_data()` (`GetCustomTalentsDataWS`).
+  - `ChampionshipService`: `get_champ_arena_data() -> ChampArenaStatus | None` (`GetChampArenaDataWS`).
+- Added typed push event system (`PushEvent`, `AuthorizedEvent`, `SessionRevokedEvent`, `ContactsEvent`, `UnknownPushEvent`, `parse_push_event()`) and `EventDispatcher.subscribe_typed()`, `subscribe_all()`, `validate_event()`.
+- Generated full 250-controller coverage matrix ([ecosystem/COVERAGE_MATRIX.md](discovery/COVERAGE_MATRIX.md)), added `examples/ecosystem_overview.py` and `examples/realtime_events.py`, and added unit tests in `tests/test_v060_full_coverage.py`.
+
+## 0.5.3 (2026-11-27)
+- Added official end-to-end session restoration APIs: `await MinesweeperClient.from_session_file(path)` and `await client.auth.restore_session(path)`, reusing `load_session_file()` and `StoredSession`.
+- Enforced strict no-guest-fallback behavior on restoration: expired or revoked tokens raise `SessionExpiredError` and clear state.
+- Enforced authenticated-only guard in `AuthorizationManager.save_session()` so incomplete/guest sessions cannot overwrite a session file.
+- Added `--restore-session PATH` CLI option to `examples/authenticated_quickstart.py` and expanded unit tests in `tests/test_session_metadata_and_quickstart.py`.
+
+## 0.5.2 (2026-11-27)
+- Fixed `examples/authenticated_quickstart.py` and `AUTHENTICATION_GUIDE.md` to call `client.leaderboards.get_players_online_count()` instead of nonexistent `client.player.get_players_online_count()`.
+- Added non-secret `session_id: int | None` (from server `sessionId`) to `SessionInfo` while keeping `session_token` and `ticket` strictly redacted.
+- Added strictly opt-in session credential persistence (`save_session_file()`, `load_session_file()`, `StoredSession`, `client.auth.save_session()`, and `--session-file` / `--save-session` flags in `examples/authenticated_quickstart.py`) with `0o600` file permissions.
+- Added regression and metadata/persistence tests in `tests/test_session_metadata_and_quickstart.py`.
+
+## 0.5.1 (2026-11-27)
+- Fixed live 2FA WebSocket lifecycle where `complete_2fa()` could fail with `ConnectionClosedError` on `main` role:
+  - Updated `examples/authenticated_quickstart.py` to run blocking `input()` / `getpass.getpass()` prompts in `asyncio.to_thread()` so the event loop continues servicing Engine.IO `PING`/`PONG` heartbeats while the user retrieves their OTP.
+  - Updated `RoleManager.connect_role()` and `MinesweeperClient._send_main_auth_rpc()` to verify both `transport.connected` and `conn.authorized`, reconnecting cleanly if `main` disconnected or lost authorization, and wrapping `asyncio.TimeoutError` into `RPCTimeoutError`.
+  - Updated `AuthorizationManager.complete_2fa()` and `resend_2fa()` to preserve the active `TwoFactorChallenge` across base session re-authorization, never auto-resubmit OTPs after ambiguous disconnect/timeout errors, and emit sanitized debug logs under `minesweeper_sdk.auth`.
+  - Replaced unhandled tracebacks in `examples/authenticated_quickstart.py` with clear user-facing diagnostics and `--debug` flag support.
+- Added regression tests in `tests/test_auth_2fa.py` for post-`SignInWS` socket drops, reconnect challenge preservation, disconnect/timeout non-retry, and state cleanup.
+
+## 0.5.0 (2026-11-27)
+- Added complete two-factor authentication (2FA) flow via `User2faWS`: `TwoFactorChallenge`, `TwoFactorRequiredError`, `client.auth.complete_2fa(code)`, and `client.auth.resend_2fa()`.
+- Updated `AuthorizationManager.login()` to raise `TwoFactorRequiredError` (a backward-compatible subclass of `AuthorizationError`) with redacted `TwoFactorChallenge` metadata when `SignInWS` returns an `auth` challenge.
+- Updated `examples/authenticated_quickstart.py` with interactive hidden 6-digit OTP prompting via `getpass.getpass()`.
+- Added comprehensive 2FA unit tests in `tests/test_auth_2fa.py` and updated `AUTHENTICATION_GUIDE.md` and `API_REFERENCE.md`.
+
+## 0.4.3 (2026-11-27)
+- Added interactive, secret-redacting live authentication verification CLI (`examples/auth_live_verification.py`) using `getpass` hidden input and `--guest-only` mode.
+- Added concurrency, cancellation, lock-release, and identity-change cache-invalidation tests (`tests/test_auth_reliability.py`).
+- Updated `AUTHENTICATION_GUIDE.md` with CLI usage and clear distinction between live-verified guest flows and mock-verified account flows.
+
+## 0.4.2 (2026-11-27)
+- Hardened `AuthorizationManager` with `asyncio.Lock` serialization, failure/cancellation state cleanup during `login()`, and automatic profile cache invalidation when `user_id` changes.
+- Added `AUTHENTICATION_GUIDE.md`, expanded `examples/auth_lifecycle.py`, and added opt-in live account test `tests/test_auth_live_optin.py` (uses `MSW_TEST_USERNAME` / `MSW_TEST_PASSWORD` env vars).
+
+## 0.4.1 (2026-11-27)
+- Added official authentication lifecycle APIs on `client.auth`: `initialize()`, `login()`, `refresh()`, `logout()`, `is_authenticated`, and `get_session_info() -> SessionInfo`.
+- Updated `SessionState` to distinguish guest vs. authenticated account sessions (`is_authenticated`, `is_guest`, `username`) and apply `SignInWS` credentials cleanly without logging secrets.
+- Added `tests/test_auth_system.py` and `examples/auth_lifecycle.py`.
+
+## 0.4.0 (2026-11-27)
+- Verified and implemented paginated Marketplace tables (`FetchTradeTableWS`, `FetchExchangeTableWS`), `GetItemsPriceWS`, `CheckExchangesExistWS`, `CheckSuccessExchangesWS`, and `CheckSuccessTradesWS` on `MarketplaceService`.
+- Verified and implemented Best Players (`FetchUserStatTableWS`), Game Rankings (`FetchBestResultTableWS`), and `GetScoresTableWS` on `LeaderboardsService`.
+- Verified and implemented `GetArenaDataWS` and `FetchArenaBestResultTableWS` on `ArenaService`.
+- Reclassified `FetchExchangeTableWS` as `PublicReadOnly` after resolving its `table_query_object` schema; total runtime-verified controllers is now 40.
+
+## 0.3.0 (2026-11-27)
+- Added `MarketplaceService` (`client.marketplace`) with `get_market_price()` (`GetMarketPriceWS`) and `get_estimated_price()` (`GetEstPriceWS`).
+- Added `TablePage` model and paginated table queries on `LeaderboardsService.fetch_players_online()` (`FetchPlayersOnlineTableWS`), `QuestsService.fetch_quest_table()` (`FetchQuestTableWS`), and `ArenaService.fetch_arena_table()` (`FetchArenaTableWS`).
+- Added `EventsService.get_all_events()` (`GetAllEventsWS`), `EquipmentService.get_talent_points_table()` (`GetTalentPointsTableWS`), `EquipmentService.get_mercy_system()` (`GetMercySystemWS`), and `ShopService.check_special_offers()` (`CheckSpecialOffersWS`).
+- Verified 9 additional controllers at runtime (`GetMarketPriceWS`, `GetEstPriceWS`, `FetchPlayersOnlineTableWS`, `FetchQuestTableWS`, `FetchArenaTableWS`, `CheckSpecialOffersWS`, `GetTalentPointsTableWS`, `GetMercySystemWS`, `GetAllEventsWS`), bringing total runtime-verified controllers to 29.
+
+## 0.2.0 (2026-11-27)
+- Added full ecosystem Feature Map ([ecosystem/FEATURE_MAP.json](discovery/FEATURE_MAP.json), [ecosystem/FEATURE_MAP.md](discovery/FEATURE_MAP.md)) covering all 19 navigation menu categories and 5 toolbar items.
+- Added 13 domain service modules under `minesweeper_sdk/domains/` (`gameplay`, `multiplayer`, `leaderboards`, `quests`, `arena`, `equipment`, `events`, `championship`, `shop`, `help`, `chat`, `account`, `player`) exposed on `MinesweeperClient`.
+- Verified 7 additional public read-only controllers at runtime (`GetPlayersOnlineCountWS`, `GetAllChampsWS`, `GetShopDataWS`, `GetEventShopDataWS`, `GetEquipmentDataWS`, `GetDifficultyWS`, `GetMinesLimitWS`), bringing runtime-verified controllers to 20.
+- Standardized all repository documentation, docstrings, comments, and examples in English.
+
+## 0.1.3 (2026-11-27)
+- Added `PlayerStatistics`, `SeasonStatistics`, `StatisticDifference`, and `PlayerComparison` with `.to_dict()` JSON serialization preserving `None` values without exposing session state.
+- Added `parse_player_statistics()`, `parse_season_statistics()`, and `compare_players()` in `minesweeper_sdk.stats`.
+- Added `MinesweeperClient.get_player_profiles()` with order preservation, batch deduplication, `asyncio.Semaphore` concurrency limiting, and per-query error isolation.
+
+## 0.1.2 (2026-11-27)
+- Added `search_players()` (`SearchUserWS`) returning `list[PlayerSearchResult]`.
+- Added `get_player_profile(user_id)` (`GetUserDetailDataWS`) returning `PlayerProfile | None` with optional in-memory TTL cache.
+
+## 0.1.1 (2026-11-26)
+- Bundled normalized `protocol/` JSON catalog under `minesweeper_sdk/_protocol_data/` for standalone wheel/sdist installations.
+- Added per-node `asyncio.Lock` rate limiting, request ID collision prevention, Engine.IO heartbeat timeout, 6-tier `SafetyClass` gating, and idempotent `close()`.
+
+## 0.1.0 (2026-11-26)
+- Initial release of `minesweeper_sdk` for Python 3.14 and `aiohttp` 3.14.x.

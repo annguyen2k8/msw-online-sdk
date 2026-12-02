@@ -1,0 +1,67 @@
+{
+  "controller": "MakeVipPurchaseWS",
+  "minified_class": "ql",
+  "rpc_method": "MakeVipPurchaseWS",
+  "role": "main",
+  "category": "general",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@644368",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 649973,
+      "arg_count": 2,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "coins": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "itemType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      },
+      "itemAmount": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      },
+      "slotId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.s140"
+      },
+      "isDiscount": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r!==null&&N.i132(r)"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "runtime_verification": {
+    "status": "static-only",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

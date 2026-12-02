@@ -1,0 +1,2548 @@
+{
+  "TrackViewWS": [
+    {
+      "snippet": "{id:t,type:s},r=>this.v21(r)))}static v21({views:t}){e(\"#\"+this.id).html(\"\").append(e(\"<span>\",{class:\"gray\"}).append(t+'<i class=\"glyphicon glyphicon-eye-open eye-corner\"></i>'))}",
+      "keys": [
+        "id",
+        "type",
+        "views",
+        "class"
+      ]
+    }
+  ],
+  "GetUserDetailDataWS": [
+    {
+      "snippet": "{popupRandId:d,userId:t},({popupRandId:I,user:E,userStat:M,seasonUserStat:R,timeResults:D,effResults:B,noUserStatExp:X})=>{setTimeout(()=>{this.r270(I,E,M,R,D,B,X)},200)}))},200),'",
+      "keys": [
+        "popupRandId",
+        "userId",
+        "popupRandId",
+        "user",
+        "userStat",
+        "seasonUserStat",
+        "timeResults",
+        "effResults",
+        "noUserStatExp"
+      ]
+    },
+    {
+      "snippet": "{popupRandId:null,userId:this.u27},t=>this.r20(t)))}static r20({user:t,userStat:s,seasonUserStat:r,tokensUsed:a,timeResults:n,effResults:o,noUserStatExp:p,arenaResults:l,allTalentP",
+      "keys": [
+        "popupRandId",
+        "userId",
+        "user",
+        "userStat",
+        "seasonUserStat",
+        "tokensUsed",
+        "timeResults",
+        "effResults",
+        "noUserStatExp",
+        "arenaResults",
+        "allTalentPoints",
+        "customTalentData"
+      ]
+    }
+  ],
+  "GetRanksTableWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({ranksCount:t}){e(\"#help_ranks\").empty().append(e(\"<table>\",{class:\"table table-bordered width-auto help-table\"}).append(e(\"<thead>\").append(e(\"<tr>\").a",
+      "keys": []
+    }
+  ],
+  "CheckActiveArenaWS": [
+    {
+      "snippet": "({activeArenaId:t})=>{this.i127=!!t,this.i127&&(e(\".menu_arena_new\").html('<i class=\"fa fa-circle new-quest-icon\"></i>'),b.u103())}))}static a82(){this.i127=!0}static d53(){this.i1",
+      "keys": []
+    },
+    {
+      "snippet": "t=>this.a27(t))))}static a27({activeArenaId:t,activeArenaExpired:s}){if(!Ye.r157(this.id,i(\"arena_title\")))if(t){if(m.u27=u.u25.id,m.a57={id:t},b.r195([Mt]),s){this.f21(!0)",
+      "keys": []
+    }
+  ],
+  "GetWheelDataWS": [
+    {
+      "snippet": "{initRender:t},s=>this.r20(s)))}static r20({initRender:t,attempts:s,activity:r,userItems:a,resetPending:n}){if(this.r83!==null&&(clearTimeout(this.r83),this.r83=null),this.a38=s??0",
+      "keys": [
+        "initRender",
+        "initRender",
+        "attempts",
+        "activity",
+        "userItems",
+        "resetPending"
+      ]
+    }
+  ],
+  "JoinQueueWS": [
+    {
+      "snippet": "{server:vt.g183(),mode:t,lobbyCode:s},()=>{this.i134=!0,this.u112(),e(\"#\"+Ft.id).is(\":visible\")&&Ft.u44()}))}static l58(){y.r188(new zn(()=>{this.s177()}))}static s177(){this.i134=",
+      "keys": [
+        "server",
+        "mode",
+        "lobbyCode"
+      ]
+    }
+  ],
+  "QuitDuelWS": [
+    {
+      "snippet": "{duelId:this.d43},()=>{this.h28()})))}}",
+      "keys": [
+        "duelId"
+      ]
+    },
+    {
+      "snippet": "{duelId:t},()=>{e(\"#\"+Ft.id).is(\":visible\")&&Ft.render()}))}static c199(){y.r188(new Ra(({activeDuelId:t,activeLobbyCode:s,activeServer:r})=>{t?Ai.o25(t,s,r):setTimeout(()=>{y.r188",
+      "keys": [
+        "duelId",
+        "activeDuelId",
+        "activeLobbyCode",
+        "activeServer",
+        "activeDuelId",
+        "activeLobbyCode",
+        "activeServer"
+      ]
+    }
+  ],
+  "GetActiveDuelWS": [
+    {
+      "snippet": "({activeDuelId:t,activeLobbyCode:s,activeServer:r})=>{t?Ai.o25(t,s,r):setTimeout(()=>{y.r188(new Ra(({activeDuelId:a,activeLobbyCode:n,activeServer:o})=>{a&&Ai.o25(a,n,o)}))},2e3)}",
+      "keys": []
+    }
+  ],
+  "ActualiseQueueWS": [
+    {
+      "snippet": "({inQueue:t})=>{t||(this.s177(),setTimeout(()=>{this.c199()},1e3))}))},500)}static i135(){return this.i134}static j22(t,s=null){y.r188(new Hn({server:vt.g183(),mode:t,lobbyCode:s},",
+      "keys": []
+    }
+  ],
+  "LeaveQueueWS": [
+    {
+      "snippet": "()=>{this.s177()}))}static s177(){this.i134=!1,this.u112(),e(\"#\"+Ft.id).is(\":visible\")&&Ft.render()}static r233(t,s,r){ke.n39({level:r?51:50,duelId:t,forceServer:s})}static q25(t){",
+      "keys": []
+    }
+  ],
+  "GetPvpDataWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({activeDuelId:t,activeLobbyCode:s,activeServer:r,mmr:a}){if(t){this.m27==0&&s!==null||this.m27==1&&s!=this.l32?e(\"#\"+this.id).empty().append(e(\"<p>\",{cl",
+      "keys": []
+    }
+  ],
+  "SearchUserWS": [
+    {
+      "snippet": "{query:s.trim(),isFinal:!1},({result:a})=>{r(a)}))},200)},displayText:s=>typeof s==\"object\"?'<img src=\"'+u.f54(s.country)+'\" class=\"player-flag\"/>'+(s.username?s.username.replace(/",
+      "keys": [
+        "query",
+        "isFinal",
+        "result",
+        "displayText"
+      ]
+    },
+    {
+      "snippet": "{query:t.trim(),isFinal:!0},s=>this.s120(s)))}static s120({userId:t,isActive:s}){t?s?this.r166(t):e(\"#\"+this.id+\"_error_message\").empty().append(i(\"search_player_not_active\"),\" (ID",
+      "keys": [
+        "query",
+        "isFinal",
+        "userId",
+        "isActive"
+      ]
+    }
+  ],
+  "GetUserInfoWS": [
+    {
+      "snippet": "{userId:t},({user:s})=>{this.h28(),Xs.s86(this.p54,s),Xs.render()}))}),hs.render()}}",
+      "keys": [
+        "userId",
+        "user"
+      ]
+    },
+    {
+      "snippet": "{userId:s},r=>this.r218(r))),e(\"<div>\").append(e(\"<h2>\").append(t,e(\"<span>\",{id:\"admin_user\"}).append(' <img src=\"/img/loading_small.gif\" class=\"loading-small\"/>')),'<hr class=\"sh",
+      "keys": [
+        "userId",
+        "id"
+      ]
+    },
+    {
+      "snippet": "{userId:this.p21},t=>this.r20(t)))}static r20({user:t}){F.u61({title:\"Transfer\"}),e(\"#\"+this.id).html(\"\").append(e(\"<h2>\").append(\"Transfer\"),e(\"<hr>\"),e(\"<form>\",{class:\"form-hori",
+      "keys": [
+        "userId",
+        "user",
+        "title",
+        "class"
+      ]
+    }
+  ],
+  "CreateLobbyWS": [
+    {
+      "snippet": "t,({lobbyCode:s})=>{q.n37(\"lobby/\"+s,!0)}))}}",
+      "keys": []
+    }
+  ],
+  "GetRewardsTableWS": [
+    {
+      "snippet": "{season:t},s=>this.r20(s)))}static r20({rewards:t}){let s=$.g62(),r=e(\"#rewards_table\").html(\"\")",
+      "keys": [
+        "season",
+        "rewards"
+      ]
+    }
+  ],
+  "GetDifficultyWS": [
+    {
+      "snippet": "{level:t,sizeX:s,sizeY:r,mines:a,isDuelNg:n},p=>this.d28(p)))}static d28({level:t,sizeX:s,sizeY:r,mines:a,isDuelNg:n,avg3bv:o,min3bv:p,difficulty:l,winRate:d}){this.c90[t+\"-\"+s+\"-\"",
+      "keys": [
+        "level",
+        "sizeX",
+        "sizeY",
+        "mines",
+        "isDuelNg",
+        "level",
+        "sizeX",
+        "sizeY",
+        "mines",
+        "isDuelNg",
+        "avg3bv",
+        "min3bv",
+        "difficulty",
+        "winRate"
+      ]
+    }
+  ],
+  "GetMinesLimitWS": [
+    {
+      "snippet": "{sizeX:t,sizeY:s,mines:r},a=>this.c89(a))),!0}static c89({width:t,height:s,mines:r}){this.s74(t,s,r),e(\"#custom_width\").val(this.g85()),e(\"#custom_height\").val(this.g86()),e(\"#cust",
+      "keys": [
+        "sizeX",
+        "sizeY",
+        "mines",
+        "width",
+        "height",
+        "mines"
+      ]
+    }
+  ],
+  "GetAllEventsWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({allEvents:t}){let s=[]",
+      "keys": []
+    }
+  ],
+  "BuyEventShopSlotWS": [
+    {
+      "snippet": "{slotId:this.s125.id,amount:t},s=>this.b51(s)))}static b51({newTickets:t}){Js.render(),t&&ao.o25(t),this.h28()}}",
+      "keys": [
+        "slotId",
+        "amount",
+        "newTickets"
+      ]
+    }
+  ],
+  "ChangeEventShopGemWS": [
+    {
+      "snippet": "{slotId:t,mod:s},()=>{this.u44()}))}static b27(t,s){if(t===null){Mr.o25(L.g321(),this.b20[124]??0,this.u43,!this.i37)",
+      "keys": [
+        "slotId",
+        "mod"
+      ]
+    }
+  ],
+  "ChangeEventShopPropertyWS": [
+    {
+      "snippet": "{slotId:t,mod:s},()=>{this.u44()}))}static c47(t,s){e(\"#event_shop_table\").addClass(\"transparent\"),e(\".event-shop-props\").prop(\"disabled\",!0),y.r188(new po({slotId:t,mod:s},()=>{th",
+      "keys": [
+        "slotId",
+        "mod",
+        "slotId",
+        "mod"
+      ]
+    }
+  ],
+  "GetEventShopDataWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({resourceType:t,userItems:s,bonuses:r,shopSlots:a,pack2Percents:n,pack3Percents:o,isFreeResetAvailable:p}){this.u43=s[t]?s[t]:0,this.b20=r,this.p26=n,th",
+      "keys": []
+    }
+  ],
+  "BoostItemWS": [
+    {
+      "snippet": "{itemType:this.i83.itemType,isUnlimited:this.i84},()=>this.b47()))}static b47(){Et.render(),this.h28()}}",
+      "keys": [
+        "itemType",
+        "isUnlimited"
+      ]
+    }
+  ],
+  "DisassembleItemWS": [
+    {
+      "snippet": "{itemType:this.i83.itemType},()=>this.d41())))}static d41(){Et.render(),this.h28()}}",
+      "keys": [
+        "itemType"
+      ]
+    }
+  ],
+  "BuyStoreSlotWS": [
+    {
+      "snippet": "{slotId:this.s125.id?this.s125.id:null,perfectItemType:this.s125.perfectItemType?this.s125.perfectItemType:null},()=>this.b51()))}static b51(){Et.render(),this.h28()}}",
+      "keys": [
+        "slotId",
+        "perfectItemType"
+      ]
+    }
+  ],
+  "RefreshStoreSlotsWS": [
+    {
+      "snippet": "{expectedPrice:t},()=>this.r181()))}static r181(){Et.render(),this.h28()}}",
+      "keys": [
+        "expectedPrice"
+      ]
+    }
+  ],
+  "UpgradeItemWS": [
+    {
+      "snippet": "{itemType:this.i83.itemType,propToUpgrade:t},()=>this.u98()))}static u98(){Et.render(),this.h28()}}",
+      "keys": [
+        "itemType",
+        "propToUpgrade"
+      ]
+    }
+  ],
+  "GetBurnDataWS": [
+    {
+      "snippet": "{itemType:this.i83.itemType},({burnEs:s})=>{this.b48=s,this.render(),this.s153()}))}static render(){e(\"#\"+this.id).empty().append(e(\"<div>\",{class:\"modal-dialog buying-dialog\",role",
+      "keys": [
+        "itemType",
+        "burnEs",
+        "class",
+        "role",
+        "class"
+      ]
+    }
+  ],
+  "BurnItemWS": [
+    {
+      "snippet": "{itemType:this.i83.itemType},t=>this.b49(t)))}static b49({received:t}){e(\"#\"+this.id).one(\"hidden.bs.modal\",()=>{Et.render(),ne.o25(i(\"payment_ty_you_received\")+i(\":\")+\" \"+t+h.e55(",
+      "keys": [
+        "itemType",
+        "received"
+      ]
+    }
+  ],
+  "SaveTradeWS": [
+    {
+      "snippet": "{itemType:t,amount:n,price:a},o=>this.s132(o))))}static s132({newTrade:t,delay:s}){setTimeout(()=>{t?(this.r175(),S.render()):(e(\".selling-update-btn\").button(\"reset\"),S.render())}",
+      "keys": [
+        "itemType",
+        "amount",
+        "price",
+        "newTrade",
+        "delay",
+        "tradeId"
+      ]
+    }
+  ],
+  "CancelTradeWS": [
+    {
+      "snippet": "{tradeId:t},()=>this.c160()))}static c160(){S.render(),this.i79?this.h28():this.r175()}}",
+      "keys": [
+        "tradeId"
+      ]
+    },
+    {
+      "snippet": "{tradeId:s},()=>{S.render()}))}static e60(s,r){Er.o25(s,r)}static c218(){y.r188(new qo(({count:s})=>this.s204([s])))}static m69(s){Ar.s122(),Ut.i25(\"<strong>\"+i(\"market_unavailable",
+      "keys": [
+        "tradeId",
+        "count"
+      ]
+    }
+  ],
+  "GetNewTradeDataWS": [
+    {
+      "snippet": "{category:this.c112},s=>{t==this.g146&&this.r176(s)}))}static r176({category:t,items:s,trades:r,prices:a,eq:n,ct:o,tokensUsed:p,customTalentData:l}){if(this.c112=t,this.i78=s,this.",
+      "keys": [
+        "category",
+        "category",
+        "items",
+        "trades",
+        "prices",
+        "eq",
+        "ct",
+        "tokensUsed",
+        "customTalentData"
+      ]
+    }
+  ],
+  "CheckExchangesExistWS": [
+    {
+      "snippet": "t=>this.r20(t))))}static r20({exchangesExist:t}){Ye.r157(this.id,i(\"new_exchange_title\"))||(e(\"#\"+this.id).html(\"\").append(e(\"<div>\",{id:bs.id}),\"<hr/>\",e(\"<div>\",{id:hs.id})),hs.i",
+      "keys": []
+    }
+  ],
+  "SetExchangesAsViewedWS": [
+    {
+      "snippet": "()=>{})),this.n47=0,this.u124()}}",
+      "keys": []
+    }
+  ],
+  "CancelExchangeWS": [
+    {
+      "snippet": "{exchangeId:s},()=>{S.render()}))})}static c214(){y.r188(new Ao(({count:s})=>this.s198([s])))}static e58(s){Ut.i25(\"<strong>\"+i(\"exchange_blocked\")+\"</strong>\"),b.r195([Ut])}static",
+      "keys": [
+        "exchangeId",
+        "count"
+      ]
+    },
+    {
+      "snippet": "{exchangeId:this.e27},({exchangeId:t})=>{location.pathname.indexOf(t+\"\")!=-1?q.n37(\"exchange/\"+t,!1):q.n37(\"exchanges\",!1)}))})}static c54(t){if(!t||t.id===void 0||t.sellerCoins===",
+      "keys": [
+        "exchangeId",
+        "exchangeId"
+      ]
+    }
+  ],
+  "CheckSuccessExchangesWS": [
+    {
+      "snippet": "({count:s})=>this.s198([s])))}static e58(s){Ut.i25(\"<strong>\"+i(\"exchange_blocked\")+\"</strong>\"),b.r195([Ut])}static s198([s]){this.n47=s,this.u124()}static u124(){this.n47?e(\".men",
+      "keys": []
+    }
+  ],
+  "BuyTradeWS": [
+    {
+      "snippet": "{tradeId:r.id,amount:n,expectedPrice:this.i80,bestOffer:!0},p=>{if(o()){if(this.p49=!1,p.isSuccess)this.b44+=n,this.f47=0",
+      "keys": [
+        "tradeId",
+        "amount",
+        "expectedPrice",
+        "bestOffer"
+      ]
+    },
+    {
+      "snippet": "{tradeId:this.t54.id,amount:t,expectedPrice:this.t54.itemPrice},s=>this.b58(s)))}static b58({isSuccess:t}){t?e(\"#buy_success\").removeClass(\"hide\"):e(\"#buy_error\").removeClass(\"hide",
+      "keys": [
+        "tradeId",
+        "amount",
+        "expectedPrice",
+        "isSuccess"
+      ]
+    }
+  ],
+  "GetBestOfferTradeWS": [
+    {
+      "snippet": "{itemType:this.i79,itemPrice:this.i80},({trade:r,userCoins:a})=>{if(!s())return",
+      "keys": [
+        "itemType",
+        "itemPrice",
+        "trade",
+        "userCoins"
+      ]
+    }
+  ],
+  "GetTradeDetailDataWS": [
+    {
+      "snippet": "{tradeId:this.t45,tradeDetailVisit:!0},t=>this.r20(t)))}static r20({trade:t,seller:s,userCoins:r,userItems:a,customTalentData:n}){if(F.u61({title:i(\"market_trade\")+\" #\"+t.id}),!u.u",
+      "keys": [
+        "tradeId",
+        "tradeDetailVisit",
+        "trade",
+        "seller",
+        "userCoins",
+        "userItems",
+        "customTalentData",
+        "title"
+      ]
+    },
+    {
+      "snippet": "{tradeId:this.t45,tradeDetailVisit:!1},({trade:o,userCoins:p})=>{!o||o.state!=1||o.itemPrice!=this.e42||(this.t54=o,this.u40=p,this.render(),this.s153())}))}static render(){let t=t",
+      "keys": [
+        "tradeId",
+        "tradeDetailVisit",
+        "trade",
+        "userCoins"
+      ]
+    }
+  ],
+  "CheckSuccessTradesWS": [
+    {
+      "snippet": "({count:s})=>this.s204([s])))}static m69(s){Ar.s122(),Ut.i25(\"<strong>\"+i(\"market_unavailable\")+\"</strong>\"),b.r195([Ut])}static m70(s){Ar.s122(),Ut.i25(\"<strong>\"+i(\"exchange_bloc",
+      "keys": []
+    }
+  ],
+  "CollectTradeWS": [
+    {
+      "snippet": "{tradeId:s},()=>{S.s103(!0),S.render()}))}static c159(s){y.r188(new Cr({tradeId:s},()=>{S.render()}))}static e60(s,r){Er.o25(s,r)}static c218(){y.r188(new qo(({count:s})=>this.s204",
+      "keys": [
+        "tradeId",
+        "tradeId",
+        "count"
+      ]
+    }
+  ],
+  "FetchTradeTableWS": [
+    {
+      "snippet": "{url:a,dataType:3,limit:1,offset:0,params:{...this.g174(),userId:u.u25.id,type:1,cat1:0,cat2:0,cat3:0,eqQuality:0,eqGem:n,isMySales:!1,sortBy:\"itemPrice\"}},o=>{let p=o.rows",
+      "keys": [
+        "url",
+        "dataType",
+        "limit",
+        "offset",
+        "params",
+        "userId",
+        "type",
+        "cat1",
+        "cat2",
+        "cat3",
+        "eqQuality",
+        "eqGem",
+        "isMySales",
+        "sortBy"
+      ]
+    }
+  ],
+  "VoteGuideWS": [
+    {
+      "snippet": "{guideId:t,vote:s},()=>{this.r62()}))}}",
+      "keys": [
+        "guideId",
+        "vote"
+      ]
+    }
+  ],
+  "GetGuidesWS": [
+    {
+      "snippet": "t=>this.r115(t)))}static r115({guides:t,userData:s,userStatExist:r}){this.u64=r",
+      "keys": []
+    }
+  ],
+  "GetHofTableWS": [
+    {
+      "snippet": "s=>this.r62(s)))}static r62({result:t}){let s=[]",
+      "keys": []
+    }
+  ],
+  "GetScoresTableWS": [
+    {
+      "snippet": "{level:this.l30,step:this.s79,season:this.s46},t=>this.r20(t)))}static r20({scores:t}){if(e(\"#scores_filters\").empty().append(e(\"<div>\",{class:\"pull-left\"}).append(e(\"<label>\",{cla",
+      "keys": [
+        "level",
+        "step",
+        "season",
+        "scores",
+        "class",
+        "class",
+        "type"
+      ]
+    }
+  ],
+  "AdminGetEloDataWS": [
+    {
+      "snippet": "{period:this.p38},t=>this.r115(t)))}static r115({eloData:t}){let s=[]",
+      "keys": [
+        "period",
+        "eloData"
+      ]
+    }
+  ],
+  "GetAuthCodeWS": [
+    {
+      "snippet": "({code:s})=>{e(\"#royale_code\").empty().append(e(\"<p>\").css({\"font-size\":\"28px\"}).append(s.toUpperCase()),e(\"<p>\",{class:\"text-danger\"}).append(\"Do not share this code with other pe",
+      "keys": []
+    }
+  ],
+  "UpdateProfileWS": [
+    {
+      "snippet": "{data:t},s=>this.s142(s)))}static s142({validateErrors:t}){if(t){e(\"#\"+this.id).find(\".form-group\").removeClass(\"has-error\")",
+      "keys": [
+        "data",
+        "validateErrors"
+      ]
+    },
+    {
+      "snippet": "{data:t},s=>this.c24(s)))}static c24({validateErrors:t}){if(t){e(\"#\"+this.id).find(\".form-group\").removeClass(\"has-error\")",
+      "keys": [
+        "data",
+        "validateErrors"
+      ]
+    },
+    {
+      "snippet": "{data:t},s=>this.u23(s)))}static u23({validateErrors:t}){if(t){e(\"#\"+this.id).find(\".form-group\").removeClass(\"has-error\")",
+      "keys": [
+        "data",
+        "validateErrors"
+      ]
+    }
+  ],
+  "SaveTalentsWS": [
+    {
+      "snippet": "{newTalents:this.n32},()=>{this.render()}))}static r26(){jo.o25(this.i37?0:this.r163,this.u29[16]??0)}static c139(){this.n32=Wt(this.u86),this.r20()}static r165(t){this.n32[t]-=1,t",
+      "keys": [
+        "newTalents"
+      ]
+    }
+  ],
+  "ResetTalentsWS": [
+    {
+      "snippet": "{expectedPrice:this.p51},()=>{this.h28(),Je.render()}))}}",
+      "keys": [
+        "expectedPrice"
+      ]
+    }
+  ],
+  "DisenchantCustomTalentWS": [
+    {
+      "snippet": "{talentId:this.t50.id},()=>{vs.render(),this.h28()}))}}",
+      "keys": [
+        "talentId"
+      ]
+    }
+  ],
+  "UpgradeCustomTalentWS": [
+    {
+      "snippet": "{talentId:this.t50.id},({talent:t})=>{vs.render(),this.h28(),qi.o25(t)}))}}",
+      "keys": [
+        "talentId",
+        "talent"
+      ]
+    }
+  ],
+  "BuyTalentSlotWS": [
+    {
+      "snippet": "()=>this.b51()))}static b51(){Je.render(),this.h28()}}",
+      "keys": []
+    }
+  ],
+  "BuyTalentCoinsWS": [
+    {
+      "snippet": "{amount:t},()=>this.b51()))}static b51(){Je.render(),this.h28()}}",
+      "keys": [
+        "amount"
+      ]
+    }
+  ],
+  "GetMercySystemWS": [
+    {
+      "snippet": "({mercySystem:r})=>{e(\"#mercy_system\").empty().append(Ts.r162(r))}))}static b50(){e(\"#buy_ct_btn\").button(\"loading\"),setTimeout(()=>{y.r188(new Dr({resourceType:this.r174},t=>this.",
+      "keys": []
+    },
+    {
+      "snippet": "({mercySystem:s})=>{e(\"#mercy_0\").html(s?s[0]:me.M21[0]),e(\"#mercy_1\").html(s?s[1]:me.M21[1]),e(\"#mercy_2\").html(s?s[2]:me.M21[2])}))}}",
+      "keys": []
+    }
+  ],
+  "GenerateCustomTalentWS": [
+    {
+      "snippet": "{resourceType:this.r174},t=>this.g153(t)))},500)}static g153({talent:t}){this.h28(),setTimeout(()=>{qi.o25(t),e(\"#\"+Je.id).is(\":visible\")?Je.render():e(\"#\"+Js.id).is(\":visible\")&&J",
+      "keys": [
+        "resourceType",
+        "talent"
+      ]
+    },
+    {
+      "snippet": "{resourceType:\"16\"},t=>this.g153(t)))},500)}static g153({talent:t}){u.i91=!0,qi.o25(t),this.g154()}static g154(){q.c143(\"talents\"),Je.s112(4),b.r195([Je])}}",
+      "keys": [
+        "resourceType",
+        "talent"
+      ]
+    }
+  ],
+  "BuyEssenceWS": [
+    {
+      "snippet": "{amount:t},()=>this.b51()))}static b51(){Je.render(),this.h28()}}",
+      "keys": [
+        "amount"
+      ]
+    }
+  ],
+  "GetCustomTalentsDataWS": [
+    {
+      "snippet": "{userId:u.u25.id},t=>this.r158(t)))}static r158({userItems:t,userCt:s,customTalentData:r,maxSlots:a,sales:n}){this.u29=t??{},this.u83=s??[],this.n31=Wt(this.u83),this.c49=r,this.m4",
+      "keys": [
+        "userId",
+        "userItems",
+        "userCt",
+        "customTalentData",
+        "maxSlots",
+        "sales"
+      ]
+    },
+    {
+      "snippet": "{userId:this.u27},t=>this.r20(t)))}static r20({userCt:t,customTalentData:s,sales:r,user:a,estPrice:n}){this.u83=t??[],this.n31=Wt(this.u83),this.c49=s,this.s109=r,e(\"#\"+this.id).em",
+      "keys": [
+        "userId",
+        "userCt",
+        "customTalentData",
+        "sales",
+        "user",
+        "estPrice",
+        "class"
+      ]
+    }
+  ],
+  "SaveCustomTalentsWS": [
+    {
+      "snippet": "{newCt:this.n31},()=>{Je.render()}))}static c139(){this.n31=Wt(this.u83),this.r20()}}",
+      "keys": [
+        "newCt"
+      ]
+    }
+  ],
+  "ExchangeTalentCoinWS": [
+    {
+      "snippet": "{isHp:t},()=>{Je.render()}))})}}",
+      "keys": [
+        "isHp"
+      ]
+    }
+  ],
+  "GetTalentsDataWS": [
+    {
+      "snippet": "t=>this.r158(t))))}static r158({userExp:t,userItems:s,hpValue:r,userTalents:a,talentPoints:n,nextExp:o,resetPrice:p,isFreeResetAvailable:l,mercySystem:d}){if(!(!this.i71&&Ye.r157(t",
+      "keys": []
+    }
+  ],
+  "GetTalentPointsTableWS": [
+    {
+      "snippet": "s=>this.r120(s)))}static r120({expToTp:t}){let s=[]",
+      "keys": []
+    }
+  ],
+  "GetHelpPageWS": [
+    {
+      "snippet": "{page:this.p24,lang:b.l39},r=>this.r116(r)))}static r116({page:t,html:s,json:r}){if(t==\"patterns\"?(e(\"#help_content\").empty().append(e(\"<div>\",{id:Ba.id})),Ba.render(s,r)):t==\"effi",
+      "keys": [
+        "page",
+        "lang",
+        "page",
+        "html",
+        "json",
+        "id",
+        "id"
+      ]
+    }
+  ],
+  "UnblockUserWS": [
+    {
+      "snippet": "{unblockedId:t})),j.b22.splice(j.b22.indexOf(t),1),j.render())}static r65(t){ne.o25(i(\"chat_sure_abuse\"),()=>{y.r188(new cp({messageId:t})),j.a34.push(t),ne.o25(i(\"chat_abuse_sent\"",
+      "keys": [
+        "unblockedId",
+        "messageId",
+        "userId",
+        "isLimitReached"
+      ]
+    }
+  ],
+  "RemoveMessageWS": [
+    {
+      "snippet": "{id:t}))})}static m24(t,s){for(let r=0",
+      "keys": [
+        "id"
+      ]
+    }
+  ],
+  "ReportChatAbuseWS": [
+    {
+      "snippet": "{messageId:t})),j.a34.push(t),ne.o25(i(\"chat_abuse_sent\"),null)})}static a36(t){y.r188(new up({userId:t},({isLimitReached:s})=>{ne.o25(s?i(\"chat_ban_user_fail\"):i(\"chat_ban_user_ok",
+      "keys": [
+        "messageId",
+        "userId",
+        "isLimitReached"
+      ]
+    }
+  ],
+  "MarkMessageWS": [
+    {
+      "snippet": "{id:s,channelId:t,mark:a}))",
+      "keys": [
+        "id",
+        "channelId",
+        "mark"
+      ]
+    }
+  ],
+  "CreateChannelWS": [
+    {
+      "snippet": "{withUserId:t}))}static m25(t){j.a35(fe.g308()+b.l40+\"/player/\"+t+\" \")}static b23(t){j.b22.indexOf(t)==-1?ne.o25(i(\"chat_sure_block_user\"),()=>{y.r188(new fp({blockedId:t})),j.b22.",
+      "keys": [
+        "withUserId",
+        "blockedId",
+        "unblockedId"
+      ]
+    },
+    {
+      "snippet": "{withUserId:t}))}static s38(t,s,r,a,n,o,p){this.d26=jt.c39(s,r,a,n,o,p),y.r188(new Zi({withUserId:t}))}static g29([t,s]){if(s===\"hide\")for(let r of this.m20[9])A.i161(r.message,t)&",
+      "keys": [
+        "withUserId",
+        "withUserId"
+      ]
+    }
+  ],
+  "AprilBanWS": [
+    {
+      "snippet": "{userId:t},({isLimitReached:s})=>{ne.o25(s?i(\"chat_ban_user_fail\"):i(\"chat_ban_user_ok\"),null)}))}}",
+      "keys": [
+        "userId",
+        "isLimitReached"
+      ]
+    }
+  ],
+  "BlockUserWS": [
+    {
+      "snippet": "{blockedId:t})),j.b22.push(t),j.render()}):(y.r188(new lp({unblockedId:t})),j.b22.splice(j.b22.indexOf(t),1),j.render())}static r65(t){ne.o25(i(\"chat_sure_abuse\"),()=>{y.r188(new c",
+      "keys": [
+        "blockedId",
+        "unblockedId",
+        "messageId"
+      ]
+    }
+  ],
+  "SetChannelFavoriteWS": [
+    {
+      "snippet": "{channelId:s.id,isFavorite:r})),e(\"#chat_favorite_\"+s.id).toggleClass(\"active\"),e(\"#chat_contacts_remove_\"+s.id).toggleClass(\"hide\")}static c37(t){this.p24=1,this.f25=t,this.r62()}",
+      "keys": [
+        "channelId",
+        "isFavorite"
+      ]
+    }
+  ],
+  "UpdateUserStorageWS": [
+    {
+      "snippet": "{storage:u.u25.storage},()=>{})))}}",
+      "keys": [
+        "storage"
+      ]
+    }
+  ],
+  "CloseChannelWS": [
+    {
+      "snippet": "{channelId:t})),delete j.m20[t],delete j.c33[t],delete j.i27[t],e(\"#chat_tab_\"+t).remove(),e(\"#chat_channel_\"+t).remove(),e(\"#chat_contacts_\"+t).removeClass(\"chat-table-active\"),j.",
+      "keys": [
+        "channelId"
+      ]
+    }
+  ],
+  "LoadMoreWS": [
+    {
+      "snippet": "{channelId:t,fromMessageId:j.m20[t][0].id})))},200)})),s.on(\"scroll\",n=>{n.target.scrollTop+n.target.offsetHeight+25>=n.target.scrollHeight&&(j.m21||(j.m21=!0,j.m22(t),ls.u34(),set",
+      "keys": [
+        "channelId",
+        "fromMessageId"
+      ]
+    }
+  ],
+  "SendMessageWS": [
+    {
+      "snippet": "{channelId:t,text:s})),Ds.s41()}}static m22(t){this.c33[t]&&(y.r188(new wp({channelId:t})),u.u25.id==this.c33[t].user1Id?this.c33[t].viewedAtByUser1=new Date(O.s176()+1e3):this.c33",
+      "keys": [
+        "channelId",
+        "text",
+        "channelId"
+      ]
+    },
+    {
+      "snippet": "{channelId:t.id,text:this.d26})),this.d26=null)}static w19([t,s]){e(\"#chat_send_button\").button(\"loading\"),e(\"#chat_new_message\").prop(\"disabled\",!0)",
+      "keys": [
+        "channelId",
+        "text"
+      ]
+    }
+  ],
+  "ViewChannelWS": [
+    {
+      "snippet": "{channelId:t})),u.u25.id==this.c33[t].user1Id?this.c33[t].viewedAtByUser1=new Date(O.s176()+1e3):this.c33[t].viewedAtByUser2=new Date(O.s176()+1e3))}static l26([t,s,r]){this.m20[t]",
+      "keys": [
+        "channelId"
+      ]
+    }
+  ],
+  "InitChatWS": [
+    {
+      "snippet": "{generalChannels:t,needNotesChannel:s}))}static i29([t,s,r,a,n,o,p,l]){this.c33=t,this.m20=s,this.b22=r,this.a34=a,this.n19=n,this.u28=o,this.s34=p,this.a33===null&&rt.r60(),e(\"#\"+",
+      "keys": [
+        "generalChannels",
+        "needNotesChannel"
+      ]
+    }
+  ],
+  "EquipItemWS": [
+    {
+      "snippet": "{itemType:t},()=>{this.render()}))}static r79(t){y.r188(new Lp({eqType:t+\"\"},()=>{this.render()}))}}",
+      "keys": [
+        "itemType",
+        "eqType"
+      ]
+    }
+  ],
+  "ToggleStoreLockWS": [
+    {
+      "snippet": "{slotId:t.id},({slotId:s})=>{e(\"#eq_lock_btn_\"+s).toggleClass(\"btn-danger\").toggleClass(\"btn-default\").toggleClass(\"equipment-button-lock\"),e(\"#eq_lock_icon_\"+s).toggleClass(\"fa-lo",
+      "keys": [
+        "slotId",
+        "slotId"
+      ]
+    }
+  ],
+  "GetEquipmentDataWS": [
+    {
+      "snippet": "t=>this.r20(t))))}static r20({userStat:t,availableEqItems:s,slots:r,refreshment:a,actualBoosts:n,bonuses:o,eliteAdded:p}){if(Ye.r157(this.id,i(\"equipment_my_equipment\")))return",
+      "keys": []
+    }
+  ],
+  "UnequipItemWS": [
+    {
+      "snippet": "{eqType:t+\"\"},()=>{this.render()}))}}",
+      "keys": [
+        "eqType"
+      ]
+    }
+  ],
+  "CheckEventCompensationWS": [
+    {
+      "snippet": "({comp:t})=>{this.c153=t,this.o25()}))}static o25(){this.render(),this.s153()}static render(){e(\"#\"+this.id).empty().append(e(\"<div>\",{class:\"modal-dialog\",role:\"document\"}).append",
+      "keys": []
+    }
+  ],
+  "GetRecapWS": [
+    {
+      "snippet": "{userId:window.tmpUser?window.tmpUser:u.u25.id,year:t},s=>this.r20(s)))}static r20({recap:t,countAll:s}){if(!t){e(\"#recap_wrapper\").remove()",
+      "keys": [
+        "userId",
+        "year",
+        "recap",
+        "countAll"
+      ]
+    }
+  ],
+  "UpdateRecapWS": [
+    {
+      "snippet": "{userId:s??u.u25.id,year:t},()=>{this.render()}))}}",
+      "keys": [
+        "userId",
+        "year"
+      ]
+    }
+  ],
+  "CheckPvpSeasonRewardWS": [
+    {
+      "snippet": "({pvpSeasonReward:t,operation:s})=>{this.p53=t,this.o28=s,this.o25()}))}static o25(){this.render(),this.s153()}static render(){let t=e(\"<table>\",{class:\"season-result-table\"}).appe",
+      "keys": []
+    }
+  ],
+  "SpinWheelWS": [
+    {
+      "snippet": "t=>{if(\"resetPending\"in t){this.w20=!1,this.a38=0,this.u45(!0)",
+      "keys": []
+    }
+  ],
+  "StartArenaWS": [
+    {
+      "snippet": "{arenaType:this.t31,mode:this.m27,colorBlindness:t,standardSkin:r,betaTest:s,isRoyale:b.i101},()=>this.s145()))}static s145(){this.h28(),ds.render()}}",
+      "keys": [
+        "arenaType",
+        "mode",
+        "colorBlindness",
+        "standardSkin",
+        "betaTest",
+        "isRoyale"
+      ]
+    }
+  ],
+  "GetArenaDataWS": [
+    {
+      "snippet": "r=>this.r20(r)))}static r20({tickets:t,score:s,eventItems:r,userItems:a,bonuses:n,bestPoints:o,arenaDisabled:p}){Ye.r157(this.id,i(\"arena_title\"))||(this.t22=t,this.u28=s,this.e23=",
+      "keys": []
+    }
+  ],
+  "FinishArenaWS": [
+    {
+      "snippet": "{arenaId:m.a57.id,goToArenaPage:t},s=>this.f22(s)))}static f22({arenaInfo:t,oldBestPoints:s,isGladiator:r,exp:a,coins:n,items:o,goToArenaPage:p}){Nr.o25(t,s,r,a,n,o),p&&q.n37(\"aren",
+      "keys": [
+        "arenaId",
+        "goToArenaPage",
+        "arenaInfo",
+        "oldBestPoints",
+        "isGladiator",
+        "exp",
+        "coins",
+        "items",
+        "goToArenaPage"
+      ]
+    }
+  ],
+  "CheckArenaFinishedWS": [
+    {
+      "snippet": "{arenaId:m.a57.id},n=>this.f22(n))):ei.a32())}}static f21(t){t&&b.r195([Mt]),y.r188(new Xp({arenaId:m.a57.id,goToArenaPage:t},s=>this.f22(s)))}static f22({arenaInfo:t,oldBestPoints",
+      "keys": [
+        "arenaId",
+        "arenaId",
+        "goToArenaPage",
+        "arenaInfo",
+        "oldBestPoints",
+        "isGladiator",
+        "exp",
+        "coins",
+        "items",
+        "goToArenaPage"
+      ]
+    }
+  ],
+  "GetDuelInfoWS": [
+    {
+      "snippet": "{duelId:m.d49.id},s=>{m.id==t&&m.d49?.id==s.duel.id&&this.r20(s)}))}static r20({duel:t,user1:s,user2:r}){this.d29=t",
+      "keys": [
+        "duelId",
+        "duel",
+        "user1",
+        "user2"
+      ]
+    },
+    {
+      "snippet": "{duelId:m.d49.id},({duel:s})=>{if(m.id!=t||!this.c82())return",
+      "keys": [
+        "duelId",
+        "duel"
+      ]
+    }
+  ],
+  "ObserveDuelWS": [
+    {
+      "snippet": "{d:s,u:r,fi:!0}))",
+      "keys": [
+        "d",
+        "u",
+        "fi"
+      ]
+    },
+    {
+      "snippet": "{d:s,u:r,fi:!1})):(console.debug(\"observe stop\",t),this.s81())},2e3))},1e3)}static s81(){this.o21!==null&&(clearTimeout(this.o21),this.o21=null),this.o22!==null&&(clearInterval(thi",
+      "keys": [
+        "d",
+        "u",
+        "fi"
+      ]
+    }
+  ],
+  "GetPvpGameDataWS": [
+    {
+      "snippet": "{gameId:r},({cells:n,clicks:o,state:p,time:l})=>{m.id!=a||!Kt.i53(t)||(this.i25(t,s,n,o,p,l),Qe.i25())}))}static i29([t,s,r,a,n]){if(!Kt.i53(t)||n==m.u27)return",
+      "keys": [
+        "gameId",
+        "cells",
+        "clicks",
+        "state",
+        "time"
+      ]
+    }
+  ],
+  "GetSendFriendQuestDataWS": [
+    {
+      "snippet": "{friendId:this.f52},t=>this.c161(t)))}static c161({friendData:t,isFull:s,favoriteContacts:r,isIncognito:a}){if(this.f52==-1||t&&!s&&t.allowFriendQuests){let n=this.f52!=-1&&r.some(",
+      "keys": [
+        "friendId",
+        "friendData",
+        "isFull",
+        "favoriteContacts",
+        "isIncognito"
+      ]
+    }
+  ],
+  "SendFriendQuestWS": [
+    {
+      "snippet": "{friendQuestIds:t.map(s=>s.id),friendId:this.f52},s=>this.s137(s)))}static s137({isFull:t}){this.h28(),ye.render(),t&&ne.o25(i(\"send_quest_quest_list_full\"),null)}}",
+      "keys": [
+        "friendQuestIds",
+        "friendId",
+        "isFull"
+      ]
+    }
+  ],
+  "SetFriendFavoriteWS": [
+    {
+      "snippet": "{friendId:this.f52,isFavorite:t},()=>{this.u44()}))}static s91(){e(\"#send_quest_btn\").button(\"loading\")",
+      "keys": [
+        "friendId",
+        "isFavorite"
+      ]
+    }
+  ],
+  "ReplaceQuestWS": [
+    {
+      "snippet": "{questId:t},()=>{this.render()}))):ne.o25(i(\"quests_replace_sure\"),()=>{e(\"#replace_btn_\"+t).button(\"loading\"),y.r188(new Xa({questId:t},()=>{this.render()}))})}static d33(t){let{i",
+      "keys": [
+        "questId",
+        "questId",
+        "id",
+        "type",
+        "progress",
+        "required"
+      ]
+    }
+  ],
+  "ParticipateInGlobalQuestWS": [
+    {
+      "snippet": "{globalQuestId:t},()=>{this.render()}))}static d32(t){ne.o25(i(\"quests_delete_sure\"),()=>{y.r188(new dl({questId:t},()=>{this.r128()}))})}static r133(t,s){s==0?(e(\"#replace_btn_\"+t",
+      "keys": [
+        "globalQuestId",
+        "questId",
+        "questId"
+      ]
+    }
+  ],
+  "UpdateAllowFriendQuestsWS": [
+    {
+      "snippet": "{allowFriendQuests:t},()=>{}))}static c108(t,s=!1){let r=200,a=0",
+      "keys": [
+        "allowFriendQuests"
+      ]
+    }
+  ],
+  "DeleteFriendQuestWS": [
+    {
+      "snippet": "{questId:t},()=>{this.r128()}))})}static r133(t,s){s==0?(e(\"#replace_btn_\"+t).button(\"loading\"),y.r188(new Xa({questId:t},()=>{this.render()}))):ne.o25(i(\"quests_replace_sure\"),()=",
+      "keys": [
+        "questId",
+        "questId",
+        "questId"
+      ]
+    }
+  ],
+  "CollectQuestWS": [
+    {
+      "snippet": "{questId:t},r?()=>{}:({questId:a})=>this.c111(a))):y.r188(new fl(r?()=>{}:()=>this.c110()))}static c110(){this.d30.collected=!0,e(\"#quest_row_0\").hide(500),this.u72()}static c111(t",
+      "keys": [
+        "questId",
+        "questId"
+      ]
+    }
+  ],
+  "CollectSentFriendQuestWS": [
+    {
+      "snippet": "{friendQuestId:t},r?()=>{}:({questId:a})=>this.c111(a))):y.r188(new ml({questId:t},r?()=>{}:({questId:a})=>this.c111(a))):y.r188(new fl(r?()=>{}:()=>this.c110()))}static c110(){thi",
+      "keys": [
+        "friendQuestId",
+        "questId",
+        "questId",
+        "questId"
+      ]
+    }
+  ],
+  "CollectDailyLoginRewardWS": [
+    {
+      "snippet": "r?()=>{}:()=>this.c110()))}static c110(){this.d30.collected=!0,e(\"#quest_row_0\").hide(500),this.u72()}static c111(t){this.r128(),L.g317()==2&&ks.u45(!1),e(\"#\"+S.id).is(\":visible\")&",
+      "keys": []
+    }
+  ],
+  "DowngradeQuestWS": [
+    {
+      "snippet": "{questId:s},()=>{this.render()}))})}static u72(){let t=0,s=!1,r=0,a=0,n=!1,o=!1,p=!1,l=!1",
+      "keys": [
+        "questId"
+      ]
+    }
+  ],
+  "GetQuestsWS": [
+    {
+      "snippet": "t=>this.q20(t)))}static c105(t){this.c104=this.c104.filter(s=>s!=t)}static q20({friendQuestExchanges:t,dailyLoginReward:s,dailyQuests:r,seasonQuests:a,userGlobalQuests:n,allGlobalQ",
+      "keys": []
+    }
+  ],
+  "GetGlobalQuestPositionsWS": [
+    {
+      "snippet": "{globalQuestId:t,isLimit:s},r=>this.q21(r)))}static q21({globalQuestId:t,newPositions:s}){let r=null",
+      "keys": [
+        "globalQuestId",
+        "isLimit",
+        "globalQuestId",
+        "newPositions"
+      ]
+    }
+  ],
+  "AdminAddWebsiteIpBanWS": [
+    {
+      "snippet": "{ip:t},()=>{this.render()}))})}static r39(){let t=this.i26",
+      "keys": [
+        "ip"
+      ]
+    }
+  ],
+  "AdminRemoveWebsiteIpBanWS": [
+    {
+      "snippet": "{ip:t},()=>{this.render()}))})}}",
+      "keys": [
+        "ip"
+      ]
+    }
+  ],
+  "AdminAddChatIpBanWS": [
+    {
+      "snippet": "{ip:t},()=>{this.render()}))})}static a24(){let t=this.i26",
+      "keys": [
+        "ip"
+      ]
+    }
+  ],
+  "AdminRemoveChatIpBanWS": [
+    {
+      "snippet": "{ip:t},()=>{this.render()}))})}static r40(){let t=this.i26",
+      "keys": [
+        "ip"
+      ]
+    }
+  ],
+  "AdminGetIpDataWS": [
+    {
+      "snippet": "{ip:this.i26},t=>this.r20(t)))}static r20({sessions:t,chatBanData:s,messageData:r,userData:a,userStatData:n,chatIpBans:o,websiteIpBans:p,shadowIps:l,shadowDeviceIds:d}){let g=o.len",
+      "keys": [
+        "ip",
+        "sessions",
+        "chatBanData",
+        "messageData",
+        "userData",
+        "userStatData",
+        "chatIpBans",
+        "websiteIpBans",
+        "shadowIps",
+        "shadowDeviceIds"
+      ]
+    }
+  ],
+  "AdminReportWS": [
+    {
+      "snippet": "{userIds:this.u88?this.u88.join(\",\"):this.u25.id+\"\",gameId:this.g105,comment:r,banIp:a},n=>this.r171(n)))})}static r171({isDeleted:t}){e(\"#\"+this.id+\" .modal-body\").empty().append(",
+      "keys": [
+        "userIds",
+        "gameId",
+        "comment",
+        "banIp",
+        "isDeleted",
+        "class",
+        "role"
+      ]
+    }
+  ],
+  "AnalyseBoardWS": [
+    {
+      "snippet": "{gameId:m.id},a=>this.r20(a)))},1e3)}static r20({gameId:t,hint:s,lastClick:r}){if(m.id!=t||(e(\"#\"+this.id).empty().css(\"max-width\",\"200px\"),!s))return",
+      "keys": [
+        "gameId",
+        "gameId",
+        "hint",
+        "lastClick"
+      ]
+    }
+  ],
+  "CreateInvoiceWS": [
+    {
+      "snippet": "{product:s,productName:r,paymentMethod:p,currency:N.u111,lang:b.l39,coins:a,itemType:n,itemAmount:o,slotId:this.s140,specialOfferId:null,isDiscount:n!==null&&N.i132(n)},({approvalU",
+      "keys": [
+        "product",
+        "productName",
+        "paymentMethod",
+        "currency",
+        "lang",
+        "coins",
+        "itemType",
+        "itemAmount",
+        "slotId",
+        "specialOfferId",
+        "isDiscount",
+        "approvalUrl"
+      ]
+    },
+    {
+      "snippet": "{product:this.s143.product,productName:t,paymentMethod:ft.g140(),currency:N.u111,lang:b.l39,coins:0,itemType:null,itemAmount:0,slotId:null,specialOfferId:this.s143.id,isDiscount:!1",
+      "keys": [
+        "product",
+        "productName",
+        "paymentMethod",
+        "currency",
+        "lang",
+        "coins",
+        "itemType",
+        "itemAmount",
+        "slotId",
+        "specialOfferId",
+        "isDiscount",
+        "approvalUrl"
+      ]
+    },
+    {
+      "snippet": "{product:s,productName:r,paymentMethod:ft.g140(),currency:t,lang:b.l39,coins:0,itemType:null,itemAmount:0,slotId:null,specialOfferId:this.s143.id,isDiscount:!1},({approvalUrl:a})=>",
+      "keys": [
+        "product",
+        "productName",
+        "paymentMethod",
+        "currency",
+        "lang",
+        "coins",
+        "itemType",
+        "itemAmount",
+        "slotId",
+        "specialOfferId",
+        "isDiscount",
+        "approvalUrl"
+      ]
+    },
+    {
+      "snippet": "{product:s,productName:r,paymentMethod:ft.g140(),currency:t,lang:b.l39,coins:null,itemType:null,itemAmount:null,slotId:null,specialOfferId:null,isDiscount:!1},({product:a,approvalU",
+      "keys": [
+        "product",
+        "productName",
+        "paymentMethod",
+        "currency",
+        "lang",
+        "coins",
+        "itemType",
+        "itemAmount",
+        "slotId",
+        "specialOfferId",
+        "isDiscount",
+        "product",
+        "approvalUrl"
+      ]
+    },
+    {
+      "snippet": "{product:t,productName:s,paymentMethod:ft.g140(),currency:N.u111,lang:b.l39,coins:0,itemType:null,itemAmount:0,slotId:null,specialOfferId:null,isDiscount:!1},({approvalUrl:r})=>{wi",
+      "keys": [
+        "product",
+        "productName",
+        "paymentMethod",
+        "currency",
+        "lang",
+        "coins",
+        "itemType",
+        "itemAmount",
+        "slotId",
+        "specialOfferId",
+        "isDiscount",
+        "approvalUrl"
+      ]
+    }
+  ],
+  "GetRatesGraphDataWS": [
+    {
+      "snippet": "{dateFrom:this.g143().getTime(),item:this.f43,currency:this.t40},({result:s})=>this.g142(s)))})}static r147(){e(\"#rates_item_dropdown_wrapper\").empty().append(e(\"<span>\",{class:\"dr",
+      "keys": [
+        "dateFrom",
+        "item",
+        "currency",
+        "result",
+        "class",
+        "class"
+      ]
+    }
+  ],
+  "GetWorthGraphDataWS": [
+    {
+      "snippet": "{dateFrom:this.g143().getTime(),currency:N.u111,userId:this.u27},({result:s})=>this.g142(s))):y.r188(new Il({dateFrom:this.g143().getTime(),item:this.f43,currency:this.t40},({resul",
+      "keys": [
+        "dateFrom",
+        "currency",
+        "userId",
+        "result",
+        "dateFrom",
+        "item",
+        "currency",
+        "result"
+      ]
+    }
+  ],
+  "ChangeSpecialOfferProductWS": [
+    {
+      "snippet": "{specialOfferId:t.id,product:s},()=>{r()}))}}",
+      "keys": [
+        "specialOfferId",
+        "product"
+      ]
+    }
+  ],
+  "CheckSpecialOffersWS": [
+    {
+      "snippet": "({specialOffers:t})=>{this.u120(t)}))}static u120(t){this.s192=t,this.u121()}static g255(){return this.s192}static u121(){let t=this.s192.every(s=>U.g169(\"dismiss_so_\"+s.id))",
+      "keys": []
+    }
+  ],
+  "MakeVipPurchaseWS": [
+    {
+      "snippet": "{coins:s,itemType:r,itemAmount:a,slotId:this.s140,isDiscount:r!==null&&N.i132(r)},()=>{this.h28(),xs.render()}))}}",
+      "keys": [
+        "coins",
+        "itemType",
+        "itemAmount",
+        "slotId",
+        "isDiscount"
+      ]
+    }
+  ],
+  "ChangeShopPropertyWS": [
+    {
+      "snippet": "{slotId:t,mod:s},()=>{this.u44()}))}static c129(t,s){e(\"#shop_table\").addClass(\"transparent\"),e(\".shop-props\").prop(\"disabled\",!0),y.r188(new Gl({slotId:t,mod:s},()=>{this.u44()}))",
+      "keys": [
+        "slotId",
+        "mod",
+        "slotId",
+        "mod"
+      ]
+    }
+  ],
+  "ChangeShopGemWS": [
+    {
+      "snippet": "{slotId:t,mod:s},()=>{this.u44()}))}static g144(t){return t&&k.i177(t)?this.e34:null}static r152(t){let s=t.product,r=e(window).width()<500",
+      "keys": [
+        "slotId",
+        "mod"
+      ]
+    }
+  ],
+  "GetShopDataWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({slots:t,itemMdPrices:s,minecoinsMdPrice:r,epPurchaseLimit:a,bestSlots:n}){this.s45=t,this.i68=s,this.m37=r,this.e34=a,this.b35=n,Tt.s193(),this.r62()}s",
+      "keys": []
+    }
+  ],
+  "InitBillingWS": [
+    {
+      "snippet": "({rates:s,ratesYesterday:r,userScore:a,userExp:n,userItems:o,bonuses:p,premiumTo:l,specialOffers:d})=>{this.r219=s,this.r220=r,this.u28=A.i160(navigator.userAgent)?1:a,this.u26=n,t",
+      "keys": []
+    }
+  ],
+  "GetWatchersWS": [
+    {
+      "snippet": "{g:m.id}))}static g269([t,s]){t==m.id&&(this.w34[m.u27]=s,s.length==0?e(\"#watchers_count\").length>0&&tt.render():e(\"#watchers_count\").length==0?tt.render():e(\"#watchers_count\").htm",
+      "keys": [
+        "g",
+        "trigger"
+      ]
+    }
+  ],
+  "EnterGameWS": [
+    {
+      "snippet": "{gameId:t},()=>{}))}static j20([t,s]){this.j21(t,s)}static j21(t,s){if(A.i160(navigator.userAgent)){F.u61({title:i(\"seo_title_game\",{\"%id%\":t}),hiddenSeo:!0}),e(\"#\"+Mt.id).remove()",
+      "keys": [
+        "gameId",
+        "title",
+        "hiddenSeo"
+      ]
+    }
+  ],
+  "RequestHintWS": [
+    {
+      "snippet": "{g:m.id,tb:t,tp:s,pi:r,ph:a,po:n,ip:p}))}static g196([t,s,r,a,n]){if(t==m.id){if(!s){console.error(\"hint not found\")",
+      "keys": [
+        "g",
+        "tb",
+        "tp",
+        "pi",
+        "ph",
+        "po",
+        "ip"
+      ]
+    }
+  ],
+  "ToggleHintWS": [
+    {
+      "snippet": "{g:m.id,t}))}}",
+      "keys": [
+        "g"
+      ]
+    }
+  ],
+  "TrackPromoWS": [
+    {
+      "snippet": "{country:u.g168,promoId:t,action:s},()=>{}))}static h19(){e(\"#mobile_sticky_bottom_ad\").addClass(\"mobile-ad-hidden\")}static o19(){location.pathname.match(/game\\/(\\d+)$/)||e(\"#mobil",
+      "keys": [
+        "country",
+        "promoId",
+        "action"
+      ]
+    }
+  ],
+  "ReportFailWS": [
+    {
+      "snippet": "{g:t.id})),U.r193(\"$g\"+m.id),!0",
+      "keys": [
+        "g"
+      ]
+    },
+    {
+      "snippet": "{g:t.id})),U.r193(\"$g\"+m.id),!0}}else U.r193(\"$g\"+m.id)",
+      "keys": [
+        "g"
+      ]
+    }
+  ],
+  "NewGameWS": [
+    {
+      "snippet": "f))},v)}static i116([t,s,r,a,n,o,p,l,d,g]){if(t.duelInfo&&Ai.d44(t.duelInfo.id))return",
+      "keys": []
+    }
+  ],
+  "JoinGameWS": [
+    {
+      "snippet": "{g:t,u:u.u25.username??null,c:u.u25.country,h:u.u25.hidden}))}static g193(){return this.l47}}",
+      "keys": [
+        "g",
+        "u",
+        "c",
+        "h"
+      ]
+    }
+  ],
+  "StartWatchWS": [
+    {
+      "snippet": "{playerId:t},({user:r,gameId:a,server:n})=>{this.w35=r,a&&n&&ke.j20([a,n]),s&&s()}))}static c215(t){y.r188(new ad(()=>{}))",
+      "keys": [
+        "playerId",
+        "user",
+        "gameId",
+        "server"
+      ]
+    }
+  ],
+  "CancelWatchWS": [
+    {
+      "snippet": "()=>{}))",
+      "keys": []
+    }
+  ],
+  "GetPlayersOnlineCountWS": [
+    {
+      "snippet": "t=>this.u126(t))),setInterval(()=>{y.r188(new tn(t=>this.u126(t)))},30*1e3)}static s202(t,s=null){y.r188(new rd({playerId:t},({user:r,gameId:a,server:n})=>{this.w35=r,a&&n&&ke.j20(",
+      "keys": []
+    }
+  ],
+  "AdminAddChatBanWS": [
+    {
+      "snippet": "{userId:this.u25.id,period:t,comment:s,pmBan:r,resetUsername:a},()=>this.b41()))})}static b41(){e(\"#\"+gt.id).is(\":visible\")&&gt.render(),this.h28()}}",
+      "keys": [
+        "userId",
+        "period",
+        "comment",
+        "pmBan",
+        "resetUsername"
+      ]
+    }
+  ],
+  "AdminGetChatBansWS": [
+    {
+      "snippet": "{userId:this.u25.id},({banInfo:s})=>{this.b40=s,this.render(),this.s153()}))}static render(){let t=[]",
+      "keys": [
+        "userId",
+        "banInfo"
+      ]
+    }
+  ],
+  "AdminExchangeUnbanWS": [
+    {
+      "snippet": "{userId:this.u25.id,comment:t},()=>{gt.render(),this.h28()}))}}",
+      "keys": [
+        "userId",
+        "comment"
+      ]
+    }
+  ],
+  "AdminExchangeBanWS": [
+    {
+      "snippet": "{userId:this.u25.id,comment:t},()=>{gt.render(),this.h28()})):y.r188(new dd({userId:this.u25.id,comment:t},()=>{gt.render(),this.h28()}))}}",
+      "keys": [
+        "userId",
+        "comment",
+        "userId",
+        "comment"
+      ]
+    }
+  ],
+  "AdminMarketUnbanWS": [
+    {
+      "snippet": "{userId:this.u25.id,comment:t},()=>{gt.render(),this.h28()}))}}",
+      "keys": [
+        "userId",
+        "comment"
+      ]
+    }
+  ],
+  "AdminMarketBanWS": [
+    {
+      "snippet": "{userId:this.u25.id,comment:t},()=>{gt.render(),this.h28()})):y.r188(new ud({userId:this.u25.id,comment:t},()=>{gt.render(),this.h28()}))}}",
+      "keys": [
+        "userId",
+        "comment",
+        "userId",
+        "comment"
+      ]
+    }
+  ],
+  "AdminResetTalentsWS": [
+    {
+      "snippet": "{userId:t},()=>{this.render()}))})}static r27(){let t=this.p21",
+      "keys": [
+        "userId"
+      ]
+    }
+  ],
+  "AdminCancelAccountDeletionWS": [
+    {
+      "snippet": "{userId:t},()=>{this.render()}))})}static a22(){let t=this.p21",
+      "keys": [
+        "userId"
+      ]
+    }
+  ],
+  "AdminGetDataWS": [
+    {
+      "snippet": "{userId:this.p21,sessionsLimit:this.s29},s=>this.r20(s)))}static r20({isGM:t,user:s,userStat:r,shadowData:a,shadowExemptionReason:n,loginMethods:o,marketBan:p,exchangeBan:l,abuses:",
+      "keys": [
+        "userId",
+        "sessionsLimit",
+        "isGM",
+        "user",
+        "userStat",
+        "shadowData",
+        "shadowExemptionReason",
+        "loginMethods",
+        "marketBan",
+        "exchangeBan",
+        "abuses",
+        "bans",
+        "sessions",
+        "shadowIps",
+        "shadowDeviceIds",
+        "hasActiveSessions"
+      ]
+    }
+  ],
+  "AdminAddPremiumWS": [
+    {
+      "snippet": "{userId:t},()=>{this.render()}))})}static b19(){Ur.o25(this.u25)}static r25(){Ni.o25(this.u25,null,null)}static e20(t){md.o25(this.u25,t)}static m19(t){hd.o25(this.u25,t)}static c2",
+      "keys": [
+        "userId"
+      ]
+    }
+  ],
+  "AdminCancelExchangesWS": [
+    {
+      "snippet": "{userId:t},()=>{this.render()}))})}static r26(){let t=this.p21",
+      "keys": [
+        "userId"
+      ]
+    }
+  ],
+  "AdminResetPasswordWS": [
+    {
+      "snippet": "{userId:t},()=>this.render()))})}}",
+      "keys": [
+        "userId"
+      ]
+    }
+  ],
+  "AdminResetLoginMethodsWS": [
+    {
+      "snippet": "{userId:t},()=>this.render()))})}static r28(){let t=this.p21",
+      "keys": [
+        "userId"
+      ]
+    }
+  ],
+  "AdminSetShadowWS": [
+    {
+      "snippet": "{userId:r},()=>this.render()))})})}static r23(t,s){if(!t.shadow||!s)return\"\"",
+      "keys": [
+        "userId"
+      ]
+    }
+  ],
+  "AdminRemoveShadowWS": [
+    {
+      "snippet": "{userId:t.id},()=>this.render()))})}),g.push(e(\"<div>\").css(\"margin-top\",\"10px\").append(f))}return g.length?e(\"<div>\",{class:\"form-group\"}).append(g,e(\"<hr>\",{class:\"shop-hr\"}).css",
+      "keys": [
+        "userId",
+        "class",
+        "class"
+      ]
+    }
+  ],
+  "GetSessionsWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static t19(t){ne.o25(i(\"sessions_sure_terminate\"),()=>{e(\"#\"+this.id).find(\"button\").attr(\"disabled\",\"disabled\"),y.r188(new Rd(t,()=>{this.render()}))})}static r20",
+      "keys": []
+    }
+  ],
+  "TerminateSessionWS": [
+    {
+      "snippet": "t,()=>{this.render()}))})}static r20({sessions:t}){let s=t.map(r=>{let[a,n]=r.device.split(\" / \"),o=e(\"<td>\").append(e(\"<div>\").append(e(\"<span>\",{class:\"gray\"}).append(gt.g23(a)||",
+      "keys": []
+    }
+  ],
+  "AdminGetParametersWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({marketDisabled:t,chatScoreRequired:s},r=!1){let a=e(\"<select>\",{id:\"admin_market_disabled\",class:\"form-control\"}).append(e(\"<option>\",{value:\"false\"}).",
+      "keys": []
+    }
+  ],
+  "AdminSetParameterWS": [
+    {
+      "snippet": "t,s=>this.r20(s,!0)))}}",
+      "keys": []
+    }
+  ],
+  "AdminGetSameDevicesWS": [
+    {
+      "snippet": "{userId:this.u27,yearLimit:this.y19},t=>this.r37(t)))}static r37({duplicates:t,userData:s,isMoreSessionsExist:r,shadowIps:a,shadowDeviceIds:n}){e(\"#\"+this.id+\"_submit\").prop(\"disab",
+      "keys": [
+        "userId",
+        "yearLimit",
+        "duplicates",
+        "userData",
+        "isMoreSessionsExist",
+        "shadowIps",
+        "shadowDeviceIds"
+      ]
+    },
+    {
+      "snippet": "{userId:this.u27,yearLimit:this.y19},t=>this.r37(t)))}static r24(t,s){let r=e(\"<div>\")",
+      "keys": [
+        "userId",
+        "yearLimit"
+      ]
+    }
+  ],
+  "AdminClearAntiCheatLogWS": [
+    {
+      "snippet": "{userId:t},()=>{s!==q.g179()||!document.getElementById(this.id)||q.n37(\"anti-cheat-log/\"+t)}))}static t20(t){let s=e(\"#anti_cheat_detail_row_\"+t),r=!s.prop(\"hidden\")",
+      "keys": [
+        "userId"
+      ]
+    }
+  ],
+  "AdminGetAntiCheatLogWS": [
+    {
+      "snippet": "{userId:this.u27,logId:null},s=>{t===this.r29&&document.getElementById(this.id)&&this.r30(s)}))}static r30({logs:t,totalCount:s,limit:r}){this.r31(s,r)",
+      "keys": [
+        "userId",
+        "logId",
+        "logs",
+        "totalCount",
+        "limit"
+      ]
+    },
+    {
+      "snippet": "{userId:s,logId:t},({detail:o,session:p,totalCount:l,limit:d})=>{r!==this.r29||a!==this.d21.get(t)||!document.getElementById(this.id)||(this.r31(l,d),o?this.r32(o,p):n.empty().appe",
+      "keys": [
+        "userId",
+        "logId",
+        "detail",
+        "session",
+        "totalCount",
+        "limit"
+      ]
+    }
+  ],
+  "AdminGetMarketLogWS": [
+    {
+      "snippet": "{userId:this.u27},t=>this.r20(t)))}static r20({logs:t}){let s=[]",
+      "keys": [
+        "userId",
+        "logs"
+      ]
+    }
+  ],
+  "AdminResetPublicInfoWS": [
+    {
+      "snippet": "{userId:t},()=>{this.render()}))})}}",
+      "keys": [
+        "userId"
+      ]
+    }
+  ],
+  "AdminGetUsernameChangelogsWS": [
+    {
+      "snippet": "{userId:this.p21},t=>this.r20(t)))}static r20({logs:t}){F.u61({title:\"Username changelog\"})",
+      "keys": [
+        "userId",
+        "logs",
+        "title"
+      ]
+    }
+  ],
+  "AdminResetUsernameWS": [
+    {
+      "snippet": "{userId:t},()=>{this.render()}))})}static r42(){let t=this.p21",
+      "keys": [
+        "userId"
+      ]
+    }
+  ],
+  "GetArenaDetailDataWS": [
+    {
+      "snippet": "{arenaId:this.a28},t=>this.r20(t)))}static r20({user:t,arena:s,games:r,diffData:a,operation:n}){F.u61({title:i(\"arena_title\")+\" #\"+s.id})",
+      "keys": [
+        "arenaId",
+        "user",
+        "arena",
+        "games",
+        "diffData",
+        "operation",
+        "title"
+      ]
+    }
+  ],
+  "GetAllChampsWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({allChamps:t}){let s=[]",
+      "keys": []
+    }
+  ],
+  "SignInWS": [
+    {
+      "snippet": "t,s=>this.s105(s)))}static s105(t){if(t.auth){e(\"#\"+ti.id).off(\"hidden.bs.modal.authRequiredLoading\").one(\"hidden.bs.modal.authRequiredLoading\",()=>this.s106(!1)),ti.l37(t)",
+      "keys": []
+    },
+    {
+      "snippet": "t,s=>this.s105(s)))}static s105(t){if(t.auth){e(\"#\"+this.id).hasClass(\"in\")?e(\"#\"+this.id).one(\"hidden.bs.modal.signInLoading\",()=>this.s106(!1)):this.s106(!1),ti.l37(t,this.id)",
+      "keys": []
+    }
+  ],
+  "User2faWS": [
+    {
+      "snippet": "t,s=>{if(this.b37=!1,e(\"#\"+this.id+\" button\").prop(\"disabled\",!1),s.auth){this.o30(s.auth,s.error)",
+      "keys": []
+    },
+    {
+      "snippet": "{action:\"status\"},a=>{if(!s.closest(\"body\").length)return",
+      "keys": [
+        "action"
+      ]
+    }
+  ],
+  "GetChampArenaDataWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({champType:t,level:s,isNoChamp:r,activeArenaId:a,cooldown:n}){if(e(\"#\"+this.id).empty(),!(t==23&&A.i158(navigator.userAgent)))if(s!==null){for(let o=1",
+      "keys": []
+    }
+  ],
+  "CheckChampRewardWS": [
+    {
+      "snippet": "({reward:t})=>{this.r173=t,this.o25()}))}static o25(){this.render(),this.s153()}static render(){e(\"#\"+this.id).empty().append(e(\"<div>\",{class:\"modal-dialog\",role:\"document\"}).appe",
+      "keys": []
+    }
+  ],
+  "CheckChampRewardIssuedWS": [
+    {
+      "snippet": "({isIssued:t})=>{t||e(\"#champ_is_over_text\").append(\" \",i(\"champ_reward_review_text\"))}))}static u31(){let t=L.g319()",
+      "keys": []
+    }
+  ],
+  "GetChampLobbiesWS": [
+    {
+      "snippet": "{champId:this.c32},t=>this.r20(t)))}static r20({lobbies:t,userData:s}){let r=o=>o.user1Id===u.u25.id||o.user2Id===u.u25.id?0:o.player1Status===\"inGame\"||o.player2Status===\"inGame\"?",
+      "keys": [
+        "champId",
+        "lobbies",
+        "userData"
+      ]
+    },
+    {
+      "snippet": "{champId:t},s=>{this.c32===t&&this.r20(s)}))}static r20({lobbies:t,userData:s}){let r=A.G21.includes(u.u25.id)||A.M24.includes(u.u25.id),a=t.find(o=>o.champSlot===8),n=[{title:Y(\"Q",
+      "keys": [
+        "champId",
+        "lobbies",
+        "userData",
+        "title",
+        "slots",
+        "lines"
+      ]
+    }
+  ],
+  "ChangeLobbyWS": [
+    {
+      "snippet": "{code:n.code,champId:null,champSlot:null},()=>this.render()))})})),o})))}}",
+      "keys": [
+        "code",
+        "champId",
+        "champSlot"
+      ]
+    },
+    {
+      "snippet": "{code:s.code,champId:null,champSlot:null},()=>{this.c32===o&&this.render()}))})}else Xs.s87(o),Xs.s88(t),q.n37(\"lobby\",!0)}))}return n}}",
+      "keys": [
+        "code",
+        "champId",
+        "champSlot"
+      ]
+    },
+    {
+      "snippet": "{code:this.c97,state:t},()=>this.render()))})}static r123(t,s){if(t==0)return\"\"",
+      "keys": [
+        "code",
+        "state"
+      ]
+    }
+  ],
+  "StartHauntedFortuneWS": [
+    {
+      "snippet": "{champId:r},()=>{this.c32===r&&location.pathname===o&&this.render()}))})",
+      "keys": [
+        "champId"
+      ]
+    }
+  ],
+  "GetHauntedBoardsWS": [
+    {
+      "snippet": "{champId:t},g=>{if(!n())return",
+      "keys": [
+        "champId"
+      ]
+    }
+  ],
+  "LeaveHauntedGameWS": [
+    {
+      "snippet": "{champId:t,id:E.id},({left:R})=>{R&&tr.f68(t,E),n()&&st.render()}))})),l.append(this.r55(E,E,M))})}",
+      "keys": [
+        "champId",
+        "id",
+        "left"
+      ]
+    }
+  ],
+  "GetConvertLogWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({operations:t}){let s=t.map(r=>{let a=e(\"<td>\"),n=e(\"<td>\")",
+      "keys": []
+    }
+  ],
+  "GetUserItemsWS": [
+    {
+      "snippet": "{userId:this.u27},t=>this.r170(t)))}static r170({userId:t,items:s,eq:r,tokensUsed:a,ct:n,customTalentData:o}){this.u27=t",
+      "keys": [
+        "userId",
+        "userId",
+        "items",
+        "eq",
+        "tokensUsed",
+        "ct",
+        "customTalentData"
+      ]
+    },
+    {
+      "snippet": "{userId:u.u25.id},({userCoins:t,items:s})=>{this.render(),ir.o25(t,s[16]??0)}))}}static m31(){e(\"#minecount_btn\").tooltip(\"hide\"),!(!e(\"#minecount_btn\").is(\":visible\")||e(\"#minecou",
+      "keys": [
+        "userId",
+        "userCoins",
+        "items"
+      ]
+    }
+  ],
+  "ConfirmExchangeWS": [
+    {
+      "snippet": "{exchangeData:s},r=>this.c55(r)))})}static c55({exchangeWasChanged:t,isQuestListFull:s,exchangeId:r}){t?e(\"#\"+this.id).html(\"\").append(e(\"<h2>\").append(i(\"exchange_title\")+\" #\"+thi",
+      "keys": [
+        "exchangeData",
+        "exchangeWasChanged",
+        "isQuestListFull",
+        "exchangeId",
+        "class"
+      ]
+    }
+  ],
+  "ReportUserAbuseWS": [
+    {
+      "snippet": "{abusedId:t,exchangeId:s},()=>{setTimeout(()=>{ne.o25(i(\"chat_user_abuse_sent\"),null)},300)}))})}static u46(){this.e28&&clearInterval(this.e28),e(\".items_price_\"+this.b29).html('<i",
+      "keys": [
+        "abusedId",
+        "exchangeId"
+      ]
+    },
+    {
+      "snippet": "{abusedId:this.u27,exchangeId:null},()=>{setTimeout(()=>{ne.o25(i(\"chat_user_abuse_sent\"),null)},300)}))})}static e37(){di.s28(),q.n37(\"profile\",!0)}static g158(t){let s=[fe.g306()",
+      "keys": [
+        "abusedId",
+        "exchangeId"
+      ]
+    }
+  ],
+  "SaveExchangeWS": [
+    {
+      "snippet": "{exchangeId:this.e27,buyerId:s,sellerCoins:r,sellerItems:a,buyerCoins:n,buyerItems:o},({exchangeId:p})=>q.n37(\"exchange/\"+p,!1))))}static s37(t){j.s37(t,this.e27)}static s52(t,s){n",
+      "keys": [
+        "exchangeId",
+        "buyerId",
+        "sellerCoins",
+        "sellerItems",
+        "buyerCoins",
+        "buyerItems",
+        "exchangeId",
+        "abusedId"
+      ]
+    }
+  ],
+  "GetExchangeDetailDataWS": [
+    {
+      "snippet": "{exchangeId:this.e27},t=>this.r20(t))):this.u27&&y.r188(new tc({buyerId:this.u27},t=>this.r20(t))))}static r20({isNotActive:t,isAccessDenied:s,exchange:r,sellerInfo:a,buyerInfo:n,s",
+      "keys": [
+        "exchangeId",
+        "buyerId",
+        "isNotActive",
+        "isAccessDenied",
+        "exchange",
+        "sellerInfo",
+        "buyerInfo",
+        "sameIp",
+        "customTalentData",
+        "friendQuestData",
+        "friendQuestExchanges"
+      ]
+    }
+  ],
+  "GetNewExchangeDataWS": [
+    {
+      "snippet": "{buyerId:this.u27},t=>this.r20(t))))}static r20({isNotActive:t,isAccessDenied:s,exchange:r,sellerInfo:a,buyerInfo:n,sameIp:o,customTalentData:p,friendQuestData:l,friendQuestExchang",
+      "keys": [
+        "buyerId",
+        "isNotActive",
+        "isAccessDenied",
+        "exchange",
+        "sellerInfo",
+        "buyerInfo",
+        "sameIp",
+        "customTalentData",
+        "friendQuestData",
+        "friendQuestExchanges"
+      ]
+    }
+  ],
+  "SendPasswordResetEmailWS": [
+    {
+      "snippet": "t,s=>this.s25(s)))}static s25({errors:t}){if(t){e(\"#\"+this.id).find(\".form-group\").removeClass(\"has-error\")",
+      "keys": []
+    }
+  ],
+  "CheckPasswordResetHashWS": [
+    {
+      "snippet": "{hash:this.h21},t=>this.r20(t))))}static r20({userId:t,username:s}){if(!t){Kr.s26(),q.n37(\"password-reset\",!0)",
+      "keys": [
+        "hash",
+        "userId",
+        "username"
+      ]
+    }
+  ],
+  "UsePasswordResetHashWS": [
+    {
+      "snippet": "t,s=>this.u21(s)))}static u21({errors:t}){if(t){e(\"#\"+this.id).find(\".form-group\").removeClass(\"has-error\")",
+      "keys": []
+    }
+  ],
+  "DeleteAccountWS": [
+    {
+      "snippet": "()=>{location.reload()}))}}",
+      "keys": []
+    }
+  ],
+  "GetSocialAccountsWS": [
+    {
+      "snippet": "({accounts:a})=>{clearTimeout(r),t.empty()",
+      "keys": []
+    }
+  ],
+  "UnlinkSocialAccountWS": [
+    {
+      "snippet": "{id:t.id},({error:n})=>{clearTimeout(a),s.closest(\"body\").length&&(n&&r.text(i(\"profile_social_\"+n)),this.l19(s,r))}))}}",
+      "keys": [
+        "id",
+        "error"
+      ]
+    }
+  ],
+  "GetGameSeriesWS": [
+    {
+      "snippet": "{gameId:this.g105,category:this.c112},s=>this.r20(s)))}static r20({user:t,games:s,winsCount:r,endTime:a}){F.u61({title:i(\"ranking_category_\"+this.c112.replace(\"-nh\",\"\"))+\" #\"+this.",
+      "keys": [
+        "gameId",
+        "category",
+        "user",
+        "games",
+        "winsCount",
+        "endTime",
+        "title"
+      ]
+    }
+  ],
+  "GetServersStatsWS": [
+    {
+      "snippet": "{env:\"production\",server:t},s=>this.s107(s)))}}static s107({server:t,stats:s}){if(s===null){e(\"#server_\"+t+\"_status\").html('<i class=\"fa fa-times-circle text-danger icon-state\"></i",
+      "keys": [
+        "env",
+        "server",
+        "server",
+        "stats"
+      ]
+    }
+  ],
+  "GetSkillPointsTableWS": [
+    {
+      "snippet": "{type:this.t31},t=>this.r20(t)))}static r20({type:t,result:s}){e(\"#\"+this.id).empty().append(e(\"<h2>\").append(i(\"ranking_column_skill_points\")),\"<hr/>\",t==\"ws\"?e(\"<a>\",{href:\"javas",
+      "keys": [
+        "type",
+        "type",
+        "result",
+        "href"
+      ]
+    }
+  ],
+  "AdminGetTeamMembersWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({gms:t}){let s=[]",
+      "keys": []
+    }
+  ],
+  "CheckSeasonRewardWS": [
+    {
+      "snippet": "({userStat:t,seasonPosition:s,seasonCountAll:r,operation:a})=>{this.u35=t,this.s128=s,this.s129=r,this.o28=a,this.o25(),this.i87=!0}))}static o25(){this.render(),this.s153()}static",
+      "keys": []
+    }
+  ],
+  "GenerateTokenWS": [
+    {
+      "snippet": "{questId:t},s=>this.g161(s)))},1e3)}static g161({itemType:t}){ws.render(),this.h28(),_c.o25(t)}}",
+      "keys": [
+        "questId",
+        "itemType"
+      ]
+    }
+  ],
+  "GetEmcDataWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({isTokenGenerated:t,userStat:s}){if(H.g68(s.eq)<100){e(\"#\"+this.id).empty().append(this.r67())",
+      "keys": []
+    }
+  ],
+  "ReplaceClubQuestWS": [
+    {
+      "snippet": "{questId:this.q24.id},()=>{ws.render(),this.h28()}))}}",
+      "keys": [
+        "questId"
+      ]
+    }
+  ],
+  "GetEqQualityWS": [
+    {
+      "snippet": "({eqQuality:t})=>{e(\"#emc_requirements\").empty().append(e(\"<h2>\").append(i(\"emc_title\")),\"<hr/>\",e(\"<p>\",{class:\"text-danger\"}).append(i(\"emc_access_denied\")),e(\"<p>\").append(i(\"cu",
+      "keys": []
+    }
+  ],
+  "GetEconomyDataWS": [
+    {
+      "snippet": "o=>this.r20(o)))})}static r20({itemValues:t,itemValuesYesterday:s,marketCap:r,marketCapYesterday:a,worthLastDay:n}){e(\"#richest_last_update\").html(O.r230(new Date(n)))",
+      "keys": []
+    }
+  ],
+  "PayWithWalletWS": [
+    {
+      "snippet": "{invoiceId:t.id},()=>{this.render()}))})):e(\"#\"+this.id).append(e(\"<p>\",{class:\"text-danger\"}).append(Y(\"Not enough funds to pay.\")))}else e(\"#\"+this.id).append(e(\"<p>\",{class:\"tex",
+      "keys": [
+        "invoiceId",
+        "class",
+        "class"
+      ]
+    }
+  ],
+  "AdminMakePaymentWS": [
+    {
+      "snippet": "{invoiceId:t},()=>{this.render()}))})}}",
+      "keys": [
+        "invoiceId"
+      ]
+    }
+  ],
+  "GetInvoiceDetailDataWS": [
+    {
+      "snippet": "{hash:this.h21},t=>this.r20(t)))}static r20({invoice:t,user:s,walletBalance:r,walletOriginalTotal:a}){let n=t.hash.substring(0,7).toUpperCase()",
+      "keys": [
+        "hash",
+        "invoice",
+        "user",
+        "walletBalance",
+        "walletOriginalTotal"
+      ]
+    }
+  ],
+  "GetInvoicesWS": [
+    {
+      "snippet": "{userId:this.u27},t=>this.r20(t)))}static r20({invoices:t}){let s=[]",
+      "keys": [
+        "userId",
+        "invoices"
+      ]
+    }
+  ],
+  "AdminMakeTransferWS": [
+    {
+      "snippet": "t,s=>this.t41(s)))}static t41({userId:t,coins:s,itemAmount:r,itemType:a,message:n,transferId:o,timestamp:p}){j.s38(t,s,r,a,n,o,p)}}",
+      "keys": []
+    }
+  ],
+  "GetPlayersOnlineMapWS": [
+    {
+      "snippet": "s=>{t!=this.g146||!this.m38||this.u61(s)}))}static u61({count:t,countries:s}){this.m39&&(s={...s,CN:(s.CN??0)+(s.TW??0)},delete s.TW),this.c133=s,Rt.u126({count:t})",
+      "keys": []
+    }
+  ],
+  "SyncLobbyStateWS": [
+    {
+      "snippet": "{code:t},({lobby:s,player1InGame:r,player2InGame:a})=>{if(e(\"#lobby_state_user1\").empty(),e(\"#lobby_state_user2\").empty(),s.state!==0){e(\"#\"+Ft.id).remove()",
+      "keys": [
+        "code",
+        "lobby",
+        "player1InGame",
+        "player2InGame"
+      ]
+    }
+  ],
+  "GetLobbyDataWS": [
+    {
+      "snippet": "{code:this.c97},t=>this.r20(t))))}static r20({lobby:t,user1:s,user2:r,duels:a,gameData:n}){if(Ye.r157(this.id,i(\"pvp_lobby\")+\" \"+this.c97))return",
+      "keys": [
+        "code",
+        "lobby",
+        "user1",
+        "user2",
+        "duels",
+        "gameData"
+      ]
+    }
+  ],
+  "AdminGetDeviceDataWS": [
+    {
+      "snippet": "{deviceId:this.d22},t=>this.r20(t)))}static r20({sessions:t,activeUsers:s,system:r,browser:a,userData:n,userStatData:o,shadowIps:p,shadowDeviceIds:l}){if(e(\"#\"+this.id).html(\"\").ap",
+      "keys": [
+        "deviceId",
+        "sessions",
+        "activeUsers",
+        "system",
+        "browser",
+        "userData",
+        "userStatData",
+        "shadowIps",
+        "shadowDeviceIds"
+      ]
+    }
+  ],
+  "CreateWithdrawalWS": [
+    {
+      "snippet": "{wallet:t,email:s,amountStr:r},({hash:a})=>{q.n37(\"withdrawal/\"+a,!0),this.h28()})))}}",
+      "keys": [
+        "wallet",
+        "email",
+        "amountStr",
+        "hash"
+      ]
+    }
+  ],
+  "GetWalletDataWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({balance:t,operations:s,activeWithdrawal:r}){t&&!u.w25&&(u.w25=!0)",
+      "keys": []
+    }
+  ],
+  "AdminGetTalentStatsWS": [
+    {
+      "snippet": "{expFrom:this.e21,expTo:this.e22},t=>this.r20(t)))}static r20({playersStats:t,tpStats:s,specStats:r}){e(\"#select_btn\").prop(\"disabled\",!1)",
+      "keys": [
+        "expFrom",
+        "expTo",
+        "playersStats",
+        "tpStats",
+        "specStats"
+      ]
+    }
+  ],
+  "AdminAddRoyaleIpWS": [
+    {
+      "snippet": "{ip:t},({isExist:s})=>{s?e(\"#\"+this.id+\"_error_message\").removeClass(\"hide\").html(\"Already exist\"):this.render()}))}static d25(t){y.r188(new Xc({ip:t},()=>{this.render()}))}}",
+      "keys": [
+        "ip",
+        "isExist",
+        "ip"
+      ]
+    }
+  ],
+  "AdminGetRoyaleIpsWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({ips:t,myIp:s}){if(F.u61({title:\"Royale Admin\"}),e(\"#\"+this.id).empty().append(e(\"<h3>\").append(\"Get user auth code\"),\"<hr/>\",\"<br/>\",\"<br/>\"),e(\"#\"+thi",
+      "keys": []
+    }
+  ],
+  "AdminDeleteRoyaleIpWS": [
+    {
+      "snippet": "{ip:t},()=>{this.render()}))}}",
+      "keys": [
+        "ip"
+      ]
+    }
+  ],
+  "CancelWithdrawalWS": [
+    {
+      "snippet": "{id:t},()=>{this.render()}))})}static r154(t){ne.o25(\"Are you sure?\",()=>{y.r188(new tm({id:t},()=>{this.render()}))})}static s100(t){ne.o25(\"Are you sure?\",()=>{y.r188(new Jc({id:",
+      "keys": [
+        "id",
+        "id",
+        "id"
+      ]
+    }
+  ],
+  "AdminSuccessWithdrawalWS": [
+    {
+      "snippet": "{id:t},()=>{this.render()}))})}}",
+      "keys": [
+        "id"
+      ]
+    }
+  ],
+  "GetWithdrawalDetailDataWS": [
+    {
+      "snippet": "{hash:this.h21},t=>this.r20(t)))}static r20({withdrawal:t,user:s,balance:r}){F.u61({title:Y(\"Withdrawal\")+\" #\"+t.hash.toUpperCase()})",
+      "keys": [
+        "hash",
+        "withdrawal",
+        "user",
+        "balance",
+        "title"
+      ]
+    }
+  ],
+  "AdminRejectWithdrawalWS": [
+    {
+      "snippet": "{id:t},()=>{this.render()}))})}static s100(t){ne.o25(\"Are you sure?\",()=>{y.r188(new Jc({id:t},()=>{this.render()}))})}}",
+      "keys": [
+        "id",
+        "id"
+      ]
+    }
+  ],
+  "AdminUndoDisenchantWS": [
+    {
+      "snippet": "{talentId:this.t42},()=>{this.render()}))})}}",
+      "keys": [
+        "talentId"
+      ]
+    }
+  ],
+  "GetCustomTalentDetailDataWS": [
+    {
+      "snippet": "{talentId:this.t42},t=>this.r20(t)))}static r20({talent:t,logs:s,userData:r,trade:a,estPrice:n,inUse:o}){F.u61({title:i(\"talent_\"+t.type)+\" #\"+t.id})",
+      "keys": [
+        "talentId",
+        "talent",
+        "logs",
+        "userData",
+        "trade",
+        "estPrice",
+        "inUse",
+        "title"
+      ]
+    }
+  ],
+  "GetInitiationDataWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({isPro:t,eqQuality:s,talentPoints:r}){if(t){this.g154()",
+      "keys": []
+    }
+  ],
+  "AdminDeleteGameWS": [
+    {
+      "snippet": "{gameId:t},({gameId:s})=>{e(\"#delete_game_\"+s).tooltip(\"destroy\").remove(),e(\"#game_row_\"+s).children().addClass(\"bg-danger\")})),e(\"#delete_game_\"+t).prop(\"disabled\",!0)})}}",
+      "keys": [
+        "gameId",
+        "gameId"
+      ]
+    }
+  ],
+  "GetStatAggregateWS": [
+    {
+      "snippet": "{userId:q.g176(),season:$.g62()},t=>this.a88(t)))}static a88({aggregate:t}){if(e(\"#aggregate\").empty(),!t)return",
+      "keys": [
+        "userId",
+        "season",
+        "aggregate"
+      ]
+    }
+  ],
+  "SaveNftWS": [
+    {
+      "snippet": "{sizeX:this.n23.sizeX,sizeY:this.n23.sizeY,flags:this.n23.flags,colors:this.n23.colors},()=>{this.n23.rep==0?q.n37(\"emc\",!0):q.n37(\"nft/\"+this.n23.userId,!0)})))}static r73(){ne.o2",
+      "keys": [
+        "sizeX",
+        "sizeY",
+        "flags",
+        "colors"
+      ]
+    }
+  ],
+  "GetNftWS": [
+    {
+      "snippet": "{isUpdate:t,userId:this.u27},s=>this.r20(s)))}static r20({isUpdate:t,nft:s,userStat:r,tokens:a}){if(t){this.t26=a,e(\"#nft_tokens_table\").empty().append(this.r72()),this.u37()",
+      "keys": [
+        "isUpdate",
+        "userId",
+        "isUpdate",
+        "nft",
+        "userStat",
+        "tokens"
+      ]
+    }
+  ],
+  "VerifyGameStateWS": [
+    {
+      "snippet": "{type:\"trust\",gameId:t.gameId,x:r.x??\"\",y:r.y??\"\",cellClass:r.type,expectedClass:r.which===null?\"\":String(r.which),html:\"\",trust:s},a=>{a.recorded===!1&&!a.limitReached&&performanc",
+      "keys": [
+        "type",
+        "gameId",
+        "x",
+        "y",
+        "cellClass",
+        "expectedClass",
+        "html",
+        "trust"
+      ]
+    },
+    {
+      "snippet": "{type:\"html\",gameId:m.id,x:s,y:t,cellClass:\"\",expectedClass:\"\",html:r.innerHTML},()=>{}))",
+      "keys": [
+        "type",
+        "gameId",
+        "x",
+        "y",
+        "cellClass",
+        "expectedClass",
+        "html"
+      ]
+    },
+    {
+      "snippet": "{type:\"style\",gameId:m.id,x:s,y:t,cellClass:\"\",expectedClass:\"\",html:r.style.cssText},()=>{}))",
+      "keys": [
+        "type",
+        "gameId",
+        "x",
+        "y",
+        "cellClass",
+        "expectedClass",
+        "html"
+      ]
+    },
+    {
+      "snippet": "{type:\"html\",gameId:m.id,x:s,y:t,cellClass:a,expectedClass:n,html:\"\"},()=>{}))",
+      "keys": [
+        "type",
+        "gameId",
+        "x",
+        "y",
+        "cellClass",
+        "expectedClass",
+        "html"
+      ]
+    },
+    {
+      "snippet": "{type:\"positions\",gameId:m.id,x:m.c188[0],y:\"\",cellClass:\"\",expectedClass:\"\",html:\"\"},()=>{}))}static c202(){if(m.l30>=100||m.c184.length<5||(Date.now()-m.t68)/m.c184.length>500)re",
+      "keys": [
+        "type",
+        "gameId",
+        "x",
+        "y",
+        "cellClass",
+        "expectedClass",
+        "html"
+      ]
+    }
+  ],
+  "BuyGameHintWS": [
+    {
+      "snippet": "{gameId:m.id},s=>this.b54(s)))}static b54({purchaseId:t,purchaseHash:s}){let r=Date.now()-m.t68+2e3+Math.floor(.2*m.s84*m.s85)+750,a=Date.now()-m.t68+2e3+Math.floor(.2*m.s84*m.s85)",
+      "keys": [
+        "gameId",
+        "purchaseId",
+        "purchaseHash"
+      ]
+    }
+  ],
+  "ReportGameAbuseWS": [
+    {
+      "snippet": "{gameId:this.g105},()=>this.r171()))}static r171(){e(\"#share_report_cheating\").html('<i class=\"fa fa-check\"></i> '+i(\"chat_abuse_sent\"))}}",
+      "keys": [
+        "gameId"
+      ]
+    }
+  ],
+  "ChangeHiddenModeWS": [
+    {
+      "snippet": "{hidden:t},()=>{}))}static g106(){return U.g169(\"alwaysShowPing\")==1?1:0}static g107(){return U.g169(\"disable_timer\")==1?1:0}static g108(){return U.g169(\"disable_ticket_appearance\"",
+      "keys": [
+        "hidden"
+      ]
+    }
+  ],
+  "GetMarketPriceWS": [
+    {
+      "snippet": "{cat1:t,cat2:s,cat3:r,cat4:a,itemType:n},o=>this.m67(o)))},200)}static g246(t,s=\"\"){let r=String(t)",
+      "keys": [
+        "cat1",
+        "cat2",
+        "cat3",
+        "cat4",
+        "itemType"
+      ]
+    }
+  ],
+  "GetEstPriceWS": [
+    {
+      "snippet": "{itemType:r,coinClass:s},a=>this.e57(a)))},200)}static g247(t,s,r,a=!1){y.r188(new Am({userId:t,coins:s,items:r,isEssencePrice:a},n=>this.i137(n)))}static m67({itemType:t,price:s})",
+      "keys": [
+        "itemType",
+        "coinClass",
+        "userId",
+        "coins",
+        "items",
+        "isEssencePrice",
+        "itemType",
+        "price"
+      ]
+    }
+  ],
+  "GetItemsPriceWS": [
+    {
+      "snippet": "{userId:t,coins:s,items:r,isEssencePrice:a},n=>this.i137(n)))}static m67({itemType:t,price:s}){s===null?e(\".market_price_\"+t).empty().append(\"n/a\"):e(\".market_price_\"+t).empty().ap",
+      "keys": [
+        "userId",
+        "coins",
+        "items",
+        "isEssencePrice",
+        "itemType",
+        "price",
+        "itemType"
+      ]
+    }
+  ],
+  "VerifyGmWS": [
+    {
+      "snippet": "({isCheat:t})=>{t&&setTimeout(()=>{location.reload()},500)}))}}",
+      "keys": []
+    }
+  ],
+  "GameClickWS": [
+    {
+      "snippet": "f)),[50,150,51,151].includes(this.l30)||(l?rr.c204(l):[0,3].includes(v.type)&&rr.c205(v)),l?setTimeout(()=>{this.t69([f.r,this.id,v,l,!1,null])},125):(this.t69([f.r,this.id,v,l,!1,",
+      "keys": []
+    },
+    {
+      "snippet": "f)),v.touchCells=o,this.t69([f.r,this.id,v,l,!1,null])}else f={r:this.r211,g:this.id,ct:t,cx:s,cy:r,cti:n,tc:p,fs:l,scmn:d},this.r212[this.r211++]=f,y.r188(this.s123,new ya(f))}sta",
+      "keys": []
+    }
+  ],
+  "CheckMaintenanceWS": [
+    {
+      "snippet": "t=>this.r20(t)))}static r20({maintenanceTime:t}){if(!t)return",
+      "keys": []
+    }
+  ],
+  "UseAuthCodeWS": [
+    {
+      "snippet": "t,s=>this.s105(s)))}static s105(t){let{errors:s,credentials:r}=t",
+      "keys": []
+    }
+  ]
+}

@@ -1,0 +1,3449 @@
+{
+  "TrackViewWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "id": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "type": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetUserDetailDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "popupRandId": {
+        "type": "nullable",
+        "nullable": true,
+        "sample_expr": "null"
+      },
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u27"
+      }
+    },
+    "evidence_label": "runtime-observed"
+  },
+  "GetRanksTableWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "CheckActiveArenaWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "GetWheelDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "initRender": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "JoinQueueWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "server": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "vt.g183()"
+      },
+      "mode": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "lobbyCode": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "QuitDuelWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "duelId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetActiveDuelWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "ActualiseQueueWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "LeaveQueueWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "GetPvpDataWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "SearchUserWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "query": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t.trim()"
+      },
+      "isFinal": {
+        "type": "boolean",
+        "nullable": false,
+        "sample_expr": "!0"
+      }
+    },
+    "evidence_label": "runtime-observed"
+  },
+  "GetUserInfoWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.p21"
+      }
+    },
+    "evidence_label": "runtime-observed"
+  },
+  "CreateLobbyWS": {
+    "kind": "expression",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "GetRewardsTableWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "season": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetDifficultyWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "level": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "sizeX": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "sizeY": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      },
+      "mines": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      },
+      "isDuelNg": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "n"
+      }
+    },
+    "evidence_label": "runtime-observed"
+  },
+  "GetMinesLimitWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "sizeX": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "sizeY": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "mines": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      }
+    },
+    "evidence_label": "runtime-observed"
+  },
+  "GetAllEventsWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "FetchUserStatTableWS": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "BuyEventShopSlotWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "slotId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.s125.id"
+      },
+      "amount": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ChangeEventShopGemWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "slotId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "mod": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ChangeEventShopPropertyWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "slotId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "mod": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetEventShopDataWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "BoostItemWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "itemType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.i83.itemType"
+      },
+      "isUnlimited": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.i84"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "DisassembleItemWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "itemType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.i83.itemType"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "BuyStoreSlotWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "slotId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.s125.id?this.s125.id:null"
+      },
+      "perfectItemType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.s125.perfectItemType?this.s125.perfectItemType:null"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "RefreshStoreSlotsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "expectedPrice": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "UpgradeItemWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "itemType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.i83.itemType"
+      },
+      "propToUpgrade": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetBurnDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "itemType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.i83.itemType"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "BurnItemWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "itemType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.i83.itemType"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "SaveTradeWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "itemType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "amount": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "n"
+      },
+      "price": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CancelTradeWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "tradeId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetNewTradeDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "category": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.c112"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CheckExchangesExistWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "SetExchangesAsViewedWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "CancelExchangeWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "exchangeId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.e27"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CheckSuccessExchangesWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "FetchExchangeTableWS": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "BuyTradeWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "tradeId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.t54.id"
+      },
+      "amount": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "expectedPrice": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.t54.itemPrice"
+      },
+      "bestOffer": {
+        "type": "boolean",
+        "nullable": false,
+        "sample_expr": "!0"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetBestOfferTradeWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "itemType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.i79"
+      },
+      "itemPrice": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.i80"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetTradeDetailDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "tradeId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.t45"
+      },
+      "tradeDetailVisit": {
+        "type": "boolean",
+        "nullable": false,
+        "sample_expr": "!1"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CheckSuccessTradesWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "CollectTradeWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "tradeId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "FetchTradeTableWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "url": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      },
+      "dataType": {
+        "type": "number",
+        "nullable": false,
+        "sample_expr": "3"
+      },
+      "limit": {
+        "type": "number",
+        "nullable": false,
+        "sample_expr": "1"
+      },
+      "offset": {
+        "type": "number",
+        "nullable": false,
+        "sample_expr": "0"
+      },
+      "params": {
+        "type": "object",
+        "nullable": false,
+        "sample_expr": "{...this.g174(),userId:u.u25.id,type:1,cat1:0,cat2:0,cat3:0,eqQuality:0,eqGem:n,"
+      }
+    },
+    "evidence_label": "runtime-observed"
+  },
+  "VoteGuideWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "guideId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "vote": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetGuidesWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "GetHofTableWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "GetScoresTableWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "level": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.l30"
+      },
+      "step": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.s79"
+      },
+      "season": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.s46"
+      }
+    },
+    "evidence_label": "runtime-observed"
+  },
+  "AdminGetEloDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "period": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.p38"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetAuthCodeWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "UpdateProfileWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "data": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "SaveTalentsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "newTalents": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.n32"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ResetTalentsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "expectedPrice": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.p51"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "DisenchantCustomTalentWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "talentId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.t50.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "UpgradeCustomTalentWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "talentId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.t50.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "BuyTalentSlotWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "BuyTalentCoinsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "amount": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetMercySystemWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "GenerateCustomTalentWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "resourceType": {
+        "type": "string",
+        "nullable": false,
+        "sample_expr": "\"16\""
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "BuyEssenceWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "amount": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetCustomTalentsDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u27"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "SaveCustomTalentsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "newCt": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.n31"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ExchangeTalentCoinWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "isHp": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetTalentsDataWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "GetTalentPointsTableWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "GetHelpPageWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "page": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.p24"
+      },
+      "lang": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "b.l39"
+      }
+    },
+    "evidence_label": "runtime-observed"
+  },
+  "UnblockUserWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "unblockedId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "RemoveMessageWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "id": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ReportChatAbuseWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "messageId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "MarkMessageWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "id": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "channelId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "mark": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CreateChannelWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "withUserId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AprilBanWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "BlockUserWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "blockedId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetContactsWS": {
+    "kind": "null",
+    "param_count": 0,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "SetChannelFavoriteWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "channelId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s.id"
+      },
+      "isFavorite": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "UpdateUserStorageWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "storage": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "u.u25.storage"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CloseChannelWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "channelId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "LoadMoreWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "channelId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "fromMessageId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "j.m20[t][0].id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "SendMessageWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "channelId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t.id"
+      },
+      "text": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.d26"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ViewChannelWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "channelId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "InitChatWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "generalChannels": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "needNotesChannel": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "EquipItemWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "itemType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ToggleStoreLockWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "slotId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetEquipmentDataWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "UnequipItemWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "eqType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t+\"\""
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CheckEventCompensationWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "GetRecapWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "window.tmpUser?window.tmpUser:u.u25.id"
+      },
+      "year": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "UpdateRecapWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s??u.u25.id"
+      },
+      "year": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CheckPvpSeasonRewardWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "SpinWheelWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "StartArenaWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "arenaType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.t31"
+      },
+      "mode": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.m27"
+      },
+      "colorBlindness": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "standardSkin": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      },
+      "betaTest": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "isRoyale": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "b.i101"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetArenaDataWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "FinishArenaWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "arenaId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "m.a57.id"
+      },
+      "goToArenaPage": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CheckArenaFinishedWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "arenaId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "m.a57.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetDuelInfoWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "duelId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "m.d49.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ObserveDuelWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "d": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "u": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      },
+      "fi": {
+        "type": "boolean",
+        "nullable": false,
+        "sample_expr": "!1"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetPvpGameDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "gameId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetSendFriendQuestDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "friendId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.f52"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "SendFriendQuestWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "friendQuestIds": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t.map(s=>s.id)"
+      },
+      "friendId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.f52"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "SetFriendFavoriteWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "friendId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.f52"
+      },
+      "isFavorite": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ReplaceQuestWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "questId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ParticipateInGlobalQuestWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "globalQuestId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "UpdateAllowFriendQuestsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "allowFriendQuests": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "DeleteFriendQuestWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "questId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CollectQuestWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "questId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CollectSentFriendQuestWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "friendQuestId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CollectDailyLoginRewardWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "DowngradeQuestWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "questId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetQuestsWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "GetGlobalQuestPositionsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "globalQuestId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "isLimit": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminAddWebsiteIpBanWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "ip": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminRemoveWebsiteIpBanWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "ip": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminAddChatIpBanWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "ip": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminRemoveChatIpBanWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "ip": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminGetIpDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "ip": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.i26"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminReportWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userIds": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u88?this.u88.join(\",\"):this.u25.id+\"\""
+      },
+      "gameId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.g105"
+      },
+      "comment": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      },
+      "banIp": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AnalyseBoardWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "gameId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "m.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CreateInvoiceWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "product": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "productName": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "paymentMethod": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "ft.g140()"
+      },
+      "currency": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "N.u111"
+      },
+      "lang": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "b.l39"
+      },
+      "coins": {
+        "type": "number",
+        "nullable": false,
+        "sample_expr": "0"
+      },
+      "itemType": {
+        "type": "nullable",
+        "nullable": true,
+        "sample_expr": "null"
+      },
+      "itemAmount": {
+        "type": "number",
+        "nullable": false,
+        "sample_expr": "0"
+      },
+      "slotId": {
+        "type": "nullable",
+        "nullable": true,
+        "sample_expr": "null"
+      },
+      "specialOfferId": {
+        "type": "nullable",
+        "nullable": true,
+        "sample_expr": "null"
+      },
+      "isDiscount": {
+        "type": "boolean",
+        "nullable": false,
+        "sample_expr": "!1"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetRatesGraphDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "dateFrom": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.g143().getTime()"
+      },
+      "item": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.f43"
+      },
+      "currency": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.t40"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetWorthGraphDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "dateFrom": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.g143().getTime()"
+      },
+      "currency": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "N.u111"
+      },
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u27"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ChangeSpecialOfferProductWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "specialOfferId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t.id"
+      },
+      "product": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CheckSpecialOffersWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "MakeVipPurchaseWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "coins": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "itemType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      },
+      "itemAmount": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      },
+      "slotId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.s140"
+      },
+      "isDiscount": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r!==null&&N.i132(r)"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ChangeShopPropertyWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "slotId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "mod": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ChangeShopGemWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "slotId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "mod": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetShopDataWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "InitBillingWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "GetWatchersWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "g": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "m.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "EnterGameWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "gameId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "RequestHintWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "g": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "m.id"
+      },
+      "tb": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "tp": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "pi": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      },
+      "ph": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      },
+      "po": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "n"
+      },
+      "ip": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "p"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ToggleHintWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "g": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "m.id"
+      },
+      "t": {
+        "type": "shorthand_var",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "TrackPromoWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "country": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "u.g168"
+      },
+      "promoId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "action": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ReportFailWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "g": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "NewGameWS": {
+    "kind": "expression",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "JoinGameWS": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "g": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "u": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "u.u25.username??null"
+      },
+      "c": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "u.u25.country"
+      },
+      "h": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "u.u25.hidden"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "StartWatchWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "playerId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CancelWatchWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "GetPlayersOnlineCountWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "LeaveGameWS": {
+    "kind": "null",
+    "param_count": 0,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "FetchPlayersOnlineTableWS": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "AdminAddChatBanWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u25.id"
+      },
+      "period": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "comment": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "pmBan": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      },
+      "resetUsername": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminGetChatBansWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u25.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminExchangeUnbanWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u25.id"
+      },
+      "comment": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminExchangeBanWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u25.id"
+      },
+      "comment": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminMarketUnbanWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u25.id"
+      },
+      "comment": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminMarketBanWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u25.id"
+      },
+      "comment": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminResetTalentsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminCancelAccountDeletionWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminGetDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.p21"
+      },
+      "sessionsLimit": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.s29"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminAddPremiumWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminCancelExchangesWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminResetPasswordWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminResetLoginMethodsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminSetShadowWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminRemoveShadowWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetSessionsWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "TerminateSessionWS": {
+    "kind": "expression",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "AdminGetParametersWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "AdminSetParameterWS": {
+    "kind": "expression",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "AdminGetSameDevicesWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u27"
+      },
+      "yearLimit": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.y19"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminClearAntiCheatLogWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminGetAntiCheatLogWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "logId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminGetMarketLogWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u27"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminResetPublicInfoWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminGetUsernameChangelogsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.p21"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminResetUsernameWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetArenaDetailDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "arenaId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.a28"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetAllChampsWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "SignInWS": {
+    "kind": "expression",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "User2faWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "action": {
+        "type": "string",
+        "nullable": false,
+        "sample_expr": "\"status\""
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetChampArenaDataWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "CheckChampRewardWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "CheckChampRewardIssuedWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "FetchChampBestResultTableWS": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "GetChampLobbiesWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "champId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ChangeLobbyWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "code": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.c97"
+      },
+      "champId": {
+        "type": "nullable",
+        "nullable": true,
+        "sample_expr": "null"
+      },
+      "champSlot": {
+        "type": "nullable",
+        "nullable": true,
+        "sample_expr": "null"
+      },
+      "state": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "StartHauntedFortuneWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "champId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetHauntedBoardsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "champId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "LeaveHauntedGameWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "champId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "id": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "E.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetConvertLogWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "GetUserItemsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "u.u25.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ConfirmExchangeWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "exchangeData": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ReportUserAbuseWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "abusedId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u27"
+      },
+      "exchangeId": {
+        "type": "nullable",
+        "nullable": true,
+        "sample_expr": "null"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "SaveExchangeWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "exchangeId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.e27"
+      },
+      "buyerId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "sellerCoins": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      },
+      "sellerItems": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      },
+      "buyerCoins": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "n"
+      },
+      "buyerItems": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "o"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetExchangeDetailDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "exchangeId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.e27"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetNewExchangeDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "buyerId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u27"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "SendPasswordResetEmailWS": {
+    "kind": "expression",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "CheckPasswordResetHashWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "hash": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.h21"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "UsePasswordResetHashWS": {
+    "kind": "expression",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "DeleteAccountWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "GetSocialAccountsWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "UnlinkSocialAccountWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "id": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetGameSeriesWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "gameId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.g105"
+      },
+      "category": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.c112"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetServersStatsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "env": {
+        "type": "string",
+        "nullable": false,
+        "sample_expr": "\"production\""
+      },
+      "server": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetSkillPointsTableWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "type": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.t31"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminGetTeamMembersWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "CheckSeasonRewardWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "GenerateTokenWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "questId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetEmcDataWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "ReplaceClubQuestWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "questId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.q24.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetEqQualityWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "FetchNftTableWS": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "GetEconomyDataWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "FetchUserWorthTableWS": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "PayWithWalletWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "invoiceId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminMakePaymentWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "invoiceId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetInvoiceDetailDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "hash": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.h21"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetInvoicesWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u27"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CheckPaidInvoiceWS": {
+    "kind": "null",
+    "param_count": 0,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "AdminMakeTransferWS": {
+    "kind": "expression",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "GetPlayersOnlineMapWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "SyncLobbyStateWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "code": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetLobbyDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "code": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.c97"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminGetDeviceDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "deviceId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.d22"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CreateWithdrawalWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "wallet": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "email": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "amountStr": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetWalletDataWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "AdminGetTalentStatsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "expFrom": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.e21"
+      },
+      "expTo": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.e22"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminAddRoyaleIpWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "ip": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminGetRoyaleIpsWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "AdminDeleteRoyaleIpWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "ip": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "CancelWithdrawalWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "id": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminSuccessWithdrawalWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "id": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetWithdrawalDetailDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "hash": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.h21"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminRejectWithdrawalWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "id": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "AdminUndoDisenchantWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "talentId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.t42"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetCustomTalentDetailDataWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "talentId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.t42"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetInitiationDataWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "FetchArenaTableWS": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "FetchChatMessageTableWS": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "AdminDeleteGameWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "gameId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "FetchUserResultMyTableWS": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "FetchUserResultNewsTableWS": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "FetchQuestTableWS": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "FetchBestResultTableWS": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "FetchLevelStatTableWS": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "GetStatAggregateWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "q.g176()"
+      },
+      "season": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "$.g62()"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "FetchArenaBestResultTableWS": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "SaveNftWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "sizeX": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.n23.sizeX"
+      },
+      "sizeY": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.n23.sizeY"
+      },
+      "flags": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.n23.flags"
+      },
+      "colors": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.n23.colors"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetNftWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "isUpdate": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.u27"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "VerifyGameStateWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "type": {
+        "type": "string",
+        "nullable": false,
+        "sample_expr": "\"ac\""
+      },
+      "gameId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "m.id"
+      },
+      "x": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "m.a71[0]"
+      },
+      "y": {
+        "type": "string",
+        "nullable": false,
+        "sample_expr": "\"\""
+      },
+      "cellClass": {
+        "type": "string",
+        "nullable": false,
+        "sample_expr": "\"\""
+      },
+      "expectedClass": {
+        "type": "string",
+        "nullable": false,
+        "sample_expr": "\"\""
+      },
+      "html": {
+        "type": "string",
+        "nullable": false,
+        "sample_expr": "\"\""
+      },
+      "trust": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "BuyGameHintWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "gameId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "m.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ReportGameAbuseWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "gameId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.g105"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "ChangeHiddenModeWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "hidden": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetMarketPriceWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "cat1": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "cat2": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "cat3": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      },
+      "cat4": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      },
+      "itemType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "n"
+      }
+    },
+    "evidence_label": "runtime-observed"
+  },
+  "GetEstPriceWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "itemType": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      },
+      "coinClass": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      }
+    },
+    "evidence_label": "runtime-observed"
+  },
+  "GetItemsPriceWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "coins": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "items": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      },
+      "isEssencePrice": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      }
+    },
+    "evidence_label": "runtime-observed"
+  },
+  "VerifyGmWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "GameClickWS": {
+    "kind": "expression",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "CheckMaintenanceWS": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "UseAuthCodeWS": {
+    "kind": "expression",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  }
+}

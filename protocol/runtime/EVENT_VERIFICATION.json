@@ -1,0 +1,363 @@
+{
+  "typed_events_total": 47,
+  "typed_events_confirmed": 2,
+  "typed_events_unobserved": 45,
+  "protocol_events_total": 9,
+  "protocol_events_confirmed": 6,
+  "unknown_protocol_events": [],
+  "unknown_typed_events": [],
+  "protocol_events": [
+    {
+      "event_name": "connect",
+      "status": "confirmed"
+    },
+    {
+      "event_name": "disconnect",
+      "status": "confirmed"
+    },
+    {
+      "event_name": "connect_error",
+      "status": "unobserved"
+    },
+    {
+      "event_name": "authorized",
+      "status": "confirmed"
+    },
+    {
+      "event_name": "session_revoked",
+      "status": "unobserved"
+    },
+    {
+      "event_name": "server_error",
+      "status": "unobserved"
+    },
+    {
+      "event_name": "response",
+      "status": "confirmed"
+    },
+    {
+      "event_name": "request",
+      "status": "confirmed"
+    },
+    {
+      "event_name": "p",
+      "status": "confirmed"
+    }
+  ],
+  "typed_events": [
+    {
+      "event_name": "NotFoundEvent",
+      "minified_class": "Mn",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "DuelCreatedEvent",
+      "minified_class": "Qn",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "DuelReconnectEvent",
+      "minified_class": "jn",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "SuccessExchangesEvent",
+      "minified_class": "ko",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "ExchangeBanEvent",
+      "minified_class": "To",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "SuccessTradesEvent",
+      "minified_class": "Uo",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "MarketDisabledEvent",
+      "minified_class": "Go",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "MarketBanEvent",
+      "minified_class": "No",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "ContactsEvent",
+      "minified_class": "bp",
+      "status": "confirmed",
+      "observations": [
+        {
+          "node": "chat1",
+          "req_id": null,
+          "payload_type": "list"
+        }
+      ]
+    },
+    {
+      "event_name": "InitChatEvent",
+      "minified_class": "Ep",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "ChatLoadMoreEvent",
+      "minified_class": "Ip",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "RemoveMessageEvent",
+      "minified_class": "Rp",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "MarkMessageEvent",
+      "minified_class": "Ap",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "NewChannelEvent",
+      "minified_class": "kp",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "ChatIpBanEvent",
+      "minified_class": "Sp",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "ChatUserBanEvent",
+      "minified_class": "Tp",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "ChatWaitEvent",
+      "minified_class": "Dp",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "NewMessageEvent",
+      "minified_class": "Mp",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "ChatGlobalBanEvent",
+      "minified_class": "qp",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "ChatGmNoticeEvent",
+      "minified_class": "Pp",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "StatisticsDisabledEvent",
+      "minified_class": "Wp",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "InitGame2Event",
+      "minified_class": "el",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "Game2ClickEvent",
+      "minified_class": "tl",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "QuestCompletedEvent",
+      "minified_class": "cl",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "NewSpecialOfferEvent",
+      "minified_class": "Ml",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "PaymentUnavailableEvent",
+      "minified_class": "Ol",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "GameResultEvent",
+      "minified_class": "Fl",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "GameWatchersEvent",
+      "minified_class": "Vl",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "InitGameEvent",
+      "minified_class": "Ql",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "JoinGameEvent",
+      "minified_class": "jl",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "EnterGameEvent",
+      "minified_class": "Kl",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "GameHintEvent",
+      "minified_class": "Zl",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "GameHintsNotAllowedEvent",
+      "minified_class": "Jl",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "ApiEvent",
+      "minified_class": "Em",
+      "status": "confirmed",
+      "observations": [
+        {
+          "node": "main5",
+          "req_id": 1001,
+          "payload_type": "list"
+        },
+        {
+          "node": "main5",
+          "req_id": 1002,
+          "payload_type": "list"
+        },
+        {
+          "node": "main5",
+          "req_id": 1003,
+          "payload_type": "list"
+        },
+        {
+          "node": "main5",
+          "req_id": 1004,
+          "payload_type": "list"
+        },
+        {
+          "node": "chat1",
+          "req_id": 1001,
+          "payload_type": "list"
+        }
+      ]
+    },
+    {
+      "event_name": "SkipEvent",
+      "minified_class": "va",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "GameClickEvent",
+      "minified_class": "Sm",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "DuelStartEvent",
+      "minified_class": "Tm",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "GameNewTicketEvent",
+      "minified_class": "Dm",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "GameNotFoundEvent",
+      "minified_class": "Mm",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "GameLockEvent",
+      "minified_class": "qm",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "StartNewGameSameLevelEvent",
+      "minified_class": "Pm",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "GameReloadEvent",
+      "minified_class": "Um",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "OldVersionEvent",
+      "minified_class": "zm",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "TooManyRequestsEvent",
+      "minified_class": "Vm",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "GameDdosEvent",
+      "minified_class": "Qm",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "InvoicePaidEvent",
+      "minified_class": "Km",
+      "status": "unobserved",
+      "observations": []
+    },
+    {
+      "event_name": "GameMaintenanceEvent",
+      "minified_class": "$m",
+      "status": "unobserved",
+      "observations": []
+    }
+  ]
+}

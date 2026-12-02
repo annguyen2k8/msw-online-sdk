@@ -1,0 +1,47 @@
+{
+  "controller": "AdminAddPremiumWS",
+  "minified_class": "vd",
+  "rpc_method": "AdminAddPremiumWS",
+  "role": "main",
+  "category": "economy_and_payments",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@750041",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 767379,
+      "arg_count": 2,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "runtime_verification": {
+    "status": "static-only",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

@@ -1,0 +1,1155 @@
+{
+  "TrackViewWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetUserDetailDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "popupRandId": "string|null",
+      "user": "object{id, username, country, info, deletedBy, eliteAt, online, fromMobile}",
+      "userStat": "object|null",
+      "seasonUserStat": "object|null",
+      "tokensUsed": "object|null",
+      "timeResults": "any|null",
+      "effResults": "any|null",
+      "noUserStatExp": "any|null",
+      "arenaResults": "any|null",
+      "allTalentPoints": "number|null",
+      "customTalentData": "any|null"
+    }
+  },
+  "GetRanksTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified"
+  },
+  "CheckActiveArenaWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified"
+  },
+  "GetWheelDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "JoinQueueWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "static-derived"
+  },
+  "QuitDuelWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetActiveDuelWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified"
+  },
+  "ActualiseQueueWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "static-derived"
+  },
+  "LeaveQueueWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "static-derived"
+  },
+  "GetPvpDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified"
+  },
+  "SearchUserWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "result": "array<{id: number, username: string|null, country: string|null}>",
+      "userId": "number|null",
+      "isActive": "boolean"
+    }
+  },
+  "GetUserInfoWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "user": "object{id, username, country}"
+    }
+  },
+  "CreateLobbyWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetRewardsTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetDifficultyWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "level": "verified",
+      "sizeX": "verified",
+      "sizeY": "verified",
+      "mines": "verified",
+      "isDuelNg": "verified",
+      "avg3bv": "verified",
+      "min3bv": "verified",
+      "difficulty": "verified",
+      "winRate": "verified",
+      "ticketRate": "verified"
+    }
+  },
+  "GetMinesLimitWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "width": "verified",
+      "height": "verified",
+      "mines": "verified"
+    }
+  },
+  "GetAllEventsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "allEvents": "verified"
+    }
+  },
+  "FetchUserStatTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "url": "verified",
+      "rows": "verified",
+      "initData": "verified"
+    }
+  },
+  "BuyEventShopSlotWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ChangeEventShopGemWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ChangeEventShopPropertyWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetEventShopDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "resourceType": "verified",
+      "userItems": "verified",
+      "bonuses": "verified",
+      "shopSlots": "verified",
+      "pack2Percents": "verified",
+      "pack3Percents": "verified",
+      "isFreeResetAvailable": "verified"
+    }
+  },
+  "BoostItemWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "DisassembleItemWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "BuyStoreSlotWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "RefreshStoreSlotsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "UpgradeItemWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetBurnDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "BurnItemWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "SaveTradeWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CancelTradeWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetNewTradeDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CheckExchangesExistWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "exchangesExist": "verified"
+    }
+  },
+  "SetExchangesAsViewedWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CancelExchangeWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CheckSuccessExchangesWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "count": "verified"
+    }
+  },
+  "FetchExchangeTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "url": "verified",
+      "rows": "verified",
+      "initData": "verified"
+    }
+  },
+  "BuyTradeWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetBestOfferTradeWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetTradeDetailDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CheckSuccessTradesWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "count": "verified"
+    }
+  },
+  "CollectTradeWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "FetchTradeTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "url": "verified",
+      "rows": "verified",
+      "initData": "verified"
+    }
+  },
+  "VoteGuideWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetGuidesWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified"
+  },
+  "GetHofTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified"
+  },
+  "GetScoresTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "scores": "verified"
+    }
+  },
+  "AdminGetEloDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetAuthCodeWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "UpdateProfileWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "SaveTalentsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ResetTalentsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "DisenchantCustomTalentWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "UpgradeCustomTalentWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "BuyTalentSlotWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "BuyTalentCoinsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetMercySystemWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "mercySystem": "verified"
+    }
+  },
+  "GenerateCustomTalentWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "BuyEssenceWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetCustomTalentsDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "SaveCustomTalentsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ExchangeTalentCoinWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetTalentsDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified"
+  },
+  "GetTalentPointsTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "expToTp": "verified"
+    }
+  },
+  "GetHelpPageWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified"
+  },
+  "UnblockUserWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "RemoveMessageWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "ReportChatAbuseWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "MarkMessageWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "CreateChannelWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "AprilBanWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "BlockUserWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "GetContactsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified"
+  },
+  "SetChannelFavoriteWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "UpdateUserStorageWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CloseChannelWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "LoadMoreWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "SendMessageWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "ViewChannelWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "InitChatWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "EquipItemWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ToggleStoreLockWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetEquipmentDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "userStat": "verified",
+      "availableEqItems": "verified",
+      "slots": "verified",
+      "refreshment": "verified",
+      "actualBoosts": "verified",
+      "bonuses": "verified",
+      "eliteAdded": "verified"
+    }
+  },
+  "UnequipItemWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CheckEventCompensationWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetRecapWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "UpdateRecapWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CheckPvpSeasonRewardWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "SpinWheelWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "StartArenaWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetArenaDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "tickets": "verified",
+      "score": "verified",
+      "eventItems": "verified",
+      "userItems": "verified",
+      "bonuses": "verified",
+      "bestPoints": "verified",
+      "arenaDisabled": "verified"
+    }
+  },
+  "FinishArenaWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CheckArenaFinishedWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetDuelInfoWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ObserveDuelWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "GetPvpGameDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetSendFriendQuestDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "SendFriendQuestWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "SetFriendFavoriteWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ReplaceQuestWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ParticipateInGlobalQuestWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "UpdateAllowFriendQuestsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "DeleteFriendQuestWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CollectQuestWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CollectSentFriendQuestWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CollectDailyLoginRewardWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "DowngradeQuestWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetQuestsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified"
+  },
+  "GetGlobalQuestPositionsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminAddWebsiteIpBanWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminRemoveWebsiteIpBanWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminAddChatIpBanWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminRemoveChatIpBanWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminGetIpDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminReportWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AnalyseBoardWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CreateInvoiceWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetRatesGraphDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetWorthGraphDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ChangeSpecialOfferProductWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CheckSpecialOffersWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified"
+  },
+  "MakeVipPurchaseWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ChangeShopPropertyWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ChangeShopGemWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetShopDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "slots": "verified",
+      "itemMdPrices": "verified",
+      "minecoinsMdPrice": "verified",
+      "epPurchaseLimit": "verified",
+      "bestSlots": "verified"
+    }
+  },
+  "InitBillingWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetWatchersWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "EnterGameWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "RequestHintWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "ToggleHintWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "TrackPromoWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ReportFailWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "NewGameWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "JoinGameWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "StartWatchWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CancelWatchWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetPlayersOnlineCountWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "count": "verified"
+    }
+  },
+  "LeaveGameWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "FetchPlayersOnlineTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "url": "verified",
+      "rows": "verified",
+      "initData": "verified"
+    }
+  },
+  "AdminAddChatBanWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminGetChatBansWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminExchangeUnbanWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminExchangeBanWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminMarketUnbanWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminMarketBanWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminResetTalentsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminCancelAccountDeletionWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminGetDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminAddPremiumWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminCancelExchangesWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminResetPasswordWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminResetLoginMethodsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminSetShadowWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminRemoveShadowWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetSessionsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "TerminateSessionWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminGetParametersWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminSetParameterWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminGetSameDevicesWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminClearAntiCheatLogWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminGetAntiCheatLogWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminGetMarketLogWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminResetPublicInfoWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminGetUsernameChangelogsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminResetUsernameWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetArenaDetailDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetAllChampsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "allChamps": "verified"
+    }
+  },
+  "SignInWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "User2faWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetChampArenaDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CheckChampRewardWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CheckChampRewardIssuedWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "FetchChampBestResultTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetChampLobbiesWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ChangeLobbyWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "StartHauntedFortuneWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetHauntedBoardsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "LeaveHauntedGameWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetConvertLogWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetUserItemsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ConfirmExchangeWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ReportUserAbuseWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "SaveExchangeWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetExchangeDetailDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetNewExchangeDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "SendPasswordResetEmailWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CheckPasswordResetHashWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "UsePasswordResetHashWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "DeleteAccountWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetSocialAccountsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "UnlinkSocialAccountWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetGameSeriesWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetServersStatsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetSkillPointsTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminGetTeamMembersWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CheckSeasonRewardWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GenerateTokenWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetEmcDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ReplaceClubQuestWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetEqQualityWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "FetchNftTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetEconomyDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "FetchUserWorthTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "PayWithWalletWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminMakePaymentWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetInvoiceDetailDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetInvoicesWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CheckPaidInvoiceWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "AdminMakeTransferWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetPlayersOnlineMapWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "SyncLobbyStateWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetLobbyDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminGetDeviceDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CreateWithdrawalWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetWalletDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminGetTalentStatsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminAddRoyaleIpWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminGetRoyaleIpsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminDeleteRoyaleIpWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "CancelWithdrawalWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminSuccessWithdrawalWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetWithdrawalDetailDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminRejectWithdrawalWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminUndoDisenchantWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetCustomTalentDetailDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetInitiationDataWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "FetchArenaTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "url": "verified",
+      "rows": "verified",
+      "initData": "verified"
+    }
+  },
+  "FetchChatMessageTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "AdminDeleteGameWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "FetchUserResultMyTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "FetchUserResultNewsTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "FetchQuestTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "url": "verified",
+      "rows": "verified",
+      "initData": "verified"
+    }
+  },
+  "FetchBestResultTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "url": "verified",
+      "rows": "verified",
+      "initData": "verified"
+    }
+  },
+  "FetchLevelStatTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetStatAggregateWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "FetchArenaBestResultTableWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "url": "verified",
+      "rows": "verified",
+      "initData": "verified"
+    }
+  },
+  "SaveNftWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetNftWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "VerifyGameStateWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "BuyGameHintWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ReportGameAbuseWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "ChangeHiddenModeWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetMarketPriceWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "itemType": "verified",
+      "price": "verified"
+    }
+  },
+  "GetEstPriceWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "itemType": "verified",
+      "price": "verified",
+      "coinClass": "verified"
+    }
+  },
+  "GetItemsPriceWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "userId": "verified",
+      "price": "verified",
+      "isEssencePrice": "verified"
+    }
+  },
+  "VerifyGmWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GameClickWS": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "CheckMaintenanceWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "UseAuthCodeWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  }
+}

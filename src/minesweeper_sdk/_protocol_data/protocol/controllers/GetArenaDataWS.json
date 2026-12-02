@@ -1,0 +1,54 @@
+{
+  "controller": "GetArenaDataWS",
+  "minified_class": "$p",
+  "rpc_method": "GetArenaDataWS",
+  "role": "main",
+  "category": "competitive_and_events",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@529519",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 530929,
+      "arg_count": 1,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "tickets": "verified",
+      "score": "verified",
+      "eventItems": "verified",
+      "userItems": "verified",
+      "bonuses": "verified",
+      "bestPoints": "verified",
+      "arenaDisabled": "verified"
+    }
+  },
+  "runtime_verification": {
+    "status": "runtime-response-verified",
+    "run2_classification": "runtime-invoked",
+    "selective_6s_check": {
+      "status": "timeout_6s",
+      "request_sent": null,
+      "note": "No response within 6s; not proof of non-support"
+    }
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

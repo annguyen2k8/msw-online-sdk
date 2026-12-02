@@ -1,0 +1,39 @@
+{
+  "controller": "FetchExchangeTableWS",
+  "minified_class": "So",
+  "rpc_method": "FetchExchangeTableWS",
+  "role": "main",
+  "category": "economy_and_payments",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@264454",
+  "call_sites": [],
+  "request_schema": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "url": "verified",
+      "rows": "verified",
+      "initData": "verified"
+    }
+  },
+  "runtime_verification": {
+    "status": "runtime-response-verified",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "partial",
+  "confidence": "high"
+}

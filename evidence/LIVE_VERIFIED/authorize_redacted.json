@@ -1,0 +1,30 @@
+{
+  "session": "<REDACTED>",
+  "sessionId": "<REDACTED>",
+  "ticket": "<REDACTED>",
+  "ticketExpiresAt": 1795717016000,
+  "royaleCode": null,
+  "userId": 61242227,
+  "user": {
+    "createdAt": "2026-11-26T18:11:56.982Z",
+    "country": "US",
+    "username": null,
+    "shadow": null,
+    "id": 61242227,
+    "hidden": false,
+    "premiumTo": null,
+    "eliteAt": null,
+    "storage": null
+  },
+  "geolocation": [
+    34.0544,
+    -118.2441
+  ],
+  "geoCountry": "US",
+  "maintenanceFor": [],
+  "serverTime": 1795716716987,
+  "isNewUser": true,
+  "walletEnabled": null,
+  "isPremium": null,
+  "isPro": null
+}

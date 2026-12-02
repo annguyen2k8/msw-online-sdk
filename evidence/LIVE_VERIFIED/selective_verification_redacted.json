@@ -1,0 +1,48 @@
+{
+  "verified_at": "2026-11-26T18:37:22Z",
+  "node": "main7",
+  "timeout_seconds": 6.0,
+  "purpose": "Investigate 7 controllers that timed out in the 3s window of Run #2 (raw_capture_redacted.json)",
+  "results": {
+    "GetAllEventsWS": {
+      "status": "timeout_6s",
+      "request_sent": null,
+      "note": "No response within 6s; not proof of non-support"
+    },
+    "GetGuidesWS": {
+      "status": "runtime-response-verified",
+      "request_sent": null,
+      "response_event": "ApiEvent",
+      "payload_type": "dict"
+    },
+    "GetHofTableWS": {
+      "status": "runtime-response-verified",
+      "request_sent": null,
+      "response_event": "ApiEvent",
+      "payload_type": "dict"
+    },
+    "GetHelpPageWS": {
+      "status": "runtime-response-verified",
+      "request_sent": {"lang": "en", "page": "gameplay"},
+      "response_event": "ApiEvent",
+      "payload_type": "dict"
+    },
+    "GetTalentsDataWS": {
+      "status": "runtime-response-verified",
+      "request_sent": null,
+      "response_event": "ApiEvent",
+      "payload_type": "dict"
+    },
+    "GetArenaDataWS": {
+      "status": "timeout_6s",
+      "request_sent": null,
+      "note": "No response within 6s; not proof of non-support"
+    },
+    "GetQuestsWS": {
+      "status": "runtime-response-verified",
+      "request_sent": null,
+      "response_event": "ApiEvent",
+      "payload_type": "dict"
+    }
+  }
+}

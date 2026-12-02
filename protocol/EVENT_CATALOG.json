@@ -1,0 +1,539 @@
+{
+  "typed_events": [
+    {
+      "event_name": "NotFoundEvent",
+      "minified_class": "Mn",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "DuelCreatedEvent",
+      "minified_class": "Qn",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "DuelReconnectEvent",
+      "minified_class": "jn",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "SuccessExchangesEvent",
+      "minified_class": "ko",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ExchangeBanEvent",
+      "minified_class": "To",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "SuccessTradesEvent",
+      "minified_class": "Uo",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "MarketDisabledEvent",
+      "minified_class": "Go",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "MarketBanEvent",
+      "minified_class": "No",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ContactsEvent",
+      "minified_class": "bp",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "confirmed",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "InitChatEvent",
+      "minified_class": "Ep",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ChatLoadMoreEvent",
+      "minified_class": "Ip",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "RemoveMessageEvent",
+      "minified_class": "Rp",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "MarkMessageEvent",
+      "minified_class": "Ap",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "NewChannelEvent",
+      "minified_class": "kp",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ChatIpBanEvent",
+      "minified_class": "Sp",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ChatUserBanEvent",
+      "minified_class": "Tp",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ChatWaitEvent",
+      "minified_class": "Dp",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "NewMessageEvent",
+      "minified_class": "Mp",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ChatGlobalBanEvent",
+      "minified_class": "qp",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ChatGmNoticeEvent",
+      "minified_class": "Pp",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "StatisticsDisabledEvent",
+      "minified_class": "Wp",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "InitGame2Event",
+      "minified_class": "el",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "Game2ClickEvent",
+      "minified_class": "tl",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "QuestCompletedEvent",
+      "minified_class": "cl",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "NewSpecialOfferEvent",
+      "minified_class": "Ml",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "PaymentUnavailableEvent",
+      "minified_class": "Ol",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameResultEvent",
+      "minified_class": "Fl",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameWatchersEvent",
+      "minified_class": "Vl",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "InitGameEvent",
+      "minified_class": "Ql",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "JoinGameEvent",
+      "minified_class": "jl",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "EnterGameEvent",
+      "minified_class": "Kl",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameHintEvent",
+      "minified_class": "Zl",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameHintsNotAllowedEvent",
+      "minified_class": "Jl",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ApiEvent",
+      "minified_class": "Em",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": false,
+      "runtime_status": "confirmed",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "SkipEvent",
+      "minified_class": "va",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameClickEvent",
+      "minified_class": "Sm",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "DuelStartEvent",
+      "minified_class": "Tm",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameNewTicketEvent",
+      "minified_class": "Dm",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameNotFoundEvent",
+      "minified_class": "Mm",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameLockEvent",
+      "minified_class": "qm",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "StartNewGameSameLevelEvent",
+      "minified_class": "Pm",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameReloadEvent",
+      "minified_class": "Um",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "OldVersionEvent",
+      "minified_class": "zm",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "TooManyRequestsEvent",
+      "minified_class": "Vm",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameDdosEvent",
+      "minified_class": "Qm",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "InvoicePaidEvent",
+      "minified_class": "Km",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameMaintenanceEvent",
+      "minified_class": "$m",
+      "category": "application_typed_event",
+      "direction": "S->C",
+      "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
+      "has_ue_decorator_handler": true,
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (class extends Z)"
+    }
+  ],
+  "protocol_events": [
+    {
+      "event_name": "connect",
+      "category": "protocol_control_event",
+      "direction": "bidirectional",
+      "runtime_status": "confirmed",
+      "source_evidence": "assets/index-1064.js (js class)"
+    },
+    {
+      "event_name": "disconnect",
+      "category": "protocol_control_event",
+      "direction": "bidirectional",
+      "runtime_status": "confirmed",
+      "source_evidence": "assets/index-1064.js (js class)"
+    },
+    {
+      "event_name": "connect_error",
+      "category": "protocol_control_event",
+      "direction": "S->C",
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (js class)"
+    },
+    {
+      "event_name": "authorized",
+      "category": "protocol_control_event",
+      "direction": "S->C",
+      "runtime_status": "confirmed",
+      "source_evidence": "assets/index-1064.js (js class)"
+    },
+    {
+      "event_name": "session_revoked",
+      "category": "protocol_control_event",
+      "direction": "S->C",
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (js class)"
+    },
+    {
+      "event_name": "server_error",
+      "category": "protocol_control_event",
+      "direction": "S->C",
+      "runtime_status": "unobserved",
+      "source_evidence": "assets/index-1064.js (js class)"
+    },
+    {
+      "event_name": "response",
+      "category": "protocol_control_event",
+      "direction": "S->C",
+      "runtime_status": "confirmed",
+      "source_evidence": "assets/index-1064.js (js class)"
+    },
+    {
+      "event_name": "request",
+      "category": "protocol_control_event",
+      "direction": "C->S",
+      "runtime_status": "confirmed",
+      "source_evidence": "assets/index-1064.js (js class)"
+    },
+    {
+      "event_name": "p",
+      "category": "protocol_control_event",
+      "direction": "C->S",
+      "runtime_status": "confirmed",
+      "source_evidence": "assets/index-1064.js (js class)"
+    }
+  ]
+}

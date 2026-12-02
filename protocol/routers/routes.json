@@ -1,0 +1,1811 @@
+{
+  "generated_at": "2026-11-26T18:12:00Z",
+  "spa_route_count": 204,
+  "sitemap_url_count": 280,
+  "routes": [
+    {
+      "pattern": "/",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/extra/*lang*",
+      "parameters": [
+        "lang"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/run",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/app",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/new-game",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/new-game/ng",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/start/{level}",
+      "parameters": [
+        "level"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/start/{level}/{sizeX}/{sizeY}/{mines}",
+      "parameters": [
+        "level",
+        "sizeX",
+        "sizeY",
+        "mines"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/start/{sizeX}x{sizeY}/{mines}",
+      "parameters": [
+        "sizeX",
+        "sizeY",
+        "mines"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/start/{sizeX}x{sizeY}/{mines}*ng*",
+      "parameters": [
+        "sizeX",
+        "sizeY",
+        "mines",
+        "ng"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/ranking",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/ranking/ng",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/ranking/pvp",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/my-games",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/my-games/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/my-games/ng",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/my-games/{userId}/ng",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/my-games/pvp",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/my-games/{userId}/pvp",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/time",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/eff",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/exp",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/eq",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/mastery",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/ws",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/arena",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/diff",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/end",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/wins",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/mc",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/gems",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/tickets",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/quests",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/activity",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/event-points",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players/arena-coins",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/time",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/eff",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/exp",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/minecoins",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/mastery",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/ws",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/arena",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/diff",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/end",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/achievements",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/wins",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/gems",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/tickets",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/quests",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/activity",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/season-leaders/arena-coins",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/time",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/eff",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/exp",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/minecoins",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/mastery",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/ws",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/arena",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/diff",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/end",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/achievements",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/wins",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/gems",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/tickets",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/quests",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/activity",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/event-points",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best-players-{year}/arena-coins",
+      "parameters": [
+        "year"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/economy",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/marketplace",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/marketplace/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/trade/{tradeId}",
+      "parameters": [
+        "tradeId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/exchange",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/exchanges",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/exchanges/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/exchange/new",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/exchange/new/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/exchange/{exchangeId}/edit",
+      "parameters": [
+        "exchangeId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/exchange/{exchangeId}",
+      "parameters": [
+        "exchangeId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/equipment",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/talents",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/talents/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/initiation",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/item/*itemFullString*",
+      "parameters": [
+        "itemFullString"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/item/*itemFullString*/b",
+      "parameters": [
+        "itemFullString"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/talent/{talentId}",
+      "parameters": [
+        "talentId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/events",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/events/conversion-history",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/event/{eventNum}",
+      "parameters": [
+        "eventNum"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/event/s{s}",
+      "parameters": [
+        "s"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/previous-events",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/past-championships",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/help",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/championship",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/championship/s{s}",
+      "parameters": [
+        "s"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/irl/*royaleId*",
+      "parameters": [
+        "royaleId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/irl/*royaleId*/{champId}",
+      "parameters": [
+        "royaleId",
+        "champId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/online/*royaleId*",
+      "parameters": [
+        "royaleId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/online/*royaleId*/{champId}",
+      "parameters": [
+        "royaleId",
+        "champId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best/time",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best/nf",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/best/eff",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/help/*page*",
+      "parameters": [
+        "page"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/skill-points",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/reward/{type}",
+      "parameters": [
+        "type"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/news",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/news/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/arenas",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/arenas/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/statistics",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/statistics/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/players-online/map",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/players-online",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/game/{gameId}",
+      "parameters": [
+        "gameId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/game/*screen*",
+      "parameters": [
+        "screen"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/player/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/admin",
+      "parameters": [],
+      "is_admin_or_internal": true,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/admin/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": true,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/royale-admin",
+      "parameters": [],
+      "is_admin_or_internal": true,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/talent-stats",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/username-changelog/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/mastery/{gameId}",
+      "parameters": [
+        "gameId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/winstreak/{gameId}",
+      "parameters": [
+        "gameId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/endurance/{gameId}",
+      "parameters": [
+        "gameId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/arena",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/arena/start/{type}",
+      "parameters": [
+        "type"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/arena/{arenaId}",
+      "parameters": [
+        "arenaId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/quests",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/quests/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/chat-history",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/chat-history/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/friend-quests",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/event-quests",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/shop",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/premium",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/invoices",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/invoices/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/wallet",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/rates",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/rates/*period*/*from*/*to*",
+      "parameters": [
+        "period",
+        "from",
+        "to"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/net-worth/*period*",
+      "parameters": [
+        "period"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/net-worth/*period*/{userId}",
+      "parameters": [
+        "period",
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/invoice/*hash*",
+      "parameters": [
+        "hash"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/withdrawal/*hash*",
+      "parameters": [
+        "hash"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/sessions",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/settings",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/auth-required",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/pvp",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/lobby",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/lobby/*code*",
+      "parameters": [
+        "code"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/emc",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/emc/privileges",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/emc/rules",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/nft/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/nft/edit",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/nft/paint",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/account",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/account/reg-success",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/account/success",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/account/change-password",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/account/change-password/success",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/logout",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/password-reset",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/password-reset/*hash*",
+      "parameters": [
+        "hash"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/chat",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/chat/unread",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/transfer/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/ipdata/*ip*",
+      "parameters": [
+        "ip"
+      ],
+      "is_admin_or_internal": true,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/device/*deviceId*",
+      "parameters": [
+        "deviceId"
+      ],
+      "is_admin_or_internal": true,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/anti-cheat-log/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": true,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/anti-cheat-log/{userId}/{logId}",
+      "parameters": [
+        "userId",
+        "logId"
+      ],
+      "is_admin_or_internal": true,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/market-log/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": true,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/duplicates/{userId}",
+      "parameters": [
+        "userId"
+      ],
+      "is_admin_or_internal": true,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/ads",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/team",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/test",
+      "parameters": [],
+      "is_admin_or_internal": true,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/servers",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/facebook",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/enable-beta",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/404",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/profile",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/profile/change-password",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/mastery-nh/{gameId}",
+      "parameters": [
+        "gameId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/winstreak-nh/{gameId}",
+      "parameters": [
+        "gameId"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/global-quests",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/premium-quests",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/ngm/new-game",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/ranking/season",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/ranking/all-time",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/ngm/ranking",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/ngm/my-games",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/scores",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/ranks",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/achievements",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/rewards",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/single-game/start",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/single-game/ranking",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/single-game/results",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/top-players",
+      "parameters": [],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    },
+    {
+      "pattern": "/session/*ip*",
+      "parameters": [
+        "ip"
+      ],
+      "is_admin_or_internal": false,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (r202)"
+    }
+  ]
+}

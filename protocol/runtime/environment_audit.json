@@ -1,0 +1,34 @@
+{
+  "audited_at": "2026-11-26T18:26:42Z",
+  "platform": "Android-16-aarch64-64bit-ELF",
+  "python_version": "3.14.10",
+  "node_version": "v24.22.3",
+  "npm_version": "12.2.3",
+  "termux_binaries": {
+    "chromium": null,
+    "chromium-browser": null,
+    "google-chrome": null,
+    "firefox": null,
+    "termux-open-url": "/data/data/com.termux/files/usr/bin/termux-open-url"
+  },
+  "android_tools": {
+    "am": "/data/data/com.termux/files/usr/bin/am",
+    "pm": "/data/data/com.termux/files/usr/bin/pm"
+  },
+  "cdp_ports_localhost": {
+    "9222": false,
+    "9223": false,
+    "9229": false
+  },
+  "python_modules": {
+    "aiohttp": true,
+    "websockets": false,
+    "socketio": false,
+    "engineio": false,
+    "playwright": false,
+    "selenium": false,
+    "httpx": true,
+    "curl_cffi": true
+  },
+  "selected_approach": "Direct Engine.IO v4 / Socket.IO v5 WebSocket client via Python aiohttp (authorized guest session from /authorize, read-only public RPCs and lifecycle observation) because no desktop browser, Playwright, or CDP endpoint is available in Termux."
+}

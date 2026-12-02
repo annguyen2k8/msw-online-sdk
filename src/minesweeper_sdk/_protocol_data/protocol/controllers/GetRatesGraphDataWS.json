@@ -1,0 +1,57 @@
+{
+  "controller": "GetRatesGraphDataWS",
+  "minified_class": "Il",
+  "rpc_method": "GetRatesGraphDataWS",
+  "role": "main",
+  "category": "general",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@620694",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 622626,
+      "arg_count": 2,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "dateFrom": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.g143().getTime()"
+      },
+      "item": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.f43"
+      },
+      "currency": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "this.t40"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "runtime_verification": {
+    "status": "static-only",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

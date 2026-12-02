@@ -1,0 +1,38 @@
+{
+  "count": 2,
+  "enums": [
+    {
+      "minified_name": "ht",
+      "members": {
+        "ACTIVE": "0",
+        "ACTIVE_STARTED": "1",
+        "DEFEAT": "2",
+        "WIN": "3",
+        "EXPIRED": "5",
+        "NG_FAILED": "7",
+        "ERROR": "8",
+        "LPE_FAIL": "9",
+        "NOT_STARTED": "10",
+        "LOST": "11",
+        "BAN": "13",
+        "INVALID": "14",
+        "VIP": "15",
+        "GLADIATOR": "16",
+        "EVENTFUL": "17",
+        "ADDICT": "18",
+        "DUEL_ERROR": "19",
+        "DEFEAT_FAKE": "102",
+        "WIN_FAKE": "103"
+      }
+    },
+    {
+      "minified_name": "Ia",
+      "members": {
+        "LEFT_CLICK": "1",
+        "LEFT_RIGHT_CLICK": "2",
+        "DISABLED": "3",
+        "FAST_CLICKS": "5"
+      }
+    }
+  ]
+}

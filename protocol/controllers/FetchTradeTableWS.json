@@ -1,0 +1,72 @@
+{
+  "controller": "FetchTradeTableWS",
+  "minified_class": "Da",
+  "rpc_method": "FetchTradeTableWS",
+  "role": "main",
+  "category": "economy_and_payments",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@284310",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 288353,
+      "arg_count": 2,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "url": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      },
+      "dataType": {
+        "type": "number",
+        "nullable": false,
+        "sample_expr": "3"
+      },
+      "limit": {
+        "type": "number",
+        "nullable": false,
+        "sample_expr": "1"
+      },
+      "offset": {
+        "type": "number",
+        "nullable": false,
+        "sample_expr": "0"
+      },
+      "params": {
+        "type": "object",
+        "nullable": false,
+        "sample_expr": "{...this.g174(),userId:u.u25.id,type:1,cat1:0,cat2:0,cat3:0,eqQuality:0,eqGem:n,"
+      }
+    },
+    "evidence_label": "runtime-observed"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "url": "verified",
+      "rows": "verified",
+      "initData": "verified"
+    }
+  },
+  "runtime_verification": {
+    "status": "runtime-response-verified",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

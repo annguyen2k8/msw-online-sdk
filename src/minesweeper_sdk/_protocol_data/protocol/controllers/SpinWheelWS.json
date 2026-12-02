@@ -1,0 +1,41 @@
+{
+  "controller": "SpinWheelWS",
+  "minified_class": "Qp",
+  "rpc_method": "SpinWheelWS",
+  "role": "main",
+  "category": "general",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@514232",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 519246,
+      "arg_count": 1,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "runtime_verification": {
+    "status": "static-only",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

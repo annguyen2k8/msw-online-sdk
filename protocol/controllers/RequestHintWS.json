@@ -1,0 +1,77 @@
+{
+  "controller": "RequestHintWS",
+  "minified_class": "Xl",
+  "rpc_method": "RequestHintWS",
+  "role": "game",
+  "category": "gameplay",
+  "communication_class": "fire-and-forget",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@716208",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 716770,
+      "arg_count": 1,
+      "has_callback": false
+    }
+  ],
+  "request_schema": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "g": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "m.id"
+      },
+      "tb": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "t"
+      },
+      "tp": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "s"
+      },
+      "pi": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "r"
+      },
+      "ph": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "a"
+      },
+      "po": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "n"
+      },
+      "ip": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "p"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "response_schema": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "runtime_verification": {
+    "status": "static-only",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

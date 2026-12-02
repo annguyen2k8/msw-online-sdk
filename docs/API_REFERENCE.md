@@ -1,0 +1,81 @@
+# API Reference (`minesweeper-sdk`)
+
+## `MinesweeperClient(config: ClientConfig | None = None)`
+
+- `async classmethod from_session_file(path, *, config=None) -> MinesweeperClient`: Opt-in factory that loads `device_id` and `session_token` via `load_session_file()`, calls `GET /authorize`, and returns an authenticated client without prompting for login/OTP (raises `SessionExpiredError` instead of falling back to guest if expired/revoked).
+
+### Core Lifecycle & Metadata
+- `capabilities -> CapabilitySummary`: Offline summary of total controllers (`250`), safe public controllers (`92`), runtime-verified controllers (`40`), events (`47` typed, `9` protocol), and session state.
+- `connection_status -> ConnectionStatus`: Aggregate `authorized`, `session_active`, and per-role `RoleStatus` (`main`, `chat`, `game`, `watcher`, `hint`).
+- `diagnostics -> ClientDiagnostics`: Non-secret runtime observability snapshot (`active_roles`, `reconnect_counts`, `pending_rpc_count`, `event_subscriber_count`, `events_dispatched`, `events_dropped`, `event_overflows`, `profile_cache_size`, `profile_cache_hits`, `profile_cache_misses`).
+- `get_controller(name: str) -> ControllerMetadata`: Look up metadata, schema, and evidence status for any controller.
+- `on_event(event_name: str, handler) -> Callable[[], None]`: Register a sync or async event callback; returns an unsubscribe function.
+- `async authorize()`: Bootstrap an authorized session via `GET /authorize` (requires 7-character `device_id`).
+- `client.auth`:
+  - `is_authenticated -> bool`: `True` only when a non-guest account session is active.
+  - `get_session_info() -> SessionInfo`: Non-secret snapshot (`active`, `authenticated`, `guest`, `user_id`, `username`, `session_id`, `expired`, `revoked`, `is_premium`, `is_pro`, `main_node`, `hint_node`).
+  - `save_session(path) -> Path`: Opt-in persistence of authenticated `device_id` and `session_token` with `0o600` permissions (also `save_session_file()` / `load_session_file()`).
+  - `async restore_session(path) -> SessionInfo`: Restore an authenticated session from an opt-in session file via `GET /authorize` without guest fallback.
+  - `async initialize() -> SessionInfo`: Bootstrap a guest or configured session via `GET /authorize`.
+  - `async login(username_or_email, password) -> SessionInfo`: Authenticate via `SignInWS`, replace old sockets, and re-authorize via `/authorize` without logging credentials. Raises `TwoFactorRequiredError` if 2FA is required.
+  - `async complete_2fa(code, *, challenge=None) -> SessionInfo`: Complete a pending 2FA challenge via `User2faWS` (`action="verify"`), replace old sockets, and re-authorize via `/authorize`.
+  - `async resend_2fa(*, challenge=None) -> TwoFactorChallenge`: Request a 2FA code resend via `User2faWS` (`action="resend"`).
+  - `async refresh() -> SessionInfo`: Refresh the active session ticket via `GET /authorize`.
+  - `async logout() -> None`: Disconnect all role WebSockets and wipe in-memory session state.
+- `async connect(*, role="main", session_file=None) -> SessionInfo`: Unified one-step bootstrap that initializes/restores a session and connects the requested role.
+- `async connect_role(role: str = "main", *, node: str | None = None)`: Open and authorize a WebSocket connection for the given role.
+- `async call_rpc(controller: str, params: Any = None, *, node: str | None = None, expect_response: bool = True, timeout: float | None = None) -> RPCResponse | None`: Validate safety and request schema, apply the `125ms` non-game rate limit, and correlate `ApiEvent`/`SkipEvent` responses.
+- `async close()`: Idempotently close all role WebSockets, clear profile cache, wipe in-memory session tokens/tickets, and close the HTTP session.
+
+### Player Search, Profiles, Batch Lookup & Comparison
+- `async search_players(name: str, *, limit: int = 10, exact: bool = False, timeout: float | None = None) -> list[PlayerSearchResult]`: Search public players via `SearchUserWS` (`role="main"`). Server caps results at 10 without pagination; `limit` slices client-side.
+- `async get_player_profile(user_id: int, *, timeout: float | None = None, use_cache: bool = True) -> PlayerProfile | None`: Fetch a public player profile via `GetUserDetailDataWS` (`role="main"`). Returns `None` if no `user` record is returned; optional in-memory TTL cache via `ClientConfig.profile_cache_ttl` (`0.0` disabled by default) and `clear_profile_cache()`.
+- `async get_player_profiles(user_ids: Sequence[int], *, max_concurrency: int = 3, timeout: float | None = None, use_cache: bool = True, return_exceptions: bool = False) -> list[PlayerProfile | None | BaseException]`: Batch lookup reusing `get_player_profile()`, preserving input order, deduplicating repeated IDs, bounding concurrency via `asyncio.Semaphore`, and isolating per-query failures.
+- `parse_player_statistics(raw: dict | None) -> PlayerStatistics | None`: Normalize `user_stat` (`time_all_ms` in milliseconds), preserving `None` without coercing to `0` and storing unmapped fields in `extra`.
+- `parse_season_statistics(raw: dict | None) -> SeasonStatistics | None`: Normalize `season_user_stat`.
+- `compare_players(profile_a: PlayerProfile, profile_b: PlayerProfile) -> PlayerComparison`: Deterministically compare verified statistics when both profiles have non-`None` values; record missing fields in `missing_fields`; set `percent_difference = None` when denominator is `0`; set `season_mismatch = True` when seasons differ.
+- `.to_dict()`: Available on `PlayerProfile`, `PlayerStatistics`, `SeasonStatistics`, `StatisticDifference`, and `PlayerComparison` for JSON-compatible serialization without leaking session/transport state.
+
+### Ecosystem Domain Services (`client.<domain>`)
+- `client.gameplay`: `get_difficulty(...) -> BoardDifficulty | None`, `get_mines_limit(...) -> MinesLimit | None`
+- `client.multiplayer`: `get_pvp_data() -> PvpStatus | None`, `get_active_duel() -> ActiveDuel | None`, `get_duel_info(duel_id)`, `get_lobby_data(code)`, `get_pvp_game_data(game_id)`
+- `client.leaderboards`: `get_ranks_table()`, `get_hof_table()`, `get_players_online_count() -> int | None`, `get_players_online_map() -> OnlinePlayersMap | None`, `get_servers_stats(...) -> ServerStats | None`, `check_maintenance() -> MaintenanceStatus | None`, `fetch_players_online(...) -> TablePage | None`, `fetch_best_players(...) -> TablePage | None`, `fetch_best_results(...) -> TablePage | None`, `get_scores_table(...)`, `get_stat_aggregate(...)`, `get_rewards_table(...)`, `check_season_reward()`
+- `client.quests`: `get_quests()`, `fetch_quest_table(...) -> TablePage | None`
+- `client.arena`: `check_active_arena() -> ActiveArenaStatus | None`, `fetch_arena_table(...) -> TablePage | None`, `get_arena_data()`, `get_arena_detail(arena_id)`, `fetch_arena_best_results(...) -> TablePage | None`
+- `client.equipment`: `get_equipment_data()`, `get_talents_data()`, `get_talent_points_table()`, `get_mercy_system()`, `get_equipment_quality() -> EquipmentQualityInfo | None`, `get_user_items(...) -> UserItemsInventory | None`, `get_custom_talents_data(...)`, `get_custom_talent_detail(talent_id)`, `get_skill_points_table(skill_type="mastery") -> SkillPointsTable | None`
+- `client.marketplace`: `get_market_price(...) -> MarketPrice | None`, `get_estimated_price(...) -> EstimatedPrice | None`, `get_items_price(...)`, `get_economy_data() -> EconomyOverview | None`, `fetch_trades(...) -> TablePage | None`, `fetch_exchanges(...) -> TablePage | None`, `get_trade_detail(trade_id, *, visit=False)`, `get_exchange_detail(exchange_id)`, `check_exchanges_exist()`, `check_success_exchanges()`, `check_success_trades()`
+- `client.events_api`: `get_event_shop_data()`, `get_all_events() -> list[dict]`, `get_convert_log()`
+- `client.championship`: `get_all_championships() -> list[dict]`, `get_champ_arena_data() -> ChampArenaStatus | None`, `check_champ_reward()`
+- `client.shop`: `get_shop_data()`, `check_special_offers()`
+- `client.help`: `get_help_page(page, lang="en") -> HelpPage | None`, `get_guides()`
+- `client.chat`: `get_contacts()`
+- `client.account`: `get_entitlements() -> AccountEntitlements`, `get_user_info(...)`, `get_sessions() -> list[UserSessionRecord]`, `get_wallet_data() -> WalletSummary | None`
+- `client.player`: `search()`, `get_profile()`, `get_profiles()`, `compare()`
+
+### Typed Events (`client.events`)
+- `subscribe(event_name, handler)` / `subscribe_unknown(handler)`: Raw event callbacks returning `unsubscribe()`.
+- `subscribe_typed(event_name, handler)` / `subscribe_domain(domain, handler)` / `subscribe_all(handler)`: Typed `PushEvent` (`AuthorizedEvent`, `SessionRevokedEvent`, `ContactsEvent`, `UnknownPushEvent`) with secret redaction and automatic empty-list cleanup on `unsubscribe()`.
+- `async stream(*, event_name=None, domain=None, max_queue=256, overflow_policy="drop_oldest") -> AsyncIterator[PushEvent]`: Bounded async event stream with configurable overflow policy (`"drop_oldest"`, `"drop_newest"`, `"raise"` -> `StreamOverflowError`) and automatic cleanup on `aclosing()`/exit/cancellation.
+- `validate_event(event_name, payload) -> bool`: Catalog and payload shape validation.
+
+### Official CLI (`minesweeper-sdk`)
+- `minesweeper-sdk info [--json]`
+- `minesweeper-sdk auth status [--session-file PATH] [--json]`
+- `minesweeper-sdk session inspect PATH [--live] [--json]`
+- `minesweeper-sdk players search QUERY [--limit 10] [--exact] [--json]`
+- `minesweeper-sdk player profile USER_ID [--json]`
+- `minesweeper-sdk leaderboards online [--json]`
+- `minesweeper-sdk events monitor [--duration 2.0] [--domain DOMAIN] [--json]`
+- `minesweeper-sdk inspect ...` (offline protocol inspector)
+
+## Exception Hierarchy (`minesweeper_sdk.exceptions`)
+- `MinesweeperSDKError` (base)
+  - `ConfigError`
+  - `TransportError` -> `ConnectionClosedError`
+  - `ProtocolError`
+  - `AuthorizationError` -> `SessionExpiredError`, `TwoFactorRequiredError`
+  - `ValidationError`
+  - `UnknownControllerError`
+  - `UnsafeControllerError`
+  - `RPCTimeoutError`
+  - `ServerRPCError`

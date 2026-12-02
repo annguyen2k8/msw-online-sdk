@@ -1,0 +1,8 @@
+HTTP/2 200 
+server: nginx
+date: Thu, 26 Nov 2026 18:09:14 GMT
+content-type: application/xml; charset=utf-8
+content-length: 337314
+vary: Accept-Encoding
+set-cookie: connect.sid=<REDACTED>; Path=/; HttpOnly
+

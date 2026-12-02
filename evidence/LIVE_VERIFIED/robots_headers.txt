@@ -1,0 +1,9 @@
+HTTP/2 200 
+server: nginx
+date: Thu, 26 Nov 2026 18:09:11 GMT
+content-type: text/plain
+content-length: 162
+last-modified: Wed, 25 Nov 2026 14:50:45 GMT
+etag: "6b06f5c5-a2"
+accept-ranges: bytes
+

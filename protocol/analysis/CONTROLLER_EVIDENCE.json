@@ -1,0 +1,1502 @@
+{
+  "TrackViewWS": {
+    "declaration": "assets/index-1064.js@109930",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetUserDetailDataWS": {
+    "declaration": "assets/index-1064.js@120981",
+    "call_site_count": 2,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "GetRanksTableWS": {
+    "declaration": "assets/index-1064.js@135599",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "CheckActiveArenaWS": {
+    "declaration": "assets/index-1064.js@140162",
+    "call_site_count": 2,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "GetWheelDataWS": {
+    "declaration": "assets/index-1064.js@145785",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "JoinQueueWS": {
+    "declaration": "assets/index-1064.js@145895",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "QuitDuelWS": {
+    "declaration": "assets/index-1064.js@151552",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetActiveDuelWS": {
+    "declaration": "assets/index-1064.js@154392",
+    "call_site_count": 2,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "ActualiseQueueWS": {
+    "declaration": "assets/index-1064.js@154499",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "LeaveQueueWS": {
+    "declaration": "assets/index-1064.js@154610",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetPvpDataWS": {
+    "declaration": "assets/index-1064.js@154700",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "SearchUserWS": {
+    "declaration": "assets/index-1064.js@168360",
+    "call_site_count": 2,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "GetUserInfoWS": {
+    "declaration": "assets/index-1064.js@170258",
+    "call_site_count": 3,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "CreateLobbyWS": {
+    "declaration": "assets/index-1064.js@171284",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "GetRewardsTableWS": {
+    "declaration": "assets/index-1064.js@176985",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetDifficultyWS": {
+    "declaration": "assets/index-1064.js@178933",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "GetMinesLimitWS": {
+    "declaration": "assets/index-1064.js@181490",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "GetAllEventsWS": {
+    "declaration": "assets/index-1064.js@190708",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "FetchUserStatTableWS": {
+    "declaration": "assets/index-1064.js@192449",
+    "call_site_count": 19,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "partial"
+  },
+  "BuyEventShopSlotWS": {
+    "declaration": "assets/index-1064.js@229458",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ChangeEventShopGemWS": {
+    "declaration": "assets/index-1064.js@233235",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ChangeEventShopPropertyWS": {
+    "declaration": "assets/index-1064.js@233334",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetEventShopDataWS": {
+    "declaration": "assets/index-1064.js@233438",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "BoostItemWS": {
+    "declaration": "assets/index-1064.js@233531",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "DisassembleItemWS": {
+    "declaration": "assets/index-1064.js@237379",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "BuyStoreSlotWS": {
+    "declaration": "assets/index-1064.js@240578",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "RefreshStoreSlotsWS": {
+    "declaration": "assets/index-1064.js@243011",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "UpgradeItemWS": {
+    "declaration": "assets/index-1064.js@244406",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetBurnDataWS": {
+    "declaration": "assets/index-1064.js@253751",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "BurnItemWS": {
+    "declaration": "assets/index-1064.js@253843",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "SaveTradeWS": {
+    "declaration": "assets/index-1064.js@256439",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CancelTradeWS": {
+    "declaration": "assets/index-1064.js@256529",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetNewTradeDataWS": {
+    "declaration": "assets/index-1064.js@256621",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CheckExchangesExistWS": {
+    "declaration": "assets/index-1064.js@262008",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "SetExchangesAsViewedWS": {
+    "declaration": "assets/index-1064.js@264069",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CancelExchangeWS": {
+    "declaration": "assets/index-1064.js@264166",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CheckSuccessExchangesWS": {
+    "declaration": "assets/index-1064.js@264261",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "FetchExchangeTableWS": {
+    "declaration": "assets/index-1064.js@264454",
+    "call_site_count": 0,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "partial"
+  },
+  "BuyTradeWS": {
+    "declaration": "assets/index-1064.js@268950",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetBestOfferTradeWS": {
+    "declaration": "assets/index-1064.js@269627",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetTradeDetailDataWS": {
+    "declaration": "assets/index-1064.js@276593",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CheckSuccessTradesWS": {
+    "declaration": "assets/index-1064.js@284030",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "CollectTradeWS": {
+    "declaration": "assets/index-1064.js@284142",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "FetchTradeTableWS": {
+    "declaration": "assets/index-1064.js@284310",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "VoteGuideWS": {
+    "declaration": "assets/index-1064.js@346982",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetGuidesWS": {
+    "declaration": "assets/index-1064.js@347072",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "GetHofTableWS": {
+    "declaration": "assets/index-1064.js@349394",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "GetScoresTableWS": {
+    "declaration": "assets/index-1064.js@353029",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "AdminGetEloDataWS": {
+    "declaration": "assets/index-1064.js@360666",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetAuthCodeWS": {
+    "declaration": "assets/index-1064.js@365489",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "UpdateProfileWS": {
+    "declaration": "assets/index-1064.js@366575",
+    "call_site_count": 3,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "SaveTalentsWS": {
+    "declaration": "assets/index-1064.js@371017",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ResetTalentsWS": {
+    "declaration": "assets/index-1064.js@371109",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "DisenchantCustomTalentWS": {
+    "declaration": "assets/index-1064.js@373001",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "UpgradeCustomTalentWS": {
+    "declaration": "assets/index-1064.js@376092",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "BuyTalentSlotWS": {
+    "declaration": "assets/index-1064.js@379281",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "BuyTalentCoinsWS": {
+    "declaration": "assets/index-1064.js@381308",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetMercySystemWS": {
+    "declaration": "assets/index-1064.js@384403",
+    "call_site_count": 2,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "GenerateCustomTalentWS": {
+    "declaration": "assets/index-1064.js@384494",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "BuyEssenceWS": {
+    "declaration": "assets/index-1064.js@387538",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetCustomTalentsDataWS": {
+    "declaration": "assets/index-1064.js@395602",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "SaveCustomTalentsWS": {
+    "declaration": "assets/index-1064.js@395703",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ExchangeTalentCoinWS": {
+    "declaration": "assets/index-1064.js@404986",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetTalentsDataWS": {
+    "declaration": "assets/index-1064.js@406917",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "GetTalentPointsTableWS": {
+    "declaration": "assets/index-1064.js@416302",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "GetHelpPageWS": {
+    "declaration": "assets/index-1064.js@426608",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "UnblockUserWS": {
+    "declaration": "assets/index-1064.js@431196",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "RemoveMessageWS": {
+    "declaration": "assets/index-1064.js@431284",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ReportChatAbuseWS": {
+    "declaration": "assets/index-1064.js@431374",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "MarkMessageWS": {
+    "declaration": "assets/index-1064.js@431466",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CreateChannelWS": {
+    "declaration": "assets/index-1064.js@431554",
+    "call_site_count": 3,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AprilBanWS": {
+    "declaration": "assets/index-1064.js@431644",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "BlockUserWS": {
+    "declaration": "assets/index-1064.js@431733",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetContactsWS": {
+    "declaration": "assets/index-1064.js@444583",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "SetChannelFavoriteWS": {
+    "declaration": "assets/index-1064.js@444669",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "UpdateUserStorageWS": {
+    "declaration": "assets/index-1064.js@449453",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CloseChannelWS": {
+    "declaration": "assets/index-1064.js@450937",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "LoadMoreWS": {
+    "declaration": "assets/index-1064.js@454180",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "SendMessageWS": {
+    "declaration": "assets/index-1064.js@459487",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ViewChannelWS": {
+    "declaration": "assets/index-1064.js@459942",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "InitChatWS": {
+    "declaration": "assets/index-1064.js@460030",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "EquipItemWS": {
+    "declaration": "assets/index-1064.js@469185",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ToggleStoreLockWS": {
+    "declaration": "assets/index-1064.js@469275",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetEquipmentDataWS": {
+    "declaration": "assets/index-1064.js@469371",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "UnequipItemWS": {
+    "declaration": "assets/index-1064.js@469464",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CheckEventCompensationWS": {
+    "declaration": "assets/index-1064.js@488796",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetRecapWS": {
+    "declaration": "assets/index-1064.js@492245",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "UpdateRecapWS": {
+    "declaration": "assets/index-1064.js@492334",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CheckPvpSeasonRewardWS": {
+    "declaration": "assets/index-1064.js@510232",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "SpinWheelWS": {
+    "declaration": "assets/index-1064.js@514232",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "StartArenaWS": {
+    "declaration": "assets/index-1064.js@523966",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetArenaDataWS": {
+    "declaration": "assets/index-1064.js@529519",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "FinishArenaWS": {
+    "declaration": "assets/index-1064.js@529608",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CheckArenaFinishedWS": {
+    "declaration": "assets/index-1064.js@529700",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetDuelInfoWS": {
+    "declaration": "assets/index-1064.js@540187",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ObserveDuelWS": {
+    "declaration": "assets/index-1064.js@540303",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetPvpGameDataWS": {
+    "declaration": "assets/index-1064.js@546291",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetSendFriendQuestDataWS": {
+    "declaration": "assets/index-1064.js@549346",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "SendFriendQuestWS": {
+    "declaration": "assets/index-1064.js@549449",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "SetFriendFavoriteWS": {
+    "declaration": "assets/index-1064.js@549545",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ReplaceQuestWS": {
+    "declaration": "assets/index-1064.js@554725",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ParticipateInGlobalQuestWS": {
+    "declaration": "assets/index-1064.js@554818",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "UpdateAllowFriendQuestsWS": {
+    "declaration": "assets/index-1064.js@554923",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "DeleteFriendQuestWS": {
+    "declaration": "assets/index-1064.js@555027",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CollectQuestWS": {
+    "declaration": "assets/index-1064.js@555201",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CollectSentFriendQuestWS": {
+    "declaration": "assets/index-1064.js@555294",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CollectDailyLoginRewardWS": {
+    "declaration": "assets/index-1064.js@555397",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "DowngradeQuestWS": {
+    "declaration": "assets/index-1064.js@555497",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetQuestsWS": {
+    "declaration": "assets/index-1064.js@555592",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "GetGlobalQuestPositionsWS": {
+    "declaration": "assets/index-1064.js@555678",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminAddWebsiteIpBanWS": {
+    "declaration": "assets/index-1064.js@578373",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminRemoveWebsiteIpBanWS": {
+    "declaration": "assets/index-1064.js@578474",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminAddChatIpBanWS": {
+    "declaration": "assets/index-1064.js@578578",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminRemoveChatIpBanWS": {
+    "declaration": "assets/index-1064.js@578676",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminGetIpDataWS": {
+    "declaration": "assets/index-1064.js@578777",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminReportWS": {
+    "declaration": "assets/index-1064.js@586605",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AnalyseBoardWS": {
+    "declaration": "assets/index-1064.js@593369",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CreateInvoiceWS": {
+    "declaration": "assets/index-1064.js@604577",
+    "call_site_count": 5,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetRatesGraphDataWS": {
+    "declaration": "assets/index-1064.js@620694",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetWorthGraphDataWS": {
+    "declaration": "assets/index-1064.js@620792",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ChangeSpecialOfferProductWS": {
+    "declaration": "assets/index-1064.js@641288",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CheckSpecialOffersWS": {
+    "declaration": "assets/index-1064.js@641394",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "MakeVipPurchaseWS": {
+    "declaration": "assets/index-1064.js@644368",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ChangeShopPropertyWS": {
+    "declaration": "assets/index-1064.js@650095",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ChangeShopGemWS": {
+    "declaration": "assets/index-1064.js@650194",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetShopDataWS": {
+    "declaration": "assets/index-1064.js@650288",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "InitBillingWS": {
+    "declaration": "assets/index-1064.js@664940",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetWatchersWS": {
+    "declaration": "assets/index-1064.js@713060",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "EnterGameWS": {
+    "declaration": "assets/index-1064.js@714530",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "RequestHintWS": {
+    "declaration": "assets/index-1064.js@716208",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ToggleHintWS": {
+    "declaration": "assets/index-1064.js@716296",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "TrackPromoWS": {
+    "declaration": "assets/index-1064.js@717255",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ReportFailWS": {
+    "declaration": "assets/index-1064.js@725207",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "NewGameWS": {
+    "declaration": "assets/index-1064.js@726128",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "JoinGameWS": {
+    "declaration": "assets/index-1064.js@726212",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "StartWatchWS": {
+    "declaration": "assets/index-1064.js@729737",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CancelWatchWS": {
+    "declaration": "assets/index-1064.js@729831",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetPlayersOnlineCountWS": {
+    "declaration": "assets/index-1064.js@729922",
+    "call_site_count": 2,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "LeaveGameWS": {
+    "declaration": "assets/index-1064.js@730037",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "FetchPlayersOnlineTableWS": {
+    "declaration": "assets/index-1064.js@730121",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "partial"
+  },
+  "AdminAddChatBanWS": {
+    "declaration": "assets/index-1064.js@740305",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminGetChatBansWS": {
+    "declaration": "assets/index-1064.js@740401",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminExchangeUnbanWS": {
+    "declaration": "assets/index-1064.js@743893",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminExchangeBanWS": {
+    "declaration": "assets/index-1064.js@743992",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminMarketUnbanWS": {
+    "declaration": "assets/index-1064.js@745873",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminMarketBanWS": {
+    "declaration": "assets/index-1064.js@745970",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminResetTalentsWS": {
+    "declaration": "assets/index-1064.js@749743",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminCancelAccountDeletionWS": {
+    "declaration": "assets/index-1064.js@749841",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminGetDataWS": {
+    "declaration": "assets/index-1064.js@749948",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminAddPremiumWS": {
+    "declaration": "assets/index-1064.js@750041",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminCancelExchangesWS": {
+    "declaration": "assets/index-1064.js@750137",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminResetPasswordWS": {
+    "declaration": "assets/index-1064.js@750238",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminResetLoginMethodsWS": {
+    "declaration": "assets/index-1064.js@750337",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminSetShadowWS": {
+    "declaration": "assets/index-1064.js@750440",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminRemoveShadowWS": {
+    "declaration": "assets/index-1064.js@750535",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetSessionsWS": {
+    "declaration": "assets/index-1064.js@768570",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "TerminateSessionWS": {
+    "declaration": "assets/index-1064.js@768658",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "AdminGetParametersWS": {
+    "declaration": "assets/index-1064.js@770982",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminSetParameterWS": {
+    "declaration": "assets/index-1064.js@771077",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "AdminGetSameDevicesWS": {
+    "declaration": "assets/index-1064.js@772841",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminClearAntiCheatLogWS": {
+    "declaration": "assets/index-1064.js@775459",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminGetAntiCheatLogWS": {
+    "declaration": "assets/index-1064.js@775562",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminGetMarketLogWS": {
+    "declaration": "assets/index-1064.js@784467",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminResetPublicInfoWS": {
+    "declaration": "assets/index-1064.js@785782",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminGetUsernameChangelogsWS": {
+    "declaration": "assets/index-1064.js@785883",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminResetUsernameWS": {
+    "declaration": "assets/index-1064.js@785990",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetArenaDetailDataWS": {
+    "declaration": "assets/index-1064.js@787513",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetAllChampsWS": {
+    "declaration": "assets/index-1064.js@791228",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "SignInWS": {
+    "declaration": "assets/index-1064.js@795145",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "User2faWS": {
+    "declaration": "assets/index-1064.js@795269",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetChampArenaDataWS": {
+    "declaration": "assets/index-1064.js@802415",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CheckChampRewardWS": {
+    "declaration": "assets/index-1064.js@803440",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CheckChampRewardIssuedWS": {
+    "declaration": "assets/index-1064.js@804804",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "FetchChampBestResultTableWS": {
+    "declaration": "assets/index-1064.js@804903",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "GetChampLobbiesWS": {
+    "declaration": "assets/index-1064.js@829199",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ChangeLobbyWS": {
+    "declaration": "assets/index-1064.js@829295",
+    "call_site_count": 3,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "StartHauntedFortuneWS": {
+    "declaration": "assets/index-1064.js@834401",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetHauntedBoardsWS": {
+    "declaration": "assets/index-1064.js@834501",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "LeaveHauntedGameWS": {
+    "declaration": "assets/index-1064.js@834598",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetConvertLogWS": {
+    "declaration": "assets/index-1064.js@842760",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetUserItemsWS": {
+    "declaration": "assets/index-1064.js@843905",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ConfirmExchangeWS": {
+    "declaration": "assets/index-1064.js@847577",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ReportUserAbuseWS": {
+    "declaration": "assets/index-1064.js@847673",
+    "call_site_count": 2,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "SaveExchangeWS": {
+    "declaration": "assets/index-1064.js@847769",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetExchangeDetailDataWS": {
+    "declaration": "assets/index-1064.js@847862",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetNewExchangeDataWS": {
+    "declaration": "assets/index-1064.js@847964",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "SendPasswordResetEmailWS": {
+    "declaration": "assets/index-1064.js@865670",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "CheckPasswordResetHashWS": {
+    "declaration": "assets/index-1064.js@870463",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "UsePasswordResetHashWS": {
+    "declaration": "assets/index-1064.js@870586",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "DeleteAccountWS": {
+    "declaration": "assets/index-1064.js@873161",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetSocialAccountsWS": {
+    "declaration": "assets/index-1064.js@874595",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "UnlinkSocialAccountWS": {
+    "declaration": "assets/index-1064.js@874689",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetGameSeriesWS": {
+    "declaration": "assets/index-1064.js@903779",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetServersStatsWS": {
+    "declaration": "assets/index-1064.js@906409",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetSkillPointsTableWS": {
+    "declaration": "assets/index-1064.js@909903",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminGetTeamMembersWS": {
+    "declaration": "assets/index-1064.js@911419",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CheckSeasonRewardWS": {
+    "declaration": "assets/index-1064.js@913564",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GenerateTokenWS": {
+    "declaration": "assets/index-1064.js@921456",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetEmcDataWS": {
+    "declaration": "assets/index-1064.js@923342",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ReplaceClubQuestWS": {
+    "declaration": "assets/index-1064.js@923429",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetEqQualityWS": {
+    "declaration": "assets/index-1064.js@926685",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "FetchNftTableWS": {
+    "declaration": "assets/index-1064.js@926774",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "GetEconomyDataWS": {
+    "declaration": "assets/index-1064.js@931241",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "FetchUserWorthTableWS": {
+    "declaration": "assets/index-1064.js@931332",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "PayWithWalletWS": {
+    "declaration": "assets/index-1064.js@945161",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminMakePaymentWS": {
+    "declaration": "assets/index-1064.js@945255",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetInvoiceDetailDataWS": {
+    "declaration": "assets/index-1064.js@945352",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetInvoicesWS": {
+    "declaration": "assets/index-1064.js@951457",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CheckPaidInvoiceWS": {
+    "declaration": "assets/index-1064.js@955981",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminMakeTransferWS": {
+    "declaration": "assets/index-1064.js@960756",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "GetPlayersOnlineMapWS": {
+    "declaration": "assets/index-1064.js@964735",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "SyncLobbyStateWS": {
+    "declaration": "assets/index-1064.js@968312",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetLobbyDataWS": {
+    "declaration": "assets/index-1064.js@968424",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminGetDeviceDataWS": {
+    "declaration": "assets/index-1064.js@974901",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CreateWithdrawalWS": {
+    "declaration": "assets/index-1064.js@980039",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetWalletDataWS": {
+    "declaration": "assets/index-1064.js@983008",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminGetTalentStatsWS": {
+    "declaration": "assets/index-1064.js@986706",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminAddRoyaleIpWS": {
+    "declaration": "assets/index-1064.js@992226",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminGetRoyaleIpsWS": {
+    "declaration": "assets/index-1064.js@992323",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminDeleteRoyaleIpWS": {
+    "declaration": "assets/index-1064.js@992417",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "CancelWithdrawalWS": {
+    "declaration": "assets/index-1064.js@994270",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminSuccessWithdrawalWS": {
+    "declaration": "assets/index-1064.js@994367",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetWithdrawalDetailDataWS": {
+    "declaration": "assets/index-1064.js@994470",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminRejectWithdrawalWS": {
+    "declaration": "assets/index-1064.js@994594",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "AdminUndoDisenchantWS": {
+    "declaration": "assets/index-1064.js@1002998",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetCustomTalentDetailDataWS": {
+    "declaration": "assets/index-1064.js@1003098",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetInitiationDataWS": {
+    "declaration": "assets/index-1064.js@1006845",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "FetchArenaTableWS": {
+    "declaration": "assets/index-1064.js@1012561",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "partial"
+  },
+  "FetchChatMessageTableWS": {
+    "declaration": "assets/index-1064.js@1014544",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "AdminDeleteGameWS": {
+    "declaration": "assets/index-1064.js@1016611",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "FetchUserResultMyTableWS": {
+    "declaration": "assets/index-1064.js@1016707",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "FetchUserResultNewsTableWS": {
+    "declaration": "assets/index-1064.js@1025217",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "FetchQuestTableWS": {
+    "declaration": "assets/index-1064.js@1029487",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "partial"
+  },
+  "FetchBestResultTableWS": {
+    "declaration": "assets/index-1064.js@1031360",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "partial"
+  },
+  "FetchLevelStatTableWS": {
+    "declaration": "assets/index-1064.js@1035374",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "GetStatAggregateWS": {
+    "declaration": "assets/index-1064.js@1035474",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "FetchArenaBestResultTableWS": {
+    "declaration": "assets/index-1064.js@1060919",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "partial"
+  },
+  "SaveNftWS": {
+    "declaration": "assets/index-1064.js@1089993",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetNftWS": {
+    "declaration": "assets/index-1064.js@1090081",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "VerifyGameStateWS": {
+    "declaration": "assets/index-1064.js@1099547",
+    "call_site_count": 6,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "BuyGameHintWS": {
+    "declaration": "assets/index-1064.js@1139506",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ReportGameAbuseWS": {
+    "declaration": "assets/index-1064.js@1143719",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "ChangeHiddenModeWS": {
+    "declaration": "assets/index-1064.js@1156313",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GetMarketPriceWS": {
+    "declaration": "assets/index-1064.js@1201170",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "GetEstPriceWS": {
+    "declaration": "assets/index-1064.js@1201282",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "GetItemsPriceWS": {
+    "declaration": "assets/index-1064.js@1201391",
+    "call_site_count": 1,
+    "runtime_status": "runtime-response-verified",
+    "mapping_completeness": "complete"
+  },
+  "VerifyGmWS": {
+    "declaration": "assets/index-1064.js@1207917",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "GameClickWS": {
+    "declaration": "assets/index-1064.js@1209824",
+    "call_site_count": 3,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  },
+  "CheckMaintenanceWS": {
+    "declaration": "assets/index-1064.js@1226604",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "complete"
+  },
+  "UseAuthCodeWS": {
+    "declaration": "assets/index-1064.js@1229532",
+    "call_site_count": 1,
+    "runtime_status": "static-only",
+    "mapping_completeness": "partial"
+  }
+}

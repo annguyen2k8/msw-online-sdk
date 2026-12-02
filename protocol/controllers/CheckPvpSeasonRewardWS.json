@@ -1,0 +1,41 @@
+{
+  "controller": "CheckPvpSeasonRewardWS",
+  "minified_class": "zp",
+  "rpc_method": "CheckPvpSeasonRewardWS",
+  "role": "main",
+  "category": "competitive_and_events",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": true,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@510232",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 510466,
+      "arg_count": 1,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "null",
+    "param_count": 1,
+    "nullable": true,
+    "fields": {},
+    "evidence_label": "static-derived"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "runtime_verification": {
+    "status": "static-only",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

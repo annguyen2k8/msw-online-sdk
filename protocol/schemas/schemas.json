@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-11-26T18:12:00Z",
+  "authorize_response": {
+    "source": "evidence/LIVE_VERIFIED/authorize_redacted.json",
+    "fields": {
+      "session": "str",
+      "sessionId": "str",
+      "ticket": "str",
+      "ticketExpiresAt": "int",
+      "royaleCode": "NoneType",
+      "userId": "int",
+      "user": "dict",
+      "geolocation": "list",
+      "geoCountry": "str",
+      "maintenanceFor": "list",
+      "serverTime": "int",
+      "isNewUser": "bool",
+      "walletEnabled": "NoneType",
+      "isPremium": "NoneType",
+      "isPro": "NoneType"
+    },
+    "user_fields": {
+      "createdAt": "str",
+      "country": "str",
+      "username": "NoneType",
+      "shadow": "NoneType",
+      "id": "int",
+      "hidden": "bool",
+      "premiumTo": "NoneType",
+      "eliteAt": "NoneType",
+      "storage": "NoneType"
+    }
+  },
+  "ws_request_frame": {
+    "event": "request",
+    "payload_tuple": [
+      "controller: string",
+      "req: object|null",
+      "reqId: number (0 or 1000..10000)",
+      "clientVersion: number (1064)"
+    ],
+    "source": "assets/index-1064.js (js.e46)"
+  },
+  "ws_response_frame": {
+    "event": "response",
+    "payload_tuple": [
+      "reqId: number",
+      "handlerName: string (ApiEvent|SkipEvent|<EventName>)",
+      "payload: array"
+    ],
+    "source": "assets/index-1064.js (js.c176)"
+  },
+  "enums": [
+    {
+      "minified_name": "ht",
+      "members": {
+        "ACTIVE": "0",
+        "ACTIVE_STARTED": "1",
+        "DEFEAT": "2",
+        "WIN": "3",
+        "EXPIRED": "5",
+        "NG_FAILED": "7",
+        "ERROR": "8",
+        "LPE_FAIL": "9",
+        "NOT_STARTED": "10",
+        "LOST": "11",
+        "BAN": "13",
+        "INVALID": "14",
+        "VIP": "15",
+        "GLADIATOR": "16",
+        "EVENTFUL": "17",
+        "ADDICT": "18",
+        "DUEL_ERROR": "19",
+        "DEFEAT_FAKE": "102",
+        "WIN_FAKE": "103"
+      }
+    },
+    {
+      "minified_name": "Ia",
+      "members": {
+        "LEFT_CLICK": "1",
+        "LEFT_RIGHT_CLICK": "2",
+        "DISABLED": "3",
+        "FAST_CLICKS": "5"
+      }
+    }
+  ]
+}

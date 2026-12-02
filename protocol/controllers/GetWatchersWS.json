@@ -1,0 +1,47 @@
+{
+  "controller": "GetWatchersWS",
+  "minified_class": "zl",
+  "rpc_method": "GetWatchersWS",
+  "role": "game",
+  "category": "gameplay",
+  "communication_class": "fire-and-forget",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@713060",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 713583,
+      "arg_count": 1,
+      "has_callback": false
+    }
+  ],
+  "request_schema": {
+    "kind": "object",
+    "param_count": 1,
+    "nullable": false,
+    "fields": {
+      "g": {
+        "type": "expression",
+        "nullable": false,
+        "sample_expr": "m.id"
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "response_schema": {
+    "associated_event": "SkipEvent|None",
+    "evidence_label": "inferred"
+  },
+  "runtime_verification": {
+    "status": "static-only",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

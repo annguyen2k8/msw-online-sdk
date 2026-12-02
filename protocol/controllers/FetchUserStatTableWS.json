@@ -1,0 +1,154 @@
+{
+  "controller": "FetchUserStatTableWS",
+  "minified_class": "Oe",
+  "rpc_method": "FetchUserStatTableWS",
+  "role": "main",
+  "category": "profiles_and_leaderboards",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "assets/index-1064.js@192449",
+  "call_sites": [
+    {
+      "type": "table_a64_binding",
+      "offset": 194215,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 360786,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1041626,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1051743,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1054026,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1055079,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1056107,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1058040,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1063621,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1064803,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1066302,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1067350,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1068442,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1069198,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1070345,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1071600,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1072312,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1073083,
+      "arg_count": 2,
+      "has_callback": true
+    },
+    {
+      "type": "table_a64_binding",
+      "offset": 1074203,
+      "arg_count": 2,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "table_query_object",
+    "param_count": 0,
+    "nullable": false,
+    "fields": {},
+    "evidence_label": "runtime-observed"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "runtime-response-verified",
+    "fields": {
+      "url": "verified",
+      "rows": "verified",
+      "initData": "verified"
+    }
+  },
+  "runtime_verification": {
+    "status": "runtime-response-verified",
+    "run2_classification": "static-only",
+    "selective_6s_check": null
+  },
+  "mapping_completeness": "partial",
+  "confidence": "high"
+}

@@ -1,0 +1,346 @@
+{
+  "generated_at": "2026-11-26T18:12:00Z",
+  "protocol_events": [
+    "connect",
+    "disconnect",
+    "connect_error",
+    "authorized",
+    "session_revoked",
+    "server_error",
+    "response",
+    "request",
+    "p"
+  ],
+  "typed_response_events_count": 47,
+  "typed_response_events": [
+    {
+      "event_name": "NotFoundEvent",
+      "minified_class": "Mn",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "DuelCreatedEvent",
+      "minified_class": "Qn",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "DuelReconnectEvent",
+      "minified_class": "jn",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "SuccessExchangesEvent",
+      "minified_class": "ko",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ExchangeBanEvent",
+      "minified_class": "To",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "SuccessTradesEvent",
+      "minified_class": "Uo",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "MarketDisabledEvent",
+      "minified_class": "Go",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "MarketBanEvent",
+      "minified_class": "No",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ContactsEvent",
+      "minified_class": "bp",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "InitChatEvent",
+      "minified_class": "Ep",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ChatLoadMoreEvent",
+      "minified_class": "Ip",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "RemoveMessageEvent",
+      "minified_class": "Rp",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "MarkMessageEvent",
+      "minified_class": "Ap",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "NewChannelEvent",
+      "minified_class": "kp",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ChatIpBanEvent",
+      "minified_class": "Sp",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ChatUserBanEvent",
+      "minified_class": "Tp",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ChatWaitEvent",
+      "minified_class": "Dp",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "NewMessageEvent",
+      "minified_class": "Mp",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ChatGlobalBanEvent",
+      "minified_class": "qp",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ChatGmNoticeEvent",
+      "minified_class": "Pp",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "StatisticsDisabledEvent",
+      "minified_class": "Wp",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "InitGame2Event",
+      "minified_class": "el",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "Game2ClickEvent",
+      "minified_class": "tl",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "QuestCompletedEvent",
+      "minified_class": "cl",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "NewSpecialOfferEvent",
+      "minified_class": "Ml",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "PaymentUnavailableEvent",
+      "minified_class": "Ol",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameResultEvent",
+      "minified_class": "Fl",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameWatchersEvent",
+      "minified_class": "Vl",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "InitGameEvent",
+      "minified_class": "Ql",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "JoinGameEvent",
+      "minified_class": "jl",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "EnterGameEvent",
+      "minified_class": "Kl",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameHintEvent",
+      "minified_class": "Zl",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameHintsNotAllowedEvent",
+      "minified_class": "Jl",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "ApiEvent",
+      "minified_class": "Em",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "SkipEvent",
+      "minified_class": "va",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameClickEvent",
+      "minified_class": "Sm",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "DuelStartEvent",
+      "minified_class": "Tm",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameNewTicketEvent",
+      "minified_class": "Dm",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameNotFoundEvent",
+      "minified_class": "Mm",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameLockEvent",
+      "minified_class": "qm",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "StartNewGameSameLevelEvent",
+      "minified_class": "Pm",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameReloadEvent",
+      "minified_class": "Um",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "OldVersionEvent",
+      "minified_class": "zm",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "TooManyRequestsEvent",
+      "minified_class": "Vm",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameDdosEvent",
+      "minified_class": "Qm",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "InvoicePaidEvent",
+      "minified_class": "Km",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    },
+    {
+      "event_name": "GameMaintenanceEvent",
+      "minified_class": "$m",
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "assets/index-1064.js (class extends Z)"
+    }
+  ]
+}
