@@ -54,6 +54,7 @@ class RoleConnection:
         tracker: PendingRequestTracker,
         event_dispatcher: EventDispatcher,
         on_reconnect_exhausted=None,
+        on_old_version_event=None,
         ws_url: str | None = None,
     ) -> None:
         self.role = role
@@ -62,6 +63,7 @@ class RoleConnection:
         self._auth = auth_manager
         self._tracker = tracker
         self._events = event_dispatcher
+        self._on_old_version_event = on_old_version_event
         self._authorized_event = asyncio.Event()
         self.authorized = False
 
@@ -375,6 +377,11 @@ class RoleConnection:
                         "exception_type": type(err).__name__,
                     }
                     logger.warning(format_diag(stage, diag), extra=diag)
+                    if hname == "OldVersionEvent" and self._on_old_version_event is not None:
+                        try:
+                            self._on_old_version_event(hname, ctrl, req_id)
+                        except Exception:
+                            logger.debug("OldVersionEvent callback failed", exc_info=True)
                 else:
                     pending_now = self._tracker.pending_count_for_node(self.node)
                     diag = {

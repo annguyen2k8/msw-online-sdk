@@ -34,7 +34,7 @@ from .domains import (
 from .domains._helpers import require_positive_int
 from .events.dispatcher import EventDispatcher, EventHandler
 from .events.registry import EventRegistry
-from .exceptions import ConfigError, ConnectionClosedError, RPCTimeoutError, ValidationError
+from .exceptions import ConfigError, ConnectionClosedError, RPCResponseError, RPCTimeoutError, ValidationError
 from .models import CapabilitySummary, ClientDiagnostics, ConnectionStatus, ControllerMetadata, PlayerProfile, PlayerSearchResult, RPCResponse
 from ._diagnostics import format_diag
 
@@ -117,12 +117,19 @@ class MinesweeperClient:
             event_dispatcher=self.events,
             catalog=self.game_server_catalog,
             endpoint_resolver=self.role_endpoint_resolver,
+            on_old_version_event=self._on_protocol_old_version_event,
         )
         self._http_session: aiohttp.ClientSession | None = None
         self._profile_cache: dict[int, tuple[float, PlayerProfile]] = {}
         self._cache_hits = 0
         self._cache_misses = 0
         self._client_version_synced = False
+        self._configured_client_version = self.config.client_version
+        self._discovered_client_version: int | None = None
+        self._active_client_version = self.config.client_version
+        self._client_version_stale = False
+        self._client_version_refresh_lock = asyncio.Lock()
+        self._client_version_refresh_task: asyncio.Task[bool] | None = None
         self._closed = False
 
         self.auth.bind_client_hooks(
@@ -237,6 +244,21 @@ class MinesweeperClient:
             roles=KNOWN_ROLES,
             live_session_active=self.auth.state.is_active,
         )
+
+    @property
+    def configured_client_version(self) -> int:
+        """Version explicitly provided by config/caller (never auto-overwritten)."""
+        return self._configured_client_version
+
+    @property
+    def discovered_client_version(self) -> int | None:
+        """Last homepage-discovered frontend build version, if any."""
+        return self._discovered_client_version
+
+    @property
+    def active_client_version(self) -> int:
+        """Version currently applied to RPC dispatch."""
+        return self._active_client_version
 
     @property
     def connection_status(self) -> ConnectionStatus:
@@ -442,6 +464,56 @@ class MinesweeperClient:
                 },
             )
             raise RPCTimeoutError(f"{controller} timed out after {eff_timeout}s") from exc
+        except RPCResponseError as exc:
+            self.rpc.tracker.cancel(conn.node, req_id)
+            if exc.handler_name == "OldVersionEvent":
+                changed = await self._handle_old_version_recovery()
+                msg = str(exc)
+                if changed:
+                    msg += (
+                        f" Client build updated to {self._active_client_version}; "
+                        "caller must explicitly retry this operation (no automatic SignInWS/RPC replay)."
+                    )
+                else:
+                    msg += (
+                        " Client build refresh did not detect a newer version; "
+                        "caller may retry later or force refresh_client_version(force=True)."
+                    )
+                raise RPCResponseError(
+                    msg,
+                    controller=exc.controller or controller,
+                    handler_name=exc.handler_name,
+                    req_id=exc.req_id,
+                ) from exc
+            logger.warning(
+                format_diag('auth_rpc_stage', {
+                    "stage": "auth_rpc_error",
+                    "controller": controller,
+                    "role": "main",
+                    "req_id": req_id,
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "timeout_s": eff_timeout,
+                    "request_sent": request_sent,
+                    "transport_connected": conn.transport.connected,
+                    "authorized": conn.authorized,
+                    "pending_rpc_count": self.rpc.tracker.pending_count_for_node(conn.node),
+                    "exception_type": type(exc).__name__,
+                }),
+                extra={
+                    "stage": "auth_rpc_error",
+                    "controller": controller,
+                    "role": "main",
+                    "req_id": req_id,
+                    "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                    "timeout_s": eff_timeout,
+                    "request_sent": request_sent,
+                    "transport_connected": conn.transport.connected,
+                    "authorized": conn.authorized,
+                    "pending_rpc_count": self.rpc.tracker.pending_count_for_node(conn.node),
+                    "exception_type": type(exc).__name__,
+                },
+            )
+            raise
         except BaseException as exc:
             self.rpc.tracker.cancel(conn.node, req_id)
             logger.warning(
@@ -497,39 +569,193 @@ class MinesweeperClient:
         """Internal controlled User2faWS invocation used strictly by auth.complete_2fa()/resend_2fa()."""
         return await self._send_main_auth_rpc("User2faWS", req_payload, timeout=timeout)
 
-    async def refresh_client_version(self, *, force: bool = False) -> int:
-        """Resolve current public frontend build version with safe fallback to CLIENT_BUILD_VERSION."""
-        if self._client_version_synced and not force:
-            return self.rpc.client_version
-        if self.config.client_version != CLIENT_BUILD_VERSION:
-            self._client_version_synced = True
-            return self.rpc.client_version
-        is_local = "127.0.0.1" in self.config.base_url or "localhost" in self.config.base_url
-        if not self.config.auto_resolve_client_version or (is_local and not force):
-            self._client_version_synced = True
-            return self.rpc.client_version
+    def _is_local_base_url(self) -> bool:
+        return "127.0.0.1" in self.config.base_url or "localhost" in self.config.base_url
 
+    def _on_protocol_old_version_event(self, handler_name: str, controller: str | None, req_id: int | None) -> None:
+        if handler_name != "OldVersionEvent":
+            return
+        self.mark_client_version_stale(reason="OldVersionEvent")
+
+    def _can_auto_refresh_client_version(self) -> bool:
+        return (
+            self._configured_client_version == CLIENT_BUILD_VERSION
+            and self.config.auto_resolve_client_version
+        )
+
+    def _apply_client_version(self, version: int) -> bool:
+        if not isinstance(version, int) or isinstance(version, bool) or version < 1:
+            return False
+        if version == self._active_client_version:
+            return False
+        previous = self._active_client_version
+        self.rpc.set_client_version(version)
+        self._active_client_version = self.rpc.client_version
+        logger.debug(
+            "Applied client build version update (previous=%s active=%s configured=%s discovered=%s)",
+            previous,
+            self._active_client_version,
+            self._configured_client_version,
+            self._discovered_client_version,
+        )
+        return True
+
+    async def _fetch_discovered_build_version(self) -> int | None:
         fetcher = getattr(self._http_client, "fetch_client_build_version", None)
         if fetcher is None:
+            return None
+        resolved = await fetcher(self._ensure_http_session())
+        if isinstance(resolved, int) and not isinstance(resolved, bool) and resolved > 0:
+            return resolved
+        return None
+
+    async def _perform_client_version_refresh(self) -> int:
+        resolved = await self._fetch_discovered_build_version()
+        if resolved is not None:
+            self._discovered_client_version = resolved
+            previous = self._active_client_version
+            changed = self._apply_client_version(resolved)
+            self._client_version_stale = False
+            self._client_version_synced = True
+            if changed:
+                await self.events.dispatch(
+                    "client_version_changed",
+                    {
+                        "previous_version": previous,
+                        "active_version": self._active_client_version,
+                        "discovered_version": self._discovered_client_version,
+                        "configured_version": self._configured_client_version,
+                        "source": "homepage",
+                        "requires_caller_retry": False,
+                    },
+                )
+            return self.rpc.client_version
+
+        logger.debug(
+            "Client build discovery unavailable; keeping active client_version=%s (configured=%s discovered=%s)",
+            self.rpc.client_version,
+            self._configured_client_version,
+            self._discovered_client_version,
+        )
+        self._client_version_synced = True
+        self._client_version_stale = False
+        return self.rpc.client_version
+
+    async def refresh_client_version(self, *, force: bool = False) -> int:
+        """Resolve public frontend build version with cache/single-flight safety.
+
+        - Only auto-updates when client_version was not explicitly overridden.
+        - Uses homepage discovery (`index-{build}.js`) with consistency checks.
+        - Falls back safely to current/CLIENT_BUILD_VERSION on failure.
+        """
+        if not self._can_auto_refresh_client_version():
+            self._active_client_version = self.rpc.client_version
+            self._client_version_synced = True
+            self._client_version_stale = False
+            return self.rpc.client_version
+
+        if self._client_version_synced and not force and not self._client_version_stale:
+            return self.rpc.client_version
+
+        # Local base URLs are commonly test/dev mocks; avoid network-style discovery unless forced.
+        if self._is_local_base_url() and not force and not self._client_version_stale:
             self._client_version_synced = True
             return self.rpc.client_version
 
-        resolved = await fetcher(self._ensure_http_session())
-        if resolved is not None and resolved > 0:
-            if resolved != self.rpc.client_version:
-                logger.debug(
-                    "Resolved live client_version=%s (previous=%s)",
-                    resolved,
-                    self.rpc.client_version,
-                )
-            self.rpc.set_client_version(resolved)
-        else:
-            logger.debug(
-                "Using fallback client_version=%s (public build discovery unavailable)",
-                self.rpc.client_version,
-            )
-        self._client_version_synced = True
+        inflight = self._client_version_refresh_task
+        current = asyncio.current_task()
+        if inflight is not None and inflight is current:
+            return await self._perform_client_version_refresh()
+        if inflight is not None and not inflight.done():
+            await inflight
+            return self.rpc.client_version
+
+        async with self._client_version_refresh_lock:
+            if not self._can_auto_refresh_client_version():
+                self._active_client_version = self.rpc.client_version
+                self._client_version_synced = True
+                self._client_version_stale = False
+                return self.rpc.client_version
+            if self._client_version_synced and not force and not self._client_version_stale:
+                return self.rpc.client_version
+            if self._is_local_base_url() and not force and not self._client_version_stale:
+                self._client_version_synced = True
+                return self.rpc.client_version
+
+            inflight = self._client_version_refresh_task
+            if inflight is not None and inflight is asyncio.current_task():
+                return await self._perform_client_version_refresh()
+            if inflight is not None and not inflight.done():
+                task = inflight
+            else:
+                task = asyncio.create_task(self._perform_client_version_refresh(), name="msw-refresh-client-version")
+                self._client_version_refresh_task = task
+
+        try:
+            await task
+        finally:
+            if self._client_version_refresh_task is task and task.done():
+                self._client_version_refresh_task = None
         return self.rpc.client_version
+
+    def mark_client_version_stale(self, *, reason: str = "OldVersionEvent") -> bool:
+        """Mark current active version as potentially stale and schedule one refresh."""
+        if not self._can_auto_refresh_client_version():
+            return False
+        if self._client_version_stale:
+            return False
+        self._client_version_stale = True
+        self._client_version_synced = False
+        logger.warning(
+            "Client build marked stale (reason=%s active=%s configured=%s discovered=%s)",
+            reason,
+            self._active_client_version,
+            self._configured_client_version,
+            self._discovered_client_version,
+        )
+
+        existing = self._client_version_refresh_task
+        if existing is not None and not existing.done():
+            return True
+
+        async def _runner() -> bool:
+            previous = self._active_client_version
+            await self.refresh_client_version(force=True)
+            return self._active_client_version != previous
+
+        self._client_version_refresh_task = asyncio.create_task(_runner(), name="msw-refresh-client-version")
+        return True
+
+    async def _handle_old_version_recovery(self) -> bool:
+        """Run at most one stale-triggered refresh and report if version changed."""
+        task = self._client_version_refresh_task
+        if task is None:
+            self.mark_client_version_stale(reason="OldVersionEvent")
+            task = self._client_version_refresh_task
+        if task is None:
+            return False
+        try:
+            changed = await task
+        except Exception:
+            logger.debug("OldVersionEvent recovery refresh failed", exc_info=True)
+            self._client_version_stale = False
+            return False
+        finally:
+            if self._client_version_refresh_task is task:
+                self._client_version_refresh_task = None
+        self._client_version_stale = False
+        if changed:
+            await self.events.dispatch(
+                "client_version_changed",
+                {
+                    "active_version": self._active_client_version,
+                    "discovered_version": self._discovered_client_version,
+                    "configured_version": self._configured_client_version,
+                    "reason": "OldVersionEvent",
+                    "requires_caller_retry": True,
+                },
+            )
+        return changed
 
     async def authorize(self) -> None:
         """Bootstrap an authorized session via GET /authorize."""
@@ -777,6 +1003,27 @@ class MinesweeperClient:
                 expect_response=expect_response,
                 timeout=timeout,
             )
+        except RPCResponseError as exc:
+            if exc.handler_name == "OldVersionEvent":
+                changed = await self._handle_old_version_recovery()
+                msg = str(exc)
+                if changed:
+                    msg += (
+                        f" Client build updated to {self._active_client_version}; "
+                        "caller must explicitly retry this operation (no automatic RPC replay)."
+                    )
+                else:
+                    msg += (
+                        " Client build refresh did not detect a newer version; "
+                        "caller may retry later or force refresh_client_version(force=True)."
+                    )
+                raise RPCResponseError(
+                    msg,
+                    controller=exc.controller or controller,
+                    handler_name=exc.handler_name,
+                    req_id=exc.req_id,
+                ) from exc
+            raise
         except (RPCTimeoutError, ConnectionClosedError):
             # Redesign: no automatic failover. Surface error and let caller decide.
             raise

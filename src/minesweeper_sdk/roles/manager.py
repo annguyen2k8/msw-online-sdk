@@ -28,11 +28,13 @@ class RoleManager:
         event_dispatcher: EventDispatcher,
         catalog: GameServerCatalog | None = None,
         endpoint_resolver: RoleEndpointResolver | None = None,
+        on_old_version_event=None,
     ) -> None:
         self._config = config
         self._auth = auth_manager
         self._tracker = tracker
         self._events = event_dispatcher
+        self._on_old_version_event = on_old_version_event
         self._connections: dict[str, RoleConnection] = {}
         self._connect_locks: dict[str, asyncio.Lock] = {r: asyncio.Lock() for r in KNOWN_ROLES}
         self._http_session: aiohttp.ClientSession | None = None
@@ -115,6 +117,7 @@ class RoleManager:
                 tracker=self._tracker,
                 event_dispatcher=self._events,
                 on_reconnect_exhausted=self._make_reconnect_exhausted_handler(role, resolved_node),
+                on_old_version_event=self._on_old_version_event,
                 ws_url=ws_url,
             )
             await conn.connect(http_session, wait_authorized=wait_authorized)

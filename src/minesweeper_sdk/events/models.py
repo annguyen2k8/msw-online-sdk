@@ -13,6 +13,7 @@ EVENT_DOMAIN_MAP: dict[str, str] = {
     "request": "protocol",
     "response": "protocol",
     "server_error": "protocol",
+    "client_version_changed": "protocol",
     "NotFoundEvent": "protocol",
     "OldVersionEvent": "protocol",
     "TooManyRequestsEvent": "protocol",

@@ -31,6 +31,10 @@ Async Python 3.14 client SDK (`minesweeper_sdk`), offline protocol inspector, an
 - [Changelog](CHANGELOG.md) — Release history
 - [Runnable Examples](examples/README.md) — Domain-grouped examples (`examples/auth/`, `examples/player/`, `examples/events/`, `examples/domains/`, and [`examples/offline_capabilities.py`](examples/offline_capabilities.py))
 
+SDK behavior notes:
+- Auto-discovers frontend build from homepage `index-{build}.js` (with cache/single-flight/fallback) when `client_version` is default and `auto_resolve_client_version=True`; explicit custom `client_version` is preserved.
+- On `OldVersionEvent`, SDK marks stale, attempts one homepage refresh, updates active version atomically on change, preserves original RPC error, and requires caller to explicitly retry. It never auto-retries `SignInWS`/2FA/RPC replay.
+
 ## Reconnaissance & Protocol Deliverables
 
 | Document | Description |

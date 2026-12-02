@@ -19,7 +19,11 @@
 - `async failover_role(role="main") -> FailoverResult`: Compatibility shim; automatic failover is disabled in redesign (returns `switched=False` with explicit reason).
 - `get_controller(name: str) -> ControllerMetadata`: Look up metadata, schema, and evidence status for any controller.
 - `on_event(event_name: str, handler) -> Callable[[], None]`: Register a sync or async event callback; returns an unsubscribe function.
-- `async refresh_client_version(*, force: bool = False) -> int`: Resolve the active public frontend build version from `GET {base_url}/` (`index-<build>.js`) when `auto_resolve_client_version=True` and `client_version` is not explicitly overridden, falling back safely to `CLIENT_BUILD_VERSION` (`1069`).
+- `configured_client_version -> int`: Caller/configured build version; never auto-overwritten.
+- `discovered_client_version -> int | None`: Last homepage-discovered build version.
+- `active_client_version -> int`: Build version currently applied to RPC dispatch.
+- `async refresh_client_version(*, force: bool = False) -> int`: Resolve public frontend build from `GET {base_url}/` by parsing versioned assets (`index-{build}.js` preferred) and requiring consistency across related versioned assets. Uses cache/single-flight; `force=True` bypasses cache. Auto-updates only when `auto_resolve_client_version=True` and `client_version` is the default. Falls back safely to current/`CLIENT_BUILD_VERSION` (`1069`).
+- `OldVersionEvent` handling: on protocol `OldVersionEvent` or matching RPC error, SDK marks version stale, attempts at most one homepage refresh, updates dispatcher/components atomically on change, dispatches `client_version_changed` (`requires_caller_retry=True`), and raises the original `RPCResponseError` with actionable retry guidance. It never auto-retries `SignInWS`, 2FA, or other RPCs. If refresh fails or finds same build, original error is preserved with actionable state.
 - `async authorize()`: Bootstrap an authorized session via `GET /authorize` (requires 7-character `device_id`).
 - `client.auth`:
   - `is_authenticated -> bool`: `True` only when a non-guest account session is active.

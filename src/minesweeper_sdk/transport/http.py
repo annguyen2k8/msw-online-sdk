@@ -9,16 +9,59 @@ import aiohttp
 
 from ..exceptions import AuthorizationError, TransportError
 
-_INDEX_BUILD_RE = re.compile(r"(?:/js/)?index-(\d+)\.js")
+# Frontend build assets are versioned as name-{build}.(js|css), e.g. index-1069.js.
+_ASSET_BUILD_RE = re.compile(
+    r"""(?:src|href)\s*=\s*["'][^"']*?([A-Za-z0-9_-]+)-(\d+)\.(?:js|css)(?:[?#][^"']*)?["']""",
+    re.IGNORECASE,
+)
+_INDEX_BUILD_RE = re.compile(r"(?:/js/)?index-(\d+)\.js", re.IGNORECASE)
 
 
 def parse_client_build_version(html: str) -> int | None:
-    """Extract the integer client build version from homepage HTML, or None."""
-    match = _INDEX_BUILD_RE.search(html)
-    if match is None:
+    """Extract frontend build version from homepage HTML.
+
+    Prefers `index-{build}.js` and verifies consistency across related
+    versioned asset references when present. Returns None on missing,
+    malformed, or inconsistent build references.
+    """
+    if not isinstance(html, str) or not html:
         return None
-    version = int(match.group(1))
-    return version if version > 0 else None
+
+    asset_versions: set[int] = set()
+    index_versions: set[int] = set()
+    for m in _ASSET_BUILD_RE.finditer(html):
+        try:
+            ver = int(m.group(2))
+        except (TypeError, ValueError):
+            return None
+        if ver < 1:
+            return None
+        asset_versions.add(ver)
+        if m.group(1).lower() == "index":
+            index_versions.add(ver)
+
+    # Backward-compatible fallback when assets are present without src/href quoting style.
+    if not index_versions:
+        for m in _INDEX_BUILD_RE.finditer(html):
+            try:
+                ver = int(m.group(1))
+            except (TypeError, ValueError):
+                return None
+            if ver < 1:
+                return None
+            index_versions.add(ver)
+            asset_versions.add(ver)
+
+    if not index_versions:
+        return None
+    if len(index_versions) != 1:
+        return None
+
+    build = next(iter(index_versions))
+    # If other versioned assets are present, they must agree with index build.
+    if asset_versions and any(v != build for v in asset_versions):
+        return None
+    return build
 
 
 class HttpBootstrapClient:
