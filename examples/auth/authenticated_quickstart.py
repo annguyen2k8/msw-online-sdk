@@ -52,6 +52,12 @@ async def main() -> None:
     parser = argparse.ArgumentParser(description="Interactive authenticated quickstart for minesweeper-sdk.")
     parser.add_argument("--debug", action="store_true", help="Enable sanitized SDK auth debug logs.")
     parser.add_argument(
+        "--auth-timeout",
+        type=float,
+        default=30.0,
+        help="Timeout in seconds for auth RPCs (login/2FA verify). Defaults to 30.0.",
+    )
+    parser.add_argument(
         "--restore-session",
         type=Path,
         default=None,
@@ -101,10 +107,10 @@ async def main() -> None:
         if info is None:
             username = (await asyncio.to_thread(input, "Username or email: ")).strip()
             password = await asyncio.to_thread(getpass.getpass, "Password (hidden): ")
-            verify_timeout = 30.0
+            verify_timeout = args.auth_timeout
             try:
                 try:
-                    info = await client.auth.login(username, password)
+                    info = await client.auth.login(username, password, timeout=verify_timeout)
                 except TwoFactorRequiredError as exc:
                     target = exc.challenge.email or "your registered email"
                     print(
@@ -140,6 +146,13 @@ async def main() -> None:
                             return
                         finally:
                             del code
+            except (RPCTimeoutError, ConnectionClosedError) as exc:
+                err_kind = "timed out" if isinstance(exc, RPCTimeoutError) else "closed"
+                print(
+                    f"Authentication request {err_kind} before server confirmation. "
+                    "The outcome is unconfirmed; do not automatically retry credentials/OTP blindly."
+                )
+                return
             except AuthorizationError as exc:
                 msg = str(exc)
                 if "expired" in msg.lower():
