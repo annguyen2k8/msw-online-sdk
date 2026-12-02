@@ -10,6 +10,13 @@
 - Organized tests into `tests/unit/`, `tests/integration/`, `tests/protocol/`, and `tests/fixtures/`.
 - Updated `pyproject.toml`, `.gitignore`, `scripts/*.py`, internal markdown links, and added `tests/protocol/test_repo_layout_and_protocol.py`.
 
+### Authentication reliability (unreleased)
+- Added configurable per-call `timeout` for `client.auth.login()`, `client.auth.complete_2fa()`, and `client.auth.resend_2fa()` (backward compatible; defaults to `ClientConfig.request_timeout`).
+- Added ambiguous 2FA verification recovery: `RPCTimeoutError`/`ConnectionClosedError`/`TransportError` during `complete_2fa()` do not auto-resubmit OTP and preserve the pending challenge in the same client/process for manual recovery.
+- Added `client.auth.get_pending_2fa_challenge()` and `TwoFactorChallenge.to_safe_dict()` for redacted, non-secret challenge inspection.
+- Updated `examples/auth/authenticated_quickstart.py` with a safe same-process ambiguous-timeout recovery flow.
+- Added regression tests covering timeout preservation, no auto-resubmit, same-client recovery, per-call timeout wiring, legacy sender compatibility, and secret redaction.
+
 ## 0.10.0 (2026-11-27)
 - Expanded read-only domain coverage with 9 `SCHEMA_KNOWN` endpoints backed by `assets/index-1064.js` and `protocol/controllers/*.json` (without guessing unverified fields):
   - `ArenaService.get_arena_detail(arena_id)` (`GetArenaDetailDataWS`)

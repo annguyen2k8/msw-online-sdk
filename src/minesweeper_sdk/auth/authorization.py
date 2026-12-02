@@ -45,10 +45,10 @@ class AuthorizationManager:
         self,
         *,
         http_session_getter: Callable[[], aiohttp.ClientSession],
-        sign_in_sender: Callable[[str, str], Awaitable[dict[str, Any]]],
+        sign_in_sender: Callable[..., Awaitable[dict[str, Any]]],
         disconnect_all: Callable[[], Awaitable[None]],
         on_user_change: Callable[[], None] | None = None,
-        user_2fa_sender: Callable[[dict[str, Any]], Awaitable[dict[str, Any]]] | None = None,
+        user_2fa_sender: Callable[..., Awaitable[dict[str, Any]]] | None = None,
     ) -> None:
         """Bind client transport callbacks for initialize(), login(), refresh(), and logout()."""
         self._http_session_getter = http_session_getter
@@ -65,6 +65,15 @@ class AuthorizationManager:
     def get_session_info(self) -> SessionInfo:
         """Return a non-secret snapshot of the current session."""
         return self.state.to_info()
+
+    def get_pending_2fa_challenge(self) -> TwoFactorChallenge | None:
+        """Return the current pending 2FA challenge, or None if no challenge is active.
+
+        The returned challenge redacts its raw token from repr/str. This is safe to
+        inspect after an ambiguous verify timeout because the SDK does not auto-clear
+        the challenge on ConnectionClosedError/RPCTimeoutError.
+        """
+        return self._pending_2fa
 
     def save_session(self, path: str | Path) -> Path:
         """Opt-in helper to persist authenticated device_id and session_token with 0600 permissions."""
@@ -170,7 +179,13 @@ class AuthorizationManager:
             await self.authorize(self._http_session_getter(), session_token=self.state._session_token)
             return self.get_session_info()
 
-    async def login(self, username_or_email: str, password: str) -> SessionInfo:
+    async def login(
+        self,
+        username_or_email: str,
+        password: str,
+        *,
+        timeout: float | None = None,
+    ) -> SessionInfo:
         """Authenticate an operator account via SignInWS without logging credentials."""
         if not username_or_email.strip() or not password:
             raise AuthorizationError("username_or_email and password must be non-empty")
@@ -182,7 +197,13 @@ class AuthorizationManager:
             if not self.state.is_active:
                 await self.authorize(self._http_session_getter())
 
-            payload = await self._sign_in_sender(username_or_email.strip(), password)
+            try:
+                payload = await self._sign_in_sender(username_or_email.strip(), password, timeout=timeout)
+            except TypeError as exc:
+                # Backward compatibility for legacy 2-arg senders.
+                if "unexpected keyword argument" not in str(exc) or "timeout" not in str(exc):
+                    raise
+                payload = await self._sign_in_sender(username_or_email.strip(), password)
             if not isinstance(payload, dict):
                 raise AuthorizationError("Unexpected SignInWS response format")
             if isinstance(payload.get("auth"), dict):
@@ -216,6 +237,7 @@ class AuthorizationManager:
         code: str,
         *,
         challenge: TwoFactorChallenge | None = None,
+        timeout: float | None = None,
     ) -> SessionInfo:
         """Complete a pending two-factor authentication challenge via User2faWS."""
         normalized_code = code.strip()
@@ -240,9 +262,18 @@ class AuthorizationManager:
 
             try:
                 logger.debug("Sending User2faWS verify on main_node=%s", self.state.main_node)
-                payload = await self._user_2fa_sender(
-                    {"action": "verify", "token": active_challenge._token, "code": normalized_code}
-                )
+                try:
+                    payload = await self._user_2fa_sender(
+                        {"action": "verify", "token": active_challenge._token, "code": normalized_code},
+                        timeout=timeout,
+                    )
+                except TypeError as exc:
+                    # Backward compatibility for legacy 1-arg senders.
+                    if "unexpected keyword argument" not in str(exc) or "timeout" not in str(exc):
+                        raise
+                    payload = await self._user_2fa_sender(
+                        {"action": "verify", "token": active_challenge._token, "code": normalized_code}
+                    )
             except asyncio.CancelledError:
                 active_challenge.consumed = True
                 self._pending_2fa = None
@@ -282,6 +313,7 @@ class AuthorizationManager:
         self,
         *,
         challenge: TwoFactorChallenge | None = None,
+        timeout: float | None = None,
     ) -> TwoFactorChallenge:
         """Request a resend of the current two-factor authentication code via User2faWS."""
         if self._user_2fa_sender is None or self._http_session_getter is None:
@@ -301,9 +333,18 @@ class AuthorizationManager:
                 logger.debug("Base session inactive before User2faWS resend; re-authorizing guest session")
                 await self.authorize(self._http_session_getter())
 
-            payload = await self._user_2fa_sender(
-                {"action": "resend", "token": active_challenge._token}
-            )
+            try:
+                payload = await self._user_2fa_sender(
+                    {"action": "resend", "token": active_challenge._token},
+                    timeout=timeout,
+                )
+            except TypeError as exc:
+                # Backward compatibility for legacy 1-arg senders.
+                if "unexpected keyword argument" not in str(exc) or "timeout" not in str(exc):
+                    raise
+                payload = await self._user_2fa_sender(
+                    {"action": "resend", "token": active_challenge._token}
+                )
             if not isinstance(payload, dict):
                 raise AuthorizationError("Unexpected User2faWS response format")
             if payload.get("error"):

@@ -104,21 +104,66 @@ asyncio.run(main())
 
 - If an account has 2FA enabled, `SignInWS` returns an `auth` challenge object (`purpose`, `token`, `email`, `stage`, `resendAt`, `expiresAt`) instead of `credentials`.
 - `login()` stores the challenge in memory and raises `TwoFactorRequiredError` (subclass of `AuthorizationError`) with `.challenge: TwoFactorChallenge` (the raw challenge `token` is redacted from `repr()` and `str()`).
-- Call `await client.auth.complete_2fa(code)` with the 6-digit numeric verification code. This sends `User2faWS` (`{"action": "verify", "token": ..., "code": ...}`) on role `"main"`, closes old WebSocket connections, applies the returned `credentials`, and re-authorizes via `GET /authorize`.
-- Call `await client.auth.resend_2fa()` to request a new code via `User2faWS` (`{"action": "resend", "token": ...}`).
+- Call `await client.auth.complete_2fa(code, *, timeout=None)` with the 6-digit numeric verification code. This sends `User2faWS` (`{"action": "verify", "token": ..., "code": ...}`) on role `"main"`, closes old WebSocket connections, applies the returned `credentials`, and re-authorizes via `GET /authorize`.
+- Call `await client.auth.resend_2fa(*, timeout=None)` to request a new code via `User2faWS` (`{"action": "resend", "token": ...}`).
+- `login()` also accepts an optional `timeout` for the `SignInWS` RPC. For 2FA/auth RPCs, `timeout=None` uses `ClientConfig.request_timeout` (default `10.0s`).
+- `client.auth.get_pending_2fa_challenge()` returns the current in-memory `TwoFactorChallenge` (or `None`) with redacted metadata; `challenge.to_safe_dict()` exposes only safe fields (`purpose`, `email`, `stage`, timestamps, `consumed`, `is_expired`, `can_resend`).
 - Expired or already-consumed challenges and non-6-digit codes are rejected locally before sending an RPC.
-- **Ambiguous network errors**: If the WebSocket closes or times out *after* `User2faWS` is sent, `complete_2fa()` raises `ConnectionClosedError` or `RPCTimeoutError` and **never automatically resubmits** the OTP.
+- **Ambiguous network errors**: If the WebSocket closes or times out *after* `User2faWS` is sent, `complete_2fa()` raises `ConnectionClosedError` or `RPCTimeoutError` and **never automatically resubmits** the OTP. The pending challenge remains in memory for same-process recovery unless the operation was cancelled.
 - **Non-blocking prompts**: Always collect interactive credentials/OTP via `await asyncio.to_thread(getpass.getpass, ...)` so the `asyncio` event loop continues answering Engine.IO `PING` heartbeats while the user reads their email.
 - **Debug diagnostics**: Run `python3 examples/auth/authenticated_quickstart.py --debug` (or set `MSW_DEBUG=1`) for sanitized `minesweeper_sdk.auth` logs (tokens, OTPs, and passwords are never logged).
 - **Verification status**: The `User2faWS` schema is `STATIC_VERIFIED` from `assets/index-1064.js`, and the SDK lifecycle (`complete_2fa`, `resend_2fa`, reconnect, disconnect/timeout non-retry, expiry/cancellation) is `MOCK_VERIFIED` in `tests/unit/test_auth_2fa.py`. Live account 2FA completion requires an operator's live credentials and email OTP.
 
-## 8. Troubleshooting
+## 8. Ambiguous 2FA Timeout Recovery
+
+A `RPCTimeoutError` from `complete_2fa()` means the client did not receive server confirmation before timeout. It is **not** proof that the server accepted or rejected the OTP.
+
+**Safe behavior (SDK):**
+- Does **not** auto-resubmit the same OTP.
+- Keeps the pending 2FA challenge in memory for the same `MinesweeperClient` process (unless cancelled/explicitly cleared by successful completion or fresh login).
+- Exposes redacted challenge metadata via `client.auth.get_pending_2fa_challenge()` / `challenge.to_safe_dict()`.
+
+**Same-process recovery example:**
+
+```python
+from minesweeper_sdk import ConnectionClosedError, RPCTimeoutError, TwoFactorRequiredError
+
+try:
+    info = await client.auth.login(username, password)
+except TwoFactorRequiredError:
+    code = getpass.getpass("6-digit 2FA code: ")
+    while True:
+        try:
+            info = await client.auth.complete_2fa(code, timeout=30.0)
+            break
+        except (RPCTimeoutError, ConnectionClosedError):
+            pending = client.auth.get_pending_2fa_challenge()
+            if pending is None or pending.is_expired or pending.consumed:
+                raise RuntimeError("2FA challenge is not recoverable; start login again")
+            # Outcome unconfirmed: do NOT resend same OTP automatically.
+            # Operator may inspect state, wait, or start a fresh login.
+            # If operator chooses to retry manually in same process:
+            code = getpass.getpass("Re-enter 6-digit 2FA code (manual retry): ")
+```
+
+**When to start a new login flow:**
+- The process/client closed and in-memory pending challenge was lost.
+- `get_pending_2fa_challenge()` returns `None`, or challenge is expired/consumed.
+- You received an explicit authorization rejection indicating the challenge/code is invalid or expired.
+- You intentionally want a new OTP/challenge; request resend only through explicit user action and SDK `resend_2fa()`.
+
+**Limitations:**
+- There is no safe SDK API to confirm an ambiguous OTP verification result without risking another OTP submission. Do not infer success from timeout.
+- After process exit, pending challenge state is unavailable; recovery requires manual operator decision and usually a new login/challenge.
+
+## 9. Troubleshooting
 
 - **`ConfigError: device_id must be exactly 7 characters`**: Ensure `AuthConfig(device_id=...)` is omitted (auto-generated) or exactly 7 characters.
 - **`AuthorizationError: Account login rejected`**: Check username/password; do not retry in an automated loop.
 - **`SessionExpiredError: Cannot refresh: no active session token`**: Call `initialize()` or `login()` before `refresh()`.
+- **`RPCTimeoutError` during `complete_2fa()`**: Treat as unconfirmed. Do not auto-resubmit OTP. Inspect `client.auth.get_pending_2fa_challenge()` in the same process; if lost/expired, start login again.
 
-## 9. Security Considerations
+## 10. Security Considerations
 
 - Never hardcode passwords or pass them via environment variables / command-line flags on shared systems.
 - `SessionInfo` and `SessionState.__repr__()` never expose `ticket`, `session_token`, or passwords.

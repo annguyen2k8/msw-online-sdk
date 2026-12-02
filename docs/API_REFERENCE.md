@@ -17,14 +17,15 @@
   - `save_session(path) -> Path`: Opt-in persistence of authenticated `device_id` and `session_token` with `0o600` permissions (also `save_session_file()` / `load_session_file()`).
   - `async restore_session(path) -> SessionInfo`: Restore an authenticated session from an opt-in session file via `GET /authorize` without guest fallback.
   - `async initialize() -> SessionInfo`: Bootstrap a guest or configured session via `GET /authorize`.
-  - `async login(username_or_email, password) -> SessionInfo`: Authenticate via `SignInWS`, replace old sockets, and re-authorize via `/authorize` without logging credentials. Raises `TwoFactorRequiredError` if 2FA is required.
-  - `async complete_2fa(code, *, challenge=None) -> SessionInfo`: Complete a pending 2FA challenge via `User2faWS` (`action="verify"`), replace old sockets, and re-authorize via `/authorize`.
-  - `async resend_2fa(*, challenge=None) -> TwoFactorChallenge`: Request a 2FA code resend via `User2faWS` (`action="resend"`).
+  - `async login(username_or_email, password, *, timeout=None) -> SessionInfo`: Authenticate via `SignInWS`, replace old sockets, and re-authorize via `/authorize` without logging credentials. Raises `TwoFactorRequiredError` if 2FA is required.
+  - `async complete_2fa(code, *, challenge=None, timeout=None) -> SessionInfo`: Complete a pending 2FA challenge via `User2faWS` (`action="verify"`), replace old sockets, and re-authorize via `/authorize`. On `RPCTimeoutError`/`ConnectionClosedError`, outcome is ambiguous and SDK does not auto-resubmit OTP; pending challenge remains for same-process recovery.
+  - `async resend_2fa(*, challenge=None, timeout=None) -> TwoFactorChallenge`: Request a 2FA code resend via `User2faWS` (`action="resend"`).
+  - `get_pending_2fa_challenge() -> TwoFactorChallenge | None`: Return current in-memory 2FA challenge metadata with redacted token.
   - `async refresh() -> SessionInfo`: Refresh the active session ticket via `GET /authorize`.
   - `async logout() -> None`: Disconnect all role WebSockets and wipe in-memory session state.
 - `async connect(*, role="main", session_file=None) -> SessionInfo`: Unified one-step bootstrap that initializes/restores a session and connects the requested role.
 - `async connect_role(role: str = "main", *, node: str | None = None)`: Open and authorize a WebSocket connection for the given role.
-- `async call_rpc(controller: str, params: Any = None, *, node: str | None = None, expect_response: bool = True, timeout: float | None = None) -> RPCResponse | None`: Validate safety and request schema, apply the `125ms` non-game rate limit, and correlate `ApiEvent`/`SkipEvent` responses.
+- `async call_rpc(controller: str, params: Any = None, *, node: str | None = None, expect_response: bool = True, timeout: float | None = None) -> RPCResponse | None`: Validate safety and request schema, apply the `125ms` non-game rate limit, and correlate `ApiEvent`/`SkipEvent` responses. `ClientConfig.request_timeout` is the default for RPC/auth correlation; per-call `timeout` overrides it.
 - `async close()`: Idempotently close all role WebSockets, clear profile cache, wipe in-memory session tokens/tickets, and close the HTTP session.
 
 ### Player Search, Profiles, Batch Lookup & Comparison

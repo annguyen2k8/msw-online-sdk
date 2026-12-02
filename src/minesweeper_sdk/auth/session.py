@@ -172,6 +172,19 @@ class TwoFactorChallenge:
             return True
         return int(time.time() * 1000) >= self.resend_at_ms
 
+    def to_safe_dict(self) -> dict[str, Any]:
+        """Return redacted challenge metadata without the raw challenge token."""
+        return {
+            "purpose": self.purpose,
+            "email": self.email,
+            "stage": self.stage,
+            "expires_at_ms": self.expires_at_ms,
+            "resend_at_ms": self.resend_at_ms,
+            "consumed": self.consumed,
+            "is_expired": self.is_expired,
+            "can_resend": self.can_resend,
+        }
+
     @classmethod
     def from_payload(cls, auth: dict[str, Any]) -> "TwoFactorChallenge":
         token = auth.get("token")

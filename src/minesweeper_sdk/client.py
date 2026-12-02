@@ -193,7 +193,13 @@ class MinesweeperClient:
         self._profile_cache.clear()
         await self.roles.close_all()
 
-    async def _send_main_auth_rpc(self, controller: str, req_payload: dict[str, Any]) -> dict[str, Any]:
+    async def _send_main_auth_rpc(
+        self,
+        controller: str,
+        req_payload: dict[str, Any],
+        *,
+        timeout: float | None = None,
+    ) -> dict[str, Any]:
         """Internal controlled auth RPC invocation on role 'main'."""
         await asyncio.sleep(0)
         conn = self.roles.get_connection("main")
@@ -204,27 +210,40 @@ class MinesweeperClient:
             raise ConnectionClosedError("No authorized connection available for role 'main'")
         req_id, fut = self.rpc.tracker.allocate_and_register(self.rpc._allocator, conn.node, controller)
         wire = [controller, req_payload, req_id, self.config.client_version]
+        eff_timeout = self.config.request_timeout if timeout is None else timeout
         try:
             await conn.transport.send_event("request", wire)
-            resp = await asyncio.wait_for(fut, timeout=self.config.request_timeout)
+            resp = await asyncio.wait_for(fut, timeout=eff_timeout)
             return resp.payload if isinstance(resp.payload, dict) else {}
         except asyncio.TimeoutError as exc:
             self.rpc.tracker.cancel(conn.node, req_id)
-            raise RPCTimeoutError(f"{controller} timed out after {self.config.request_timeout}s") from exc
+            raise RPCTimeoutError(f"{controller} timed out after {eff_timeout}s") from exc
         except BaseException:
             self.rpc.tracker.cancel(conn.node, req_id)
             raise
 
-    async def _send_sign_in_rpc(self, username_or_email: str, password: str) -> dict[str, Any]:
+    async def _send_sign_in_rpc(
+        self,
+        username_or_email: str,
+        password: str,
+        *,
+        timeout: float | None = None,
+    ) -> dict[str, Any]:
         """Internal controlled SignInWS invocation used strictly by auth.login()."""
         return await self._send_main_auth_rpc(
             "SignInWS",
             {"usernameOrEmail": username_or_email, "password": password},
+            timeout=timeout,
         )
 
-    async def _send_user_2fa_rpc(self, req_payload: dict[str, Any]) -> dict[str, Any]:
+    async def _send_user_2fa_rpc(
+        self,
+        req_payload: dict[str, Any],
+        *,
+        timeout: float | None = None,
+    ) -> dict[str, Any]:
         """Internal controlled User2faWS invocation used strictly by auth.complete_2fa()/resend_2fa()."""
-        return await self._send_main_auth_rpc("User2faWS", req_payload)
+        return await self._send_main_auth_rpc("User2faWS", req_payload, timeout=timeout)
 
     async def authorize(self) -> None:
         """Bootstrap an authorized session via GET /authorize."""

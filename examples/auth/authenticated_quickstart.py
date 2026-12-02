@@ -101,6 +101,7 @@ async def main() -> None:
         if info is None:
             username = (await asyncio.to_thread(input, "Username or email: ")).strip()
             password = await asyncio.to_thread(getpass.getpass, "Password (hidden): ")
+            verify_timeout = 30.0
             try:
                 try:
                     info = await client.auth.login(username, password)
@@ -110,25 +111,35 @@ async def main() -> None:
                         f"Two-factor authentication required (purpose={exc.challenge.purpose}, "
                         f"target={target})."
                     )
-                    code = await asyncio.to_thread(
-                        getpass.getpass, "Enter 6-digit 2FA verification code (hidden): "
-                    )
-                    try:
-                        info = await client.auth.complete_2fa(code)
-                    finally:
-                        del code
-            except ConnectionClosedError:
-                print(
-                    "Connection closed before verification completed. "
-                    "The OTP was not automatically resubmitted; please run login again."
-                )
-                return
-            except RPCTimeoutError:
-                print(
-                    "Verification request timed out before server confirmation. "
-                    "The outcome is unconfirmed and the OTP was not automatically resubmitted."
-                )
-                return
+                    while True:
+                        code = await asyncio.to_thread(
+                            getpass.getpass, "Enter 6-digit 2FA verification code (hidden): "
+                        )
+                        try:
+                            info = await client.auth.complete_2fa(code, timeout=verify_timeout)
+                            break
+                        except (RPCTimeoutError, ConnectionClosedError) as exc2:
+                            pending = client.auth.get_pending_2fa_challenge()
+                            err_kind = "timed out" if isinstance(exc2, RPCTimeoutError) else "closed"
+                            print(
+                                f"Verification request {err_kind} before server confirmation. "
+                                "The outcome is unconfirmed and the OTP was not automatically resubmitted."
+                            )
+                            if pending is None or pending.consumed or pending.is_expired:
+                                print("The 2FA challenge is no longer recoverable in this process; please start login again.")
+                                return
+                            choice = (await asyncio.to_thread(
+                                input,
+                                "Recovery options: [r]etry same code, [n]ew code, [q]uit (no resend/submit): ",
+                            )).strip().lower()
+                            if choice == "r":
+                                continue
+                            if choice == "n":
+                                continue
+                            print("No OTP was resubmitted. You can restart login later if needed.")
+                            return
+                        finally:
+                            del code
             except AuthorizationError as exc:
                 msg = str(exc)
                 if "expired" in msg.lower():

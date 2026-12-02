@@ -495,11 +495,21 @@ async def test_2fa_no_auto_retry_on_disconnect_or_timeout() -> None:
 
     with pytest.raises(TwoFactorRequiredError):
         await auth.login("u", "pw")
+    pending = auth.get_pending_2fa_challenge()
+    assert pending is not None
+    assert not pending.consumed
 
     with pytest.raises(ConnectionClosedError, match="main5"):
         await auth.complete_2fa("123456")
     assert attempts == 1
     assert auth.is_authenticated is False
+    # Recovery state: pending challenge preserved (no auto-consume/clear)
+    pending_after = auth.get_pending_2fa_challenge()
+    assert pending_after is not None
+    assert pending_after.purpose == "login"
+    assert not pending_after.consumed
+    # No secret leakage in repr
+    assert "tok_drop" not in repr(pending_after)
     await client.close()
 
     # Now verify RPCTimeoutError is raised without auto-resubmission
@@ -520,9 +530,270 @@ async def test_2fa_no_auto_retry_on_disconnect_or_timeout() -> None:
 
     with pytest.raises(TwoFactorRequiredError):
         await auth2.login("u", "pw")
+    pending2 = auth2.get_pending_2fa_challenge()
+    assert pending2 is not None
 
     with pytest.raises(RPCTimeoutError):
         await auth2.complete_2fa("123456")
     assert timeout_attempts == 1
     assert auth2.is_authenticated is False
+    # Pending challenge still present after timeout (ambiguous) for manual recovery
+    pending2_after = auth2.get_pending_2fa_challenge()
+    assert pending2_after is not None
+    assert pending2_after.purpose == "login"
+    assert "tok_to" not in repr(pending2_after)
     await client2.close()
+
+@pytest.mark.asyncio
+async def test_2fa_timeout_preserves_challenge_and_allows_same_client_recovery() -> None:
+    """RPCTimeoutError on verify is ambiguous: preserve pending challenge and allow retry in same client."""
+    from minesweeper_sdk.exceptions import RPCTimeoutError
+
+    future_exp = int((time.time() + 300) * 1000)
+    secret_challenge_token = "tok_timeout_recover_abc"
+    secret_session = "sess_timeout_recover"
+    secret_ticket = "tkt_timeout_recover"
+    otp_code = "654321"
+    calls: list[dict[str, Any]] = []
+
+    async def flaky_2fa(payload: dict[str, Any]) -> dict[str, Any]:
+        calls.append(dict(payload))
+        if len(calls) == 1:
+            raise RPCTimeoutError("User2faWS timed out before server confirmation")
+        return {
+            "credentials": {
+                "session": secret_session,
+                "sessionId": 88,
+                "ticket": secret_ticket,
+                "ticketExpiresAt": future_exp,
+            }
+        }
+
+    client, auth, auth_calls, get_disconnects, _ = _make_auth_manager(
+        authorize_responses=[
+            {"ticket": "guest_tkt", "session": "guest_sess", "sessionId": 1, "userId": 10, "ticketExpiresAt": future_exp},
+            {"ticket": secret_ticket, "session": secret_session, "sessionId": 88, "userId": 77, "user": {"username": "recover"}, "ticketExpiresAt": future_exp},
+        ],
+        sign_in_payload={"auth": {"purpose": "login", "token": secret_challenge_token, "email": "r***@example.com", "stage": 1, "expiresAt": future_exp}},
+        user_2fa_handler=flaky_2fa,
+    )
+
+    with pytest.raises(TwoFactorRequiredError):
+        await auth.login("recover", "pw")
+    pending = auth.get_pending_2fa_challenge()
+    assert pending is not None
+    assert pending.to_safe_dict()["purpose"] == "login"
+    assert "tok_timeout_recover_abc" not in repr(pending)
+
+    with pytest.raises(RPCTimeoutError):
+        await auth.complete_2fa(otp_code)
+
+    # Ambiguous outcome: no auto-resubmit, challenge remains available in same process/client.
+    assert len(calls) == 1
+    assert not client.auth.is_authenticated
+    pending_after = auth.get_pending_2fa_challenge()
+    assert pending_after is not None
+    assert pending_after.purpose == "login"
+    assert not pending_after.consumed
+    assert secret_challenge_token not in str(pending_after)
+    assert secret_challenge_token not in repr(client.auth.state)
+
+    # Manual recovery in same client/process, same challenge, same OTP (operator decision).
+    info = await auth.complete_2fa(otp_code)
+    assert info.authenticated is True
+    assert info.username == "recover"
+    assert auth.get_pending_2fa_challenge() is None
+    assert len(calls) == 2
+    assert calls[0] == {"action": "verify", "token": secret_challenge_token, "code": otp_code}
+    assert calls[1] == {"action": "verify", "token": secret_challenge_token, "code": otp_code}
+    assert auth_calls == ["", secret_session]
+    assert get_disconnects() == 1
+    assert secret_session not in repr(info)
+    assert secret_ticket not in repr(info)
+    await client.close()
+
+
+@pytest.mark.asyncio
+async def test_2fa_connection_closed_preserves_challenge_and_allows_recovery() -> None:
+    """ConnectionClosedError on verify is ambiguous: preserve challenge, allow same-client recovery."""
+    from minesweeper_sdk.exceptions import ConnectionClosedError
+
+    future_exp = int((time.time() + 300) * 1000)
+    secret_challenge_token = "tok_closed_recover_abc"
+    calls: list[dict[str, Any]] = []
+
+    async def flaky_2fa(payload: dict[str, Any]) -> dict[str, Any]:
+        calls.append(dict(payload))
+        if len(calls) == 1:
+            raise ConnectionClosedError("Connection closed before verify confirmation")
+        return {"credentials": {"session": "srec", "sessionId": 9, "ticket": "trec", "ticketExpiresAt": future_exp}}
+
+    client, auth, _, _, _ = _make_auth_manager(
+        authorize_responses=[
+            {"ticket": "gt", "session": "gs", "sessionId": 1, "userId": 10, "ticketExpiresAt": future_exp},
+            {"ticket": "trec", "session": "srec", "sessionId": 9, "userId": 11, "user": {"username": "u"}, "ticketExpiresAt": future_exp},
+        ],
+        sign_in_payload={"auth": {"purpose": "login", "token": secret_challenge_token, "expiresAt": future_exp}},
+        user_2fa_handler=flaky_2fa,
+    )
+
+    with pytest.raises(TwoFactorRequiredError):
+        await auth.login("u", "pw")
+    with pytest.raises(ConnectionClosedError):
+        await auth.complete_2fa("123456")
+
+    pending = auth.get_pending_2fa_challenge()
+    assert pending is not None
+    assert not pending.consumed
+    assert len(calls) == 1
+
+    info = await auth.complete_2fa("123456")
+    assert info.authenticated is True
+    assert len(calls) == 2
+    assert auth.get_pending_2fa_challenge() is None
+    await client.close()
+
+
+@pytest.mark.asyncio
+async def test_2fa_timeout_does_not_leak_otp_or_token() -> None:
+    from minesweeper_sdk.exceptions import RPCTimeoutError
+
+    future_exp = int((time.time() + 300) * 1000)
+    secret_token = "tok_secret_should_not_leak"
+    otp = "987654"
+
+    async def timeout_2fa(_payload: dict[str, Any]) -> dict[str, Any]:
+        raise RPCTimeoutError("User2faWS timed out after 0.01s")
+
+    client, auth, _, _, _ = _make_auth_manager(
+        authorize_responses=[
+            {"ticket": "gt", "session": "gs", "sessionId": 1, "userId": 10, "ticketExpiresAt": future_exp},
+        ],
+        sign_in_payload={"auth": {"purpose": "login", "token": secret_token, "expiresAt": future_exp}},
+        user_2fa_handler=timeout_2fa,
+    )
+
+    with pytest.raises(TwoFactorRequiredError):
+        await auth.login("u", "pw")
+
+    with pytest.raises(RPCTimeoutError) as exc_info:
+        await auth.complete_2fa(otp)
+
+    err = str(exc_info.value)
+    assert otp not in err
+    assert secret_token not in err
+    assert secret_token not in repr(exc_info.value)
+    pending = auth.get_pending_2fa_challenge()
+    assert pending is not None
+    assert otp not in repr(pending)
+    assert secret_token not in repr(pending)
+    await client.close()
+
+
+@pytest.mark.asyncio
+async def test_2fa_per_call_timeout_passed_to_sender_and_transport_error_preserves_challenge() -> None:
+    from minesweeper_sdk.exceptions import TransportError
+
+    future_exp = int((time.time() + 300) * 1000)
+    seen: list[dict[str, Any]] = []
+
+    async def sender(payload: dict[str, Any], timeout: float | None = None) -> dict[str, Any]:
+        seen.append({"payload": payload, "timeout": timeout})
+        if payload["action"] == "verify" and len(seen) == 1:
+            raise TransportError("transient transport error")
+        if payload["action"] == "verify":
+            return {"credentials": {"session": "sok", "sessionId": 2, "ticket": "tok", "ticketExpiresAt": future_exp}}
+        return {"auth": {"purpose": "login", "token": "tok_resend2", "email": "x***@e.com", "stage": 1, "expiresAt": future_exp}}
+
+    client, auth, _, _, _ = _make_auth_manager(
+        authorize_responses=[
+            {"ticket": "gt", "session": "gs", "sessionId": 1, "userId": 10, "ticketExpiresAt": future_exp},
+            {"ticket": "tok", "session": "sok", "sessionId": 2, "userId": 10, "user": {"username": "u"}, "ticketExpiresAt": future_exp},
+        ],
+        sign_in_payload={"auth": {"purpose": "login", "token": "tok_v", "expiresAt": future_exp}},
+        user_2fa_handler=sender,
+    )
+
+    with pytest.raises(TwoFactorRequiredError):
+        await auth.login("u", "pw")
+
+    with pytest.raises(TransportError):
+        await auth.complete_2fa("123456", timeout=0.25)
+    assert auth.get_pending_2fa_challenge() is not None
+    assert seen[0]["timeout"] == 0.25
+
+    resend = await auth.resend_2fa(timeout=1.5)
+    assert resend.purpose == "login"
+    assert seen[1]["timeout"] == 1.5
+    assert seen[1]["payload"]["action"] == "resend"
+
+    info = await auth.complete_2fa("123456", timeout=2.0)
+    assert info.authenticated is True
+    assert seen[2]["timeout"] == 2.0
+    await client.close()
+
+
+@pytest.mark.asyncio
+async def test_2fa_legacy_sender_without_timeout_kwarg_is_supported() -> None:
+    future_exp = int((time.time() + 300) * 1000)
+
+    async def legacy_sender(payload: dict[str, Any]) -> dict[str, Any]:
+        if payload["action"] == "resend":
+            return {"auth": {"purpose": "login", "token": "tok_legacy2", "email": "l***@e.com", "stage": 1, "expiresAt": future_exp}}
+        return {"credentials": {"session": "sleg", "sessionId": 3, "ticket": "tleg", "ticketExpiresAt": future_exp}}
+
+    client, auth, _, _, _ = _make_auth_manager(
+        authorize_responses=[
+            {"ticket": "gt", "session": "gs", "sessionId": 1, "userId": 10, "ticketExpiresAt": future_exp},
+            {"ticket": "tleg", "session": "sleg", "sessionId": 3, "userId": 10, "user": {"username": "u"}, "ticketExpiresAt": future_exp},
+        ],
+        sign_in_payload={"auth": {"purpose": "login", "token": "tok_legacy", "expiresAt": future_exp}},
+        user_2fa_handler=legacy_sender,
+    )
+
+    with pytest.raises(TwoFactorRequiredError):
+        await auth.login("u", "pw")
+    updated = await auth.resend_2fa(timeout=5.0)  # should be tolerated for legacy sender
+    assert updated.purpose == "login"
+    info = await auth.complete_2fa("123456", timeout=5.0)
+    assert info.authenticated is True
+    await client.close()
+
+
+@pytest.mark.asyncio
+async def test_client_auth_rpc_uses_configured_timeout_and_override(monkeypatch: pytest.MonkeyPatch) -> None:
+    from minesweeper_sdk import ClientConfig, MinesweeperClient
+    from minesweeper_sdk.exceptions import RPCTimeoutError
+
+    cfg = ClientConfig(request_timeout=0.01)
+    client = MinesweeperClient(cfg)
+
+    class _FakeTransport:
+        connected = True
+        reconnect_attempts = 0
+
+        async def send_event(self, _ev: str, _wire: list[Any]) -> None:
+            return None
+
+    class _FakeConn:
+        role = "main"
+        node = "main1"
+        authorized = True
+        transport = _FakeTransport()
+
+        async def close(self) -> None:
+            return None
+
+    async def fake_connect_role(role: str = "main", *, node: str | None = None) -> None:
+        client.roles._connections[role] = _FakeConn()  # type: ignore[assignment]
+
+    client.connect_role = fake_connect_role  # type: ignore[method-assign]
+    await client.connect_role("main")
+
+    with pytest.raises(RPCTimeoutError, match="timed out after 0.01s"):
+        await client._send_user_2fa_rpc({"action": "verify", "token": "t", "code": "123456"})
+
+    # Override should take precedence
+    with pytest.raises(RPCTimeoutError, match="timed out after 0.02s"):
+        await client._send_user_2fa_rpc({"action": "verify", "token": "t", "code": "123456"}, timeout=0.02)
+    await client.close()
