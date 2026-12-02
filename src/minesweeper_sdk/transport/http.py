@@ -1,11 +1,24 @@
-"""HTTP transport helpers for /authorize and /ping."""
+"""HTTP transport helpers for /authorize, /ping, and public build version discovery."""
 
+import asyncio
+import re
 from typing import Any
 from urllib.parse import urlencode
 
 import aiohttp
 
 from ..exceptions import AuthorizationError, TransportError
+
+_INDEX_BUILD_RE = re.compile(r"(?:/js/)?index-(\d+)\.js")
+
+
+def parse_client_build_version(html: str) -> int | None:
+    """Extract the integer client build version from homepage HTML, or None."""
+    match = _INDEX_BUILD_RE.search(html)
+    if match is None:
+        return None
+    version = int(match.group(1))
+    return version if version > 0 else None
 
 
 class HttpBootstrapClient:
@@ -54,3 +67,22 @@ class HttpBootstrapClient:
                 return resp.status == 200 and text.strip() == "OK"
         except aiohttp.ClientError as exc:
             raise TransportError(f"HTTP /ping failed: {exc}") from exc
+
+    async def fetch_client_build_version(self, session: aiohttp.ClientSession) -> int | None:
+        """Fetch public homepage HTML and parse the active frontend build version safely."""
+        if not hasattr(session, "get"):
+            return None
+        target = f"{self._base_url}/"
+        timeout_s = min(self._timeout.total or 5.0, 5.0)
+        try:
+            async with session.get(
+                target,
+                headers={"User-Agent": self._user_agent},
+                timeout=aiohttp.ClientTimeout(total=timeout_s),
+            ) as resp:
+                if resp.status != 200:
+                    return None
+                html = await resp.text()
+                return parse_client_build_version(html)
+        except (aiohttp.ClientError, asyncio.TimeoutError, AttributeError):
+            return None

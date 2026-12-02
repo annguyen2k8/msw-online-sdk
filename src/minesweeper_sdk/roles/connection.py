@@ -347,11 +347,15 @@ class RoleConnection:
                     pending_before = self._tracker.pending_count_for_node(self.node)
                     is_known_err = hname in _PROTOCOL_ERROR_RESPONSE_HANDLERS
                     stage = "rpc_protocol_error_response" if is_known_err else "rpc_unhandled_response_handler"
-                    msg = (
-                        f"RPC failed with protocol error handler {hname!r} (req_id={req_id})"
-                        if is_known_err
-                        else f"RPC (req_id={req_id}) received unhandled response handler {hname!r}"
-                    )
+                    if hname == "OldVersionEvent":
+                        msg = (
+                            f"RPC failed with protocol error handler {hname!r} "
+                            f"(req_id={req_id}; client_version may be outdated vs server build)"
+                        )
+                    elif is_known_err:
+                        msg = f"RPC failed with protocol error handler {hname!r} (req_id={req_id})"
+                    else:
+                        msg = f"RPC (req_id={req_id}) received unhandled response handler {hname!r}"
                     err = RPCResponseError(msg, handler_name=hname, req_id=req_id)
                     ctrl = self._tracker.reject(self.node, req_id, err)
                     pending_after = self._tracker.pending_count_for_node(self.node)

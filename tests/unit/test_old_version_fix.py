@@ -1,0 +1,241 @@
+"""Regression tests for OldVersionEvent root cause, CLIENT_BUILD_VERSION=1069, and dynamic build sync."""
+
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+from typing import Any
+
+import pytest
+from aiohttp import WSMsgType, web
+
+from minesweeper_sdk import (
+    AuthConfig,
+    ClientConfig,
+    MinesweeperClient,
+    RPCResponseError,
+    ReconnectConfig,
+    TwoFactorRequiredError,
+)
+from minesweeper_sdk.config import CLIENT_BUILD_VERSION
+from minesweeper_sdk.transport.http import parse_client_build_version
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_default_client_build_version_is_1069() -> None:
+    assert CLIENT_BUILD_VERSION == 1069
+    cfg = ClientConfig()
+    assert cfg.client_version == 1069
+    assert cfg.auto_resolve_client_version is True
+
+
+def test_parse_client_build_version_extracts_index_build() -> None:
+    html = '<script src="/js/vendor-1069.js"></script><script defer src="/js/index-1069.js"></script>'
+    assert parse_client_build_version(html) == 1069
+    assert parse_client_build_version('<script src="/js/index-1072.js"></script>') == 1072
+    assert parse_client_build_version("<html>no build</html>") is None
+    assert parse_client_build_version('<script src="/js/index-0.js"></script>') is None
+
+
+@pytest.mark.asyncio
+async def test_signin_old_version_1064_rejected_and_1069_accepted() -> None:
+    """Reproduce exact OldVersionEvent on 1064 and verify 1069 succeeds on SignInWS -> 2FA."""
+    app = web.Application()
+    future_exp = int((time.time() + 300) * 1000)
+    seen_versions: list[int] = []
+
+    async def authorize(_req: web.Request) -> web.Response:
+        return web.json_response(
+            {
+                "session": "s_ver",
+                "sessionId": 10,
+                "ticket": "t_ver",
+                "ticketExpiresAt": future_exp,
+                "userId": 11,
+                "user": {"id": 11, "username": None},
+            }
+        )
+
+    async def ws_handler(request: web.Request) -> web.WebSocketResponse:
+        ws = web.WebSocketResponse()
+        await ws.prepare(request)
+        await ws.send_str('0{"sid":"s","upgrades":[],"pingInterval":4000,"pingTimeout":10000,"maxPayload":1000000}')
+        async for msg in ws:
+            if msg.type != WSMsgType.TEXT:
+                continue
+            raw = msg.data
+            if raw.startswith("40"):
+                await ws.send_str('40{"sid":"sio"}')
+                await ws.send_str(f'42["authorized",{{"ticket":"t2","sessionId":10,"ticketExpiresAt":{future_exp}}}]')
+            elif raw.startswith("42"):
+                ev = json.loads(raw[2:])
+                if ev[0] == "request":
+                    ctrl, _params, rid, ver = ev[1]
+                    seen_versions.append(ver)
+                    if ctrl == "SignInWS":
+                        if ver < 1069:
+                            await ws.send_str("42" + json.dumps(["response", [rid, "OldVersionEvent", []]]))
+                        else:
+                            resp = {
+                                "auth": {
+                                    "purpose": "login",
+                                    "token": "tok_ok",
+                                    "email": "u***@example.com",
+                                    "stage": 1,
+                                    "expiresAt": future_exp,
+                                }
+                            }
+                            await ws.send_str("42" + json.dumps(["response", [rid, "ApiEvent", [resp]]]))
+        return ws
+
+    app.router.add_get("/authorize", authorize)
+    app.router.add_get("/mine-websocket/", ws_handler)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "127.0.0.1", 0)
+    await site.start()
+    port = site._server.sockets[0].getsockname()[1]
+
+    try:
+        # 1. Explicit outdated build 1064 reproduces OldVersionEvent immediately (no timeout)
+        cfg_old = ClientConfig(
+            base_url=f"http://127.0.0.1:{port}",
+            protocol_root=ROOT,
+            client_version=1064,
+            rate_limit_interval=0.0,
+            reconnect=ReconnectConfig(enabled=False),
+            auth=AuthConfig(device_id="ver0001"),
+        )
+        async with MinesweeperClient(cfg_old) as client_old:
+            with pytest.raises(RPCResponseError) as exc_info:
+                await client_old.auth.login("user", "pw", timeout=2.0)
+            assert exc_info.value.handler_name == "OldVersionEvent"
+            assert exc_info.value.controller == "SignInWS"
+            assert "outdated" in str(exc_info.value)
+
+        # 2. Default build 1069 succeeds and advances to 2FA challenge
+        cfg_new = ClientConfig(
+            base_url=f"http://127.0.0.1:{port}",
+            protocol_root=ROOT,
+            rate_limit_interval=0.0,
+            reconnect=ReconnectConfig(enabled=False),
+            auth=AuthConfig(device_id="ver0002"),
+        )
+        async with MinesweeperClient(cfg_new) as client_new:
+            with pytest.raises(TwoFactorRequiredError):
+                await client_new.auth.login("user", "pw", timeout=2.0)
+            assert seen_versions == [1064, 1069]
+    finally:
+        await runner.cleanup()
+
+
+@pytest.mark.asyncio
+async def test_refresh_client_version_syncs_from_public_html_and_respects_overrides() -> None:
+    app = web.Application()
+    html_calls = 0
+
+    async def homepage(_req: web.Request) -> web.Response:
+        nonlocal html_calls
+        html_calls += 1
+        return web.Response(
+            text='<html><script src="/js/index-1071.js"></script></html>',
+            content_type="text/html",
+        )
+
+    async def authorize(_req: web.Request) -> web.Response:
+        return web.json_response(
+            {
+                "session": "s_dyn",
+                "sessionId": 1,
+                "ticket": "t_dyn",
+                "ticketExpiresAt": 9999999999000,
+                "userId": 20,
+                "user": {"id": 20, "username": None},
+            }
+        )
+
+    async def ws_handler(request: web.Request) -> web.WebSocketResponse:
+        ws = web.WebSocketResponse()
+        await ws.prepare(request)
+        await ws.send_str('0{"sid":"s","upgrades":[],"pingInterval":4000,"pingTimeout":10000,"maxPayload":1000000}')
+        async for msg in ws:
+            if msg.type != WSMsgType.TEXT:
+                continue
+            raw = msg.data
+            if raw.startswith("40"):
+                await ws.send_str('40{"sid":"sio"}')
+                await ws.send_str('42["authorized",{"ticket":"t2","sessionId":1,"ticketExpiresAt":9999999999000}]')
+            elif raw.startswith("42"):
+                ev = json.loads(raw[2:])
+                if ev[0] == "request":
+                    _ctrl, _params, rid, ver = ev[1]
+                    await ws.send_str("42" + json.dumps(["response", [rid, "ApiEvent", [{"ver": ver}]]]))
+        return ws
+
+    app.router.add_get("/", homepage)
+    app.router.add_get("/authorize", authorize)
+    app.router.add_get("/mine-websocket/", ws_handler)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "127.0.0.1", 0)
+    await site.start()
+    port = site._server.sockets[0].getsockname()[1]
+
+    try:
+        # 1. force=True resolves 1071 from public homepage and propagates to RPCs
+        cfg = ClientConfig(
+            base_url=f"http://127.0.0.1:{port}",
+            protocol_root=ROOT,
+            rate_limit_interval=0.0,
+            reconnect=ReconnectConfig(enabled=False),
+            auth=AuthConfig(device_id="dyn0001"),
+        )
+        async with MinesweeperClient(cfg) as client:
+            resolved = await client.refresh_client_version(force=True)
+            assert resolved == 1071
+            assert client.capabilities.client_version == 1071
+            await client.authorize()
+            resp = await client.call_rpc("GetRanksTableWS", None)
+            assert resp is not None
+            assert resp.payload == {"ver": 1071}
+            # Cached on subsequent calls
+            assert await client.refresh_client_version() == 1071
+            assert html_calls == 1
+
+        # 2. Explicit client_version override is never overwritten
+        cfg_pin = ClientConfig(
+            base_url=f"http://127.0.0.1:{port}",
+            protocol_root=ROOT,
+            client_version=1065,
+            rate_limit_interval=0.0,
+        )
+        async with MinesweeperClient(cfg_pin) as client_pin:
+            assert await client_pin.refresh_client_version(force=True) == 1065
+            assert client_pin.rpc.client_version == 1065
+    finally:
+        await runner.cleanup()
+
+
+@pytest.mark.asyncio
+async def test_refresh_client_version_falls_back_safely_on_http_failure() -> None:
+    app = web.Application()
+
+    async def homepage_503(_req: web.Request) -> web.Response:
+        return web.Response(status=503, text="unavailable")
+
+    app.router.add_get("/", homepage_503)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "127.0.0.1", 0)
+    await site.start()
+    port = site._server.sockets[0].getsockname()[1]
+
+    try:
+        cfg = ClientConfig(base_url=f"http://127.0.0.1:{port}", protocol_root=ROOT)
+        async with MinesweeperClient(cfg) as client:
+            ver = await client.refresh_client_version(force=True)
+            assert ver == CLIENT_BUILD_VERSION == 1069
+    finally:
+        await runner.cleanup()

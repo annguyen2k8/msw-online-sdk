@@ -13,7 +13,7 @@ import aiohttp
 from .auth.authorization import AuthorizationManager
 from .auth.persistence import load_session_file
 from .auth.session import SessionInfo
-from .config import ClientConfig
+from .config import CLIENT_BUILD_VERSION, ClientConfig
 from .domains import (
     AccountService,
     ArenaService,
@@ -122,6 +122,7 @@ class MinesweeperClient:
         self._profile_cache: dict[int, tuple[float, PlayerProfile]] = {}
         self._cache_hits = 0
         self._cache_misses = 0
+        self._client_version_synced = False
         self._closed = False
 
         self.auth.bind_client_hooks(
@@ -227,7 +228,7 @@ class MinesweeperClient:
     def capabilities(self) -> CapabilitySummary:
         all_ctrls = self.controllers.list_all()
         return CapabilitySummary(
-            client_version=self.config.client_version,
+            client_version=self.rpc.client_version,
             total_controllers=len(all_ctrls),
             safe_public_controllers=sum(1 for c in all_ctrls if c.is_safe_public),
             runtime_verified_controllers=sum(1 for c in all_ctrls if c.runtime_status == "runtime-response-verified"),
@@ -348,8 +349,9 @@ class MinesweeperClient:
                 },
             )
             raise ConnectionClosedError("No authorized connection available for role 'main'")
+        await self.refresh_client_version()
         req_id, fut = self.rpc.tracker.allocate_and_register(self.rpc._allocator, conn.node, controller)
-        wire = [controller, req_payload, req_id, self.config.client_version]
+        wire = [controller, req_payload, req_id, self.rpc.client_version]
         eff_timeout = self.config.request_timeout if timeout is None else timeout
         request_sent = False
         try:
@@ -495,8 +497,43 @@ class MinesweeperClient:
         """Internal controlled User2faWS invocation used strictly by auth.complete_2fa()/resend_2fa()."""
         return await self._send_main_auth_rpc("User2faWS", req_payload, timeout=timeout)
 
+    async def refresh_client_version(self, *, force: bool = False) -> int:
+        """Resolve current public frontend build version with safe fallback to CLIENT_BUILD_VERSION."""
+        if self._client_version_synced and not force:
+            return self.rpc.client_version
+        if self.config.client_version != CLIENT_BUILD_VERSION:
+            self._client_version_synced = True
+            return self.rpc.client_version
+        is_local = "127.0.0.1" in self.config.base_url or "localhost" in self.config.base_url
+        if not self.config.auto_resolve_client_version or (is_local and not force):
+            self._client_version_synced = True
+            return self.rpc.client_version
+
+        fetcher = getattr(self._http_client, "fetch_client_build_version", None)
+        if fetcher is None:
+            self._client_version_synced = True
+            return self.rpc.client_version
+
+        resolved = await fetcher(self._ensure_http_session())
+        if resolved is not None and resolved > 0:
+            if resolved != self.rpc.client_version:
+                logger.debug(
+                    "Resolved live client_version=%s (previous=%s)",
+                    resolved,
+                    self.rpc.client_version,
+                )
+            self.rpc.set_client_version(resolved)
+        else:
+            logger.debug(
+                "Using fallback client_version=%s (public build discovery unavailable)",
+                self.rpc.client_version,
+            )
+        self._client_version_synced = True
+        return self.rpc.client_version
+
     async def authorize(self) -> None:
         """Bootstrap an authorized session via GET /authorize."""
+        await self.refresh_client_version()
         await self.auth.authorize(self._ensure_http_session())
 
     async def connect(
@@ -684,6 +721,7 @@ class MinesweeperClient:
             self._http_session = aiohttp.ClientSession()
         if not self.auth.state.is_active:
             raise ConfigError("Session is not authorized; call await client.authorize() first")
+        await self.refresh_client_version()
         target_node = node
         if role == "game" and target_node is None:
             if self._server_preference_needs_apply or not self.roles.resolved_game_instance:

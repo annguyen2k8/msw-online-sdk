@@ -7,7 +7,7 @@ from typing import Literal
 from ._version import __version__
 from .exceptions import ConfigError
 
-CLIENT_BUILD_VERSION = 1064
+CLIENT_BUILD_VERSION = 1069
 DEFAULT_BASE_URL = "https://minesweeper.online"
 DEFAULT_WS_PATH = "/mine-websocket"
 DEFAULT_USER_AGENT = f"minesweeper-sdk/{__version__} (Python 3.14; aiohttp)"
@@ -98,6 +98,7 @@ class ClientConfig:
     allow_unsafe_controllers: bool = False
     max_payload_bytes: int = 1_000_000
     profile_cache_ttl: float = 0.0
+    auto_resolve_client_version: bool = True
     protocol_root: Path = field(default_factory=_default_protocol_root)
     auth: AuthConfig = field(default_factory=AuthConfig)
     reconnect: ReconnectConfig = field(default_factory=ReconnectConfig)

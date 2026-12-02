@@ -19,6 +19,7 @@
 - `async failover_role(role="main") -> FailoverResult`: Compatibility shim; automatic failover is disabled in redesign (returns `switched=False` with explicit reason).
 - `get_controller(name: str) -> ControllerMetadata`: Look up metadata, schema, and evidence status for any controller.
 - `on_event(event_name: str, handler) -> Callable[[], None]`: Register a sync or async event callback; returns an unsubscribe function.
+- `async refresh_client_version(*, force: bool = False) -> int`: Resolve the active public frontend build version from `GET {base_url}/` (`index-<build>.js`) when `auto_resolve_client_version=True` and `client_version` is not explicitly overridden, falling back safely to `CLIENT_BUILD_VERSION` (`1069`).
 - `async authorize()`: Bootstrap an authorized session via `GET /authorize` (requires 7-character `device_id`).
 - `client.auth`:
   - `is_authenticated -> bool`: `True` only when a non-guest account session is active.

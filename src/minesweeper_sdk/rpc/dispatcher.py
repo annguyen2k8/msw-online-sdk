@@ -40,6 +40,15 @@ class RPCDispatcher:
         self._last_sent_at: dict[str, float] = {}
         self._rate_locks: dict[str, asyncio.Lock] = {}
 
+    @property
+    def client_version(self) -> int:
+        return self._client_version
+
+    def set_client_version(self, version: int) -> None:
+        if isinstance(version, bool) or not isinstance(version, int) or version < 1:
+            raise ValueError("client_version must be a positive integer")
+        self._client_version = version
+
     def _get_rate_lock(self, node: str) -> asyncio.Lock:
         lock = self._rate_locks.get(node)
         if lock is None:
