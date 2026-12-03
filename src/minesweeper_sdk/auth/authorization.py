@@ -14,6 +14,7 @@ from ..config import AuthConfig
 from ..exceptions import AuthorizationError, ConnectionClosedError, RPCTimeoutError, SessionExpiredError, TransportError, TwoFactorRequiredError
 from ..transport.http import HttpBootstrapClient
 from .persistence import load_session_file, save_session_file
+from .post_2fa import PendingPost2FAAuthorization
 from .session import SessionInfo, SessionState, TwoFactorChallenge
 
 logger = logging.getLogger("minesweeper_sdk.auth")
@@ -39,6 +40,7 @@ class AuthorizationManager:
         self._disconnect_all: Callable[[], Awaitable[None]] | None = None
         self._on_user_change: Callable[[], None] | None = None
         self._pending_2fa: TwoFactorChallenge | None = None
+        self._pending_post_2fa_authorization: PendingPost2FAAuthorization | None = None
         self._auth_lock = asyncio.Lock()
 
     def bind_client_hooks(
@@ -74,6 +76,15 @@ class AuthorizationManager:
         the challenge on ConnectionClosedError/RPCTimeoutError.
         """
         return self._pending_2fa
+
+    def get_pending_post_2fa_authorization(self) -> dict[str, Any] | None:
+        """Return redacted post-2FA HTTP authorize recovery state, if pending.
+
+        This state exists when 2FA credentials were received but HTTP /authorize
+        could not be confirmed. It never exposes credentials/tokens.
+        """
+        pending = self._pending_post_2fa_authorization
+        return pending.to_safe_dict() if pending is not None else None
 
     def save_session(self, path: str | Path) -> Path:
         """Opt-in helper to persist authenticated device_id and session_token with 0600 permissions."""
@@ -307,7 +318,7 @@ class AuthorizationManager:
 
             active_challenge.consumed = True
             self._pending_2fa = None
-            return await self._apply_credentials_and_authorize(creds)
+            return await self._apply_credentials_and_authorize(creds, source="2fa")
 
     async def resend_2fa(
         self,
@@ -356,18 +367,62 @@ class AuthorizationManager:
                 return updated
             return active_challenge
 
-    async def _apply_credentials_and_authorize(self, creds: dict[str, Any]) -> SessionInfo:
-        """Disconnect existing sockets, apply credentials, and re-authorize via GET /authorize."""
+    def _set_pending_post_2fa_authorization(self, creds: dict[str, Any], *, source: str, reason: str) -> PendingPost2FAAuthorization:
+        pending = PendingPost2FAAuthorization(source=source, _credentials=dict(creds), reason=reason)
+        self._pending_post_2fa_authorization = pending
+        logger.debug(
+            "Post-2FA HTTP authorization pending (source=%s, reason=%s, session_id=%s)",
+            source,
+            reason,
+            pending.session_id,
+        )
+        return pending
+
+    async def _apply_credentials_and_authorize(self, creds: dict[str, Any], *, source: str = "login") -> SessionInfo:
+        """Apply credentials and bootstrap HTTP /authorize with recoverable post-2FA state."""
         assert self._disconnect_all is not None
         assert self._http_session_getter is not None
+        await self._disconnect_all()
+        self.state.apply_credentials(creds)
+
         try:
-            await self._disconnect_all()
-            self.state.apply_credentials(creds)
             await self.authorize(self._http_session_getter(), session_token=self.state._session_token)
-            return self.get_session_info()
-        except BaseException:
+        except asyncio.CancelledError:
+            if source == "2fa":
+                self._set_pending_post_2fa_authorization(creds, source=source, reason="authorize_cancelled")
+                self.state.clear()
+            else:
+                self.state.clear()
+            raise
+        except (TransportError, asyncio.TimeoutError, TimeoutError, AuthorizationError, SessionExpiredError) as exc:
+            if source == "2fa":
+                reason = "authorize_timeout" if isinstance(exc, (asyncio.TimeoutError, TimeoutError, TransportError)) and "timed out" in str(exc).lower() else "authorize_failed"
+                self._set_pending_post_2fa_authorization(creds, source=source, reason=reason)
+                self.state.clear()
+                raise
             self.state.clear()
             raise
+        except BaseException:
+            if source == "2fa":
+                self._set_pending_post_2fa_authorization(creds, source=source, reason="authorize_failed")
+                self.state.clear()
+            else:
+                self.state.clear()
+            raise
+
+        self._pending_post_2fa_authorization = None
+        return self.get_session_info()
+
+    async def retry_post_2fa_authorization(self) -> SessionInfo:
+        """Retry HTTP /authorize for pending post-2FA credentials without resubmitting OTP."""
+        if self._http_session_getter is None or self._disconnect_all is None:
+            raise AuthorizationError("AuthorizationManager is not bound to a MinesweeperClient")
+
+        async with self._auth_lock:
+            pending = self._pending_post_2fa_authorization
+            if pending is None:
+                raise AuthorizationError("No pending post-2FA authorization to retry")
+            return await self._apply_credentials_and_authorize(pending.credentials(), source="2fa")
 
     async def logout(self) -> None:
         """Close all WebSocket connections and wipe in-memory session state."""
@@ -401,4 +456,9 @@ class AuthorizationManager:
     def close(self) -> None:
         """Clear all in-memory authorization material."""
         self._pending_2fa = None
+        self._pending_post_2fa_authorization = None
         self.state.clear()
+
+    def abort_post_2fa_authorization(self) -> None:
+        """Explicitly discard pending post-2FA authorization recovery state."""
+        self._pending_post_2fa_authorization = None

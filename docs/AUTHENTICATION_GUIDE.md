@@ -190,3 +190,27 @@ except TwoFactorRequiredError:
 - Never hardcode passwords or pass them via environment variables / command-line flags on shared systems.
 - `SessionInfo` and `SessionState.__repr__()` never expose `ticket`, `session_token`, or passwords.
 - Live verification status: guest `initialize()`, `connect_role("main")`, `refresh()`, `logout()`, and re-initialization are `LIVE_VERIFIED`; `SignInWS` account login and 2FA rejection are `MOCK_VERIFIED` pending operator-owned live account execution.
+
+### 6.1. Post-2FA HTTP Authorization Recovery (Unconfirmed)
+
+When `complete_2fa()` receives valid 2FA credentials but HTTP `/authorize` times out/fails/is cancelled, SDK does **not** report authenticated success and does **not** auto-resubmit OTP. It keeps a redacted in-memory recovery state so caller can explicitly retry HTTP authorization:
+
+```python
+from minesweeper_sdk import TransportError
+
+try:
+    info = await client.auth.complete_2fa(code, timeout=30.0)
+except TransportError:
+    pending = client.auth.get_pending_post_2fa_authorization()
+    if pending is not None:
+        # Explicit retry: HTTP /authorize only, no User2faWS resend/submit
+        info = await client.auth.retry_post_2fa_authorization()
+    else:
+        raise
+```
+
+Notes:
+- `get_pending_post_2fa_authorization()` returns redacted metadata only (no session/ticket/token).
+- `retry_post_2fa_authorization()` is explicit and never resubmits OTP.
+- `abort_post_2fa_authorization()` discards in-memory recovery state.
+- `client.close()`/`auth.close()` clear recovery state.

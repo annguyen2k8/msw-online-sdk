@@ -103,8 +103,12 @@ class HttpBootstrapClient:
                     raise AuthorizationError(f"Unexpected /authorize content-type: {ctype}")
                 data: dict[str, Any] = await resp.json()
                 return data
+        except asyncio.CancelledError:
+            raise
+        except (asyncio.TimeoutError, TimeoutError) as exc:
+            raise TransportError("HTTP /authorize timed out") from exc
         except aiohttp.ClientError as exc:
-            raise TransportError(f"HTTP /authorize request failed: {exc}") from exc
+            raise TransportError("HTTP /authorize request failed") from exc
 
     async def ping(self, session: aiohttp.ClientSession, host: str | None = None) -> bool:
         """Call GET /ping on base_url or a specific node host."""
@@ -117,8 +121,12 @@ class HttpBootstrapClient:
             async with session.get(target, headers={"User-Agent": self._user_agent}, timeout=self._timeout) as resp:
                 text = await resp.text()
                 return resp.status == 200 and text.strip() == "OK"
+        except asyncio.CancelledError:
+            raise
+        except (asyncio.TimeoutError, TimeoutError) as exc:
+            raise TransportError("HTTP /ping timed out") from exc
         except aiohttp.ClientError as exc:
-            raise TransportError(f"HTTP /ping failed: {exc}") from exc
+            raise TransportError("HTTP /ping request failed") from exc
 
     async def fetch_client_build_version(self, session: aiohttp.ClientSession) -> int | None:
         """Fetch public homepage HTML and parse the active frontend build version safely."""

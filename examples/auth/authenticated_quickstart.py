@@ -165,13 +165,37 @@ async def main() -> None:
                                 continue
                             print("No OTP was resubmitted. You can restart login later if needed.")
                             return
+                        except (TransportError, asyncio.TimeoutError, TimeoutError) as exc2:
+                            pending_authz = client.auth.get_pending_post_2fa_authorization()
+                            if pending_authz is not None:
+                                print(
+                                    "2FA credentials were received, but HTTP authorization outcome is unconfirmed. "
+                                    "The OTP was not resubmitted."
+                                )
+                                choice = (await asyncio.to_thread(
+                                    input,
+                                    "Recovery options: [a]uthorize retry (no OTP), [q]uit: ",
+                                )).strip().lower()
+                                if choice == "a":
+                                    try:
+                                        info = await client.auth.retry_post_2fa_authorization()
+                                        break
+                                    except (TransportError, RPCTimeoutError, ConnectionClosedError, asyncio.TimeoutError, TimeoutError) as retry_exc:
+                                        print(f"Authorization retry failed/unconfirmed: {type(retry_exc).__name__}")
+                                        continue
+                                print("No OTP was resubmitted. Authorization remains unconfirmed.")
+                                return
+                            print(f"Authorization request failed/unconfirmed: {type(exc2).__name__}")
+                            return
                         finally:
                             del code
-            except (RPCTimeoutError, ConnectionClosedError, AuthorizedWaitTimeoutError) as exc:
-                if isinstance(exc, RPCTimeoutError):
+            except (RPCTimeoutError, ConnectionClosedError, AuthorizedWaitTimeoutError, TransportError, asyncio.TimeoutError, TimeoutError) as exc:
+                if isinstance(exc, (RPCTimeoutError, asyncio.TimeoutError, TimeoutError)) or (isinstance(exc, TransportError) and "timed out" in str(exc).lower()):
                     err_kind = "timed out"
                 elif isinstance(exc, AuthorizedWaitTimeoutError):
                     err_kind = "did not complete authorization"
+                elif isinstance(exc, TransportError):
+                    err_kind = "failed due to transport error"
                 else:
                     err_kind = "closed"
                 print(
