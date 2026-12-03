@@ -27,6 +27,37 @@ def generate_device_id() -> str:
     return "".join(secrets.choice(_DEVICE_ALPHABET) for _ in range(7))
 
 
+def _summarize_signin_errors(errors: Any) -> str | None:
+    """Return a redacted, bounded diagnostic summary for SignInWS error payloads.
+
+    Never includes credentials/tokens; includes only structural field names/codes
+    observed in the error payload to avoid misclassifying validation events as
+    credential failures.
+    """
+    try:
+        if isinstance(errors, dict):
+            parts: list[str] = []
+            for k, v in errors.items():
+                key = str(k)
+                if isinstance(v, str):
+                    parts.append(f"{key}:{v}")
+                elif isinstance(v, list) and v and all(isinstance(x, str) for x in v):
+                    parts.append(f"{key}:{','.join(v[:3])}")
+                else:
+                    parts.append(key)
+            summary = "; ".join(parts[:6])
+            return summary[:200] if summary else None
+        if isinstance(errors, list):
+            items = [str(x) for x in errors[:6] if isinstance(x, (str, int, float, bool))]
+            summary = ", ".join(items)
+            return summary[:200] if summary else "list"
+        if isinstance(errors, str):
+            return errors[:200]
+    except Exception:
+        return None
+    return str(type(errors).__name__)
+
+
 class AuthorizationManager:
     """Manages /authorize bootstrap, account login, ticket refresh, and logout."""
 
@@ -235,7 +266,11 @@ class AuthorizationManager:
             if payload.get("auth"):
                 raise AuthorizationError("Account requires two-factor authentication (2FA)")
             if payload.get("errors"):
-                raise AuthorizationError("Account login rejected: invalid credentials or validation error")
+                errors = payload.get("errors")
+                detail = _summarize_signin_errors(errors)
+                if detail:
+                    raise AuthorizationError(f"SignInWS login rejected ({detail})")
+                raise AuthorizationError("SignInWS login rejected")
 
             creds = payload.get("credentials")
             if not isinstance(creds, dict) or not creds.get("session") or not creds.get("ticket"):

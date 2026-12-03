@@ -17,6 +17,7 @@ from minesweeper_sdk import (
     MinesweeperSDKError,
     RPCTimeoutError,
     SessionExpiredError,
+    TransportError,
     TwoFactorRequiredError,
 )
 
