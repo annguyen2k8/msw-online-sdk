@@ -40,6 +40,43 @@ def test_parse_client_build_version_extracts_index_build() -> None:
     assert parse_client_build_version('<script src="/js/index-0.js"></script>') is None
 
 
+def test_parse_client_build_version_fallback_consistent_versioned_assets() -> None:
+    html = """
+    <html><head>
+      <link rel="stylesheet" href="/css/styles-1070.css">
+      <script src="/js/vendor-1070.js"></script>
+      <script src="/js/en-1070.js"></script>
+    </head></html>
+    """
+    assert parse_client_build_version(html) == 1070
+
+
+def test_parse_client_build_version_rejects_conflicting_assets() -> None:
+    html = '<script src="/js/vendor-1070.js"></script><link href="/css/styles-1069.css">'
+    assert parse_client_build_version(html) is None
+
+
+def test_parse_client_build_version_rejects_insufficient_single_asset_evidence() -> None:
+    assert parse_client_build_version('<link rel="stylesheet" href="/css/styles-1070.css">') is None
+    assert parse_client_build_version('<script src="/js/vendor-1070.js"></script>') is None
+
+
+def test_parse_client_build_version_sdk_ua_variant_without_index_needs_consistent_evidence() -> None:
+    # Observed live SDK-UA variant shape: only styles build marker, no index script.
+    single_asset_variant = '<html><head><link rel="stylesheet" type="text/css" href="/css/styles-1070.css"></head></html>'
+    assert parse_client_build_version(single_asset_variant) is None
+
+    multi_asset_variant = """
+    <html><head>
+      <link rel="stylesheet" type="text/css" href="/css/styles-1070.css">
+    </head><body>
+      <script src="/js/vendor-1070.js"></script>
+      <script src="/js/en-1070.js"></script>
+    </body></html>
+    """
+    assert parse_client_build_version(multi_asset_variant) == 1070
+
+
 @pytest.mark.asyncio
 async def test_signin_old_version_1064_rejected_and_1069_accepted() -> None:
     """Reproduce exact OldVersionEvent on 1064 and verify 1069 succeeds on SignInWS -> 2FA."""
@@ -324,6 +361,152 @@ async def test_refresh_client_version_singleflight_for_concurrent_calls() -> Non
             results = await asyncio.gather(*(client.refresh_client_version(force=True) for _ in range(5)))
             assert results == [1073, 1073, 1073, 1073, 1073]
             assert html_calls == 1
+    finally:
+        await runner.cleanup()
+
+
+@pytest.mark.asyncio
+async def test_refresh_client_version_uses_consistent_non_index_assets_when_index_missing() -> None:
+    app = web.Application()
+
+    async def homepage(_req: web.Request) -> web.Response:
+        # Simulates SDK-UA-like variant: no index-*.js, but consistent versioned assets.
+        return web.Response(
+            text=(
+                '<html><head><link rel="stylesheet" href="/css/styles-1070.css"></head>'
+                '<body><script src="/js/vendor-1070.js"></script><script src="/js/en-1070.js"></script></body></html>'
+            ),
+            content_type="text/html",
+        )
+
+    app.router.add_get("/", homepage)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "127.0.0.1", 0)
+    await site.start()
+    port = site._server.sockets[0].getsockname()[1]
+
+    try:
+        cfg = ClientConfig(base_url=f"http://127.0.0.1:{port}", protocol_root=ROOT)
+        async with MinesweeperClient(cfg) as client:
+            assert await client.refresh_client_version(force=True) == 1070
+            assert client.active_client_version == 1070
+            assert client.discovered_client_version == 1070
+    finally:
+        await runner.cleanup()
+
+
+@pytest.mark.asyncio
+async def test_refresh_client_version_ignores_single_non_index_asset() -> None:
+    app = web.Application()
+
+    async def homepage(_req: web.Request) -> web.Response:
+        return web.Response(
+            text='<html><head><link rel="stylesheet" href="/css/styles-1070.css"></head></html>',
+            content_type="text/html",
+        )
+
+    app.router.add_get("/", homepage)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "127.0.0.1", 0)
+    await site.start()
+    port = site._server.sockets[0].getsockname()[1]
+
+    try:
+        cfg = ClientConfig(base_url=f"http://127.0.0.1:{port}", protocol_root=ROOT)
+        async with MinesweeperClient(cfg) as client:
+            assert await client.refresh_client_version(force=True) == CLIENT_BUILD_VERSION
+            assert client.active_client_version == CLIENT_BUILD_VERSION
+    finally:
+        await runner.cleanup()
+
+
+@pytest.mark.asyncio
+async def test_signin_old_version_refresh_discovers_new_build_without_index_and_requires_explicit_retry() -> None:
+    app = web.Application()
+    html_calls = 0
+    signin_versions: list[int] = []
+    future_exp = int((time.time() + 300) * 1000)
+
+    async def homepage(_req: web.Request) -> web.Response:
+        nonlocal html_calls
+        html_calls += 1
+        # New build discoverable only via consistent non-index assets.
+        return web.Response(
+            text=(
+                '<html><head><link rel="stylesheet" href="/css/styles-1070.css"></head>'
+                '<body><script src="/js/vendor-1070.js"></script><script src="/js/en-1070.js"></script></body></html>'
+            ),
+            content_type="text/html",
+        )
+
+    async def authorize(_req: web.Request) -> web.Response:
+        return web.json_response(
+            {
+                "session": "s_noidx",
+                "sessionId": 1,
+                "ticket": "t_noidx",
+                "ticketExpiresAt": future_exp,
+                "userId": 1,
+                "user": {"id": 1, "username": None},
+            }
+        )
+
+    async def ws_handler(request: web.Request) -> web.WebSocketResponse:
+        ws = web.WebSocketResponse()
+        await ws.prepare(request)
+        await ws.send_str('0{"sid":"s","upgrades":[],"pingInterval":4000,"pingTimeout":10000,"maxPayload":1000000}')
+        async for msg in ws:
+            if msg.type != WSMsgType.TEXT:
+                continue
+            raw = msg.data
+            if raw.startswith("40"):
+                await ws.send_str('40{"sid":"sio"}')
+                await ws.send_str(f'42["authorized",{{"ticket":"t2","sessionId":1,"ticketExpiresAt":{future_exp}}}]')
+            elif raw.startswith("42"):
+                ev = json.loads(raw[2:])
+                if ev[0] == "request":
+                    ctrl, _params, rid, ver = ev[1]
+                    if ctrl == "SignInWS":
+                        signin_versions.append(ver)
+                        await ws.send_str("42" + json.dumps(["response", [rid, "OldVersionEvent", []]]))
+                    else:
+                        await ws.send_str("42" + json.dumps(["response", [rid, "ApiEvent", [{"ok": True, "ver": ver}]]]))
+        return ws
+
+    app.router.add_get("/", homepage)
+    app.router.add_get("/authorize", authorize)
+    app.router.add_get("/mine-websocket/", ws_handler)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "127.0.0.1", 0)
+    await site.start()
+    port = site._server.sockets[0].getsockname()[1]
+
+    try:
+        cfg = ClientConfig(
+            base_url=f"http://127.0.0.1:{port}",
+            protocol_root=ROOT,
+            rate_limit_interval=0.0,
+            reconnect=ReconnectConfig(enabled=False),
+            auth=AuthConfig(device_id="noidx01"),
+        )
+        async with MinesweeperClient(cfg) as client:
+            changed_events: list[dict[str, Any]] = []
+            client.on_event("client_version_changed", lambda _n, p: changed_events.append(p if isinstance(p, dict) else {"p": p}))
+            with pytest.raises(RPCResponseError) as exc_info:
+                await client.auth.login("user", "pw", timeout=2.0)
+
+            err = exc_info.value
+            assert err.handler_name == "OldVersionEvent"
+            assert "explicitly retry" in str(err)
+            assert signin_versions == [1069]  # no automatic SignInWS retry
+            assert client.active_client_version == 1070
+            assert client.discovered_client_version == 1070
+            assert html_calls == 1
+            assert client.rpc.tracker.pending_count == 0
+            assert any(e.get("active_version") == 1070 for e in changed_events)
     finally:
         await runner.cleanup()
 

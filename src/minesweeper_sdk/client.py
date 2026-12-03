@@ -645,8 +645,9 @@ class MinesweeperClient:
         """Resolve public frontend build version with cache/single-flight safety.
 
         - Only auto-updates when client_version was not explicitly overridden.
-        - Uses homepage discovery (`index-{build}.js`) with consistency checks.
-        - Falls back safely to current/CLIENT_BUILD_VERSION on failure.
+        - Uses homepage discovery (`index-{build}.js` preferred); if missing, accepts
+          only consistent multi-asset versioned evidence (>=2 assets, same build).
+        - Falls back safely to current/CLIENT_BUILD_VERSION on failure/insufficient evidence.
         """
         if not self._can_auto_refresh_client_version():
             self._active_client_version = self.rpc.client_version

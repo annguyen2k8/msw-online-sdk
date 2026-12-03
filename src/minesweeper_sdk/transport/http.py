@@ -20,15 +20,17 @@ _INDEX_BUILD_RE = re.compile(r"(?:/js/)?index-(\d+)\.js", re.IGNORECASE)
 def parse_client_build_version(html: str) -> int | None:
     """Extract frontend build version from homepage HTML.
 
-    Prefers `index-{build}.js` and verifies consistency across related
-    versioned asset references when present. Returns None on missing,
-    malformed, or inconsistent build references.
+    Prefers `index-{build}.js`. If no index script evidence exists, falls back
+    to versioned assets only when there is sufficient consistent evidence:
+    at least two versioned assets and all detected build numbers agree.
+    Returns None on missing, insufficient, malformed, or inconsistent evidence.
     """
     if not isinstance(html, str) or not html:
         return None
 
     asset_versions: set[int] = set()
     index_versions: set[int] = set()
+    versioned_asset_count = 0
     for m in _ASSET_BUILD_RE.finditer(html):
         try:
             ver = int(m.group(2))
@@ -36,6 +38,7 @@ def parse_client_build_version(html: str) -> int | None:
             return None
         if ver < 1:
             return None
+        versioned_asset_count += 1
         asset_versions.add(ver)
         if m.group(1).lower() == "index":
             index_versions.add(ver)
@@ -51,17 +54,23 @@ def parse_client_build_version(html: str) -> int | None:
                 return None
             index_versions.add(ver)
             asset_versions.add(ver)
+            versioned_asset_count += 1
 
-    if not index_versions:
-        return None
-    if len(index_versions) != 1:
-        return None
+    if index_versions:
+        if len(index_versions) != 1:
+            return None
+        build = next(iter(index_versions))
+        # If other versioned assets are present, they must agree with index build.
+        if asset_versions and any(v != build for v in asset_versions):
+            return None
+        return build
 
-    build = next(iter(index_versions))
-    # If other versioned assets are present, they must agree with index build.
-    if asset_versions and any(v != build for v in asset_versions):
+    # No index evidence: only accept consistent multi-asset evidence.
+    if versioned_asset_count < 2:
         return None
-    return build
+    if len(asset_versions) != 1:
+        return None
+    return next(iter(asset_versions))
 
 
 class HttpBootstrapClient:
