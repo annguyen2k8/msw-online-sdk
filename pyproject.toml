@@ -39,6 +39,7 @@ include = ["minesweeper_sdk*"]
 minesweeper_sdk = [
     "_protocol_data/protocol/*.json",
     "_protocol_data/protocol/controllers/*.json",
+    "data/*.json",
 ]
 
 [tool.pytest.ini_options]

@@ -115,3 +115,11 @@ Safety/semantics: catalog from `fe.a93` topology; only `role=="game" && continen
   - `RPCTimeoutError`
   - `AuthorizedWaitTimeoutError`
   - `ServerRPCError` -> `RPCResponseError` (correlated non-`ApiEvent`/`SkipEvent` protocol error or unhandled response handler)
+
+## Profile Metadata Catalog (M13, static/provenance-backed)
+
+- `load_profile_metadata_catalog(name="profile_metadata_catalog.en-1064.json") -> MetadataCatalog`: loads a bundled metadata catalog extracted from local static assets (`assets/en-1064.js`, cross-referenced with `assets/index-1064.js`).
+- Provenance: build `1064`, locale `en`, local repo assets only (no live fetch/login/RPC). Each record carries `evidence_level` (`observed` for this catalog), confidence, localization key, and source metadata.
+- Lookup API (returns `MetadataRecord | None`, never fabricates): `lookup()`, `lookup_gem()`, `lookup_equipment_part()`, `lookup_arena_coin()`, `lookup_equipment_type()`, `lookup_equipment_rarity()`, `lookup_equipment_item_name(rarity_id,type_id)`, `lookup_talent_name()`.
+- Covered (observed/static): gem names (`gem_*`), equipment type/rank/rarity labels (`equipment_item_*`, `equipment_rarity_*`), equipment part names (`equipment_parts_*`), arena coin names, talent display names (`talent_<id>`), EMC token labels.
+- Not covered / not verified: encoded inventory `itemType` instance decoding, equipment instance name resolution from `GetUserItemsWS`/`GetEquipmentDataWS` payload IDs, custom talent semantic fields, quality/slot internal semantics, non-`en` locales, future builds. Unknown IDs return `None`; preserve raw IDs/payloads.

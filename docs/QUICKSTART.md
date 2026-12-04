@@ -88,3 +88,18 @@ if eq:
 ```
 
 Limitations: item/equipment display names and internal slot/item schemas are exposed only when backed by verifiable evidence; otherwise raw IDs/structures are preserved and documented as unverified.
+
+## Profile Metadata Catalog (M13)
+
+```python
+from minesweeper_sdk import load_profile_metadata_catalog
+
+catalog = load_profile_metadata_catalog()  # bundled en-1064 static catalog
+gem = catalog.lookup_gem(1)
+print(gem.display_name if gem else None)  # "Topaz" (observed/static)
+
+# Unknown IDs are unresolved, never fabricated
+print(catalog.lookup_gem(999999))  # None
+```
+
+Limits: build/locale-specific (`1064`/`en`) static labels only; does not decode inventory equipment `itemType` IDs or prove instance-name mappings.

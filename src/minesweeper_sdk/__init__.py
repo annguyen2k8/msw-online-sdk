@@ -53,6 +53,12 @@ from .exceptions import (
     UnsafeControllerError,
     ValidationError,
 )
+from .profile_metadata import (
+    MetadataCatalog,
+    MetadataProvenance,
+    MetadataRecord,
+    load_profile_metadata_catalog,
+)
 from .models import (
     CapabilitySummary,
     ClientDiagnostics,
@@ -95,6 +101,10 @@ from .server_selection import (
 from .stats import compare_players, parse_player_statistics, parse_season_statistics
 
 __all__ = [
+    "MetadataCatalog",
+    "MetadataProvenance",
+    "MetadataRecord",
+    "load_profile_metadata_catalog",
     "AccountEntitlements",
     "ActiveArenaStatus",
     "ActiveDuel",

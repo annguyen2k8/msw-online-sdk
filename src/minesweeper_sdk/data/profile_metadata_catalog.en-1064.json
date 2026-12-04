@@ -1,0 +1,3810 @@
+{
+  "schema_version": 1,
+  "catalog_kind": "msw-profile-metadata",
+  "generated_at": "2026-12-04T11:18:49.088750+00:00",
+  "provenance": {
+    "build": "1064",
+    "locale": "en",
+    "source_assets": [
+      {
+        "path": "assets/en-1064.js",
+        "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+        "bytes": 109547
+      },
+      {
+        "path": "assets/index-1064.js",
+        "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+        "bytes": 1242078
+      }
+    ],
+    "git_evidence": "assets added in commit d93ddce (feat: add minesweeper.online SDK and protocol reconnaissance)",
+    "method": "Extracted from bundled window.messages in en-1064.js; key usage cross-referenced in index-1064.js",
+    "constraints": "No live fetch/login/RPC; local repo assets only; build-specific; not runtime-verified against live API"
+  },
+  "records": [
+    {
+      "entity_type": "arena_coin",
+      "id": "40",
+      "display_name": "Old arena coins",
+      "locale": "en",
+      "localization_key": "arena_coins_40",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in A29 list in index-1064.js"
+    },
+    {
+      "entity_type": "arena_coin",
+      "id": "41",
+      "display_name": "Gold arena coins",
+      "locale": "en",
+      "localization_key": "arena_coins_41",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in A29 list in index-1064.js"
+    },
+    {
+      "entity_type": "arena_coin",
+      "id": "42",
+      "display_name": "Copper arena coins",
+      "locale": "en",
+      "localization_key": "arena_coins_42",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in A29 list in index-1064.js"
+    },
+    {
+      "entity_type": "arena_coin",
+      "id": "43",
+      "display_name": "Silver arena coins",
+      "locale": "en",
+      "localization_key": "arena_coins_43",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in A29 list in index-1064.js"
+    },
+    {
+      "entity_type": "arena_coin",
+      "id": "44",
+      "display_name": "Nickel arena coins",
+      "locale": "en",
+      "localization_key": "arena_coins_44",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in A29 list in index-1064.js"
+    },
+    {
+      "entity_type": "arena_coin",
+      "id": "45",
+      "display_name": "Steel arena coins",
+      "locale": "en",
+      "localization_key": "arena_coins_45",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in A29 list in index-1064.js"
+    },
+    {
+      "entity_type": "arena_coin",
+      "id": "46",
+      "display_name": "Iron arena coins",
+      "locale": "en",
+      "localization_key": "arena_coins_46",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in A29 list in index-1064.js"
+    },
+    {
+      "entity_type": "arena_coin",
+      "id": "47",
+      "display_name": "Palladium arena coins",
+      "locale": "en",
+      "localization_key": "arena_coins_47",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in A29 list in index-1064.js"
+    },
+    {
+      "entity_type": "arena_coin",
+      "id": "48",
+      "display_name": "Titanium arena coins",
+      "locale": "en",
+      "localization_key": "arena_coins_48",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in A29 list in index-1064.js"
+    },
+    {
+      "entity_type": "arena_coin",
+      "id": "49",
+      "display_name": "Zinc arena coins",
+      "locale": "en",
+      "localization_key": "arena_coins_49",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in A29 list in index-1064.js"
+    },
+    {
+      "entity_type": "arena_coin",
+      "id": "50",
+      "display_name": "Platinum arena coins",
+      "locale": "en",
+      "localization_key": "arena_coins_50",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in A29 list in index-1064.js"
+    },
+    {
+      "entity_type": "arena_coin_short",
+      "id": "40",
+      "display_name": "Old arena coins",
+      "locale": "en",
+      "localization_key": "arena_coins_short_40",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; short display variant"
+    },
+    {
+      "entity_type": "arena_coin_short",
+      "id": "41",
+      "display_name": "Gold coins",
+      "locale": "en",
+      "localization_key": "arena_coins_short_41",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; short display variant"
+    },
+    {
+      "entity_type": "arena_coin_short",
+      "id": "42",
+      "display_name": "Copper coins",
+      "locale": "en",
+      "localization_key": "arena_coins_short_42",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; short display variant"
+    },
+    {
+      "entity_type": "arena_coin_short",
+      "id": "43",
+      "display_name": "Silver coins",
+      "locale": "en",
+      "localization_key": "arena_coins_short_43",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; short display variant"
+    },
+    {
+      "entity_type": "arena_coin_short",
+      "id": "44",
+      "display_name": "Nickel coins",
+      "locale": "en",
+      "localization_key": "arena_coins_short_44",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; short display variant"
+    },
+    {
+      "entity_type": "arena_coin_short",
+      "id": "45",
+      "display_name": "Steel coins",
+      "locale": "en",
+      "localization_key": "arena_coins_short_45",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; short display variant"
+    },
+    {
+      "entity_type": "arena_coin_short",
+      "id": "46",
+      "display_name": "Iron coins",
+      "locale": "en",
+      "localization_key": "arena_coins_short_46",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; short display variant"
+    },
+    {
+      "entity_type": "arena_coin_short",
+      "id": "47",
+      "display_name": "Palladium coins",
+      "locale": "en",
+      "localization_key": "arena_coins_short_47",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; short display variant"
+    },
+    {
+      "entity_type": "arena_coin_short",
+      "id": "48",
+      "display_name": "Titanium coins",
+      "locale": "en",
+      "localization_key": "arena_coins_short_48",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; short display variant"
+    },
+    {
+      "entity_type": "arena_coin_short",
+      "id": "49",
+      "display_name": "Zinc coins",
+      "locale": "en",
+      "localization_key": "arena_coins_short_49",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; short display variant"
+    },
+    {
+      "entity_type": "arena_coin_short",
+      "id": "50",
+      "display_name": "Platinum coins",
+      "locale": "en",
+      "localization_key": "arena_coins_short_50",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; short display variant"
+    },
+    {
+      "entity_type": "equipment_type",
+      "id": "0",
+      "display_name": "Engine",
+      "locale": "en",
+      "localization_key": "equipment_item_0",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; type index 0-4 used by r236 i(\"equipment_item_\"+t.type)"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "0:0",
+      "display_name": "Common Engine",
+      "locale": "en",
+      "localization_key": "equipment_item_0_0",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "0:1",
+      "display_name": "Common Hull",
+      "locale": "en",
+      "localization_key": "equipment_item_0_1",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "0:2",
+      "display_name": "Common Torpedoes",
+      "locale": "en",
+      "localization_key": "equipment_item_0_2",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "0:3",
+      "display_name": "Common Radar",
+      "locale": "en",
+      "localization_key": "equipment_item_0_3",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "0:4",
+      "display_name": "Common Sonar",
+      "locale": "en",
+      "localization_key": "equipment_item_0_4",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_type",
+      "id": "1",
+      "display_name": "Hull",
+      "locale": "en",
+      "localization_key": "equipment_item_1",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; type index 0-4 used by r236 i(\"equipment_item_\"+t.type)"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "1:0",
+      "display_name": "Rare Engine",
+      "locale": "en",
+      "localization_key": "equipment_item_1_0",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "1:1",
+      "display_name": "Rare Hull",
+      "locale": "en",
+      "localization_key": "equipment_item_1_1",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "1:2",
+      "display_name": "Rare Torpedoes",
+      "locale": "en",
+      "localization_key": "equipment_item_1_2",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "1:3",
+      "display_name": "Rare Radar",
+      "locale": "en",
+      "localization_key": "equipment_item_1_3",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "1:4",
+      "display_name": "Rare Sonar",
+      "locale": "en",
+      "localization_key": "equipment_item_1_4",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_type",
+      "id": "2",
+      "display_name": "Torpedoes",
+      "locale": "en",
+      "localization_key": "equipment_item_2",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; type index 0-4 used by r236 i(\"equipment_item_\"+t.type)"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "2:0",
+      "display_name": "Unique Engine",
+      "locale": "en",
+      "localization_key": "equipment_item_2_0",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "2:1",
+      "display_name": "Unique Hull",
+      "locale": "en",
+      "localization_key": "equipment_item_2_1",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "2:2",
+      "display_name": "Unique Torpedoes",
+      "locale": "en",
+      "localization_key": "equipment_item_2_2",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "2:3",
+      "display_name": "Unique Radar",
+      "locale": "en",
+      "localization_key": "equipment_item_2_3",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "2:4",
+      "display_name": "Unique Sonar",
+      "locale": "en",
+      "localization_key": "equipment_item_2_4",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_type",
+      "id": "3",
+      "display_name": "Radar",
+      "locale": "en",
+      "localization_key": "equipment_item_3",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; type index 0-4 used by r236 i(\"equipment_item_\"+t.type)"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "3:0",
+      "display_name": "Legendary Engine",
+      "locale": "en",
+      "localization_key": "equipment_item_3_0",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "3:1",
+      "display_name": "Legendary Hull",
+      "locale": "en",
+      "localization_key": "equipment_item_3_1",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "3:2",
+      "display_name": "Legendary Torpedoes",
+      "locale": "en",
+      "localization_key": "equipment_item_3_2",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "3:3",
+      "display_name": "Legendary Radar",
+      "locale": "en",
+      "localization_key": "equipment_item_3_3",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "3:4",
+      "display_name": "Legendary Sonar",
+      "locale": "en",
+      "localization_key": "equipment_item_3_4",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_type",
+      "id": "4",
+      "display_name": "Sonar",
+      "locale": "en",
+      "localization_key": "equipment_item_4",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; type index 0-4 used by r236 i(\"equipment_item_\"+t.type)"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "4:0",
+      "display_name": "Perfect Engine",
+      "locale": "en",
+      "localization_key": "equipment_item_4_0",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "4:1",
+      "display_name": "Perfect Hull",
+      "locale": "en",
+      "localization_key": "equipment_item_4_1",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "4:2",
+      "display_name": "Perfect Torpedoes",
+      "locale": "en",
+      "localization_key": "equipment_item_4_2",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "4:3",
+      "display_name": "Perfect Radar",
+      "locale": "en",
+      "localization_key": "equipment_item_4_3",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "4:4",
+      "display_name": "Perfect Sonar",
+      "locale": "en",
+      "localization_key": "equipment_item_4_4",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "5:0",
+      "display_name": "Perfect Engine",
+      "locale": "en",
+      "localization_key": "equipment_item_5_0",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "5:1",
+      "display_name": "Perfect Hull",
+      "locale": "en",
+      "localization_key": "equipment_item_5_1",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "5:2",
+      "display_name": "Perfect Torpedoes",
+      "locale": "en",
+      "localization_key": "equipment_item_5_2",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "5:3",
+      "display_name": "Perfect Radar",
+      "locale": "en",
+      "localization_key": "equipment_item_5_3",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "5:4",
+      "display_name": "Perfect Sonar",
+      "locale": "en",
+      "localization_key": "equipment_item_5_4",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "6:0",
+      "display_name": "Ascended Engine",
+      "locale": "en",
+      "localization_key": "equipment_item_6_0",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "6:1",
+      "display_name": "Ascended Hull",
+      "locale": "en",
+      "localization_key": "equipment_item_6_1",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "6:2",
+      "display_name": "Ascended Torpedoes",
+      "locale": "en",
+      "localization_key": "equipment_item_6_2",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "6:3",
+      "display_name": "Ascended Radar",
+      "locale": "en",
+      "localization_key": "equipment_item_6_3",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_item_name",
+      "id": "6:4",
+      "display_name": "Ascended Sonar",
+      "locale": "en",
+      "localization_key": "equipment_item_6_4",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; r237 uses i(\"equipment_item_\"+rarity+\"_\"+type) when rarity-qualified name requested"
+    },
+    {
+      "entity_type": "equipment_part",
+      "id": "17",
+      "display_name": "Rare parts",
+      "locale": "en",
+      "localization_key": "equipment_parts_17",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in P23/P24 lists in index-1064.js"
+    },
+    {
+      "entity_type": "equipment_part",
+      "id": "18",
+      "display_name": "Unique parts",
+      "locale": "en",
+      "localization_key": "equipment_parts_18",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in P23/P24 lists in index-1064.js"
+    },
+    {
+      "entity_type": "equipment_part",
+      "id": "19",
+      "display_name": "Legendary parts",
+      "locale": "en",
+      "localization_key": "equipment_parts_19",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in P23/P24 lists in index-1064.js"
+    },
+    {
+      "entity_type": "equipment_part",
+      "id": "20",
+      "display_name": "Perfect topaz parts",
+      "locale": "en",
+      "localization_key": "equipment_parts_20",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in P23/P24 lists in index-1064.js"
+    },
+    {
+      "entity_type": "equipment_part",
+      "id": "21",
+      "display_name": "Perfect ruby parts",
+      "locale": "en",
+      "localization_key": "equipment_parts_21",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in P23/P24 lists in index-1064.js"
+    },
+    {
+      "entity_type": "equipment_part",
+      "id": "22",
+      "display_name": "Perfect sapphire parts",
+      "locale": "en",
+      "localization_key": "equipment_parts_22",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in P23/P24 lists in index-1064.js"
+    },
+    {
+      "entity_type": "equipment_part",
+      "id": "23",
+      "display_name": "Perfect amethyst parts",
+      "locale": "en",
+      "localization_key": "equipment_parts_23",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in P23/P24 lists in index-1064.js"
+    },
+    {
+      "entity_type": "equipment_part",
+      "id": "24",
+      "display_name": "Perfect onyx parts",
+      "locale": "en",
+      "localization_key": "equipment_parts_24",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in P23/P24 lists in index-1064.js"
+    },
+    {
+      "entity_type": "equipment_part",
+      "id": "25",
+      "display_name": "Perfect aquamarine parts",
+      "locale": "en",
+      "localization_key": "equipment_parts_25",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in P23/P24 lists in index-1064.js"
+    },
+    {
+      "entity_type": "equipment_part",
+      "id": "26",
+      "display_name": "Perfect emerald parts",
+      "locale": "en",
+      "localization_key": "equipment_parts_26",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in P23/P24 lists in index-1064.js"
+    },
+    {
+      "entity_type": "equipment_part",
+      "id": "27",
+      "display_name": "Perfect garnet parts",
+      "locale": "en",
+      "localization_key": "equipment_parts_27",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in P23/P24 lists in index-1064.js"
+    },
+    {
+      "entity_type": "equipment_part",
+      "id": "28",
+      "display_name": "Perfect jade parts",
+      "locale": "en",
+      "localization_key": "equipment_parts_28",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in P23/P24 lists in index-1064.js"
+    },
+    {
+      "entity_type": "equipment_part",
+      "id": "29",
+      "display_name": "Perfect diamond parts",
+      "locale": "en",
+      "localization_key": "equipment_parts_29",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; ID in P23/P24 lists in index-1064.js"
+    },
+    {
+      "entity_type": "equipment_rarity",
+      "id": "0",
+      "display_name": "Common",
+      "locale": "en",
+      "localization_key": "equipment_rarity_0",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; rarity index observed in client rendering"
+    },
+    {
+      "entity_type": "equipment_rarity",
+      "id": "1",
+      "display_name": "Rare",
+      "locale": "en",
+      "localization_key": "equipment_rarity_1",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; rarity index observed in client rendering"
+    },
+    {
+      "entity_type": "equipment_rarity",
+      "id": "2",
+      "display_name": "Unique",
+      "locale": "en",
+      "localization_key": "equipment_rarity_2",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; rarity index observed in client rendering"
+    },
+    {
+      "entity_type": "equipment_rarity",
+      "id": "3",
+      "display_name": "Legendary",
+      "locale": "en",
+      "localization_key": "equipment_rarity_3",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; rarity index observed in client rendering"
+    },
+    {
+      "entity_type": "equipment_rarity",
+      "id": "4",
+      "display_name": "Perfect",
+      "locale": "en",
+      "localization_key": "equipment_rarity_4",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; rarity index observed in client rendering"
+    },
+    {
+      "entity_type": "equipment_rarity",
+      "id": "5",
+      "display_name": "Perfect",
+      "locale": "en",
+      "localization_key": "equipment_rarity_5",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; rarity index observed in client rendering"
+    },
+    {
+      "entity_type": "equipment_rarity",
+      "id": "6",
+      "display_name": "Ascended",
+      "locale": "en",
+      "localization_key": "equipment_rarity_6",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key; rarity index observed in client rendering"
+    },
+    {
+      "entity_type": "gem",
+      "id": "1",
+      "display_name": "Topaz",
+      "locale": "en",
+      "localization_key": "gem_1",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key from bundled en-1064.js; ID used by i(\"gem_\"+id) in index-1064.js"
+    },
+    {
+      "entity_type": "gem",
+      "id": "10",
+      "display_name": "Diamond",
+      "locale": "en",
+      "localization_key": "gem_10",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key from bundled en-1064.js; ID used by i(\"gem_\"+id) in index-1064.js"
+    },
+    {
+      "entity_type": "gem",
+      "id": "2",
+      "display_name": "Ruby",
+      "locale": "en",
+      "localization_key": "gem_2",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key from bundled en-1064.js; ID used by i(\"gem_\"+id) in index-1064.js"
+    },
+    {
+      "entity_type": "gem",
+      "id": "3",
+      "display_name": "Sapphire",
+      "locale": "en",
+      "localization_key": "gem_3",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key from bundled en-1064.js; ID used by i(\"gem_\"+id) in index-1064.js"
+    },
+    {
+      "entity_type": "gem",
+      "id": "4",
+      "display_name": "Amethyst",
+      "locale": "en",
+      "localization_key": "gem_4",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key from bundled en-1064.js; ID used by i(\"gem_\"+id) in index-1064.js"
+    },
+    {
+      "entity_type": "gem",
+      "id": "5",
+      "display_name": "Onyx",
+      "locale": "en",
+      "localization_key": "gem_5",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key from bundled en-1064.js; ID used by i(\"gem_\"+id) in index-1064.js"
+    },
+    {
+      "entity_type": "gem",
+      "id": "6",
+      "display_name": "Aquamarine",
+      "locale": "en",
+      "localization_key": "gem_6",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key from bundled en-1064.js; ID used by i(\"gem_\"+id) in index-1064.js"
+    },
+    {
+      "entity_type": "gem",
+      "id": "7",
+      "display_name": "Emerald",
+      "locale": "en",
+      "localization_key": "gem_7",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key from bundled en-1064.js; ID used by i(\"gem_\"+id) in index-1064.js"
+    },
+    {
+      "entity_type": "gem",
+      "id": "8",
+      "display_name": "Garnet",
+      "locale": "en",
+      "localization_key": "gem_8",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key from bundled en-1064.js; ID used by i(\"gem_\"+id) in index-1064.js"
+    },
+    {
+      "entity_type": "gem",
+      "id": "9",
+      "display_name": "Jade",
+      "locale": "en",
+      "localization_key": "gem_9",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key from bundled en-1064.js; ID used by i(\"gem_\"+id) in index-1064.js"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "320",
+      "display_name": "Disciple",
+      "locale": "en",
+      "localization_key": "talent_320",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "321",
+      "display_name": "Improvisor",
+      "locale": "en",
+      "localization_key": "talent_321",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "322",
+      "display_name": "Strategist",
+      "locale": "en",
+      "localization_key": "talent_322",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "323",
+      "display_name": "Dreamer",
+      "locale": "en",
+      "localization_key": "talent_323",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "324",
+      "display_name": "Catalyst",
+      "locale": "en",
+      "localization_key": "talent_324",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "325",
+      "display_name": "Minimalist",
+      "locale": "en",
+      "localization_key": "talent_325",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "326",
+      "display_name": "Optimizer",
+      "locale": "en",
+      "localization_key": "talent_326",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "327",
+      "display_name": "Tactician",
+      "locale": "en",
+      "localization_key": "talent_327",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "328",
+      "display_name": "Scholar",
+      "locale": "en",
+      "localization_key": "talent_328",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "329",
+      "display_name": "Destroyer",
+      "locale": "en",
+      "localization_key": "talent_329",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "330",
+      "display_name": "Pacifist",
+      "locale": "en",
+      "localization_key": "talent_330",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "331",
+      "display_name": "Commander",
+      "locale": "en",
+      "localization_key": "talent_331",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "332",
+      "display_name": "Synergy",
+      "locale": "en",
+      "localization_key": "talent_332",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "333",
+      "display_name": "Awakening",
+      "locale": "en",
+      "localization_key": "talent_333",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "334",
+      "display_name": "Blessing",
+      "locale": "en",
+      "localization_key": "talent_334",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "60",
+      "display_name": "Disciple",
+      "locale": "en",
+      "localization_key": "talent_60",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "61",
+      "display_name": "Improvisor",
+      "locale": "en",
+      "localization_key": "talent_61",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "62",
+      "display_name": "Strategist",
+      "locale": "en",
+      "localization_key": "talent_62",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "63",
+      "display_name": "Dreamer",
+      "locale": "en",
+      "localization_key": "talent_63",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "64",
+      "display_name": "Foresight",
+      "locale": "en",
+      "localization_key": "talent_64",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "65",
+      "display_name": "Versatility",
+      "locale": "en",
+      "localization_key": "talent_65",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "66",
+      "display_name": "Lucidity",
+      "locale": "en",
+      "localization_key": "talent_66",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "67",
+      "display_name": "Coordination",
+      "locale": "en",
+      "localization_key": "talent_67",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "68",
+      "display_name": "Performance",
+      "locale": "en",
+      "localization_key": "talent_68",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "69",
+      "display_name": "Entropy",
+      "locale": "en",
+      "localization_key": "talent_69",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "70",
+      "display_name": "Speedrunner",
+      "locale": "en",
+      "localization_key": "talent_70",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "71",
+      "display_name": "Persistent",
+      "locale": "en",
+      "localization_key": "talent_71",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "72",
+      "display_name": "Steadfast",
+      "locale": "en",
+      "localization_key": "talent_72",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "73",
+      "display_name": "Brainiac",
+      "locale": "en",
+      "localization_key": "talent_73",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "74",
+      "display_name": "Fighter",
+      "locale": "en",
+      "localization_key": "talent_74",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "75",
+      "display_name": "Overcharge",
+      "locale": "en",
+      "localization_key": "talent_75",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "76",
+      "display_name": "Adrenaline",
+      "locale": "en",
+      "localization_key": "talent_76",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "77",
+      "display_name": "Leadership",
+      "locale": "en",
+      "localization_key": "talent_77",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "78",
+      "display_name": "Precision",
+      "locale": "en",
+      "localization_key": "talent_78",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "79",
+      "display_name": "Uncompromising",
+      "locale": "en",
+      "localization_key": "talent_79",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "80",
+      "display_name": "Catalyst",
+      "locale": "en",
+      "localization_key": "talent_80",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "81",
+      "display_name": "Minimalist",
+      "locale": "en",
+      "localization_key": "talent_81",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "82",
+      "display_name": "Visionary",
+      "locale": "en",
+      "localization_key": "talent_82",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "83",
+      "display_name": "Innovator",
+      "locale": "en",
+      "localization_key": "talent_83",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "84",
+      "display_name": "Destroyer",
+      "locale": "en",
+      "localization_key": "talent_84",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "85",
+      "display_name": "Commander",
+      "locale": "en",
+      "localization_key": "talent_85",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "86",
+      "display_name": "Escalation",
+      "locale": "en",
+      "localization_key": "talent_86",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "87",
+      "display_name": "Ascension",
+      "locale": "en",
+      "localization_key": "talent_87",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "88",
+      "display_name": "Providence",
+      "locale": "en",
+      "localization_key": "talent_88",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "89",
+      "display_name": "Redemption",
+      "locale": "en",
+      "localization_key": "talent_89",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "90",
+      "display_name": "Nostalgia",
+      "locale": "en",
+      "localization_key": "talent_90",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "91",
+      "display_name": "Pacifist",
+      "locale": "en",
+      "localization_key": "talent_91",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "92",
+      "display_name": "Holiday",
+      "locale": "en",
+      "localization_key": "talent_92",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "93",
+      "display_name": "Meditation",
+      "locale": "en",
+      "localization_key": "talent_93",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "94",
+      "display_name": "Scholar",
+      "locale": "en",
+      "localization_key": "talent_94",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "talent_name",
+      "id": "95",
+      "display_name": "Tactician",
+      "locale": "en",
+      "localization_key": "talent_95",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static locale key; talent IDs appear in T29/custom talent data; semantics of all IDs not fully verified"
+    },
+    {
+      "entity_type": "emc_token_name",
+      "id": "emc_token",
+      "display_name": "Minetoken",
+      "locale": "en",
+      "localization_key": "emc_token",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key"
+    },
+    {
+      "entity_type": "emc_token_name",
+      "id": "emc_tokens",
+      "display_name": "Minetokens",
+      "locale": "en",
+      "localization_key": "emc_tokens",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale key"
+    }
+  ],
+  "stats": {
+    "total_records": 145,
+    "by_entity_type": {
+      "arena_coin": 11,
+      "arena_coin_short": 11,
+      "equipment_type": 5,
+      "equipment_item_name": 35,
+      "equipment_part": 13,
+      "equipment_rarity": 7,
+      "gem": 10,
+      "talent_name": 51,
+      "emc_token_name": 2
+    }
+  }
+}
