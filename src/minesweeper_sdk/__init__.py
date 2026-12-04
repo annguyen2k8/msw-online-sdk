@@ -59,6 +59,14 @@ from .profile_metadata import (
     MetadataRecord,
     load_profile_metadata_catalog,
 )
+from .equipment_codec import (
+    EquipmentItemResolution,
+    EquipmentItemTypeDecoded,
+    classify_inventory_item_id,
+    decode_equipment_item_type,
+    is_probably_encoded_equipment_item_type,
+    resolve_equipment_item_type,
+)
 from .models import (
     CapabilitySummary,
     ClientDiagnostics,
@@ -105,6 +113,12 @@ __all__ = [
     "MetadataProvenance",
     "MetadataRecord",
     "load_profile_metadata_catalog",
+    "EquipmentItemTypeDecoded",
+    "EquipmentItemResolution",
+    "decode_equipment_item_type",
+    "resolve_equipment_item_type",
+    "is_probably_encoded_equipment_item_type",
+    "classify_inventory_item_id",
     "AccountEntitlements",
     "ActiveArenaStatus",
     "ActiveDuel",

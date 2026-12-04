@@ -103,3 +103,18 @@ print(catalog.lookup_gem(999999))  # None
 ```
 
 Limits: build/locale-specific (`1064`/`en`) static labels only; does not decode inventory equipment `itemType` IDs or prove instance-name mappings.
+
+## Inventory/Equipment itemType decode (M14, observed/static)
+
+```python
+from minesweeper_sdk import decode_equipment_item_type, resolve_equipment_item_type
+
+decoded = decode_equipment_item_type("352202662")  # observed formula vector
+print(decoded.type_id, decoded.gem_id, decoded.rarity_id, decoded.quality)
+
+resolved = resolve_equipment_item_type("352202662")  # attaches M13 labels when safe
+print(resolved.type_name, resolved.gem_name, resolved.rarity_type_name)
+print(resolved.unresolved_reason)  # None or reason; never fabricated
+```
+
+Limits: build-1064 static-code-observed decoder only; not runtime-verified against live API fixtures. Preserve raw IDs/payloads.
