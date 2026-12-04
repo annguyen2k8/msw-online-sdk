@@ -104,6 +104,22 @@ print(catalog.lookup_gem(999999))  # None
 
 Limits: build/locale-specific (`1064`/`en`) static labels only; does not decode inventory equipment `itemType` IDs or prove instance-name mappings.
 
+## Inventory/Equipment metadata resolver (M18)
+
+```python
+from minesweeper_sdk import resolve_inventory_metadata, resolve_inventory_metadata_many
+
+print(resolve_inventory_metadata("1").to_dict())      # gem -> Topaz (resolved/static-observed)
+print(resolve_inventory_metadata("51").to_dict())     # token -> Minetoken (generic static label)
+print(resolve_inventory_metadata("999999", category="gem").to_dict())  # ambiguous/unresolved (no fabrication)
+
+batch = resolve_inventory_metadata_many(["1", "17", "42", "4000000123"])
+for r in batch:
+    print(r.input_id, r.category, r.resolution_status, r.display_name)
+```
+
+Limits: build-1064/en static-observed evidence only. Unknown/ambiguous/unsupported IDs are explicit. No runtime-verified inventory names without real fixtures.
+
 ## Inventory/Equipment itemType decode (M14, observed/static)
 
 ```python

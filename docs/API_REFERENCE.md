@@ -121,8 +121,18 @@ Safety/semantics: catalog from `fe.a93` topology; only `role=="game" && continen
 - `load_profile_metadata_catalog(name="profile_metadata_catalog.en-1064.json") -> MetadataCatalog`: loads a bundled metadata catalog extracted from local static assets (`assets/en-1064.js`, cross-referenced with `assets/index-1064.js`).
 - Provenance: build `1064`, locale `en`, local repo assets only (no live fetch/login/RPC). Each record carries `evidence_level` (`observed` for this catalog), confidence, localization key, and source metadata.
 - Lookup API (returns `MetadataRecord | None`, never fabricates): `lookup()`, `lookup_gem()`, `lookup_equipment_part()`, `lookup_arena_coin()`, `lookup_equipment_type()`, `lookup_equipment_rarity()`, `lookup_equipment_item_name(rarity_id,type_id)`, `lookup_talent_name()`.
-- Covered (observed/static): gem names (`gem_*`), equipment type/rank/rarity labels (`equipment_item_*`, `equipment_rarity_*`), equipment part names (`equipment_parts_*`), arena coin names, talent display names (`talent_<id>`), EMC token labels.
+- Covered (observed/static): gem names (`gem_*`), equipment type/rank/rarity labels (`equipment_item_*`, `equipment_rarity_*`), equipment part names (`equipment_parts_*`), arena coin names, talent display names (`talent_<id>`), EMC token labels; M18 adds observed numeric-ID records for token (51-58, generic), essence (300-304), and fixed resources (15/16/104/110).
 - Not covered / not verified: runtime-verified API fixture mapping for encoded inventory `itemType` IDs, equipment instance name resolution from real `GetUserItemsWS`/`GetEquipmentDataWS` payloads, custom talent semantic fields, quality/slot internal semantics, non-`en` locales, future builds. Unknown IDs return `None`; preserve raw IDs/payloads.
+
+## Inventory/Equipment Metadata Resolver (M18, static-observed)
+
+- `classify_inventory_item_category(item_id) -> dict`: conservative build-1064 static category hint (`gem`, `equipment_part`, `arena_coin`, `token`, `essence`, `resource`, `custom_talent_instance`, `encoded_equipment_item_type_candidate`, `unknown`). No name guessing.
+- `resolve_inventory_metadata(item_id, *, category=None, catalog=None, build=None, locale=None) -> InventoryMetadataResolution`: unified safe resolver. Returns explicit `resolution_status` (`resolved|unresolved|unknown_category|unsupported_build|locale_unavailable|ambiguous_mapping`), `display_name` only when resolved, plus build/locale/source/provenance/evidence/confidence/notes.
+- `resolve_inventory_metadata_many(item_ids, ...) -> list[InventoryMetadataResolution]`: batch resolution; preserves input order and per-item status (no all-or-nothing failure).
+- `resolve_decoded_equipment_metadata(decoded_or_item_type, *, catalog=None, build=None, locale=None) -> InventoryMetadataResolution`: resolves from raw equipment itemType or decoded object via `equipment_codec` + catalog; never fabricates.
+- `MetadataCatalog.resolve_id/resolve_many/query/list_entity_types/records_for(...)`: build/locale-guarded catalog access; conflicting duplicate mappings return `ambiguous_mapping`.
+
+Limits: static-observed build-1064/en evidence only. Not runtime-verified. Generic labels (e.g. token 51-58 => "Minetoken") remain explicitly labeled; custom talent instances and unknown IDs remain unresolved.
 
 ## Inventory/Equipment Schema Discovery (M14, observed/static-code-derived)
 

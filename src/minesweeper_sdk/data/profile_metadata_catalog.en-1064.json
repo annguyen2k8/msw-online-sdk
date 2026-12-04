@@ -19,7 +19,7 @@
     ],
     "git_evidence": "assets added in commit d93ddce (feat: add minesweeper.online SDK and protocol reconnaissance)",
     "method": "Extracted from bundled window.messages in en-1064.js; key usage cross-referenced in index-1064.js",
-    "constraints": "No live fetch/login/RPC; local repo assets only; build-specific; not runtime-verified against live API"
+    "constraints": "No live fetch/login/RPC; local repo assets only; build-specific; not runtime-verified against live API M18: added observed numeric-ID resource/essence/token label records from index-1064.js r112/T28/en-1064 keys; generic/ambiguous labels remain explicitly noted; no runtime inventory name verification."
   },
   "records": [
     {
@@ -3791,20 +3791,465 @@
       "evidence_level": "observed",
       "confidence": "high",
       "notes": "Static locale key"
+    },
+    {
+      "entity_type": "token",
+      "id": "51",
+      "display_name": "Minetoken",
+      "locale": "en",
+      "localization_key": "emc_token",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/index-1064.js + assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static UI label for T28 EMC token ID (category \"token\" in classifier; EMC/minetoken context); per-token-type name not present in en-1064 locale (generic emc_token label). Not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "token",
+      "id": "52",
+      "display_name": "Minetoken",
+      "locale": "en",
+      "localization_key": "emc_token",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/index-1064.js + assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static UI label for T28 EMC token ID (category \"token\" in classifier; EMC/minetoken context); per-token-type name not present in en-1064 locale (generic emc_token label). Not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "token",
+      "id": "53",
+      "display_name": "Minetoken",
+      "locale": "en",
+      "localization_key": "emc_token",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/index-1064.js + assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static UI label for T28 EMC token ID (category \"token\" in classifier; EMC/minetoken context); per-token-type name not present in en-1064 locale (generic emc_token label). Not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "token",
+      "id": "54",
+      "display_name": "Minetoken",
+      "locale": "en",
+      "localization_key": "emc_token",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/index-1064.js + assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static UI label for T28 EMC token ID (category \"token\" in classifier; EMC/minetoken context); per-token-type name not present in en-1064 locale (generic emc_token label). Not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "token",
+      "id": "55",
+      "display_name": "Minetoken",
+      "locale": "en",
+      "localization_key": "emc_token",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/index-1064.js + assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static UI label for T28 EMC token ID (category \"token\" in classifier; EMC/minetoken context); per-token-type name not present in en-1064 locale (generic emc_token label). Not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "token",
+      "id": "56",
+      "display_name": "Minetoken",
+      "locale": "en",
+      "localization_key": "emc_token",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/index-1064.js + assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static UI label for T28 EMC token ID (category \"token\" in classifier; EMC/minetoken context); per-token-type name not present in en-1064 locale (generic emc_token label). Not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "token",
+      "id": "57",
+      "display_name": "Minetoken",
+      "locale": "en",
+      "localization_key": "emc_token",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/index-1064.js + assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static UI label for T28 EMC token ID (category \"token\" in classifier; EMC/minetoken context); per-token-type name not present in en-1064 locale (generic emc_token label). Not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "token",
+      "id": "58",
+      "display_name": "Minetoken",
+      "locale": "en",
+      "localization_key": "emc_token",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/index-1064.js + assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static UI label for T28 EMC token ID (category \"token\" in classifier; EMC/minetoken context); per-token-type name not present in en-1064 locale (generic emc_token label). Not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "essence",
+      "id": "300",
+      "display_name": "Green essence",
+      "locale": "en",
+      "localization_key": "essence_300",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale/UI label observed in en-1064.js and index-1064.js r112 mapping; not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "essence",
+      "id": "301",
+      "display_name": "Blue essence",
+      "locale": "en",
+      "localization_key": "essence_301",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale/UI label observed in en-1064.js and index-1064.js r112 mapping; not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "essence",
+      "id": "302",
+      "display_name": "Purple essence",
+      "locale": "en",
+      "localization_key": "essence_302",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale/UI label observed in en-1064.js and index-1064.js r112 mapping; not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "essence",
+      "id": "303",
+      "display_name": "Orange essence",
+      "locale": "en",
+      "localization_key": "essence_303",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale/UI label observed in en-1064.js and index-1064.js r112 mapping; not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "essence",
+      "id": "304",
+      "display_name": "Red essence",
+      "locale": "en",
+      "localization_key": "essence_304",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static locale/UI label observed in en-1064.js and index-1064.js r112 mapping; not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "resource",
+      "id": "15",
+      "display_name": "Activity",
+      "locale": "en",
+      "localization_key": "activity_points",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/index-1064.js + assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static UI label for item/resource id 15 in r112; not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "resource",
+      "id": "16",
+      "display_name": "Honour points",
+      "locale": "en",
+      "localization_key": "honor_points",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/index-1064.js + assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static UI label for item/resource id 16 in r112; not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "resource",
+      "id": "104",
+      "display_name": "VIP coins",
+      "locale": "en",
+      "localization_key": "vip_coins",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/index-1064.js + assets/en-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "high",
+      "notes": "Static UI label for item/resource id 104 in r112; not runtime-verified inventory name."
+    },
+    {
+      "entity_type": "resource",
+      "id": "110",
+      "display_name": "USDT",
+      "locale": "en",
+      "localization_key": "",
+      "source": {
+        "build": "1064",
+        "assets": [
+          {
+            "path": "assets/en-1064.js",
+            "sha256": "dcfc4681dae3e1619d8e29705211f6738be86fd3916bd7a2e407cdd09def3afc",
+            "bytes": 109547
+          },
+          {
+            "path": "assets/index-1064.js",
+            "sha256": "de72c3bb61e549eb9961ccc7cea18a28597ad584ad2fe3185f1f763169a3e66d",
+            "bytes": 1242078
+          }
+        ],
+        "extracted_from": "assets/index-1064.js"
+      },
+      "evidence_level": "observed",
+      "confidence": "medium",
+      "notes": "Static UI label for item/resource id 110 in r112 (USDT display); not runtime-verified inventory name."
     }
   ],
   "stats": {
-    "total_records": 145,
+    "total_records": 162,
     "by_entity_type": {
       "arena_coin": 11,
       "arena_coin_short": 11,
-      "equipment_type": 5,
+      "emc_token_name": 2,
       "equipment_item_name": 35,
       "equipment_part": 13,
       "equipment_rarity": 7,
+      "equipment_type": 5,
+      "essence": 5,
       "gem": 10,
+      "resource": 4,
       "talent_name": 51,
-      "emc_token_name": 2
+      "token": 8
     }
   }
 }

@@ -26,6 +26,8 @@ _G23_GEM_IDS = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "10"}
 _P23_PART_IDS = {"17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29"}
 _A29_ARENA_COIN_IDS = {"40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50"}
 _T28_TOKEN_IDS = {"51", "52", "53", "54", "55", "56", "57", "58"}
+_E26_ESSENCE_OR_CANDY_RESOURCE_IDS = {"300", "301", "302", "303", "304"}  # essence ids observed in en-1064 + r112
+_FIXED_RESOURCE_IDS = {"15", "16", "104", "110"}  # static UI resource ids observed in r112
 
 
 def _g286_rarity(quality: int, upgrade: int) -> int:
@@ -283,17 +285,21 @@ def classify_inventory_item_id(item_id: object) -> dict[str, Any]:
     """
     raw = str(item_id) if item_id is not None else ""
     if raw in _G23_GEM_IDS:
-        return {"id": raw, "category": "gem", "evidence_level": "observed"}
+        return {"id": raw, "category": "gem", "evidence_level": "observed", "build": "1064"}
     if raw in _P23_PART_IDS:
-        return {"id": raw, "category": "equipment_part", "evidence_level": "observed"}
+        return {"id": raw, "category": "equipment_part", "evidence_level": "observed", "build": "1064"}
     if raw in _A29_ARENA_COIN_IDS:
-        return {"id": raw, "category": "arena_coin", "evidence_level": "observed"}
+        return {"id": raw, "category": "arena_coin", "evidence_level": "observed", "build": "1064"}
     if raw in _T28_TOKEN_IDS:
-        return {"id": raw, "category": "token", "evidence_level": "observed"}
+        return {"id": raw, "category": "token", "evidence_level": "observed", "build": "1064"}
+    if raw in _E26_ESSENCE_OR_CANDY_RESOURCE_IDS:
+        return {"id": raw, "category": "essence", "evidence_level": "observed", "build": "1064"}
+    if raw in _FIXED_RESOURCE_IDS:
+        return {"id": raw, "category": "resource", "evidence_level": "observed", "build": "1064"}
     if raw.isdigit():
         n = int(raw)
         if 4_000_000_000 <= n < 4_100_000_000:
-            return {"id": raw, "category": "custom_talent_instance", "evidence_level": "observed"}
+            return {"id": raw, "category": "custom_talent_instance", "evidence_level": "observed", "build": "1064"}
         if 550 <= n < 4_000_000_000:
-            return {"id": raw, "category": "encoded_equipment_item_type_candidate", "evidence_level": "observed"}
-    return {"id": raw, "category": "unknown", "evidence_level": "unknown"}
+            return {"id": raw, "category": "encoded_equipment_item_type_candidate", "evidence_level": "observed", "build": "1064"}
+    return {"id": raw, "category": "unknown", "evidence_level": "unknown", "build": "1064"}

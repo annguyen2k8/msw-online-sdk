@@ -54,10 +54,16 @@ from .exceptions import (
     ValidationError,
 )
 from .profile_metadata import (
+    InventoryMetadataResolution,
     MetadataCatalog,
     MetadataProvenance,
     MetadataRecord,
+    MetadataResolutionStatus,
+    classify_inventory_item_id as classify_inventory_item_category,
     load_profile_metadata_catalog,
+    resolve_inventory_metadata,
+    resolve_inventory_metadata_many,
+    resolve_decoded_equipment_metadata,
 )
 from .equipment_codec import (
     EquipmentItemResolution,
@@ -144,7 +150,13 @@ __all__ = [
     "MetadataCatalog",
     "MetadataProvenance",
     "MetadataRecord",
+    "MetadataResolutionStatus",
+    "InventoryMetadataResolution",
     "load_profile_metadata_catalog",
+    "resolve_inventory_metadata",
+    "resolve_inventory_metadata_many",
+    "resolve_decoded_equipment_metadata",
+    "classify_inventory_item_category",
     "EquipmentItemTypeDecoded",
     "EquipmentItemResolution",
     "decode_equipment_item_type",

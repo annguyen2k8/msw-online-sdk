@@ -123,6 +123,10 @@ Interpretation rules:
 - Dynamic keys (`*`) indicate ID/index maps; do not treat key names as fixed fields.
 - `runtime_candidate` is not `runtime_verified`.
 
+## Inventory/equipment metadata (M18 note)
+
+`profile_metadata` / `equipment_codec` resolvers provide **static-observed** build-1064/en metadata only (local assets + static JS evidence). They do not create runtime inventory-name proof. Treat resolved labels as static evidence unless backed by user-supplied redacted runtime fixtures and explicit verification.
+
 ## Local-only recommendation
 
 Store raw captures outside the repository. If you save anything into the repo, save only redacted fixtures and verify they contain no secrets.
