@@ -70,6 +70,14 @@
 - `client.chat`: `get_contacts()`
 - `client.account`: `get_entitlements() -> AccountEntitlements`, `get_user_info(...) -> UserProfileSummary | None` (dict-like backward compatible), `get_sessions() -> list[UserSessionRecord]`, `get_wallet_data() -> WalletSummary | None` (static-derived schema; raw fields preserved by model semantics)
 - `client.player`: `search()`, `get_profile()`, `get_profiles()`, `compare()`
+
+### Profile data integration (M20, pure-data)
+
+- `integrate_profile_data(...) -> IntegratedProfile`: pure/local function that combines already-fetched profile snapshots (`PlayerProfile`, `UserProfileSummary`, `UserItemsInventory`, `EquipmentSnapshot`, `TalentsSnapshot`, `CustomTalentsSnapshot`, `CustomTalentDetail`, `MercySystemSnapshot`, `TalentPointsTableSnapshot`, `SkillPointsTable`, `EquipmentQualityInfo`, worth/result `TablePage`s). No network/RPC/auth side effects.
+- Preserves provenance (`ProfileSourceRef`), per-field candidates (`IntegratedField`), raw IDs/snapshots, and explicit states: `present` / `missing` / `null` / `unknown` / `unresolved` / `conflict`.
+- Never fabricates missing values, never promotes static metadata to runtime-verified facts, and never picks a canonical source on conflicts (conflicts are reported with candidates).
+- Metadata resolution is additive/optional (`resolve_metadata`, explicit `build`/`locale`); unresolved/ambiguous/unsupported mappings remain explicit.
+
 - `client.servers`: `list_game_servers(*, continent=None)`, `get_game_server(node_id)`, `list_candidates(role=None)` (compat), `probe(role="game", *, limit=None, stagger_seconds=None)`, `select_best(role="game", ...)`, `set_preference(server, *, persist=None, apply=False, ...)`, `failover(role="main")` (compat, disabled).
 
 ### Typed Events (`client.events`)

@@ -167,3 +167,31 @@ print(drift.has_changes, len(drift.items))
 ```
 
 Limits: compares only user-supplied/local evidence. No auto-capture, no runtime-verified claim without real runtime fixtures.
+
+
+## M20 profile data integration (pure-data, provenance-preserving)
+
+```python
+from minesweeper_sdk import integrate_profile_data
+
+# snapshots are objects you already fetched via existing SDK APIs (no network in this step)
+integrated = integrate_profile_data(
+    detail=detail,                 # PlayerProfile / None
+    info=info,                     # UserProfileSummary / None
+    items=items,                   # UserItemsInventory / None
+    equipment=equipment,           # EquipmentSnapshot / None
+    talents=talents,               # TalentsSnapshot / None
+    mercy=mercy,                   # MercySystemSnapshot / None
+    talent_points=talent_points,   # TalentPointsTableSnapshot / None
+    resolve_metadata=True,         # optional local static catalog resolution
+    source_build="1064",           # optional provenance label only when known
+    source_locale="en",            # optional provenance label only when known
+)
+
+print(integrated.fields["username"].state)   # present/conflict/missing/...
+print(integrated.fields["username"].candidates)
+print(integrated.conflicts)                  # explicit, no canonical guess
+print(integrated.unresolved)                 # unresolved IDs/metadata
+```
+
+Limits: integration does not call endpoints, does not mutate source snapshots, does not invent missing values/names, and does not auto-verify runtime semantics. Static metadata labels remain static-observed provenance only.
