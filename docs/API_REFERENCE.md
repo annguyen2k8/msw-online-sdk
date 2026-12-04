@@ -145,7 +145,7 @@ Local-only pipeline for **user-supplied redacted** runtime profile fixtures. No 
   - Types: `ImportedFixture`, `EvidenceReport`, `ValidationResult`, `ValidationIssue`, `RedactionSummary`, `FixtureClassification`, `VerificationStatus`, `FixtureImportError`/`FixtureValidationError`/`FixtureRedactionError`.
 
 Behavior/limits:
-- Supported endpoint scope (M16): `GetUserDetailDataWS`, `GetEquipmentDataWS`, `GetUserItemsWS`, `GetCustomTalentsDataWS`, `GetCustomTalentDetailDataWS`.
+- Supported endpoint scope (M16+M17): `GetUserDetailDataWS`, `GetEquipmentDataWS`, `GetUserItemsWS`, `GetCustomTalentsDataWS`, `GetCustomTalentDetailDataWS`, `GetEqQualityWS`, `GetTalentsDataWS`, `GetMercySystemWS`, `GetTalentPointsTableWS`, `GetSkillPointsTableWS`.
 - Required metadata: `endpoint`, `build`, `classification`, and an object payload (`payload`/`data`/`response`/`body`/`response_payload`).
 - Classification values: `template`, `synthetic`, `static_observed`, `runtime_candidate`, `runtime_verified`.
 - Pipeline never auto-promotes to `runtime_verified`; runtime-claimed fixtures are capped to `runtime_candidate` when structurally/provenance-complete, else `incomplete`.
@@ -153,3 +153,22 @@ Behavior/limits:
 - Decoder comparisons are observational only (uses M14/M15 `equipment_codec` decoders when present). Unknown/mismatch/unsupported does not mutate source data and does not prove runtime correctness.
 - Size guard: oversized fixtures rejected (`MAX_FIXTURE_BYTES`, default 256 KiB). Malformed JSON/missing required metadata/unsupported endpoint produce structured errors/issues.
 - Template/synthetic fixtures are not runtime evidence. Real runtime verification still requires user-supplied redacted runtime fixtures and independent review.
+
+## Runtime Schema Verification (M17, local/offline only)
+
+M17 adds evidence-bound schema verification on top of M16 fixtures and existing local protocol evidence. No login/2FA, no session/credential reads, no authenticated RPC, no network capture, no auto-collection.
+
+- `minesweeper_sdk.evidence_pipeline` M17 exports:
+  - `observe_payload_schema(payload, *, endpoint, build=None, fixture_id=None, evidence_ref=None, classification="unknown", verification_status="unknown", max_depth=8) -> SchemaContract`
+  - `build_schema_contract_from_fixture(imported, *, evidence_ref=None) -> SchemaContract`
+  - `build_contract_from_protocol_controller(controller_name, *, protocol_root="protocol/controllers", evidence_ref=None) -> SchemaContract | None`
+  - `build_profile_schema_inventory(*, protocol_root="protocol/controllers") -> dict[str, dict[str, Any]]`
+  - `compare_schema_contracts(old, new, *, allow_cross_endpoint=False) -> SchemaDriftReport`
+  - `save_schema_contract(...)` / `load_schema_contract(...)` / `summarize_schema_contract(...)`
+  - Types: `SchemaContract`, `SchemaFieldContract`, `SchemaDriftReport`, `SchemaDriftItem`
+
+Schema contract fields (per observed path): `field_path`, `observed_types`, `required/optional/nullable` (unknown when not provable), `presence` (`present|null|missing|unknown`), source endpoint, evidence ref, build, verification status, classification, notes. Dynamic-key maps are represented with `*` wildcard paths.
+
+Drift report compares two contracts and reports `added`, `removed`, `type_changed`, `nullability_changed`, `structure_changed`, `presence_changed` with confidence/notes. It does **not** auto-fix SDK models. Incomplete/non-runtime-verified evidence downgrades confidence and adds ambiguity notes to avoid false-positive drift claims.
+
+Limits: contracts reflect only inspected evidence (not complete server schema). Missing may mean absent/optional/redacted/unseen. Template/synthetic fixtures are never runtime evidence. Real runtime schema verification still requires user-supplied redacted runtime fixtures.

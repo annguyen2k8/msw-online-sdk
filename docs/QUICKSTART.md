@@ -131,3 +131,23 @@ print(report.status.value)  # runtime_candidate/incomplete/template/...; never a
 ```
 
 Limits: local import/redaction/validation/report only. No login/2FA, no session reads, no RPC, no network capture, no auto runtime verification.
+
+## Runtime schema verification (M17, local-only)
+
+```python
+from minesweeper_sdk.evidence_pipeline import (
+    build_schema_contract_from_fixture,
+    compare_schema_contracts,
+    load_fixture_file,
+)
+
+old, _ = load_fixture_file("evidence/local/GetUserItemsWS.build1064.redacted.json")
+new, _ = load_fixture_file("evidence/local/GetUserItemsWS.build1065.redacted.json")
+drift = compare_schema_contracts(
+    build_schema_contract_from_fixture(old),
+    build_schema_contract_from_fixture(new),
+)
+print(drift.has_changes, len(drift.items))
+```
+
+Limits: compares only user-supplied/local evidence. No auto-capture, no runtime-verified claim without real runtime fixtures.

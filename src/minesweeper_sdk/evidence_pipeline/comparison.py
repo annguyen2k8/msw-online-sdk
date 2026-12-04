@@ -358,7 +358,7 @@ def compare_fixture_to_decoders(imported: Any) -> tuple[dict[str, Any], ...]:
     ]
     if missing:
         notes.append("Missing M14/M15 decoder functions: " + ", ".join(missing))
-    if endpoint not in {"GetUserItemsWS", "GetEquipmentDataWS", "GetCustomTalentsDataWS", "GetCustomTalentDetailDataWS"}:
+    if endpoint not in {"GetUserItemsWS", "GetEquipmentDataWS", "GetCustomTalentsDataWS", "GetCustomTalentDetailDataWS", "GetEqQualityWS", "GetTalentsDataWS", "GetMercySystemWS", "GetTalentPointsTableWS", "GetSkillPointsTableWS"}:
         notes.append("Endpoint has no equipment item-id decoder context; decoder comparison may be limited.")
 
     comparisons.append(

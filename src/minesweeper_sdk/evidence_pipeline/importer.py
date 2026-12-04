@@ -33,6 +33,12 @@ SUPPORTED_ENDPOINTS: frozenset[str] = frozenset(
         "GetUserItemsWS",
         "GetCustomTalentsDataWS",
         "GetCustomTalentDetailDataWS",
+        # M17 profile-related read endpoints (schema verification scope; no runtime capture performed).
+        "GetEqQualityWS",
+        "GetTalentsDataWS",
+        "GetMercySystemWS",
+        "GetTalentPointsTableWS",
+        "GetSkillPointsTableWS",
     }
 )
 
@@ -279,13 +285,89 @@ def _validate_schema_and_metadata(doc: dict[str, Any]) -> tuple[list[ValidationI
                     )
                 )
     if payload is not None and endpoint == "GetEquipmentDataWS":
-        for key in ("slots", "availableEqItems", "bonuses"):
+        for key in ("slots", "availableEqItems", "bonuses", "actualBoosts", "refreshment", "userStat", "eq"):
             if key in payload and payload[key] is not None and not isinstance(payload[key], (dict, list)):
                 issues.append(
                     ValidationIssue(
                         "error",
                         "invalid_payload_shape",
                         f"GetEquipmentDataWS.payload.{key} must be an object/list when present.",
+                        f"payload.{key}",
+                    )
+                )
+
+    if payload is not None and endpoint == "GetEqQualityWS":
+        for key in ("eqQuality",):
+            if key in payload and payload[key] is not None and not isinstance(payload[key], (dict, list)):
+                issues.append(
+                    ValidationIssue(
+                        "error",
+                        "invalid_payload_shape",
+                        f"GetEqQualityWS.payload.{key} must be an object/list when present.",
+                        f"payload.{key}",
+                    )
+                )
+
+    if payload is not None and endpoint == "GetCustomTalentsDataWS":
+        for key in ("userItems", "userCt", "customTalentData", "sales", "user"):
+            if key in payload and payload[key] is not None and not isinstance(payload[key], (dict, list)):
+                issues.append(
+                    ValidationIssue(
+                        "error",
+                        "invalid_payload_shape",
+                        f"GetCustomTalentsDataWS.payload.{key} must be an object/list when present.",
+                        f"payload.{key}",
+                    )
+                )
+
+    if payload is not None and endpoint == "GetCustomTalentDetailDataWS":
+        for key in ("talent", "logs", "userData", "trade"):
+            if key in payload and payload[key] is not None and not isinstance(payload[key], (dict, list)):
+                issues.append(
+                    ValidationIssue(
+                        "error",
+                        "invalid_payload_shape",
+                        f"GetCustomTalentDetailDataWS.payload.{key} must be an object/list when present.",
+                        f"payload.{key}",
+                    )
+                )
+
+    if payload is not None and endpoint == "GetTalentsDataWS":
+        # Shape varies; observed runtime payload type is dict. Keep permissive.
+        pass
+
+    if payload is not None and endpoint == "GetMercySystemWS":
+        for key in ("mercySystem",):
+            if key in payload and payload[key] is not None and not isinstance(payload[key], (dict, list, str, int, float, bool)):
+                issues.append(
+                    ValidationIssue(
+                        "error",
+                        "invalid_payload_shape",
+                        f"GetMercySystemWS.payload.{key} has unsupported type when present.",
+                        f"payload.{key}",
+                    )
+                )
+
+    if payload is not None and endpoint == "GetTalentPointsTableWS":
+        for key in ("expToTp",):
+            if key in payload and payload[key] is not None and not isinstance(payload[key], (dict, list)):
+                issues.append(
+                    ValidationIssue(
+                        "error",
+                        "invalid_payload_shape",
+                        f"GetTalentPointsTableWS.payload.{key} must be an object/list when present.",
+                        f"payload.{key}",
+                    )
+                )
+
+    if payload is not None and endpoint == "GetSkillPointsTableWS":
+        for key in ("result",):
+            if key in payload and payload[key] is not None and not isinstance(payload[key], (dict, list, str, int, float, bool)):
+                issues.append(
+                    ValidationIssue(
+                        "error",
+                        "invalid_payload_shape",
+                        f"GetSkillPointsTableWS.payload.result has unsupported type when present.",
                         f"payload.{key}",
                     )
                 )

@@ -10,13 +10,18 @@ This guide describes how to prepare a **user-supplied, redacted** runtime profil
 - The pipeline **never auto-promotes** a fixture to `runtime_verified`.
 - Redaction is **key-based and best-effort**. It cannot guarantee removal of all sensitive data.
 
-## Supported endpoints (M16 scope)
+## Supported endpoints (M16/M17 scope)
 
 - `GetUserDetailDataWS`
 - `GetEquipmentDataWS`
 - `GetUserItemsWS`
 - `GetCustomTalentsDataWS`
 - `GetCustomTalentDetailDataWS`
+- `GetEqQualityWS`
+- `GetTalentsDataWS`
+- `GetMercySystemWS`
+- `GetTalentPointsTableWS`
+- `GetSkillPointsTableWS`
 
 ## Required metadata
 
@@ -90,6 +95,33 @@ print(report.to_dict())
 - `template` / `synthetic` / `static_observed` remain non-runtime evidence classes.
 - `incomplete` / `unknown` means required metadata/provenance/redaction guarantees are missing.
 - Decoder comparison results are observational only; they do not prove decoder correctness.
+
+## M17 schema verification (local-only)
+
+After importing/redacting a fixture, you can build an evidence-bound schema contract:
+
+```python
+from minesweeper_sdk.evidence_pipeline import load_fixture_file, build_schema_contract_from_fixture
+
+imported, _ = load_fixture_file("my_profile_fixture.redacted.json")
+contract = build_schema_contract_from_fixture(imported, evidence_ref="local://manual-redacted")
+print(contract.to_dict())
+```
+
+To compare two builds/fixtures for the same endpoint:
+
+```python
+from minesweeper_sdk.evidence_pipeline import compare_schema_contracts
+
+drift = compare_schema_contracts(old_contract, new_contract)
+print(drift.to_dict())
+```
+
+Interpretation rules:
+- `added`/`removed` can be caused by incomplete fixtures; check `confidence` and `ambiguities`.
+- `null` vs missing are different when observed; missing may still be unknown/optional.
+- Dynamic keys (`*`) indicate ID/index maps; do not treat key names as fixed fields.
+- `runtime_candidate` is not `runtime_verified`.
 
 ## Local-only recommendation
 
