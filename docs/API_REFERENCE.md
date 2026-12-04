@@ -131,3 +131,25 @@ Safety/semantics: catalog from `fe.a93` topology; only `role=="game" && continen
 - `is_probably_encoded_equipment_item_type(item_type) -> bool`: heuristic guard using observed build-1064 ID ranges/lists (avoids misclassifying gem/part/coin/token IDs as equipment).
 - `classify_inventory_item_id(item_id) -> dict`: lightweight observed category classification (`gem`, `equipment_part`, `arena_coin`, `token`, `custom_talent_instance`, `encoded_equipment_item_type_candidate`, `unknown`).
 - Safety/limits: no network, no side effects. Preserve raw payload/IDs. Do not treat decoded result as verified runtime schema. Only build-1064 static evidence; real API fixtures still needed to confirm that inventory `itemType` values use this same encoding in all contexts.
+
+## Runtime Profile Evidence Pipeline (M16, local/offline only)
+
+Local-only pipeline for **user-supplied redacted** runtime profile fixtures. No login/2FA, no session/credential file reads, no authenticated RPC, no transactions/account changes, no network capture/requests, and no automatic runtime verification.
+
+- `minesweeper_sdk.evidence_pipeline` exports:
+  - `import_fixture_json(raw_json, *, source_name="<inline>", max_bytes=256*1024, sensitive_keys=None, redact_value_patterns=False) -> tuple[ImportedFixture, EvidenceReport]`
+  - `load_fixture_file(path, ...)` / `import_fixture_file(path, ...)` (alias): read fixture file without mutating source.
+  - `save_redacted_fixture(imported, path, *, overwrite=False) -> Path`: writes only redacted fixture payload/metadata.
+  - `redact_sensitive_data(payload, *, sensitive_keys=None, redact_value_patterns=False) -> tuple[Any, RedactionSummary]`: key-based best-effort redaction (deep copy; fail-closed on unsafe copy).
+  - `compare_fixture_to_decoders(imported)` / `discover_decoders()` for observational comparison against existing M14/M15 decoders.
+  - Types: `ImportedFixture`, `EvidenceReport`, `ValidationResult`, `ValidationIssue`, `RedactionSummary`, `FixtureClassification`, `VerificationStatus`, `FixtureImportError`/`FixtureValidationError`/`FixtureRedactionError`.
+
+Behavior/limits:
+- Supported endpoint scope (M16): `GetUserDetailDataWS`, `GetEquipmentDataWS`, `GetUserItemsWS`, `GetCustomTalentsDataWS`, `GetCustomTalentDetailDataWS`.
+- Required metadata: `endpoint`, `build`, `classification`, and an object payload (`payload`/`data`/`response`/`body`/`response_payload`).
+- Classification values: `template`, `synthetic`, `static_observed`, `runtime_candidate`, `runtime_verified`.
+- Pipeline never auto-promotes to `runtime_verified`; runtime-claimed fixtures are capped to `runtime_candidate` when structurally/provenance-complete, else `incomplete`.
+- Redaction is case-insensitive and nested-aware for common sensitive keys (session/token/cookie/authorization/password/secret/otp/email/phone/ip/device etc.); it reports redacted paths/rules but never original values. Best-effort only: manual review still required.
+- Decoder comparisons are observational only (uses M14/M15 `equipment_codec` decoders when present). Unknown/mismatch/unsupported does not mutate source data and does not prove runtime correctness.
+- Size guard: oversized fixtures rejected (`MAX_FIXTURE_BYTES`, default 256 KiB). Malformed JSON/missing required metadata/unsupported endpoint produce structured errors/issues.
+- Template/synthetic fixtures are not runtime evidence. Real runtime verification still requires user-supplied redacted runtime fixtures and independent review.

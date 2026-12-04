@@ -118,3 +118,16 @@ print(resolved.unresolved_reason)  # None or reason; never fabricated
 ```
 
 Limits: build-1064 static-code-observed decoder only; not runtime-verified against live API fixtures. Preserve raw IDs/payloads.
+
+## Runtime profile evidence pipeline (M16, local-only)
+
+```python
+from minesweeper_sdk.evidence_pipeline import load_fixture_file, save_redacted_fixture
+
+# User-supplied redacted fixture only (no login/network/capture performed by SDK).
+imported, report = load_fixture_file("my_profile_fixture.redacted.json")
+save_redacted_fixture(imported, "evidence/local/my_profile_fixture.redacted.json")
+print(report.status.value)  # runtime_candidate/incomplete/template/...; never auto runtime_verified
+```
+
+Limits: local import/redaction/validation/report only. No login/2FA, no session reads, no RPC, no network capture, no auto runtime verification.
