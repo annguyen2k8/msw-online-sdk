@@ -24,3 +24,7 @@ Examples are organized by domain. All scripts can be run from the repository roo
 - [`domains/marketplace_and_leaderboards.py`](domains/marketplace_and_leaderboards.py) — Query marketplace trades, best players, and arena leaderboards
 - [`domains/server_selection.py`](domains/server_selection.py) — Catalog/role endpoint resolution and safe game server preference selection
 - [`domains/server_selection_live_diagnostic.py`](domains/server_selection_live_diagnostic.py) — Read-only live `/ping` diagnostic and optional static `_best` ranking
+
+## Profile / Metadata (`examples/profile/`)
+- [`profile/metadata_resolution_quickstart.py`](profile/metadata_resolution_quickstart.py) — Local static-observed metadata resolution/decode (no network/credentials)
+- [`profile/profile_integration_quickstart.py`](profile/profile_integration_quickstart.py) — Pure-data profile snapshot integration with provenance/conflict/unresolved states (no network/credentials)

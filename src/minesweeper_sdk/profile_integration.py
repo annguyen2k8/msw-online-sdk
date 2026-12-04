@@ -183,7 +183,6 @@ class IntegratedProfile:
     conflicts: tuple[ProfileConflict, ...] = ()
     unresolved: tuple[dict[str, Any], ...] = ()
     unknowns: tuple[dict[str, Any], ...] = ()
-    # Original source objects (not mutated / not replaced)
     source_detail: PlayerProfile | None = None
     source_info: UserProfileSummary | None = None
     source_items: UserItemsInventory | None = None
@@ -612,8 +611,8 @@ def integrate_profile_data(
     """Integrate existing profile-related snapshots into a provenance-preserving view.
 
     Pure function: no network, no RPC, no mutation of inputs. Partial input is allowed.
-    build/locale are passed to metadata resolution only when explicitly provided.
-    source_build/source_locale/source_captured_at label source provenance only when explicitly provided.
+    ``build``/``locale`` are passed to metadata resolution only when explicitly provided.
+    ``source_build``/``source_locale``/``source_captured_at`` label source provenance only when explicitly provided.
     """
     cat = catalog or (load_profile_metadata_catalog() if resolve_metadata else None)
     resolve_build = build if build is not None else source_build
@@ -810,3 +809,20 @@ def integrate_profile_data(
         source_user_result_my=user_result_my,
         source_user_result_news=user_result_news,
     )
+
+
+__all__ = [
+    "EVIDENCE_RUNTIME_RESPONSE_VERIFIED",
+    "EVIDENCE_STATIC_DERIVED",
+    "EVIDENCE_STATIC_OBSERVED",
+    "EVIDENCE_UNKNOWN",
+    "IntegratedEquipmentSlot",
+    "IntegratedField",
+    "IntegratedInventoryItem",
+    "IntegratedProfile",
+    "ProfileConflict",
+    "ProfileFieldProvenance",
+    "ProfileSourceRef",
+    "ProfileValueState",
+    "integrate_profile_data",
+]
