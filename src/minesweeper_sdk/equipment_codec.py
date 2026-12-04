@@ -134,8 +134,11 @@ def is_probably_encoded_equipment_item_type(item_type: object) -> bool:
 def decode_equipment_item_type(item_type: object) -> EquipmentItemTypeDecoded:
     """Decode an encoded equipment itemType using build-1064 observed formula.
 
-    Returns a decoded object even when input is not safely classifiable as equipment;
-    callers should check `is_encoded_equipment`/`encoding_variant` and preserve raw IDs.
+    Conservative behavior:
+    - Returns structural decode only for values classifiable as equipment itemType
+      candidates by observed static range (`i178`: >=550 and <4_000_000_000).
+    - Non-candidate numeric/other values return an explicit unclassified result
+      (no fabricated structural semantics). Callers must preserve raw IDs.
     """
     raw = str(item_type) if item_type is not None else ""
     try:
@@ -147,6 +150,18 @@ def decode_equipment_item_type(item_type: object) -> EquipmentItemTypeDecoded:
             is_encoded_equipment=False,
             encoding_variant="unknown",
             notes="itemType is not an integer; no decoding applied",
+        )
+
+    if not is_probably_encoded_equipment_item_type(raw):
+        return EquipmentItemTypeDecoded(
+            raw_item_type=raw,
+            item_type_int=t,
+            is_encoded_equipment=False,
+            encoding_variant="unclassified_not_equipment_item_type",
+            notes=(
+                "Value is outside observed equipment itemType candidate range (i178: >=550 and <4_000_000_000) "
+                "or matches known non-equipment category ID; structural decode not applied."
+            ),
         )
 
     props: dict[int, int] = {}
@@ -207,7 +222,7 @@ def decode_equipment_item_type(item_type: object) -> EquipmentItemTypeDecoded:
         perfect_level=perfect_level,
         props=props,
         gems=tuple(gems),
-        is_encoded_equipment=is_probably_encoded_equipment_item_type(raw),
+        is_encoded_equipment=True,
         encoding_variant=variant,
         notes=(
             "Decoded via observed build-1064 static formula; not runtime-verified against live API fixtures. "

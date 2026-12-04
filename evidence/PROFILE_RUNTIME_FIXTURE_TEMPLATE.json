@@ -1,0 +1,82 @@
+{
+  "_meta": {
+    "purpose": "Redacted runtime fixture template for M15 decoder validation (GetUserItemsWS/GetEquipmentDataWS).",
+    "how_to_use": "Fill with real runtime response payloads captured from an authorized session. Redact all personal/session identifiers before saving. Keep structure/types/values needed for schema verification.",
+    "do_not_include": [
+      "session token/cookie/ticket",
+      "password/OTP/2FA secrets",
+      "email/phone/real name",
+      "private messages",
+      "any unrelated personal profile fields"
+    ],
+    "provenance_required": {
+      "captured_at_utc": "<ISO8601>",
+      "captured_by": "user (manual redacted capture)",
+      "client_build": "<e.g. 1064>",
+      "source": "live_runtime|mock|unknown",
+      "endpoint": "GetUserItemsWS|GetEquipmentDataWS|...",
+      "request_params_redacted": {},
+      "notes": "state what was redacted and whether values are exact"
+    }
+  },
+  "GetUserItemsWS": {
+    "request": {"userId": "<REDACTED_INT_OR_KEEP_INT>"},
+    "response_payload": {
+      "userId": "<REDACTED_INT>",
+      "userCoins": 0,
+      "items": {
+        "<itemType_or_itemId_string>": "<count_number>"
+      },
+      "eq": {
+        "<slot_index_0_to_4>": "<itemType_string_or_number>"
+      },
+      "tokensUsed": {
+        "<tokenId>": "<count_number>"
+      },
+      "ct": {},
+      "customTalentData": {}
+    }
+  },
+  "GetEquipmentDataWS": {
+    "request": null,
+    "response_payload": {
+      "userStat": {
+        "coins": 0,
+        "exp": 0,
+        "score": 0,
+        "items": {},
+        "eq": {}
+      },
+      "availableEqItems": {
+        "<itemType_string>": "<count_number>"
+      },
+      "slots": [
+        {
+          "id": 0,
+          "itemType": "<itemType>",
+          "price": [0, 0, 0],
+          "gemType": "1",
+          "isLocked": false,
+          "isSold": false,
+          "perfectItemType": null
+        }
+      ],
+      "refreshment": {
+        "refreshesAt": "<ISO_OR_TIMESTAMP>",
+        "refreshPrice": 0,
+        "refreshments": 0
+      },
+      "actualBoosts": {
+        "<itemType_string>": 0
+      },
+      "bonuses": {},
+      "eliteAdded": false
+    }
+  },
+  "GetEqQualityWS": {
+    "request": null,
+    "response_payload": {
+      "eqQuality": {}
+    }
+  }
+}
