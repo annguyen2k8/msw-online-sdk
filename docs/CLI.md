@@ -1,0 +1,133 @@
+# `msw-sdk` CLI
+
+Official CLI for `minesweeper-sdk`. The CLI is a thin layer over existing SDK APIs (no duplicated business logic).
+
+## Install / entry point
+
+After package install:
+
+```bash
+msw-sdk --help
+```
+
+The console script is declared in `pyproject.toml` as:
+
+```toml
+msw-sdk = "minesweeper_sdk.cli:main"
+```
+
+## Design guarantees
+
+- **No automatic auth side effects**: no auto-login, no auto-restore, no auto-save, no auto-logout.
+- **Explicit session actions**: `auth login --save-session`, `session save`, `session restore`, `auth logout`.
+- **Local inspection is offline**: `session inspect` reads only local file metadata and never prints secrets.
+- **Credential redaction**: session tokens/passwords/OTP codes are not printed in human or JSON output.
+- **Stable JSON mode**: `--json` emits a top-level object with `ok`, `command`, and `data` or `error`.
+- **No internal stack traces by default**: errors are mapped to safe messages and stable exit codes.
+
+## Command tree
+
+```text
+msw-sdk --help
+msw-sdk --version
+
+msw-sdk auth login [--username ...] [--password-stdin] [--otp-code ...] [--save-session] [--session-file PATH] [--overwrite-session] [--json]
+msw-sdk auth status [--session-file PATH] [--live] [--connect-role main] [--json]
+msw-sdk auth logout [--session-file PATH] [--delete-session-file] [--json]
+
+msw-sdk session save <source> [--session-file PATH] [--overwrite-session] [--json]
+msw-sdk session restore [--session-file PATH] [--connect main] [--json]
+msw-sdk session inspect [PATH] [--session-file PATH] [--live] [--connect main] [--json]
+
+msw-sdk profile [show] [--user-id ID] [--session-file PATH] [--json]
+msw-sdk profile inventory [--user-id ID] [--session-file PATH] [--json]
+msw-sdk profile equipment [--session-file PATH] [--json]
+msw-sdk profile talents [--session-file PATH] [--json]
+```
+
+## Session behavior
+
+Default session path:
+
+```text
+~/.config/minesweeper-sdk/session.json
+```
+
+Rules:
+
+- `auth login` authenticates through SDK auth flow. It saves credentials only with `--save-session`.
+- `auth status` is local-only by default. With `--live` it explicitly restores/verifies the session over network.
+- `session inspect` is local-only by default. With `--live` it explicitly restores/verifies the session over network.
+- `session save` validates source session JSON and writes target using SDK persistence (`0600` permissions).
+- `session restore` explicitly restores a session using SDK `from_session_file()`; optional `--connect` connects a role.
+- `auth logout` explicitly attempts remote logout and local memory wipe; with `--delete-session-file` it deletes the local file.
+
+The CLI never mutates existing session files unless an explicit write flag/path is provided (`--save-session`, `session save`, `--overwrite-session`, `--delete-session-file`).
+
+## JSON output
+
+Success:
+
+```json
+{
+  "ok": true,
+  "command": "session.inspect",
+  "data": {
+    "session_file": "/home/user/.config/minesweeper-sdk/session.json",
+    "exists": true,
+    "format_valid": true,
+    "has_session_token": true,
+    "device_id_present": true,
+    "live_verified": false
+  }
+}
+```
+
+Error:
+
+```json
+{
+  "ok": false,
+  "command": "auth.status",
+  "error": {
+    "code": "session_not_found",
+    "message": "Session file not found: ...",
+    "exit_code": 5
+  }
+}
+```
+
+## Exit codes
+
+- `0`: success
+- `1`: generic/runtime error
+- `2`: usage/input error
+- `3`: auth/session error
+- `4`: network/transport/protocol error
+- `5`: not found
+- `130`: interrupted
+
+## Security notes
+
+- Password input uses hidden prompt (`getpass`) unless `--password-stdin` is explicitly selected.
+- OTP code is never echoed; in non-interactive mode it must be passed explicitly as `--otp-code` only when the operator chooses.
+- `session inspect` reports only metadata (`exists`, `format_valid`, `has_session_token`, `device_id_present`) and never token values.
+- Session files are created with mode `0600` by SDK persistence.
+- Debug logging (`--debug`) goes to stderr and should not be used with secrets in command arguments.
+
+## Profile commands
+
+Profile commands use existing SDK APIs:
+
+- `profile show` -> `client.player.get_profile()`
+- `profile inventory` -> `client.equipment.get_user_items()`
+- `profile equipment` -> `client.equipment.get_equipment_data()`
+- `profile talents` -> `client.equipment.get_talents_data()`
+
+These are read-only network operations. They do not perform gameplay actions or state-changing mutations.
+
+## Notes
+
+- `session save` also accepts `--source PATH` as an alternative to positional source.
+- `profile inventory` can be queried for a public user by ID; other profile endpoints may require an authenticated session depending on server behavior.
+- The CLI intentionally does not expose SDK state-changing gameplay/economy controllers.

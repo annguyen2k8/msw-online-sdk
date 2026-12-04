@@ -20,13 +20,36 @@ async def main():
 asyncio.run(main())
 ```
 
-Run the offline protocol CLI inspector:
+Run the official CLI:
+
+```bash
+msw-sdk --help
+msw-sdk --version
+
+# Local session metadata only (no network, no secret/token values)
+msw-sdk session inspect --session-file ~/.config/minesweeper-sdk/session.json --json
+
+# Explicit login; save session only when requested
+msw-sdk auth login --username you@example.com --save-session --session-file ~/.config/minesweeper-sdk/session.json --json
+
+# Explicit network verification / restore
+msw-sdk auth status --session-file ~/.config/minesweeper-sdk/session.json --live --json
+msw-sdk session restore --session-file ~/.config/minesweeper-sdk/session.json --json
+
+# Read-only profile commands (network)
+msw-sdk profile --user-id 123456 --json
+msw-sdk profile inventory --user-id 123456 --json
+msw-sdk profile equipment --session-file ~/.config/minesweeper-sdk/session.json --json
+msw-sdk profile talents --session-file ~/.config/minesweeper-sdk/session.json --json
+
+# Explicit logout; optionally delete local session file
+msw-sdk auth logout --session-file ~/.config/minesweeper-sdk/session.json --delete-session-file --json
+```
+
+Legacy offline inspector entry point remains available:
 
 ```bash
 python3 -m minesweeper_sdk inspect
-python3 -m minesweeper_sdk inspect --role main --status runtime-response-verified
-python3 -m minesweeper_sdk inspect --controller GetRanksTableWS
-python3 -m minesweeper_sdk inspect --frames
 ```
 
 ## Authorized Live Session Usage

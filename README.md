@@ -35,6 +35,8 @@ SDK behavior notes:
 - Auto-discovers frontend build from homepage `index-{build}.js` (with cache/single-flight/fallback) when `client_version` is default and `auto_resolve_client_version=True`; explicit custom `client_version` is preserved.
 - On `OldVersionEvent`, SDK marks stale, attempts one homepage refresh, updates active version atomically on change, preserves original RPC error, and requires caller to explicitly retry. It never auto-retries `SignInWS`/2FA/RPC replay.
 
+Official CLI (`msw-sdk`): `msw-sdk --help` for command tree. Supports explicit session save/restore/inspect, JSON output (`--json`), and read-only profile queries. See [docs/CLI.md](docs/CLI.md).
+
 ## Reconnaissance & Protocol Deliverables
 
 | Document | Description |

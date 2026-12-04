@@ -23,6 +23,7 @@ dev = [
 ]
 
 [project.scripts]
+msw-sdk = "minesweeper_sdk.cli:main"
 minesweeper-sdk = "minesweeper_sdk.__main__:main"
 
 [tool.setuptools]

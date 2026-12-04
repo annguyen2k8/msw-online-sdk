@@ -7,6 +7,7 @@ Documentation is organized into **user-facing SDK guides** (`docs/`) and **inter
 | Document | Purpose |
 | :--- | :--- |
 | [QUICKSTART.md](QUICKSTART.md) | Installation, offline protocol inspector, and async client quickstart |
+| [CLI.md](CLI.md) | Official `msw-sdk` command tree, JSON contract, exit codes, and session safety |
 | [API_REFERENCE.md](API_REFERENCE.md) | Public classes, domain services, typed events, CLI commands, and exceptions |
 | [AUTHENTICATION_GUIDE.md](AUTHENTICATION_GUIDE.md) | Guest bootstrap, login, 2FA (`User2faWS`), and opt-in session persistence |
 | [PROTOCOL_COMPATIBILITY.md](PROTOCOL_COMPATIBILITY.md) | Supported Engine.IO/Socket.IO framing and live vs. static evidence boundaries |

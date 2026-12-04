@@ -86,15 +86,47 @@
 - `async stream(*, event_name=None, domain=None, max_queue=256, overflow_policy="drop_oldest") -> AsyncIterator[PushEvent]`: Bounded async event stream with configurable overflow policy (`"drop_oldest"`, `"drop_newest"`, `"raise"` -> `StreamOverflowError`) and automatic cleanup on `aclosing()`/exit/cancellation.
 - `validate_event(event_name, payload) -> bool`: Catalog and payload shape validation.
 
-### Official CLI (`minesweeper-sdk`)
-- `minesweeper-sdk info [--json]`
-- `minesweeper-sdk auth status [--session-file PATH] [--json]`
-- `minesweeper-sdk session inspect PATH [--live] [--json]`
-- `minesweeper-sdk players search QUERY [--limit 10] [--exact] [--json]`
-- `minesweeper-sdk player profile USER_ID [--json]`
-- `minesweeper-sdk leaderboards online [--json]`
-- `minesweeper-sdk events monitor [--duration 2.0] [--domain DOMAIN] [--json]`
-- `minesweeper-sdk inspect ...` (offline protocol inspector)
+### Official CLI (`msw-sdk`)
+
+Primary executable:
+
+```bash
+msw-sdk --help
+msw-sdk --version
+```
+
+Command tree:
+
+- `msw-sdk auth login [--username USER] [--password-stdin] [--otp-code CODE] [--save-session] [--session-file PATH] [--overwrite-session] [--json]`
+- `msw-sdk auth status [--session-file PATH] [--live] [--connect-role ROLE] [--json]`
+- `msw-sdk auth logout [--session-file PATH] [--delete-session-file] [--json]`
+- `msw-sdk session save <source> [--session-file PATH] [--overwrite-session] [--json]`
+- `msw-sdk session restore [--session-file PATH] [--connect ROLE] [--json]`
+- `msw-sdk session inspect [PATH] [--session-file PATH] [--live] [--connect ROLE] [--json]`
+- `msw-sdk profile [show] [--user-id ID] [--session-file PATH] [--json]`
+- `msw-sdk profile inventory [--user-id ID] [--session-file PATH] [--json]`
+- `msw-sdk profile equipment [--session-file PATH] [--json]`
+- `msw-sdk profile talents [--session-file PATH] [--json]`
+
+JSON success envelope:
+
+```json
+{"ok": true, "command": "session.inspect", "data": {"...": "..."}}
+```
+
+JSON error envelope:
+
+```json
+{"ok": false, "command": "auth.status", "error": {"code": "session_expired", "message": "...", "exit_code": 3}}
+```
+
+Exit codes: `0` success, `1` generic, `2` usage/input, `3` auth/session, `4` network/transport, `5` not found, `130` interrupted.
+
+Safety: local session inspection is offline; login/restore/save/logout are explicit; no credentials/tokens are emitted in JSON or human output.
+
+Legacy inspector remains:
+
+- `python3 -m minesweeper_sdk inspect ...`
 
 ## `ServerSelectionConfig` (`ClientConfig.server_selection`)
 - `mode: "auto" | "best" | "manual" | "preferred" = "auto"` (`auto` aliases frontend `_best`)
