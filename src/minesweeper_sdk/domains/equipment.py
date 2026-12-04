@@ -4,7 +4,14 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from ..exceptions import ValidationError
-from ..models import CustomTalentDetail, CustomTalentsSnapshot, EquipmentSnapshot, TalentsSnapshot
+from ..models import (
+    CustomTalentDetail,
+    CustomTalentsSnapshot,
+    EquipmentSnapshot,
+    MercySystemSnapshot,
+    TalentPointsTableSnapshot,
+    TalentsSnapshot,
+)
 from ._helpers import require_positive_int
 
 if TYPE_CHECKING:
@@ -61,14 +68,23 @@ class UserItemsInventory:
 
 @dataclass(frozen=True, slots=True)
 class SkillPointsTable:
-    """Skill points progression table returned by GetSkillPointsTableWS."""
+    """Skill points progression table returned by GetSkillPointsTableWS.
+
+    Request field `type` and payload fields `type/result` are static-callsite observed
+    (not runtime-verified in protocol schema). Unknown fields and raw payload are preserved.
+    """
 
     skill_type: str
     result: Any
     extra: dict[str, Any] = field(default_factory=dict)
+    raw_payload: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {"skill_type": self.skill_type, "result": self.result, "extra": dict(self.extra)}
+        # Backward-compatible keys retained; raw_payload included when available.
+        out = {"skill_type": self.skill_type, "result": self.result, "extra": dict(self.extra)}
+        if self.raw_payload is not None:
+            out["raw_payload"] = dict(self.raw_payload)
+        return out
 
 
 class EquipmentService:
@@ -103,23 +119,37 @@ class EquipmentService:
             return TalentsSnapshot(data=dict(resp.payload), raw_payload=dict(resp.payload))
         return None
 
-    async def get_talent_points_table(self, *, timeout: float | None = None) -> dict[str, Any] | None:
+    async def get_talent_points_table(self, *, timeout: float | None = None) -> TalentPointsTableSnapshot | None:
         """Fetch experience-to-talent-points progression table via GetTalentPointsTableWS.
 
-        Returns raw payload dict for backward compatibility; verified top-level field is
-        `expToTp` (runtime-response-verified schema). No unknown fields are dropped.
+        Returns a dict-like snapshot preserving raw payload. Verified top-level field is
+        `expToTp` (protocol runtime-response-verified); unknown fields are preserved.
         """
         resp = await self._client.call_rpc("GetTalentPointsTableWS", None, timeout=timeout)
-        return dict(resp.payload) if resp and isinstance(resp.payload, dict) else None
+        if resp and isinstance(resp.payload, dict):
+            p = resp.payload
+            return TalentPointsTableSnapshot(
+                exp_to_tp=p.get("expToTp"),
+                extra={k: v for k, v in p.items() if k != "expToTp"},
+                raw_payload=dict(p),
+            )
+        return None
 
-    async def get_mercy_system(self, *, timeout: float | None = None) -> dict[str, Any] | None:
+    async def get_mercy_system(self, *, timeout: float | None = None) -> MercySystemSnapshot | None:
         """Fetch mercy system status via GetMercySystemWS.
 
-        Returns raw payload dict for backward compatibility; verified top-level field is
-        `mercySystem` (runtime-response-verified schema).
+        Returns a dict-like snapshot preserving raw payload. Verified top-level field is
+        `mercySystem` (protocol runtime-response-verified); unknown fields are preserved.
         """
         resp = await self._client.call_rpc("GetMercySystemWS", None, timeout=timeout)
-        return dict(resp.payload) if resp and isinstance(resp.payload, dict) else None
+        if resp and isinstance(resp.payload, dict):
+            p = resp.payload
+            return MercySystemSnapshot(
+                mercy_system=p.get("mercySystem"),
+                extra={k: v for k, v in p.items() if k != "mercySystem"},
+                raw_payload=dict(p),
+            )
+        return None
 
     async def get_equipment_quality(self, *, timeout: float | None = None) -> EquipmentQualityInfo | None:
         """Fetch equipment quality tiers via GetEqQualityWS."""
@@ -208,6 +238,7 @@ class EquipmentService:
                 skill_type=str(p.get("type", skill_type)),
                 result=p.get("result"),
                 extra={k: v for k, v in p.items() if k not in ("type", "result")},
+                raw_payload=dict(p),
             )
         return None
 

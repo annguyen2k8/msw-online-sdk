@@ -127,6 +127,8 @@ from .models import (
     StatisticDifference,
     TablePage,
     TalentsSnapshot,
+    TalentPointsTableSnapshot,
+    MercySystemSnapshot,
     UserProfileSummary,
 )
 from .server_selection import (
@@ -268,6 +270,8 @@ __all__ = [
     "StreamOverflowError",
     "TablePage",
     "TalentsSnapshot",
+    "TalentPointsTableSnapshot",
+    "MercySystemSnapshot",
     "TransportError",
     "TwoFactorChallenge",
     "TwoFactorRequiredError",

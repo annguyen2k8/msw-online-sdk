@@ -251,3 +251,81 @@ class LeaderboardsService:
         if resp is None or resp.event_name == "SkipEvent":
             return None
         return resp.payload if isinstance(resp.payload, dict) else None
+
+    async def fetch_user_worth_table(
+        self,
+        *,
+        params: dict[str, Any] | None = None,
+        limit: int = 10,
+        offset: int = 0,
+        data_type: int = 3,
+        url: str = "/worth",
+        timeout: float | None = None,
+    ) -> TablePage | None:
+        """Fetch paginated user worth table via FetchUserWorthTableWS.
+
+        Profile/leaderboards-related endpoint. Request/response field semantics are
+        static-derived (not runtime-verified); table payload is preserved as TablePage.
+        """
+        return await fetch_table_page(
+            self._client,
+            "FetchUserWorthTableWS",
+            url=url,
+            data_type=data_type,
+            params=dict(params or {}),
+            limit=limit,
+            offset=offset,
+            timeout=timeout,
+        )
+
+    async def fetch_user_result_my_table(
+        self,
+        *,
+        params: dict[str, Any] | None = None,
+        limit: int = 10,
+        offset: int = 0,
+        data_type: int = 3,
+        url: str = "/my-results",
+        timeout: float | None = None,
+    ) -> TablePage | None:
+        """Fetch paginated personal results table via FetchUserResultMyTableWS.
+
+        Profile-related endpoint. Static-derived protocol metadata; no runtime-verified
+        response field map. Table payload is preserved as TablePage.
+        """
+        return await fetch_table_page(
+            self._client,
+            "FetchUserResultMyTableWS",
+            url=url,
+            data_type=data_type,
+            params=dict(params or {}),
+            limit=limit,
+            offset=offset,
+            timeout=timeout,
+        )
+
+    async def fetch_user_result_news_table(
+        self,
+        *,
+        params: dict[str, Any] | None = None,
+        limit: int = 10,
+        offset: int = 0,
+        data_type: int = 3,
+        url: str = "/news",
+        timeout: float | None = None,
+    ) -> TablePage | None:
+        """Fetch paginated user result news table via FetchUserResultNewsTableWS.
+
+        Profile/leaderboards-related endpoint. Static-derived protocol metadata; no
+        runtime-verified response field map. Table payload is preserved as TablePage.
+        """
+        return await fetch_table_page(
+            self._client,
+            "FetchUserResultNewsTableWS",
+            url=url,
+            data_type=data_type,
+            params=dict(params or {}),
+            limit=limit,
+            offset=offset,
+            timeout=timeout,
+        )

@@ -565,3 +565,95 @@ class CustomTalentDetail:
         if isinstance(other, dict):
             return self._as_payload() == other
         return object.__eq__(self, other)
+
+
+@dataclass(frozen=True, slots=True)
+class MercySystemSnapshot:
+    """GetMercySystemWS payload wrapper.
+
+    Verified top-level field: `mercySystem` (protocol runtime-response-verified).
+    Full raw payload is preserved; unknown top-level fields go to `extra`.
+    """
+
+    mercy_system: Any = None
+    extra: dict[str, Any] = field(default_factory=dict)
+    raw_payload: dict[str, Any] | None = None
+
+    def _as_payload(self) -> dict[str, Any]:
+        if isinstance(self.raw_payload, dict):
+            return dict(self.raw_payload)
+        payload = {"mercySystem": self.mercy_system}
+        payload.update(self.extra)
+        return payload
+
+    def to_dict(self) -> dict[str, Any]:
+        return self._as_payload()
+
+    def __getitem__(self, key: str) -> Any:
+        return self._as_payload()[key]
+
+    def get(self, key: str, default: Any = None) -> Any:
+        return self._as_payload().get(key, default)
+
+    def keys(self):
+        return self._as_payload().keys()
+
+    def items(self):
+        return self._as_payload().items()
+
+    def __iter__(self):
+        return iter(self._as_payload())
+
+    def __len__(self) -> int:
+        return len(self._as_payload())
+
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, dict):
+            return self._as_payload() == other
+        return object.__eq__(self, other)
+
+
+@dataclass(frozen=True, slots=True)
+class TalentPointsTableSnapshot:
+    """GetTalentPointsTableWS payload wrapper.
+
+    Verified top-level field: `expToTp` (protocol runtime-response-verified).
+    Full raw payload is preserved; unknown top-level fields go to `extra`.
+    """
+
+    exp_to_tp: Any = None
+    extra: dict[str, Any] = field(default_factory=dict)
+    raw_payload: dict[str, Any] | None = None
+
+    def _as_payload(self) -> dict[str, Any]:
+        if isinstance(self.raw_payload, dict):
+            return dict(self.raw_payload)
+        payload = {"expToTp": self.exp_to_tp}
+        payload.update(self.extra)
+        return payload
+
+    def to_dict(self) -> dict[str, Any]:
+        return self._as_payload()
+
+    def __getitem__(self, key: str) -> Any:
+        return self._as_payload()[key]
+
+    def get(self, key: str, default: Any = None) -> Any:
+        return self._as_payload().get(key, default)
+
+    def keys(self):
+        return self._as_payload().keys()
+
+    def items(self):
+        return self._as_payload().items()
+
+    def __iter__(self):
+        return iter(self._as_payload())
+
+    def __len__(self) -> int:
+        return len(self._as_payload())
+
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, dict):
+            return self._as_payload() == other
+        return object.__eq__(self, other)

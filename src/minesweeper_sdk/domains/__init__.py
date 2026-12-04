@@ -5,7 +5,15 @@ from .arena import ActiveArenaStatus, ArenaService
 from .championship import ChampArenaStatus, ChampionshipService
 from .chat import ChatService
 from .equipment import EquipmentQualityInfo, EquipmentService, SkillPointsTable, UserItemsInventory
-from ..models import CustomTalentDetail, CustomTalentsSnapshot, EquipmentSnapshot, TalentsSnapshot, UserProfileSummary
+from ..models import (
+    CustomTalentDetail,
+    CustomTalentsSnapshot,
+    EquipmentSnapshot,
+    MercySystemSnapshot,
+    TalentPointsTableSnapshot,
+    TalentsSnapshot,
+    UserProfileSummary,
+)
 from .events import EventsService
 from .gameplay import BoardDifficulty, GameplayService, MinesLimit
 from .help import HelpPage, HelpService
@@ -51,6 +59,8 @@ __all__ = [
     "ShopService",
     "SkillPointsTable",
     "TalentsSnapshot",
+    "TalentPointsTableSnapshot",
+    "MercySystemSnapshot",
     "CustomTalentDetail",
     "CustomTalentsSnapshot",
     "UserItemsInventory",
