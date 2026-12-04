@@ -20,7 +20,7 @@ from minesweeper_sdk import (
     TwoFactorRequiredError,
 )
 from minesweeper_sdk.config import CLIENT_BUILD_VERSION
-from minesweeper_sdk.transport.http import parse_client_build_version
+from minesweeper_sdk.transport.http import HttpBootstrapClient, parse_client_build_version
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -728,6 +728,79 @@ async def test_custom_client_version_not_overwritten_by_old_version_recovery() -
 
 
 @pytest.mark.asyncio
+async def test_fetch_client_build_version_retries_with_fallback_ua_on_ambiguous_200() -> None:
+    app = web.Application()
+    seen_uas: list[str] = []
+
+    async def homepage(req: web.Request) -> web.Response:
+        ua = req.headers.get("User-Agent", "")
+        seen_uas.append(ua)
+        # Simulate UA-filtered shell page: 200 but only a single style asset.
+        if "Python 3.14; aiohttp" in ua:
+            return web.Response(
+                text='<html><head><link rel="stylesheet" href="/css/styles-1071.css"></head></html>',
+                content_type="text/html",
+            )
+        return web.Response(
+            text=(
+                '<html><head><link rel="stylesheet" href="/css/styles-1071.css"></head>'
+                '<body><script src="/js/vendor-1071.js"></script><script src="/js/en-1071.js"></script>'
+                '<script src="/js/index-1071.js"></script></body></html>'
+            ),
+            content_type="text/html",
+        )
+
+    app.router.add_get("/", homepage)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "127.0.0.1", 0)
+    await site.start()
+    port = site._server.sockets[0].getsockname()[1]
+
+    try:
+        import aiohttp
+
+        http = HttpBootstrapClient(f"http://127.0.0.1:{port}", "minesweeper-sdk/0.10.0 (Python 3.14; aiohttp)")
+        async with aiohttp.ClientSession() as session:
+            build = await http.fetch_client_build_version(session)
+        assert build == 1071
+        assert len(seen_uas) == 2
+        assert "Python 3.14; aiohttp" in seen_uas[0]
+        assert seen_uas[1] != seen_uas[0]
+    finally:
+        await runner.cleanup()
+
+
+@pytest.mark.asyncio
+async def test_fetch_client_build_version_does_not_retry_fallback_when_primary_fails_http() -> None:
+    app = web.Application()
+    calls = 0
+
+    async def homepage(_req: web.Request) -> web.Response:
+        nonlocal calls
+        calls += 1
+        return web.Response(status=503, text="unavailable")
+
+    app.router.add_get("/", homepage)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "127.0.0.1", 0)
+    await site.start()
+    port = site._server.sockets[0].getsockname()[1]
+
+    try:
+        import aiohttp
+
+        http = HttpBootstrapClient(f"http://127.0.0.1:{port}", "minesweeper-sdk/0.10.0 (Python 3.14; aiohttp)")
+        async with aiohttp.ClientSession() as session:
+            build = await http.fetch_client_build_version(session)
+        assert build is None
+        assert calls == 1
+    finally:
+        await runner.cleanup()
+
+
+@pytest.mark.asyncio
 async def test_multiple_roles_use_same_resolved_version_after_refresh() -> None:
     app = web.Application()
     future_exp = int((time.time() + 300) * 1000)
@@ -874,5 +947,177 @@ async def test_old_version_recovery_does_not_cause_rpc_correlation_regression() 
             retry = await client.call_rpc("GetRanksTableWS", None)
             assert retry is not None
             assert retry.payload["ver"] == 1076
+    finally:
+        await runner.cleanup()
+
+@pytest.mark.asyncio
+async def test_concurrent_old_version_events_share_single_discovery() -> None:
+    app = web.Application()
+    future_exp = int((time.time() + 300) * 1000)
+    html_calls = 0
+    seen_versions: dict[str, list[int]] = {"GetRanksTableWS": [], "GetUserDetailDataWS": []}
+
+    async def homepage(_req: web.Request) -> web.Response:
+        nonlocal html_calls
+        html_calls += 1
+        await asyncio.sleep(0.05)
+        return web.Response(text='<script src="/js/index-1077.js"></script>', content_type="text/html")
+
+    async def authorize(_req: web.Request) -> web.Response:
+        return web.json_response(
+            {
+                "session": "s_cov",
+                "sessionId": 12,
+                "ticket": "t_cov",
+                "ticketExpiresAt": future_exp,
+                "userId": 12,
+                "user": {"id": 12, "username": None},
+            }
+        )
+
+    async def ws_handler(request: web.Request) -> web.WebSocketResponse:
+        ws = web.WebSocketResponse()
+        await ws.prepare(request)
+        await ws.send_str('0{"sid":"s","upgrades":[],"pingInterval":4000,"pingTimeout":10000,"maxPayload":1000000}')
+        async for msg in ws:
+            if msg.type != WSMsgType.TEXT:
+                continue
+            raw = msg.data
+            if raw.startswith("40"):
+                await ws.send_str('40{"sid":"sio"}')
+                await ws.send_str(f'42["authorized",{{"ticket":"t2","sessionId":12,"ticketExpiresAt":{future_exp}}}]')
+            elif raw.startswith("42"):
+                ev = json.loads(raw[2:])
+                if ev[0] == "request":
+                    ctrl, _params, rid, ver = ev[1]
+                    seen_versions.setdefault(ctrl, []).append(ver)
+                    if ctrl in ("GetRanksTableWS", "GetUserDetailDataWS") and ver < 1077:
+                        await ws.send_str("42" + json.dumps(["response", [rid, "OldVersionEvent", []]]))
+                    else:
+                        await ws.send_str("42" + json.dumps(["response", [rid, "ApiEvent", [{"ctrl": ctrl, "ver": ver}]]]))
+        return ws
+
+    app.router.add_get("/", homepage)
+    app.router.add_get("/authorize", authorize)
+    app.router.add_get("/mine-websocket/", ws_handler)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "127.0.0.1", 0)
+    await site.start()
+    port = site._server.sockets[0].getsockname()[1]
+
+    try:
+        cfg = ClientConfig(
+            base_url=f"http://127.0.0.1:{port}",
+            protocol_root=ROOT,
+            rate_limit_interval=0.0,
+            reconnect=ReconnectConfig(enabled=False),
+            auth=AuthConfig(device_id="cov0001"),
+        )
+        async with MinesweeperClient(cfg) as client:
+            await client.authorize()
+            await client.connect_role("main")
+            results = await asyncio.gather(
+                client.call_rpc("GetRanksTableWS", None),
+                client.call_rpc("GetUserDetailDataWS", {"popupRandId": None, "userId": 12}),
+                return_exceptions=True,
+            )
+            assert len(results) == 2
+            for res in results:
+                assert isinstance(res, RPCResponseError)
+                assert res.handler_name == "OldVersionEvent"
+                assert "explicitly retry" in str(res)
+            assert html_calls == 1
+            assert seen_versions["GetRanksTableWS"] == [1069]
+            assert seen_versions["GetUserDetailDataWS"] == [1069]
+            assert client.active_client_version == 1077
+            assert client.discovered_client_version == 1077
+            assert client.configured_client_version == 1069
+            assert client.rpc.tracker.pending_count == 0
+    finally:
+        await runner.cleanup()
+
+
+@pytest.mark.asyncio
+async def test_concurrent_old_version_events_failed_discovery_preserves_state() -> None:
+    app = web.Application()
+    future_exp = int((time.time() + 300) * 1000)
+    html_calls = 0
+    seen_versions: dict[str, list[int]] = {"GetRanksTableWS": [], "GetUserDetailDataWS": []}
+
+    async def homepage(_req: web.Request) -> web.Response:
+        nonlocal html_calls
+        html_calls += 1
+        await asyncio.sleep(0.05)
+        return web.Response(status=503, text="unavailable")
+
+    async def authorize(_req: web.Request) -> web.Response:
+        return web.json_response(
+            {
+                "session": "s_cov2",
+                "sessionId": 13,
+                "ticket": "t_cov2",
+                "ticketExpiresAt": future_exp,
+                "userId": 13,
+                "user": {"id": 13, "username": None},
+            }
+        )
+
+    async def ws_handler(request: web.Request) -> web.WebSocketResponse:
+        ws = web.WebSocketResponse()
+        await ws.prepare(request)
+        await ws.send_str('0{"sid":"s","upgrades":[],"pingInterval":4000,"pingTimeout":10000,"maxPayload":1000000}')
+        async for msg in ws:
+            if msg.type != WSMsgType.TEXT:
+                continue
+            raw = msg.data
+            if raw.startswith("40"):
+                await ws.send_str('40{"sid":"sio"}')
+                await ws.send_str(f'42["authorized",{{"ticket":"t2","sessionId":13,"ticketExpiresAt":{future_exp}}}]')
+            elif raw.startswith("42"):
+                ev = json.loads(raw[2:])
+                if ev[0] == "request":
+                    ctrl, _params, rid, ver = ev[1]
+                    seen_versions.setdefault(ctrl, []).append(ver)
+                    await ws.send_str("42" + json.dumps(["response", [rid, "OldVersionEvent", []]]))
+        return ws
+
+    app.router.add_get("/", homepage)
+    app.router.add_get("/authorize", authorize)
+    app.router.add_get("/mine-websocket/", ws_handler)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, "127.0.0.1", 0)
+    await site.start()
+    port = site._server.sockets[0].getsockname()[1]
+
+    try:
+        cfg = ClientConfig(
+            base_url=f"http://127.0.0.1:{port}",
+            protocol_root=ROOT,
+            rate_limit_interval=0.0,
+            reconnect=ReconnectConfig(enabled=False),
+            auth=AuthConfig(device_id="cov0002"),
+        )
+        async with MinesweeperClient(cfg) as client:
+            await client.authorize()
+            await client.connect_role("main")
+            results = await asyncio.gather(
+                client.call_rpc("GetRanksTableWS", None),
+                client.call_rpc("GetUserDetailDataWS", {"popupRandId": None, "userId": 13}),
+                return_exceptions=True,
+            )
+            assert len(results) == 2
+            for res in results:
+                assert isinstance(res, RPCResponseError)
+                assert res.handler_name == "OldVersionEvent"
+                assert "did not detect a newer version" in str(res)
+            assert html_calls == 1
+            assert seen_versions["GetRanksTableWS"] == [1069]
+            assert seen_versions["GetUserDetailDataWS"] == [1069]
+            assert client.active_client_version == 1069
+            assert client.discovered_client_version is None
+            assert client.configured_client_version == 1069
+            assert client.rpc.tracker.pending_count == 0
     finally:
         await runner.cleanup()

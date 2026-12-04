@@ -129,20 +129,36 @@ class HttpBootstrapClient:
             raise TransportError("HTTP /ping request failed") from exc
 
     async def fetch_client_build_version(self, session: aiohttp.ClientSession) -> int | None:
-        """Fetch public homepage HTML and parse the active frontend build version safely."""
+        """Fetch public homepage HTML and parse the active frontend build version safely.
+
+        Retries once with a neutral fallback User-Agent when the configured UA gets a
+        200 response with insufficient/ambiguous build evidence (e.g. UA-filtered shell).
+        """
         if not hasattr(session, "get"):
             return None
         target = f"{self._base_url}/"
         timeout_s = min(self._timeout.total or 5.0, 5.0)
-        try:
-            async with session.get(
-                target,
-                headers={"User-Agent": self._user_agent},
-                timeout=aiohttp.ClientTimeout(total=timeout_s),
-            ) as resp:
-                if resp.status != 200:
-                    return None
-                html = await resp.text()
-                return parse_client_build_version(html)
-        except (aiohttp.ClientError, asyncio.TimeoutError, AttributeError):
+
+        async def _fetch_with_ua(user_agent: str) -> tuple[int | None, bool]:
+            try:
+                async with session.get(
+                    target,
+                    headers={"User-Agent": user_agent},
+                    timeout=aiohttp.ClientTimeout(total=timeout_s),
+                ) as resp:
+                    if resp.status != 200:
+                        return None, False
+                    html = await resp.text()
+                    return parse_client_build_version(html), True
+            except (aiohttp.ClientError, asyncio.TimeoutError, AttributeError):
+                return None, False
+
+        parsed, ok = await _fetch_with_ua(self._user_agent)
+        if parsed is not None or not ok:
+            return parsed
+
+        fallback_ua = "Mozilla/5.0 (compatible; minesweeper-sdk/build-discovery)"
+        if self._user_agent == fallback_ua:
             return None
+        parsed_fallback, _ = await _fetch_with_ua(fallback_ua)
+        return parsed_fallback
