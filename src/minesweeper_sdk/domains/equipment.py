@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from ..exceptions import ValidationError
+from ..models import CustomTalentDetail, CustomTalentsSnapshot, EquipmentSnapshot, TalentsSnapshot
 from ._helpers import require_positive_int
 
 if TYPE_CHECKING:
@@ -12,17 +13,28 @@ if TYPE_CHECKING:
 
 @dataclass(frozen=True, slots=True)
 class EquipmentQualityInfo:
-    """Equipment quality metadata returned by GetEqQualityWS."""
+    """Equipment quality metadata returned by GetEqQualityWS.
+
+    `eq_quality` preserves the observed payload value. Upstream semantic mapping of quality
+    IDs/names is not verified in-repo; unknown fields are preserved in `extra`/`raw_payload`.
+    """
 
     eq_quality: dict[str, Any]
+    extra: dict[str, Any] = field(default_factory=dict)
+    raw_payload: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
+        # Backward-compatible shape: historical API returned only eq_quality.
         return {"eq_quality": dict(self.eq_quality)}
 
 
 @dataclass(frozen=True, slots=True)
 class UserItemsInventory:
-    """User items and equipment snapshot returned by GetUserItemsWS."""
+    """User items and equipment snapshot returned by GetUserItemsWS.
+
+    Field presence is based on callsite/static evidence; item/equipment internal structures
+    and display names are not verified. Unknown fields and raw payload are preserved.
+    """
 
     user_id: int | None
     user_coins: int | float | None
@@ -31,8 +43,11 @@ class UserItemsInventory:
     tokens_used: Any
     ct: Any
     custom_talent_data: Any
+    extra: dict[str, Any] = field(default_factory=dict)
+    raw_payload: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
+        # Backward-compatible shape: historical API returned known fields only.
         return {
             "user_id": self.user_id,
             "user_coins": self.user_coins,
@@ -62,32 +77,59 @@ class EquipmentService:
     def __init__(self, client: "MinesweeperClient") -> None:
         self._client = client
 
-    async def get_equipment_data(self, *, timeout: float | None = None) -> dict[str, Any] | None:
+    async def get_equipment_data(self, *, timeout: float | None = None) -> EquipmentSnapshot | None:
         """Fetch equipment slots, boosts, and available items via GetEquipmentDataWS."""
         resp = await self._client.call_rpc("GetEquipmentDataWS", None, timeout=timeout)
-        return resp.payload if resp and isinstance(resp.payload, dict) else None
+        if resp and isinstance(resp.payload, dict):
+            p = resp.payload
+            known = {"userStat", "availableEqItems", "slots", "refreshment", "actualBoosts", "bonuses", "eliteAdded"}
+            return EquipmentSnapshot(
+                user_stat=p.get("userStat"),
+                available_eq_items=p.get("availableEqItems"),
+                slots=p.get("slots"),
+                refreshment=p.get("refreshment"),
+                actual_boosts=p.get("actualBoosts"),
+                bonuses=p.get("bonuses"),
+                elite_added=p.get("eliteAdded"),
+                extra={k: v for k, v in p.items() if k not in known},
+                raw_payload=dict(p),
+            )
+        return None
 
-    async def get_talents_data(self, *, timeout: float | None = None) -> dict[str, Any] | None:
+    async def get_talents_data(self, *, timeout: float | None = None) -> TalentsSnapshot | None:
         """Fetch talent tree data via GetTalentsDataWS."""
         resp = await self._client.call_rpc("GetTalentsDataWS", None, timeout=timeout)
-        return resp.payload if resp and isinstance(resp.payload, dict) else None
+        if resp and isinstance(resp.payload, dict):
+            return TalentsSnapshot(data=dict(resp.payload), raw_payload=dict(resp.payload))
+        return None
 
     async def get_talent_points_table(self, *, timeout: float | None = None) -> dict[str, Any] | None:
-        """Fetch experience-to-talent-points progression table via GetTalentPointsTableWS."""
+        """Fetch experience-to-talent-points progression table via GetTalentPointsTableWS.
+
+        Returns raw payload dict for backward compatibility; verified top-level field is
+        `expToTp` (runtime-response-verified schema). No unknown fields are dropped.
+        """
         resp = await self._client.call_rpc("GetTalentPointsTableWS", None, timeout=timeout)
-        return resp.payload if resp and isinstance(resp.payload, dict) else None
+        return dict(resp.payload) if resp and isinstance(resp.payload, dict) else None
 
     async def get_mercy_system(self, *, timeout: float | None = None) -> dict[str, Any] | None:
-        """Fetch mercy system status via GetMercySystemWS."""
+        """Fetch mercy system status via GetMercySystemWS.
+
+        Returns raw payload dict for backward compatibility; verified top-level field is
+        `mercySystem` (runtime-response-verified schema).
+        """
         resp = await self._client.call_rpc("GetMercySystemWS", None, timeout=timeout)
-        return resp.payload if resp and isinstance(resp.payload, dict) else None
+        return dict(resp.payload) if resp and isinstance(resp.payload, dict) else None
 
     async def get_equipment_quality(self, *, timeout: float | None = None) -> EquipmentQualityInfo | None:
         """Fetch equipment quality tiers via GetEqQualityWS."""
         resp = await self._client.call_rpc("GetEqQualityWS", None, timeout=timeout)
         if resp and isinstance(resp.payload, dict):
-            raw = resp.payload.get("eqQuality")
-            return EquipmentQualityInfo(eq_quality=raw if isinstance(raw, dict) else resp.payload)
+            p = resp.payload
+            raw = p.get("eqQuality")
+            eq_quality = raw if isinstance(raw, dict) else dict(p)
+            extra = {k: v for k, v in p.items() if k != "eqQuality"}
+            return EquipmentQualityInfo(eq_quality=eq_quality, extra=extra, raw_payload=dict(p))
         return None
 
     async def get_user_items(
@@ -104,6 +146,7 @@ class EquipmentService:
         resp = await self._client.call_rpc("GetUserItemsWS", {"userId": uid}, timeout=timeout)
         if resp and isinstance(resp.payload, dict):
             p = resp.payload
+            known = {"userId", "userCoins", "items", "eq", "tokensUsed", "ct", "customTalentData"}
             return UserItemsInventory(
                 user_id=p.get("userId"),
                 user_coins=p.get("userCoins"),
@@ -112,6 +155,8 @@ class EquipmentService:
                 tokens_used=p.get("tokensUsed"),
                 ct=p.get("ct"),
                 custom_talent_data=p.get("customTalentData"),
+                extra={k: v for k, v in p.items() if k not in known},
+                raw_payload=dict(p),
             )
         return None
 
@@ -120,14 +165,28 @@ class EquipmentService:
         user_id: int | None = None,
         *,
         timeout: float | None = None,
-    ) -> dict[str, Any] | None:
+    ) -> CustomTalentsSnapshot | None:
         """Fetch custom talents data via GetCustomTalentsDataWS."""
         if user_id is not None:
             uid = require_positive_int(user_id, "user_id")
         else:
             uid = self._client.auth.state.user_id or 0
         resp = await self._client.call_rpc("GetCustomTalentsDataWS", {"userId": uid}, timeout=timeout)
-        return resp.payload if resp and isinstance(resp.payload, dict) else None
+        if resp and isinstance(resp.payload, dict):
+            p = resp.payload
+            known = {"userItems", "userCt", "customTalentData", "maxSlots", "sales", "user", "estPrice"}
+            return CustomTalentsSnapshot(
+                user_items=p.get("userItems"),
+                user_ct=p.get("userCt"),
+                custom_talent_data=p.get("customTalentData"),
+                max_slots=p.get("maxSlots"),
+                sales=p.get("sales"),
+                user=p.get("user"),
+                est_price=p.get("estPrice"),
+                extra={k: v for k, v in p.items() if k not in known},
+                raw_payload=dict(p),
+            )
+        return None
 
     async def get_skill_points_table(
         self,
@@ -157,7 +216,7 @@ class EquipmentService:
         talent_id: int,
         *,
         timeout: float | None = None,
-    ) -> dict[str, Any] | None:
+    ) -> CustomTalentDetail | None:
         """Fetch details for a specific custom talent via GetCustomTalentDetailDataWS."""
         require_positive_int(talent_id, "talent_id")
         resp = await self._client.call_rpc(
@@ -165,4 +224,17 @@ class EquipmentService:
             {"talentId": talent_id},
             timeout=timeout,
         )
-        return resp.payload if resp and isinstance(resp.payload, dict) else None
+        if resp and isinstance(resp.payload, dict):
+            p = resp.payload
+            known = {"talent", "logs", "userData", "trade", "estPrice", "inUse"}
+            return CustomTalentDetail(
+                talent=p.get("talent"),
+                logs=p.get("logs"),
+                user_data=p.get("userData"),
+                trade=p.get("trade"),
+                est_price=p.get("estPrice"),
+                in_use=p.get("inUse"),
+                extra={k: v for k, v in p.items() if k not in known},
+                raw_payload=dict(p),
+            )
+        return None

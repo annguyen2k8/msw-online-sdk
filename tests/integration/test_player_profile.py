@@ -159,3 +159,27 @@ async def test_search_to_profile_and_cache():
                 await client.get_player_profile(999002)
     finally:
         await runner.cleanup()
+
+
+@pytest.mark.asyncio
+async def test_m12_player_profile_raw_and_unknown_preserved():
+    runner, port, _state = await _start_profile_server()
+    try:
+        cfg = ClientConfig(
+            base_url=f"http://127.0.0.1:{port}",
+            protocol_root=ROOT,
+            rate_limit_interval=0.01,
+            request_timeout=0.3,
+            reconnect=ReconnectConfig(enabled=False),
+            auth=AuthConfig(device_id="prof002", auto_authorize=True),
+        )
+        async with MinesweeperClient(cfg) as client:
+            # 5071 payload has userStat None, allTalentPoints 0, tokensUsed {} in fixture server
+            p = await client.get_player_profile(5071)
+            assert p is not None
+            assert p.raw_payload is not None
+            assert p.raw_payload["user"]["id"] == 5071
+            # no fabricated names/metadata
+            assert "displayName" not in p.to_dict()
+    finally:
+        await runner.cleanup()

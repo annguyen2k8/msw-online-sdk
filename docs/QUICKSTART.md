@@ -61,3 +61,30 @@ async with MinesweeperClient(cfg) as client:
 Safety: no fake server-change RPC, no session-file mutation by server selection, no auto-failover/session portability assumption (`UNKNOWN`).
 
 See [examples/player/player_comparison.py](../examples/player/player_comparison.py), [examples/player/batch_player_lookup.py](../examples/player/batch_player_lookup.py), [examples/domains/ecosystem_overview.py](../examples/domains/ecosystem_overview.py), [examples/domains/marketplace_and_leaderboards.py](../examples/domains/marketplace_and_leaderboards.py), [examples/domains/server_selection.py](../examples/domains/server_selection.py), and [examples/auth/auth_lifecycle.py](../examples/auth/auth_lifecycle.py).
+
+## Profile, Inventory, and Equipment Metadata (M12)
+
+```python
+profile = await client.get_player_profile(5071)
+if profile:
+    print(profile.id, profile.username)
+    print(profile.popup_rand_id)      # verified/observed top-level field when present
+    print(profile.raw_payload)         # full preserved payload for unverified fields
+
+user = await client.account.get_user_info(5071)
+if user:
+    print(user["id"], user.get("username"))  # dict-like backward compatibility
+    print(user.raw_payload)
+
+inv = await client.equipment.get_user_items(5071)
+if inv:
+    print(inv.items)                   # observed IDs/counts/structures; names not fabricated
+    print(inv.extra, inv.raw_payload)
+
+eq = await client.equipment.get_equipment_data()
+if eq:
+    print(eq.available_eq_items)       # runtime-response-verified top-level field
+    print(eq["slots"])                # dict-like backward compatibility
+```
+
+Limitations: item/equipment display names and internal slot/item schemas are exposed only when backed by verifiable evidence; otherwise raw IDs/structures are preserved and documented as unverified.

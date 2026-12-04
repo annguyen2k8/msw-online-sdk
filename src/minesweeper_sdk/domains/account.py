@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from ..exceptions import AuthorizationError
+from ..models import UserProfileSummary
 
 if TYPE_CHECKING:
     from ..client import MinesweeperClient
@@ -84,15 +85,31 @@ class AccountService:
         user_id: int | None = None,
         *,
         timeout: float | None = None,
-    ) -> dict[str, Any] | None:
-        """Fetch public user summary via GetUserInfoWS."""
+    ) -> UserProfileSummary | None:
+        """Fetch public user summary via GetUserInfoWS.
+
+        Backward-compatible dict-style access is provided by UserProfileSummary mapping methods.
+        """
         uid = user_id if user_id is not None else self._client.auth.state.user_id
         if uid is None:
             raise AuthorizationError("user_id is required when no active session is initialized")
         resp = await self._client.call_rpc("GetUserInfoWS", {"userId": int(uid)}, timeout=timeout)
         if resp and isinstance(resp.payload, dict):
-            user = resp.payload.get("user")
-            return user if isinstance(user, dict) else resp.payload
+            payload = resp.payload
+            user = payload.get("user")
+            if isinstance(user, dict) and user.get("id") is not None:
+                known = {"id", "username", "country"}
+                extra = {k: v for k, v in user.items() if k not in known}
+                extra.update({f"payload.{k}": v for k, v in payload.items() if k != "user"})
+                return UserProfileSummary(
+                    id=int(user["id"]),
+                    username=user.get("username"),
+                    country=user.get("country"),
+                    extra=extra,
+                    raw_payload=dict(payload),
+                )
+            # Preserve unknown shape safely
+            return UserProfileSummary(id=int(uid), extra={"payload": dict(payload)}, raw_payload=dict(payload))
         return None
 
     async def get_sessions(self, *, timeout: float | None = None) -> list[UserSessionRecord]:

@@ -1103,6 +1103,23 @@ class MinesweeperClient:
         if not isinstance(user, dict) or user.get("id") is None:
             return None
 
+        payload = resp.payload
+        known_top = {
+            "popupRandId",
+            "user",
+            "userStat",
+            "seasonUserStat",
+            "tokensUsed",
+            "timeResults",
+            "effResults",
+            "noUserStatExp",
+            "arenaResults",
+            "allTalentPoints",
+            "customTalentData",
+        }
+        known_user = {"id", "username", "country", "info", "deletedBy", "eliteAt", "online", "fromMobile"}
+        extra = {k: v for k, v in payload.items() if k not in known_top}
+        extra.update({f"user.{k}": v for k, v in user.items() if k not in known_user})
         profile = PlayerProfile(
             id=int(user["id"]),
             username=user.get("username"),
@@ -1112,15 +1129,18 @@ class MinesweeperClient:
             from_mobile=user.get("fromMobile"),
             elite_at=user.get("eliteAt"),
             deleted_by=user.get("deletedBy"),
-            user_stat=resp.payload.get("userStat"),
-            season_user_stat=resp.payload.get("seasonUserStat"),
-            all_talent_points=resp.payload.get("allTalentPoints"),
-            tokens_used=resp.payload.get("tokensUsed"),
-            time_results=resp.payload.get("timeResults"),
-            eff_results=resp.payload.get("effResults"),
-            arena_results=resp.payload.get("arenaResults"),
-            no_user_stat_exp=resp.payload.get("noUserStatExp"),
-            custom_talent_data=resp.payload.get("customTalentData"),
+            user_stat=payload.get("userStat"),
+            season_user_stat=payload.get("seasonUserStat"),
+            all_talent_points=payload.get("allTalentPoints"),
+            tokens_used=payload.get("tokensUsed"),
+            time_results=payload.get("timeResults"),
+            eff_results=payload.get("effResults"),
+            arena_results=payload.get("arenaResults"),
+            no_user_stat_exp=payload.get("noUserStatExp"),
+            custom_talent_data=payload.get("customTalentData"),
+            popup_rand_id=payload.get("popupRandId"),
+            extra=extra,
+            raw_payload=dict(payload),
         )
         if use_cache and ttl > 0:
             self._profile_cache[user_id] = (time.monotonic() + ttl, profile)

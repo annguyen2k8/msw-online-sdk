@@ -128,7 +128,13 @@ class PlayerSearchResult:
 
 @dataclass(frozen=True, slots=True)
 class PlayerProfile:
-    """Public player profile returned by GetUserDetailDataWS (runtime-verified fields only)."""
+    """Public player profile returned by GetUserDetailDataWS.
+
+    Verified top-level fields are exposed as typed attributes where schema evidence exists.
+    Unknown/unverified fields are preserved in `extra` and the full source payload is
+    preserved in `raw_payload` when available. This model must not be treated as a complete
+    or stable upstream schema contract beyond the verified/observed fields documented.
+    """
 
     id: int
     username: str | None
@@ -147,6 +153,9 @@ class PlayerProfile:
     arena_results: Any | None = None
     no_user_stat_exp: Any | None = None
     custom_talent_data: Any | None = None
+    popup_rand_id: str | None = None
+    extra: dict[str, Any] = field(default_factory=dict)
+    raw_payload: dict[str, Any] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """Convert PlayerProfile to a JSON-compatible dictionary preserving None values."""
@@ -257,3 +266,302 @@ class TablePage:
     init_data: dict[str, Any] = field(default_factory=dict)
     count: int | None = None
     position: int | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class UserProfileSummary:
+    """Public user summary returned by GetUserInfoWS.
+
+    Verified fields: user.id, user.username, user.country. Unknown fields are preserved
+    in `extra` and full payload in `raw_payload`.
+    """
+
+    id: int
+    username: str | None = None
+    country: str | None = None
+    extra: dict[str, Any] = field(default_factory=dict)
+    raw_payload: dict[str, Any] | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+    # Backward-compatible dict-like access: prior API returned dict payload/user dict.
+    def __getitem__(self, key: str) -> Any:
+        data = {"id": self.id, "username": self.username, "country": self.country, **self.extra}
+        return data[key]
+
+    def get(self, key: str, default: Any = None) -> Any:
+        try:
+            return self[key]
+        except KeyError:
+            return default
+
+    def keys(self):
+        return {"id": self.id, "username": self.username, "country": self.country, **self.extra}.keys()
+
+    def items(self):
+        return {"id": self.id, "username": self.username, "country": self.country, **self.extra}.items()
+
+    def __iter__(self):
+        return iter({"id": self.id, "username": self.username, "country": self.country, **self.extra})
+
+    def __len__(self) -> int:
+        return len({"id": self.id, "username": self.username, "country": self.country, **self.extra})
+
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, dict):
+            # Backward compat: older code expected a plain user dict with verified fields.
+            verified = {"id": self.id, "username": self.username, "country": self.country}
+            if set(other.keys()).issubset(verified.keys()):
+                return all(verified.get(k) == v for k, v in other.items())
+            return {"id": self.id, "username": self.username, "country": self.country, **self.extra} == other
+        if isinstance(other, UserProfileSummary):
+            return (
+                self.id == other.id
+                and self.username == other.username
+                and self.country == other.country
+                and self.extra == other.extra
+                and self.raw_payload == other.raw_payload
+            )
+        return NotImplemented
+
+
+@dataclass(frozen=True, slots=True)
+class ItemReference:
+    """Unverified item/equipment reference observed in profile/inventory payloads.
+
+    This preserves observed IDs/counts/metadata without fabricating display names.
+    """
+
+    item_id: int | str | None = None
+    item_type: int | str | None = None
+    amount: int | float | None = None
+    extra: dict[str, Any] = field(default_factory=dict)
+    raw: Any = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass(frozen=True, slots=True)
+class EquipmentSlot:
+    """Observed equipment slot entry. Structure is not fully verified upstream."""
+
+    slot: str | int | None = None
+    item: ItemReference | dict[str, Any] | Any = None
+    extra: dict[str, Any] = field(default_factory=dict)
+    raw: Any = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass(frozen=True, slots=True)
+class EquipmentSnapshot:
+    """Typed view over GetEquipmentDataWS top-level fields.
+
+    Top-level field names are runtime-response-verified in protocol schema; internal
+    item/slot structures remain unverified and are preserved as raw/extra data.
+    """
+
+    user_stat: Any = None
+    available_eq_items: Any = None
+    slots: Any = None
+    refreshment: Any = None
+    actual_boosts: Any = None
+    bonuses: Any = None
+    elite_added: Any = None
+    extra: dict[str, Any] = field(default_factory=dict)
+    raw_payload: dict[str, Any] | None = None
+
+    def _as_payload(self) -> dict[str, Any]:
+        base = dict(self.raw_payload) if isinstance(self.raw_payload, dict) else {}
+        if not base:
+            base = {
+                "userStat": self.user_stat,
+                "availableEqItems": self.available_eq_items,
+                "slots": self.slots,
+                "refreshment": self.refreshment,
+                "actualBoosts": self.actual_boosts,
+                "bonuses": self.bonuses,
+                "eliteAdded": self.elite_added,
+            }
+            base.update(self.extra)
+        return base
+
+    def to_dict(self) -> dict[str, Any]:
+        return self._as_payload()
+
+    def __getitem__(self, key: str) -> Any:
+        return self._as_payload()[key]
+
+    def get(self, key: str, default: Any = None) -> Any:
+        return self._as_payload().get(key, default)
+
+    def keys(self):
+        return self._as_payload().keys()
+
+    def items(self):
+        return self._as_payload().items()
+
+    def __iter__(self):
+        return iter(self._as_payload())
+
+    def __len__(self) -> int:
+        return len(self._as_payload())
+
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, dict):
+            return self._as_payload() == other
+        return object.__eq__(self, other)
+
+
+@dataclass(frozen=True, slots=True)
+class TalentsSnapshot:
+    """Observed GetTalentsDataWS payload wrapper.
+
+    Callsite evidence shows possible fields like userExp/userItems/userTalents/talentPoints,
+    but full schema is not runtime-verified in protocol catalog; raw payload is preserved.
+    """
+
+    data: dict[str, Any] = field(default_factory=dict)
+    raw_payload: dict[str, Any] | None = None
+
+    def _as_payload(self) -> dict[str, Any]:
+        return dict(self.raw_payload) if isinstance(self.raw_payload, dict) else dict(self.data)
+
+    def to_dict(self) -> dict[str, Any]:
+        return self._as_payload()
+
+    def __getitem__(self, key: str) -> Any:
+        return self._as_payload()[key]
+
+    def get(self, key: str, default: Any = None) -> Any:
+        return self._as_payload().get(key, default)
+
+    def keys(self):
+        return self._as_payload().keys()
+
+    def items(self):
+        return self._as_payload().items()
+
+    def __iter__(self):
+        return iter(self._as_payload())
+
+    def __len__(self) -> int:
+        return len(self._as_payload())
+
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, dict):
+            return self._as_payload() == other
+        return object.__eq__(self, other)
+
+
+@dataclass(frozen=True, slots=True)
+class CustomTalentsSnapshot:
+    """Observed GetCustomTalentsDataWS payload wrapper with raw preservation."""
+
+    user_items: Any = None
+    user_ct: Any = None
+    custom_talent_data: Any = None
+    max_slots: Any = None
+    sales: Any = None
+    user: Any = None
+    est_price: Any = None
+    extra: dict[str, Any] = field(default_factory=dict)
+    raw_payload: dict[str, Any] | None = None
+
+    def _as_payload(self) -> dict[str, Any]:
+        base = dict(self.raw_payload) if isinstance(self.raw_payload, dict) else {}
+        if not base:
+            base = {
+                "userItems": self.user_items,
+                "userCt": self.user_ct,
+                "customTalentData": self.custom_talent_data,
+                "maxSlots": self.max_slots,
+                "sales": self.sales,
+                "user": self.user,
+                "estPrice": self.est_price,
+            }
+            base.update(self.extra)
+        return base
+
+    def to_dict(self) -> dict[str, Any]:
+        return self._as_payload()
+
+    def __getitem__(self, key: str) -> Any:
+        return self._as_payload()[key]
+
+    def get(self, key: str, default: Any = None) -> Any:
+        return self._as_payload().get(key, default)
+
+    def keys(self):
+        return self._as_payload().keys()
+
+    def items(self):
+        return self._as_payload().items()
+
+    def __iter__(self):
+        return iter(self._as_payload())
+
+    def __len__(self) -> int:
+        return len(self._as_payload())
+
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, dict):
+            return self._as_payload() == other
+        return object.__eq__(self, other)
+
+
+@dataclass(frozen=True, slots=True)
+class CustomTalentDetail:
+    """Observed GetCustomTalentDetailDataWS payload wrapper with raw preservation."""
+
+    talent: Any = None
+    logs: Any = None
+    user_data: Any = None
+    trade: Any = None
+    est_price: Any = None
+    in_use: Any = None
+    extra: dict[str, Any] = field(default_factory=dict)
+    raw_payload: dict[str, Any] | None = None
+
+    def _as_payload(self) -> dict[str, Any]:
+        base = dict(self.raw_payload) if isinstance(self.raw_payload, dict) else {}
+        if not base:
+            base = {
+                "talent": self.talent,
+                "logs": self.logs,
+                "userData": self.user_data,
+                "trade": self.trade,
+                "estPrice": self.est_price,
+                "inUse": self.in_use,
+            }
+            base.update(self.extra)
+        return base
+
+    def to_dict(self) -> dict[str, Any]:
+        return self._as_payload()
+
+    def __getitem__(self, key: str) -> Any:
+        return self._as_payload()[key]
+
+    def get(self, key: str, default: Any = None) -> Any:
+        return self._as_payload().get(key, default)
+
+    def keys(self):
+        return self._as_payload().keys()
+
+    def items(self):
+        return self._as_payload().items()
+
+    def __iter__(self):
+        return iter(self._as_payload())
+
+    def __len__(self) -> int:
+        return len(self._as_payload())
+
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, dict):
+            return self._as_payload() == other
+        return object.__eq__(self, other)
