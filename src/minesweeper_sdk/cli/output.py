@@ -7,7 +7,7 @@ import sys
 from typing import Any
 
 from .context import json_ready
-from .terminal import Style, terminal_width, visible_len
+from .terminal import ITEM_NAME_COLOR_KEYS, Style, terminal_width, visible_len
 
 
 def emit_success(command: str, data: Any, *, as_json: bool) -> None:
@@ -118,6 +118,21 @@ def _render_human(value: Any, *, indent: int = 0, key: str | None = None) -> lis
     return [f"{prefix}{label}{_format_scalar(json_ready(value))}"]
 
 
+def _colorize_known_item_name(style: Style, text: str) -> str:
+    # Only colorize evidence-backed item identities (name + optional " xN" suffix).
+    name = text
+    suffix = ""
+    if " x" in text:
+        maybe_name, maybe_n = text.rsplit(" x", 1)
+        if maybe_n.strip() and maybe_n.strip().replace(",", "").replace(".", "").isdigit():
+            name = maybe_name
+            suffix = " x" + maybe_n
+    key = ITEM_NAME_COLOR_KEYS.get(name)
+    if key:
+        return style.item(name, key) + suffix
+    return text
+
+
 def _styled_line(style: Style, line: str) -> str:
     # Colorize "Label: value" conservatively.
     if ": " in line:
@@ -141,6 +156,10 @@ def _styled_line(style: Style, line: str) -> str:
         return _style_equipment_line(style, line)
     if "Unknown" in line:
         return style.unknown(line)
+    # Resource list lines may be plain "Name xN".
+    colored = _colorize_known_item_name(style, line)
+    if colored != line:
+        return colored
     return line
 
 

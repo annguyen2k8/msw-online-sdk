@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from .context import json_ready
+from .terminal import ARENA_COIN_ID_COLOR_KEYS, GEM_ID_COLOR_KEYS, PARTS_ID_COLOR_KEYS
 
 SLOT_LABELS = {"0": "Engine", "1": "Hull", "2": "Torpedoes", "3": "Radar", "4": "Sonar"}
 MODE_LABELS = {
@@ -224,6 +225,13 @@ def resolve_item_display(raw_id: Any, *, catalog: Any = None, context: str = "it
         meta = resolve_inventory_metadata(rid, catalog=catalog)
         if meta.display_name and meta.resolution_status == MetadataResolutionStatus.RESOLVED:
             kind = meta.category or context
+            color_key = None
+            if kind == "gem":
+                color_key = GEM_ID_COLOR_KEYS.get(rid)
+            elif kind in ("arena_coin", "arena_coin_short"):
+                color_key = ARENA_COIN_ID_COLOR_KEYS.get(rid)
+            elif kind == "equipment_part":
+                color_key = PARTS_ID_COLOR_KEYS.get(rid)
             return {
                 "name": meta.display_name,
                 "id": rid,
@@ -235,9 +243,17 @@ def resolve_item_display(raw_id: Any, *, catalog: Any = None, context: str = "it
                 "rarity": None,
                 "model_code": None,
                 "equipment_type": None,
+                "color_key": color_key,
                 "provenance": {"catalog_build": meta.build, "catalog_locale": meta.locale, "evidence_level": meta.evidence_level},
             }
         kind = meta.category if meta.category and meta.category != "unknown" else context
+        color_key = None
+        if kind == "gem":
+            color_key = GEM_ID_COLOR_KEYS.get(rid)
+        elif kind in ("arena_coin", "arena_coin_short"):
+            color_key = ARENA_COIN_ID_COLOR_KEYS.get(rid)
+        elif kind == "equipment_part":
+            color_key = PARTS_ID_COLOR_KEYS.get(rid)
         return {
             "name": profile_unknown_name(kind, rid),
             "id": rid,
@@ -249,6 +265,7 @@ def resolve_item_display(raw_id: Any, *, catalog: Any = None, context: str = "it
             "rarity": None,
             "model_code": None,
             "equipment_type": None,
+            "color_key": color_key,
             "provenance": {"catalog_build": meta.build, "catalog_locale": meta.locale, "evidence_level": meta.evidence_level},
         }
     except Exception:  # noqa: BLE001

@@ -134,13 +134,13 @@ Unknown/unresolved metadata is shown explicitly (for example `Unknown item (ID: 
 
 Equipment rarity is shown as **text + color** (color is never the only indicator). Verified rarity tiers/prefix mapping used for model codes:
 
-| Rarity | Prefixes | HEX (canonical) | ANSI 256 (computed) |
-|---|---|---:|---:|
-| Common | `CE, CH, CT, CR, CS` | `#4ADE80` | `78` |
-| Rare | `RE, RH, RT, RR, RS` | `#38BDF8` | `75` |
-| Unique | `UE, UH, UT, UR, US` | `#C084FC` | `141` |
-| Legendary | `LE, LH, LT, LR, LS` | `#FBBF24` | `214` |
-| Perfect | `PE, PH, PT, PR, PS` | `#FB7185` | `204` |
+| Rarity | Prefixes | Source HEX (from `assets/styles-1064.css`) | Terminal-adapted HEX | ANSI 256 (terminal) |
+|---|---|---:|---:|---:|
+| Common | `CE, CH, CT, CR, CS` | `#3C763D` | `#5FD75F` | `77` |
+| Rare | `RE, RH, RT, RR, RS` | `#236A97` | `#5FAFD7` | `74` |
+| Unique | `UE, UH, UT, UR, US` | `#A040C0` | `#D787FF` | `177` |
+| Legendary | `LE, LH, LT, LR, LS` | `#D05000` | `#FFAF00` | `214` |
+| Perfect | `PE, PH, PT, PR, PS` | `#A94442` | `#FF5F5F` | `203` |
 
 Rendering behavior:
 - Uses ANSI truecolor when enabled; falls back to ANSI 256-color when truecolor is not advertised.

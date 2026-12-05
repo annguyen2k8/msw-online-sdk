@@ -95,36 +95,44 @@ def test_format_duration_ms_human_readable() -> None:
 
 
 def test_equipment_rarity_palette_hex_and_ansi256() -> None:
-    assert RARITY_COLOR_SPECS["common"].hex == "#4ADE80"
-    assert RARITY_COLOR_SPECS["rare"].hex == "#38BDF8"
-    assert RARITY_COLOR_SPECS["unique"].hex == "#C084FC"
-    assert RARITY_COLOR_SPECS["legendary"].hex == "#FBBF24"
-    assert RARITY_COLOR_SPECS["perfect"].hex == "#FB7185"
+    # Source-backed rarity text colors from assets/styles-1064.css (.equipment-rarity-0..5).
+    # Terminal colors are adapted for dark-background readability.
+    assert RARITY_COLOR_SPECS["common"].source_hex == "#3C763D"
+    assert RARITY_COLOR_SPECS["rare"].source_hex == "#236A97"
+    assert RARITY_COLOR_SPECS["unique"].source_hex == "#A040C0"
+    assert RARITY_COLOR_SPECS["legendary"].source_hex == "#D05000"
+    assert RARITY_COLOR_SPECS["perfect"].source_hex == "#A94442"
+    # Terminal-adapted hex (canonical for renderer).
+    assert RARITY_COLOR_SPECS["common"].hex == "#5FD75F"
+    assert RARITY_COLOR_SPECS["rare"].hex == "#5FAFD7"
+    assert RARITY_COLOR_SPECS["unique"].hex == "#D787FF"
+    assert RARITY_COLOR_SPECS["legendary"].hex == "#FFAF00"
+    assert RARITY_COLOR_SPECS["perfect"].hex == "#FF5F5F"
     # Nearest xterm-256 mapping (computed against real 256-color palette).
-    assert RARITY_COLOR_SPECS["common"].ansi256 == nearest_ansi256("#4ADE80")
-    assert RARITY_COLOR_SPECS["rare"].ansi256 == nearest_ansi256("#38BDF8")
-    assert RARITY_COLOR_SPECS["unique"].ansi256 == nearest_ansi256("#C084FC")
-    assert RARITY_COLOR_SPECS["legendary"].ansi256 == nearest_ansi256("#FBBF24")
-    assert RARITY_COLOR_SPECS["perfect"].ansi256 == nearest_ansi256("#FB7185")
+    assert RARITY_COLOR_SPECS["common"].ansi256 == nearest_ansi256("#5FD75F")
+    assert RARITY_COLOR_SPECS["rare"].ansi256 == nearest_ansi256("#5FAFD7")
+    assert RARITY_COLOR_SPECS["unique"].ansi256 == nearest_ansi256("#D787FF")
+    assert RARITY_COLOR_SPECS["legendary"].ansi256 == nearest_ansi256("#FFAF00")
+    assert RARITY_COLOR_SPECS["perfect"].ansi256 == nearest_ansi256("#FF5F5F")
     # Stable expected values for this palette.
-    assert RARITY_COLOR_SPECS["common"].ansi256 == 78
-    assert RARITY_COLOR_SPECS["rare"].ansi256 == 75
-    assert RARITY_COLOR_SPECS["unique"].ansi256 == 141
+    assert RARITY_COLOR_SPECS["common"].ansi256 == 77
+    assert RARITY_COLOR_SPECS["rare"].ansi256 == 74
+    assert RARITY_COLOR_SPECS["unique"].ansi256 == 177
     assert RARITY_COLOR_SPECS["legendary"].ansi256 == 214
-    assert RARITY_COLOR_SPECS["perfect"].ansi256 == 204
+    assert RARITY_COLOR_SPECS["perfect"].ansi256 == 203
 
 
 def test_rarity_style_truecolor_and_256_fallback(monkeypatch) -> None:
     monkeypatch.setenv("COLORTERM", "truecolor")
     s_true = Style(enabled=True, truecolor=True)
     out = s_true.rarity("Rare Engine", "rare")
-    assert "\x1b[38;2;56;189;248m" in out
+    assert "\x1b[38;2;95;175;215m" in out
     assert "Rare Engine" in out
     assert out.endswith("\x1b[0m")
 
     s_256 = Style(enabled=True, truecolor=False)
     out2 = s_256.rarity("Perfect Sonar", "perfect", bold=True)
-    assert "\x1b[38;5;204m" in out2
+    assert "\x1b[38;5;203m" in out2
     assert "\x1b[1m" in out2
 
 
@@ -207,7 +215,6 @@ def test_terminal_width_respects_columns_env(monkeypatch) -> None:
 
 def test_profile_cli_detailed_flag_and_json_compat(capsys, monkeypatch, tmp_path) -> None:
     import json
-    from pathlib import Path
 
     from minesweeper_sdk.auth.persistence import save_session_file
     from minesweeper_sdk.auth.session import SessionInfo
@@ -294,3 +301,24 @@ def test_profile_equipment_human_command(capsys, monkeypatch, tmp_path) -> None:
     assert "[RARE]" in out.out
     assert "[PERFECT]" in out.out
     assert "Modifiers:" in out.out
+
+
+def test_item_identity_color_evidence_is_source_backed() -> None:
+    from minesweeper_sdk.cli.terminal import ITEM_COLOR_SPECS, color_inventory
+
+    # Minecoin icon fill from /img/item/coin.svg
+    assert ITEM_COLOR_SPECS["minecoin"].source_hex == "#FFD578"
+    # Gem icon fills from /img/gems/{id}.svg
+    assert ITEM_COLOR_SPECS["gem_topaz"].source_hex == "#FF8844"
+    assert ITEM_COLOR_SPECS["gem_ruby"].source_hex == "#FF6677"
+    assert ITEM_COLOR_SPECS["gem_sapphire"].source_hex == "#33BBFF"
+    # Arena coin icon fills from /img/arena-coins/{id}.svg
+    assert ITEM_COLOR_SPECS["arena_coin_gold"].source_hex == "#FFAA44"
+    assert ITEM_COLOR_SPECS["arena_coin_copper"].source_hex == "#FF9977"
+
+    inv = color_inventory()
+    keys = {row["key"] for row in inv}
+    assert "common" in keys
+    assert "minecoin" in keys
+    assert "gem_topaz" in keys
+    assert all(row["source"] for row in inv)
