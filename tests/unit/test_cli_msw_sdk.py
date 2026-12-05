@@ -732,3 +732,212 @@ def test_legacy_entrypoint_help_and_version_subprocess() -> None:
     assert proc2.returncode == 0
     payload = json.loads(proc2.stdout)
     assert payload["sdk_version"] == __version__
+
+
+def test_profile_human_output_is_name_first_and_grouped(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class FakePlayer:
+        async def get_profile(self, user_id, timeout=None):
+            return {
+                "id": user_id,
+                "username": "Anzuno",
+                "country": "VN",
+                "online": False,
+                "user_stat": {
+                    "games": 5752,
+                    "winsAll": 1007,
+                    "mastery1": 80,
+                    "mastery1Time": 16060,
+                    "ws1": 18,
+                    "ws1Time": 22834,
+                    "arenaPoints": 6,
+                    "arenaDuration": 8307807,
+                    "items": {
+                        "1": 3,      # Topaz
+                        "17": 3,     # Rare parts
+                        "42": 75,    # Copper arena coins
+                        "32": 2,     # unknown/unmapped in catalog
+                        "456382710": 1,  # encoded equipment
+                    },
+                    "eq": {
+                        "0": 456382710,
+                        "3": 148103238,
+                        "4": None,
+                    },
+                    "boosts": {"456382710": 1803883465739},
+                },
+                "raw_payload": {"token": "SECRET"},
+            }
+
+    class FakeClient:
+        auth = type("A", (), {"get_session_info": lambda self: SessionInfo(False, False, True, None, None, None, None, False, False, None, None, None, None, None)})()
+        player = FakePlayer()
+        equipment = type("E", (), {})()
+        async def __aenter__(self):
+            return self
+        async def __aexit__(self, *a):
+            return None
+        async def close(self):
+            return None
+        async def authorize(self):
+            return None
+        async def connect_role(self, role="main"):
+            return None
+
+    import minesweeper_sdk.cli.main as cli_main_mod
+
+    monkeypatch.setattr(cli_main_mod, "MinesweeperClient", FakeClient)
+    code, out, err = run_cli(["profile", "--user-id", "36688562"], capsys)
+    assert code == EXIT_OK
+    assert err == ""
+    # grouped/name-first
+    assert "Profile (name-first summary)" in out
+    assert "Identity:" in out
+    assert "General Statistics:" in out
+    assert "Mastery:" in out
+    assert "Win Streaks:" in out
+    assert "Arena:" in out
+    assert "Equipped Items:" in out
+    assert "Gems:" in out
+    # resolved names present
+    assert "Topaz" in out
+    assert "Rare parts" in out
+    assert "Copper arena coins" in out
+    assert "Rare Engine" in out
+    assert "Rare Radar" in out
+    # unknown is explicit, not fabricated
+    assert "Unknown" in out
+    assert "(ID: 32)" in out
+    # no numeric-id-as-name-only lines for known items; names come first
+    assert "Engine: Rare Engine" in out
+    # raw/redacted details still present
+    assert "Raw details (redacted):" in out
+    assert "token: [REDACTED]" in out
+    assert "SECRET" not in out
+    # quantities shown
+    assert "x3" in out
+    assert "x75" in out
+
+
+def test_profile_human_output_unknown_and_unresolved_do_not_fabricate(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class FakePlayer:
+        async def get_profile(self, user_id, timeout=None):
+            return {
+                "id": user_id,
+                "username": "u",
+                "user_stat": {
+                    "items": {"32": 2, "59": 1},
+                    "eq": {"0": 99999999999999999999, "1": None},
+                },
+            }
+
+    class FakeClient:
+        auth = type("A", (), {"get_session_info": lambda self: SessionInfo(False, False, True, None, None, None, None, False, False, None, None, None, None, None)})()
+        player = FakePlayer()
+        equipment = type("E", (), {})()
+        async def __aenter__(self): return self
+        async def __aexit__(self, *a): return None
+        async def close(self): return None
+        async def authorize(self): return None
+        async def connect_role(self, role="main"): return None
+
+    import minesweeper_sdk.cli.main as cli_main_mod
+    monkeypatch.setattr(cli_main_mod, "MinesweeperClient", FakeClient)
+    code, out, _err = run_cli(["profile", "--user-id", "1"], capsys)
+    assert code == EXIT_OK
+    # unresolved/unknown must be explicit labels with ID
+    assert "Unknown" in out
+    assert "(ID: 32)" in out
+    assert "(ID: 59)" in out
+    assert "(ID: 99999999999999999999)" in out
+    # must not invent a fake pretty name
+    assert "Magic" not in out
+    assert "Sword" not in out
+
+
+def test_profile_json_preserves_raw_ids_and_provenance_fields(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    class FakePlayer:
+        async def get_profile(self, user_id, timeout=None):
+            return {
+                "id": user_id,
+                "user_stat": {
+                    "items": {"1": 3, "999999": 2},
+                    "eq": {"0": 456382710},
+                },
+                "raw_payload": {"keep": "yes", "token": "SECRET"},
+            }
+
+    class FakeClient:
+        auth = type("A", (), {"get_session_info": lambda self: SessionInfo(False, False, True, None, None, None, None, False, False, None, None, None, None, None)})()
+        player = FakePlayer()
+        equipment = type("E", (), {})()
+        async def __aenter__(self): return self
+        async def __aexit__(self, *a): return None
+        async def close(self): return None
+        async def authorize(self): return None
+        async def connect_role(self, role="main"): return None
+
+    import minesweeper_sdk.cli.main as cli_main_mod
+    monkeypatch.setattr(cli_main_mod, "MinesweeperClient", FakeClient)
+    code, out, _err = run_cli(["profile", "--user-id", "7", "--json"], capsys)
+    assert code == EXIT_OK
+    payload = json.loads(out)
+    profile = payload["data"]["profile"]
+    # raw IDs preserved
+    assert profile["user_stat"]["items"]["1"] == 3
+    assert profile["user_stat"]["items"]["999999"] == 2
+    assert profile["user_stat"]["eq"]["0"] == 456382710
+    # raw payload preserved (but redacted for sensitive keys)
+    assert profile["raw_payload"]["keep"] == "yes"
+    assert profile["raw_payload"]["token"] == "[REDACTED]"
+    # no display-only mutation of JSON schema
+    assert "display_name" not in profile["user_stat"]["items"]
+
+
+def test_profile_inventory_human_output_name_first(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    session_file = tmp_path / "s.json"
+    save_session_file(session_file, device_id="abc1234", session_token="SECRET")
+
+    class FakeEquipment:
+        async def get_user_items(self, user_id, timeout=None):
+            return {"userId": user_id, "userCoins": 10, "items": {"1": 2, "32": 1}, "eq": {"0": 456382710}}
+        async def get_equipment_data(self, timeout=None):
+            return {}
+        async def get_talents_data(self, timeout=None):
+            return {}
+
+    class FakeClient:
+        auth = type("A", (), {"get_session_info": lambda self: SessionInfo(True, True, False, 7, "u", "abc1234", None, False, False, None, None, None, None, 1)})()
+        player = type("P", (), {})()
+        equipment = FakeEquipment()
+        async def close(self): return None
+        async def connect_role(self, role="main"): return None
+
+    async def fake_from_session_file(path):
+        return FakeClient()
+
+    import minesweeper_sdk.cli.main as cli_main_mod
+    monkeypatch.setattr(cli_main_mod, "MinesweeperClient", type("X", (), {"from_session_file": staticmethod(fake_from_session_file)}))
+
+    code, out, err = run_cli(["profile", "inventory", "--session-file", str(session_file), "--user-id", "7"], capsys)
+    assert code == EXIT_OK
+    assert err == ""
+    assert "Inventory (name-first summary)" in out
+    assert "Topaz" in out
+    assert "Unknown item (ID: 32)" in out
+    assert "Rare Engine" in out
+    assert "SECRET" not in out
+
+    # JSON mode remains structured and raw
+    code, out, _err = run_cli(["profile", "inventory", "--session-file", str(session_file), "--user-id", "7", "--json"], capsys)
+    assert code == EXIT_OK
+    payload = json.loads(out)
+    assert payload["data"]["inventory"]["items"]["1"] == 2
+    assert payload["data"]["inventory"]["items"]["32"] == 1

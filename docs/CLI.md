@@ -126,6 +126,8 @@ Profile commands use existing SDK APIs:
 
 These are read-only network operations. They do not perform gameplay actions or state-changing mutations.
 
+Human output for `profile show` and `profile inventory` is name-first/grouped when data is available (resolved names, quantities, and available decoded equipment attributes). Unknown/unresolved metadata is shown explicitly as `Unknown <kind> (ID: <id>)` (no fabricated names, no numeric ID used as a name substitute). JSON output remains machine-compatible and preserves raw IDs/fields/provenance; sensitive fields remain redacted.
+
 ## Notes
 
 - `session save` also accepts `--source PATH` as an alternative to positional source.
