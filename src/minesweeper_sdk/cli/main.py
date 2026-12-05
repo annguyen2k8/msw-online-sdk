@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import sys
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -48,6 +49,15 @@ __all__ = [
     "build_parser",
     "main",
 ]
+
+# Make this module callable so `from minesweeper_sdk.cli import main` remains usable
+# even after Python binds the submodule to package attribute `main`.
+class _CallableModule(type(sys.modules[__name__])):
+    def __call__(self, argv: Sequence[str] | None = None) -> int:  # pragma: no cover - import/compat shim
+        return main(argv)
+
+sys.modules[__name__].__class__ = _CallableModule
+
 
 
 def _command_name(args: Any) -> str:

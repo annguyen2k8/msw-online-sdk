@@ -111,6 +111,7 @@ def build_parser() -> argparse.ArgumentParser:
     profile_show = profile_sub.add_parser("show", help="Fetch player profile (network)", parents=[common])
     profile_show.add_argument("--user-id", type=int, default=None, help="User ID (defaults to authenticated session user)")
     profile_show.add_argument("--session-file", type=Path, default=None, help="Optional session file for authenticated access")
+    profile_show.add_argument("--detailed", action="store_true", help="Show detailed profile sections")
     add_timeout_arg(profile_show)
 
     profile_inv = profile_sub.add_parser("inventory", help="Fetch user inventory/items (network)", parents=[common])
@@ -129,6 +130,7 @@ def build_parser() -> argparse.ArgumentParser:
     # default profile action
     profile.add_argument("--user-id", type=int, default=None, help="User ID for `msw-sdk profile`")
     profile.add_argument("--session-file", type=Path, default=None, help="Optional session file for authenticated access")
+    profile.add_argument("--detailed", action="store_true", help="Show detailed profile sections")
     add_timeout_arg(profile)
 
     return parser

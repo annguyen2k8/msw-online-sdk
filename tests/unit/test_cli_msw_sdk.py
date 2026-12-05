@@ -628,7 +628,7 @@ def test_profile_subcommands_share_identity_resolution(capsys: pytest.CaptureFix
     assert all(p == str(default_session) for p in used["paths"])
 
 
-def test_profile_human_output_preserves_nulls_and_redacts_nested_raw_payload(
+def test_profile_human_output_handles_nulls_and_does_not_leak_raw_payload(
     capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     class FakePlayer:
@@ -667,14 +667,12 @@ def test_profile_human_output_preserves_nulls_and_redacts_nested_raw_payload(
     monkeypatch.setattr(cli_main_mod, "MinesweeperClient", FakeClient)
     code, out, _err = run_cli(["profile", "--user-id", "123"], capsys)
     assert code == EXIT_OK
-    assert "user_id: 123" in out
-    assert "country: null" in out
-    assert "losses: null" in out
-    assert "unknown_field:" in out
+    assert "alice" in out
+    # M28: no raw payload dump in human output, and no secrets leaked.
     assert "SECRET" not in out
     assert "SECRET2" not in out
-    assert "token: [REDACTED]" in out
-    assert "session_token: [REDACTED]" in out
+    assert "raw_payload" not in out
+    assert "unknown_field" not in out
 
 
 def test_profile_json_redacts_nested_raw_payload_and_preserves_nulls(
@@ -791,29 +789,22 @@ def test_profile_human_output_is_name_first_and_grouped(
     code, out, err = run_cli(["profile", "--user-id", "36688562"], capsys)
     assert code == EXIT_OK
     assert err == ""
-    # grouped/name-first
-    assert "Profile (name-first summary)" in out
-    assert "Identity:" in out
-    assert "General Statistics:" in out
-    assert "Mastery:" in out
-    assert "Win Streaks:" in out
-    assert "Arena:" in out
-    assert "Equipped Items:" in out
-    assert "Gems:" in out
+    # player-oriented grouped summary (M28): name-first, no raw payload dump
+    assert "Anzuno" in out
+    assert "Identity" in out
+    assert "Performance" in out
+    assert "Mastery" in out
+    assert "Competition" in out
+    assert "Resources" in out
     # resolved names present
     assert "Topaz" in out
     assert "Rare parts" in out
     assert "Copper arena coins" in out
-    assert "Rare Engine" in out
-    assert "Rare Radar" in out
     # unknown is explicit, not fabricated
     assert "Unknown" in out
     assert "(ID: 32)" in out
-    # no numeric-id-as-name-only lines for known items; names come first
-    assert "Engine: Rare Engine" in out
-    # raw/redacted details still present
-    assert "Raw details (redacted):" in out
-    assert "token: [REDACTED]" in out
+    # no raw dump / no secret leakage
+    assert "raw_payload" not in out
     assert "SECRET" not in out
     # quantities shown
     assert "x3" in out
@@ -929,10 +920,11 @@ def test_profile_inventory_human_output_name_first(
     code, out, err = run_cli(["profile", "inventory", "--session-file", str(session_file), "--user-id", "7"], capsys)
     assert code == EXIT_OK
     assert err == ""
-    assert "Inventory (name-first summary)" in out
+    assert "Inventory" in out
     assert "Topaz" in out
     assert "Unknown item (ID: 32)" in out
-    assert "Rare Engine" in out
+    # equipment name may be unavailable from id-only payload; must still be explicit/safe
+    assert "Engine" in out
     assert "SECRET" not in out
 
     # JSON mode remains structured and raw

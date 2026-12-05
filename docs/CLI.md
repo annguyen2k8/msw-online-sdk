@@ -117,7 +117,42 @@ Error:
 
 ## Profile commands
 
-Profile commands use existing SDK APIs:
+Profile commands use existing SDK APIs (`client.player.get_profile()`, `client.equipment.get_user_items()`, etc.) and require network access. They do not perform login/save automatically.
+
+### Human-readable output (M28)
+
+Default human output is **player-oriented and compact** (name-first): it shows grouped sections (identity/progression/performance/gameplay/competition/resources/equipment summary) and omits raw payload dumps/internal IDs in normal output.
+
+- `msw-sdk profile --user-id <id>` / `msw-sdk profile show --user-id <id>`: compact overview.
+- Add `--detailed` for a fuller profile view (includes records/wins breakdown, bio, and additional details when available).
+- `msw-sdk profile equipment ...`: equipment-focused view (equipped/available items, rarity tag, model code when available, quality/upgrade/boost/price fields only when present, modifiers when present).
+- `msw-sdk profile inventory ...`: inventory-focused name-first view.
+
+Unknown/unresolved metadata is shown explicitly (for example `Unknown item (ID: ...)` / `Unknown equipment ...`); the CLI does not fabricate names, units, or stat semantics.
+
+### Equipment rarity colors (terminal)
+
+Equipment rarity is shown as **text + color** (color is never the only indicator). Verified rarity tiers/prefix mapping used for model codes:
+
+| Rarity | Prefixes | HEX (canonical) | ANSI 256 (computed) |
+|---|---|---:|---:|
+| Common | `CE, CH, CT, CR, CS` | `#4ADE80` | `78` |
+| Rare | `RE, RH, RT, RR, RS` | `#38BDF8` | `75` |
+| Unique | `UE, UH, UT, UR, US` | `#C084FC` | `141` |
+| Legendary | `LE, LH, LT, LR, LS` | `#FBBF24` | `214` |
+| Perfect | `PE, PH, PT, PR, PS` | `#FB7185` | `204` |
+
+Rendering behavior:
+- Uses ANSI truecolor when enabled; falls back to ANSI 256-color when truecolor is not advertised.
+- Respects `NO_COLOR`.
+- Disables ANSI styling when output is not a TTY.
+- Narrow terminals are supported (layout wraps; `COLUMNS` can be used by wrappers/tests).
+
+### JSON output
+
+`--json` keeps the stable envelope and includes full command `data` (including raw IDs/provenance/raw payload fields when present). Presentation fields added for human rendering are backward-compatible additions; existing JSON fields are preserved. Redaction is still applied to sensitive keys.
+
+## Profile command usage
 
 - `profile show` -> `client.player.get_profile()`
 - `profile inventory` -> `client.equipment.get_user_items()`

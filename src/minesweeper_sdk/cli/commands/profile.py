@@ -12,6 +12,7 @@ from ..context import (
     with_client,
 )
 from ..errors import EXIT_NOT_FOUND, CLIError
+from ..profile_presentation import build_profile_presentation
 
 
 async def cmd_profile_show(args: Any) -> dict[str, Any]:
@@ -49,6 +50,7 @@ async def cmd_profile_show(args: Any) -> dict[str, Any]:
                 "profile": normalize_profile_payload(profile),
             }
         )
+        data["presentation"] = build_profile_presentation("profile.show", data, detailed=bool(getattr(args, "detailed", False)))
         return data
     finally:
         await client.close()
@@ -82,6 +84,7 @@ async def cmd_profile_inventory(args: Any) -> dict[str, Any]:
                 "inventory": normalize_profile_payload(inv),
             }
         )
+        data["presentation"] = build_profile_presentation("profile.inventory", data)
         return data
     finally:
         await client.close()
@@ -98,6 +101,7 @@ async def cmd_profile_equipment(args: Any) -> dict[str, Any]:
             session_source=session_source,
         )
         data["equipment"] = normalize_profile_payload(eq)
+        data["presentation"] = build_profile_presentation("profile.equipment", data)
         return data
     finally:
         await client.close()
@@ -114,6 +118,7 @@ async def cmd_profile_talents(args: Any) -> dict[str, Any]:
             session_source=session_source,
         )
         data["talents"] = normalize_profile_payload(talents)
+        data["presentation"] = build_profile_presentation("profile.talents", data)
         return data
     finally:
         await client.close()

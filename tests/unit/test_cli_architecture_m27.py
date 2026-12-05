@@ -4,7 +4,6 @@ import importlib
 import subprocess
 import sys
 
-from minesweeper_sdk.cli import main as cli_entry
 from minesweeper_sdk.cli.errors import (
     EXIT_AUTH,
     EXIT_INTERRUPTED,
@@ -38,6 +37,8 @@ def test_parser_and_entrypoint_smoke() -> None:
     assert args.profile_cmd == "inventory"
     assert args.user_id == 7
     # package entrypoint delegates to cli.main.main
+    from minesweeper_sdk.cli import main as cli_entry
+
     assert cli_entry([]) == EXIT_OK
 
 
