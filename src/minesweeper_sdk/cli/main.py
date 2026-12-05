@@ -7,11 +7,11 @@ import asyncio
 import getpass
 import json
 import logging
-import os
 import sys
+from collections.abc import Sequence
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
-from typing import Any, NoReturn, Sequence
+from typing import Any
 
 from .. import __version__
 from ..auth.persistence import load_session_file
@@ -108,7 +108,7 @@ def _json_ready(value: Any, *, key: str | None = None) -> Any:
     if hasattr(value, "to_dict") and callable(value.to_dict):
         try:
             return _json_ready(value.to_dict())
-        except Exception:
+        except (AttributeError, TypeError, ValueError):
             return str(value)
     return str(value)
 
@@ -147,28 +147,100 @@ def _emit_error(
         print(f"Error: {message}", file=sys.stderr)
 
 
+def _is_scalar(value: Any) -> bool:
+    return value is None or isinstance(value, (str, int, float, bool))
+
+
+def _format_scalar(value: Any) -> str:
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    return str(value)
+
+
+def _summarize_value(value: Any) -> str:
+    if isinstance(value, dict):
+        return f"object[{len(value)}]"
+    if isinstance(value, list):
+        return f"list[{len(value)}]"
+    return _format_scalar(value)
+
+
+def _render_human(value: Any, *, indent: int = 0, key: str | None = None) -> list[str]:
+    prefix = "  " * indent
+    label = f"{key}: " if key is not None else ""
+    if isinstance(value, dict):
+        lines: list[str] = []
+        if key is not None:
+            lines.append(f"{prefix}{key}:")
+        child_prefix = prefix if key is None else prefix + "  "
+        if not value:
+            lines.append(f"{child_prefix}(empty)")
+            return lines
+        for k, v in value.items():
+            if isinstance(v, dict):
+                if not v:
+                    lines.append(f"{child_prefix}{k}: {{}}")
+                else:
+                    lines.append(f"{child_prefix}{k}:")
+                    lines.extend(_render_human(v, indent=indent + (2 if key is not None else 1)))
+            elif isinstance(v, list):
+                if not v:
+                    lines.append(f"{child_prefix}{k}: []")
+                elif all(_is_scalar(x) for x in v):
+                    rendered = ", ".join(_format_scalar(_json_ready(x)) for x in v)
+                    lines.append(f"{child_prefix}{k}: [{rendered}]")
+                else:
+                    lines.append(f"{child_prefix}{k}:")
+                    for i, item in enumerate(v):
+                        if _is_scalar(item):
+                            lines.append(f"{child_prefix}  - {_format_scalar(_json_ready(item))}")
+                        elif isinstance(item, dict):
+                            lines.append(f"{child_prefix}  - [{i}]")
+                            lines.extend(_render_human(_json_ready(item), indent=indent + (3 if key is not None else 2)))
+                        elif isinstance(item, list):
+                            lines.append(f"{child_prefix}  - [{i}] {_summarize_value(_json_ready(item))}")
+                            lines.extend(_render_human(_json_ready(item), indent=indent + (3 if key is not None else 2)))
+                        else:
+                            lines.append(f"{child_prefix}  - {_format_scalar(_json_ready(item))}")
+            else:
+                lines.append(f"{child_prefix}{k}: {_format_scalar(_json_ready(v))}")
+        return lines
+    if isinstance(value, list):
+        lines = []
+        if key is not None:
+            lines.append(f"{prefix}{key}:")
+            child_prefix = prefix + "  "
+        else:
+            child_prefix = prefix
+        if not value:
+            lines.append(f"{child_prefix}[]")
+            return lines
+        for i, item in enumerate(value):
+            if _is_scalar(item):
+                lines.append(f"{child_prefix}- {_format_scalar(_json_ready(item))}")
+            elif isinstance(item, dict):
+                lines.append(f"{child_prefix}- [{i}]")
+                lines.extend(_render_human(_json_ready(item), indent=len(child_prefix)//2 + 1))
+            else:
+                lines.append(f"{child_prefix}- {_summarize_value(_json_ready(item))}")
+        return lines
+    return [f"{prefix}{label}{_format_scalar(_json_ready(value))}"]
+
+
 def _emit_human(data: Any) -> None:
     if data is None:
         return
-    if isinstance(data, str):
-        print(data)
+    rendered = _json_ready(data)
+    if isinstance(rendered, str):
+        print(rendered)
         return
-    if isinstance(data, list):
-        for item in data:
-            if isinstance(item, dict):
-                print(json.dumps(_json_ready(item), ensure_ascii=False))
-            else:
-                print(item)
+    if isinstance(rendered, (dict, list)):
+        for line in _render_human(rendered):
+            print(line)
         return
-    if isinstance(data, dict):
-        for key, value in data.items():
-            rendered = _json_ready(value)
-            if isinstance(rendered, (dict, list)):
-                print(f"{key}: {json.dumps(rendered, ensure_ascii=False)}")
-            else:
-                print(f"{key}: {rendered}")
-        return
-    print(data)
+    print(_format_scalar(rendered))
 
 
 def _session_info_payload(info: Any, *, session_file: Path | None = None) -> dict[str, Any]:
@@ -433,6 +505,13 @@ async def _with_client(
 
 async def _cmd_profile_show(args: argparse.Namespace) -> dict[str, Any]:
     session_path = _expand_path(args.session_file) if args.session_file else None
+    if args.user_id is None and session_path is None:
+        raise CLIError(
+            "user_id is required (pass --user-id or use --session-file for an authenticated session)",
+            exit_code=EXIT_USAGE,
+            error_code="missing_user_id",
+        )
+
     client = await _with_client(session_file=session_path, connect=True)
     try:
         user_id = args.user_id
@@ -529,7 +608,11 @@ def _build_parser() -> argparse.ArgumentParser:
         parents=[common],
     )
     parser.add_argument("--version", action="version", version=f"msw-sdk {__version__}")
-    sub = parser.add_subparsers(dest="command", required=True)
+    sub = parser.add_subparsers(dest="command")
+
+    # Group-level help is handled manually for no-arg UX.
+    # Subcommand groups still require a subcommand.
+
 
     # auth
     auth = sub.add_parser("auth", help="Authentication and session identity commands", parents=[common])
@@ -581,7 +664,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
     # session
     session = sub.add_parser("session", help="Explicit session file management", parents=[common])
-    session_sub = session.add_subparsers(dest="session_cmd", required=True)
+    session_sub = session.add_subparsers(dest="session_cmd")
+    session_sub.required = True
 
     session_save = session_sub.add_parser("save", help="Explicitly validate/copy a session file to target path", parents=[common])
     session_save.add_argument("source", nargs="?", type=Path, default=None, help="Source session JSON file to validate and copy")
@@ -707,16 +791,31 @@ def _map_exception(exc: BaseException) -> tuple[str, str, int, dict[str, Any] | 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_parser()
+    argv_list = list(argv) if argv is not None else None
     try:
-        args = parser.parse_args(list(argv) if argv is not None else None)
+        args = parser.parse_args(argv_list)
     except SystemExit as exc:
         # argparse uses exit code 2 for usage errors; preserve.
         code = exc.code if isinstance(exc.code, int) else EXIT_USAGE
         return code
 
     _configure_debug(bool(getattr(args, "debug", False)))
-    command = _command_name(args)
     as_json = bool(getattr(args, "json", False))
+    command = _command_name(args)
+
+    if not getattr(args, "command", None):
+        if as_json:
+            _emit_error(
+                "cli",
+                "command is required",
+                as_json=True,
+                error_code="missing_command",
+                exit_code=EXIT_USAGE,
+                details={"usage": "msw-sdk [--json] <auth|session|profile> ..."},
+            )
+            return EXIT_USAGE
+        parser.print_help()
+        return EXIT_OK
 
     try:
         result = asyncio.run(_dispatch(args))
