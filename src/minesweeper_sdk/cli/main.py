@@ -485,6 +485,30 @@ async def _cmd_session_inspect(args: argparse.Namespace) -> dict[str, Any]:
     return data
 
 
+def _resolve_profile_session_path(
+    args: argparse.Namespace,
+    *,
+    allow_default: bool = True,
+) -> tuple[Path | None, str | None]:
+    """Resolve session source for profile commands.
+
+    Priority:
+    1. explicit --session-file (must exist/parse; validated by caller/client)
+    2. default session path only when it exists and caller allows default use
+    3. no session source
+
+    This does not restore/login/save/overwrite sessions.
+    """
+    explicit = getattr(args, "session_file", None)
+    if explicit is not None:
+        return _expand_path(explicit), "session_file"
+    if allow_default:
+        default = _default_session_path()
+        if default.exists():
+            return default, "default_session_file"
+    return None, None
+
+
 async def _with_client(
     *,
     session_file: Path | None,
@@ -503,27 +527,50 @@ async def _with_client(
     return client
 
 
-async def _cmd_profile_show(args: argparse.Namespace) -> dict[str, Any]:
-    session_path = _expand_path(args.session_file) if args.session_file else None
-    if args.user_id is None and session_path is None:
-        raise CLIError(
-            "user_id is required (pass --user-id or use --session-file for an authenticated session)",
+def _profile_identity_error(*, session_path: Path | None, session_source: str | None) -> CLIError:
+    if session_source == "default_session_file" and session_path is not None:
+        return CLIError(
+            "user_id could not be resolved from the default session file; pass --user-id or --session-file explicitly",
             exit_code=EXIT_USAGE,
             error_code="missing_user_id",
         )
+    return CLIError(
+        "user_id is required (pass --user-id or use --session-file for an authenticated session)",
+        exit_code=EXIT_USAGE,
+        error_code="missing_user_id",
+    )
+
+
+def _resolved_identity_payload(
+    *,
+    explicit_user_id: int | None,
+    session_path: Path | None,
+    session_source: str | None,
+) -> dict[str, Any]:
+    return {
+        "user_id_source": "user_id" if explicit_user_id is not None else session_source,
+        "session_file": str(session_path) if session_path is not None else None,
+        "session_source": session_source,
+    }
+
+
+async def _cmd_profile_show(args: argparse.Namespace) -> dict[str, Any]:
+    explicit_user_id = args.user_id
+    session_path, session_source = _resolve_profile_session_path(
+        args,
+        allow_default=explicit_user_id is None,
+    )
+    if explicit_user_id is None and session_path is None:
+        raise _profile_identity_error(session_path=session_path, session_source=session_source)
 
     client = await _with_client(session_file=session_path, connect=True)
     try:
-        user_id = args.user_id
+        user_id = explicit_user_id
         if user_id is None:
             info = client.auth.get_session_info()
             user_id = info.user_id
         if user_id is None:
-            raise CLIError(
-                "user_id is required (pass --user-id or use --session-file for an authenticated session)",
-                exit_code=EXIT_USAGE,
-                error_code="missing_user_id",
-            )
+            raise _profile_identity_error(session_path=session_path, session_source=session_source)
         profile = await client.player.get_profile(int(user_id), timeout=args.timeout)
         if profile is None:
             raise CLIError(
@@ -531,51 +578,79 @@ async def _cmd_profile_show(args: argparse.Namespace) -> dict[str, Any]:
                 exit_code=EXIT_NOT_FOUND,
                 error_code="profile_not_found",
             )
-        return {
+        data = _resolved_identity_payload(
+            explicit_user_id=explicit_user_id,
+            session_path=session_path,
+            session_source=session_source,
+        )
+        data.update({
             "user_id": int(user_id),
             "profile": _normalize_profile_payload(profile),
-        }
+        })
+        return data
     finally:
         await client.close()
 
 
 async def _cmd_profile_inventory(args: argparse.Namespace) -> dict[str, Any]:
-    session_path = _expand_path(args.session_file) if args.session_file else None
+    explicit_user_id = getattr(args, "user_id", None)
+    session_path, session_source = _resolve_profile_session_path(
+        args,
+        allow_default=explicit_user_id is None,
+    )
+    if explicit_user_id is None and session_path is None:
+        raise _profile_identity_error(session_path=session_path, session_source=session_source)
+
     client = await _with_client(session_file=session_path, connect=True)
     try:
-        user_id = args.user_id
-        if user_id is None and session_path is not None:
+        user_id = explicit_user_id
+        if user_id is None:
             user_id = client.auth.get_session_info().user_id
+        if user_id is None:
+            raise _profile_identity_error(session_path=session_path, session_source=session_source)
         inv = await client.equipment.get_user_items(user_id, timeout=args.timeout)
-        return {
-            "user_id": user_id,
+        data = _resolved_identity_payload(
+            explicit_user_id=explicit_user_id,
+            session_path=session_path,
+            session_source=session_source,
+        )
+        data.update({
+            "user_id": int(user_id),
             "inventory": _normalize_profile_payload(inv),
-        }
+        })
+        return data
     finally:
         await client.close()
 
 
 async def _cmd_profile_equipment(args: argparse.Namespace) -> dict[str, Any]:
-    session_path = _expand_path(args.session_file) if args.session_file else None
-    # Equipment/talents endpoints are typically session-scoped; require explicit session when not guest-accessible.
+    session_path, session_source = _resolve_profile_session_path(args, allow_default=True)
     client = await _with_client(session_file=session_path, connect=True)
     try:
         eq = await client.equipment.get_equipment_data(timeout=args.timeout)
-        return {
-            "equipment": _normalize_profile_payload(eq),
-        }
+        data = _resolved_identity_payload(
+            explicit_user_id=None,
+            session_path=session_path,
+            session_source=session_source,
+        )
+        data["equipment"] = _normalize_profile_payload(eq)
+        return data
     finally:
         await client.close()
 
 
 async def _cmd_profile_talents(args: argparse.Namespace) -> dict[str, Any]:
-    session_path = _expand_path(args.session_file) if args.session_file else None
+    session_path, session_source = _resolve_profile_session_path(args, allow_default=True)
     client = await _with_client(session_file=session_path, connect=True)
     try:
         talents = await client.equipment.get_talents_data(timeout=args.timeout)
-        return {
-            "talents": _normalize_profile_payload(talents),
-        }
+        data = _resolved_identity_payload(
+            explicit_user_id=None,
+            session_path=session_path,
+            session_source=session_source,
+        )
+        data["talents"] = _normalize_profile_payload(talents)
+        return data
     finally:
         await client.close()
 

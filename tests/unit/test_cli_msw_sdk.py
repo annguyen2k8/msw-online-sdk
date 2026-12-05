@@ -379,18 +379,253 @@ def test_no_arg_json_returns_structured_error(capsys: pytest.CaptureFixture[str]
     assert payload["error"]["code"] == "missing_command"
     assert payload["error"]["exit_code"] == EXIT_USAGE
 
-def test_profile_missing_user_id_fails_fast_without_network(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch) -> None:
+def test_profile_missing_user_id_fails_fast_without_network(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     import minesweeper_sdk.cli.main as cli_main_mod
 
     def boom(*args, **kwargs):
         raise AssertionError("network/client should not be used when user_id is missing")
 
     monkeypatch.setattr(cli_main_mod, "MinesweeperClient", boom)
+    monkeypatch.setattr(cli_main_mod, "DEFAULT_SESSION_FILE", tmp_path / "no-default-session.json")
     code, out, _err = run_cli(["profile", "--json"], capsys)
     assert code == EXIT_USAGE
     payload = json.loads(out)
     assert payload["ok"] is False
     assert payload["error"]["code"] == "missing_user_id"
+
+
+def test_profile_uses_default_session_when_user_id_missing(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    default_session = tmp_path / "default-session.json"
+    save_session_file(default_session, device_id="abc1234", session_token="SECRET")
+    used: dict[str, Any] = {}
+
+    class FakePlayer:
+        async def get_profile(self, user_id, timeout=None):
+            used["profile_user_id"] = user_id
+            return {"id": user_id, "username": "alice", "raw_payload": {"session_token": "SECRET"}}
+
+    class FakeClient:
+        auth = type("A", (), {"get_session_info": lambda self: SessionInfo(True, True, False, 77, "alice", "abc1234", None, False, False, None, None, None, None, 11)})()
+        player = FakePlayer()
+        equipment = type("E", (), {})()
+        async def close(self):
+            return None
+        async def connect_role(self, role="main"):
+            used["connect_role"] = role
+
+    async def fake_from_session_file(path):
+        used["session_path"] = str(path)
+        return FakeClient()
+
+    import minesweeper_sdk.cli.main as cli_main_mod
+    monkeypatch.setattr(cli_main_mod, "DEFAULT_SESSION_FILE", default_session)
+    monkeypatch.setattr(cli_main_mod, "MinesweeperClient", type("X", (), {"from_session_file": staticmethod(fake_from_session_file)}))
+
+    code, out, _err = run_cli(["profile", "--json"], capsys)
+    assert code == EXIT_OK
+    payload = json.loads(out)
+    assert payload["data"]["user_id"] == 77
+    assert payload["data"]["user_id_source"] == "default_session_file"
+    assert payload["data"]["session_source"] == "default_session_file"
+    assert payload["data"]["profile"]["raw_payload"]["session_token"] == "[REDACTED]"
+    assert "SECRET" not in out
+    assert used["session_path"] == str(default_session)
+    assert used["profile_user_id"] == 77
+
+
+def test_profile_prefers_explicit_user_id_over_session(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    session_file = tmp_path / "s.json"
+    save_session_file(session_file, device_id="abc1234", session_token="SECRET")
+    used: dict[str, Any] = {"constructed": False}
+
+    class FakePlayer:
+        async def get_profile(self, user_id, timeout=None):
+            used["profile_user_id"] = user_id
+            return {"id": user_id}
+
+    class FakeClient:
+        auth = type("A", (), {"get_session_info": lambda self: (_ for _ in ()).throw(AssertionError("session identity must not be used when --user-id is explicit"))})()
+        player = FakePlayer()
+        equipment = type("E", (), {})()
+        async def close(self):
+            return None
+        async def connect_role(self, role="main"):
+            return None
+
+    def fake_client_ctor(*args, **kwargs):
+        used["constructed"] = True
+        class Ctx:
+            auth = FakeClient.auth
+            player = FakeClient.player
+            equipment = FakeClient.equipment
+            async def __aenter__(self_non):
+                return self_non
+            async def __aexit__(self_non, *a):
+                return None
+            async def authorize(self_non):
+                return None
+            async def connect_role(self_non, role="main"):
+                return None
+            async def close(self_non):
+                return None
+        return Ctx()
+
+    import minesweeper_sdk.cli.main as cli_main_mod
+    monkeypatch.setattr(cli_main_mod, "MinesweeperClient", fake_client_ctor)
+
+    code, out, _err = run_cli(["profile", "--user-id", "999", "--json"], capsys)
+    assert code == EXIT_OK
+    payload = json.loads(out)
+    assert payload["data"]["user_id"] == 999
+    assert payload["data"]["user_id_source"] == "user_id"
+    assert payload["data"]["session_file"] is None
+    assert used["profile_user_id"] == 999
+    assert used["constructed"] is True
+
+
+def test_profile_uses_custom_session_file_for_identity(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    session_file = tmp_path / "custom.json"
+    save_session_file(session_file, device_id="abc1234", session_token="SECRET")
+    used: dict[str, Any] = {}
+
+    class FakePlayer:
+        async def get_profile(self, user_id, timeout=None):
+            used["profile_user_id"] = user_id
+            return {"id": user_id}
+
+    class FakeClient:
+        auth = type("A", (), {"get_session_info": lambda self: SessionInfo(True, True, False, 55, "u", "abc1234", None, False, False, None, None, None, None, 11)})()
+        player = FakePlayer()
+        equipment = type("E", (), {})()
+        async def close(self):
+            return None
+        async def connect_role(self, role="main"):
+            return None
+
+    async def fake_from_session_file(path):
+        used["path"] = str(path)
+        return FakeClient()
+
+    import minesweeper_sdk.cli.main as cli_main_mod
+    monkeypatch.setattr(cli_main_mod, "MinesweeperClient", type("X", (), {"from_session_file": staticmethod(fake_from_session_file)}))
+
+    code, out, _err = run_cli(["profile", "--session-file", str(session_file), "--json"], capsys)
+    assert code == EXIT_OK
+    payload = json.loads(out)
+    assert payload["data"]["user_id"] == 55
+    assert payload["data"]["session_source"] == "session_file"
+    assert used["path"] == str(session_file)
+    assert "SECRET" not in out
+
+
+def test_profile_invalid_or_expired_session_returns_auth_error(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    import minesweeper_sdk.cli.main as cli_main_mod
+    from minesweeper_sdk.exceptions import SessionExpiredError
+
+    bad = tmp_path / "bad.json"
+    bad.write_text("{}", encoding="utf-8")
+    code, out, _err = run_cli(["profile", "--session-file", str(bad), "--json"], capsys)
+    assert code == EXIT_AUTH
+    payload = json.loads(out)
+    assert payload["ok"] is False
+
+    expired = tmp_path / "expired.json"
+    save_session_file(expired, device_id="abc1234", session_token="SECRET")
+
+    async def expired_restore(path):
+        raise SessionExpiredError("Session token is expired or revoked; authenticated session could not be restored")
+
+    monkeypatch.setattr(cli_main_mod, "MinesweeperClient", type("X", (), {"from_session_file": staticmethod(expired_restore)}))
+    code, out, _err = run_cli(["profile", "--session-file", str(expired), "--json"], capsys)
+    assert code == EXIT_AUTH
+    payload = json.loads(out)
+    assert payload["error"]["code"] == "session_expired"
+    assert "SECRET" not in out
+
+
+def test_profile_session_without_user_id_returns_clear_error(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    session_file = tmp_path / "session.json"
+    save_session_file(session_file, device_id="abc1234", session_token="SECRET")
+
+    class FakeClient:
+        auth = type("A", (), {"get_session_info": lambda self: SessionInfo(True, True, False, None, "u", "abc1234", None, False, False, None, None, None, None, 11)})()
+        player = type("P", (), {"get_profile": lambda self, *a, **k: (_ for _ in ()).throw(AssertionError("profile lookup should not run without user_id"))})()
+        equipment = type("E", (), {})()
+        async def close(self):
+            return None
+        async def connect_role(self, role="main"):
+            return None
+
+    async def fake_from_session_file(path):
+        return FakeClient()
+
+    import minesweeper_sdk.cli.main as cli_main_mod
+    monkeypatch.setattr(cli_main_mod, "MinesweeperClient", type("X", (), {"from_session_file": staticmethod(fake_from_session_file)}))
+
+    code, out, _err = run_cli(["profile", "--session-file", str(session_file), "--json"], capsys)
+    assert code == EXIT_USAGE
+    payload = json.loads(out)
+    assert payload["ok"] is False
+    assert payload["error"]["code"] == "missing_user_id"
+    assert "user_id" in payload["error"]["message"]
+    assert "SECRET" not in out
+
+
+def test_profile_subcommands_share_identity_resolution(capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    default_session = tmp_path / "default-session.json"
+    save_session_file(default_session, device_id="abc1234", session_token="SECRET")
+    used: dict[str, Any] = {"inventory_user_ids": []}
+
+    class FakeEquipment:
+        async def get_user_items(self, user_id, timeout=None):
+            used["inventory_user_ids"].append(user_id)
+            return {"userId": user_id}
+        async def get_equipment_data(self, timeout=None):
+            return {"slots": []}
+        async def get_talents_data(self, timeout=None):
+            return {"nodes": []}
+
+    class FakePlayer:
+        async def get_profile(self, user_id, timeout=None):
+            used["show_user_id"] = user_id
+            return {"id": user_id}
+
+    class FakeClient:
+        auth = type("A", (), {"get_session_info": lambda self: SessionInfo(True, True, False, 77, "alice", "abc1234", None, False, False, None, None, None, None, 11)})()
+        player = FakePlayer()
+        equipment = FakeEquipment()
+        async def close(self):
+            return None
+        async def connect_role(self, role="main"):
+            used.setdefault("connect_roles", []).append(role)
+
+    async def fake_from_session_file(path):
+        used.setdefault("paths", []).append(str(path))
+        return FakeClient()
+
+    import minesweeper_sdk.cli.main as cli_main_mod
+    monkeypatch.setattr(cli_main_mod, "DEFAULT_SESSION_FILE", default_session)
+    monkeypatch.setattr(cli_main_mod, "MinesweeperClient", type("X", (), {"from_session_file": staticmethod(fake_from_session_file)}))
+
+    code, out, _err = run_cli(["profile", "show", "--json"], capsys)
+    assert code == EXIT_OK
+    assert json.loads(out)["data"]["user_id"] == 77
+
+    code, out, _err = run_cli(["profile", "inventory", "--json"], capsys)
+    assert code == EXIT_OK
+    assert json.loads(out)["data"]["user_id"] == 77
+
+    code, out, _err = run_cli(["profile", "equipment", "--json"], capsys)
+    assert code == EXIT_OK
+    assert json.loads(out)["data"]["session_source"] == "default_session_file"
+
+    code, out, _err = run_cli(["profile", "talents", "--json"], capsys)
+    assert code == EXIT_OK
+    assert json.loads(out)["data"]["session_source"] == "default_session_file"
+
+    assert used["show_user_id"] == 77
+    assert used["inventory_user_ids"] == [77]
+    assert all(p == str(default_session) for p in used["paths"])
 
 
 def test_profile_human_output_preserves_nulls_and_redacts_nested_raw_payload(
