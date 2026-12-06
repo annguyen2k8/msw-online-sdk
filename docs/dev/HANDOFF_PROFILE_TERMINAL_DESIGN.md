@@ -130,3 +130,115 @@ Only applied when item identity is known (catalog-resolved name/ID). Not reused 
 - No evidence-backed mapping from arbitrary stat/modifier names to specific colors (except explicit item identities above).
 - No badge/emblem/league icon palette extracted as authoritative identity colors (no stable local asset mapping found in inspected assets).
 - Quality percentage / boost / price values use semantic terminal colors only (not claimed as game-source identity colors).
+
+## M29 refinement (audit + UX fixes, uncommitted work)
+
+### Exact UX fixes
+- Equipment formatting: removed redundant `type <slot>` label; switched to concise metadata labels (`q21%`, `u1/5`); moved metadata/modifiers to indented continuation lines (consistent 4-space continuation indent via renderer); removed artificial parenthesized metadata blob that produced malformed punctuation (fixes cases like `Unknown gem (ID: 11))`).
+- Unknown resource presentation: compact `profile show` now aggregates unresolved resource entries as `Unknown items: N entries`; `--detailed` preserves each unresolved item with explicit ID and quantity (`Unknown item (ID: ...) xN`). Equipment unknown IDs remain explicit where applicable.
+- Terminal color/styling: `_styled_line` now keeps semantic coloring for meaningful distinctions (rank/trophy/league/season and explicit unknown/unavailable) and uses neutral foreground for ordinary numeric/stat values (removes prior performance/league semantic emphasis on ordinary stats). Hint text `+more items (use --detailed)` remains plain/muted (no emphasized semantic color).
+- Renderer: supports metadata continuation lines (`    `-prefixed section lines rendered with continuation indent) while preserving width wrapping.
+
+### Width / wrapping verification
+- Narrow-width rendering verified at 40, 50, 80, 120 columns (pytest): no rendered line exceeds the configured width, no broken ANSI sequences when styling is enabled, long model codes/metadata wrap via continuation indentation.
+
+### Color changes rationale
+- Source-backed rarity/item identity colors were kept (M28 extension evidence unchanged).
+- Ordinary numerical stats moved to neutral foreground to reduce visual noise and avoid low-contrast/prominent cyan/green emphasis on non-semantic values.
+- Semantic emphasis retained only for meaningful distinctions (rank/league/season, unknown/unavailable) to preserve scanability.
+
+### Tests / validation run (M29)
+Commands:
+```bash
+PYTHONPATH=src python -m pytest -q tests/unit/test_cli_msw_sdk.py tests/unit/test_cli_architecture_m27.py tests/unit/test_cli_profile_presentation_m28.py
+PYTHONPATH=src python -m pytest -q
+ruff check src/minesweeper_sdk/cli tests/unit/test_cli_msw_sdk.py tests/unit/test_cli_architecture_m27.py tests/unit/test_cli_profile_presentation_m28.py
+PYTHONPATH=src python -m compileall -q src/minesweeper_sdk tests/unit/test_cli_msw_sdk.py tests/unit/test_cli_architecture_m27.py tests/unit/test_cli_profile_presentation_m28.py
+```
+Results:
+- Targeted CLI/profile tests: `54 passed`
+- Full suite: `331 passed, 1 skipped`
+- Ruff (touched CLI/tests): `All checks passed!`
+- Compileall (touched): pass
+
+### Remaining limitations
+- Equipment stat-name/unit semantics remain unresolved by local evidence; decoded prop values/names are not guessed.
+- Source color evidence is build-1064 static (CSS/JS/SVG) and terminal-adapted for dark backgrounds; not a runtime theme extraction.
+- Compact unknown-resource aggregation is presentation-only in human output; JSON preserves full raw IDs/data/redaction.
+
+### Git state
+- Branch: `main` (ahead of `origin/main`; local M28 commits already present: `93de1ca`, `cd52613`).
+- M29 changes are local working-tree changes (not committed in this turn).
+- Unrelated dirty/untracked files preserved: `M docs/dev/HANDOFF_CLI_UX_VALIDATION.md`, `M docs/dev/HANDOFF_PROFILE_IDENTITY_RESOLUTION.md`, `M examples/auth/authenticated_quickstart.py`, `?? docs/dev/CLI_CAPABILITY_MATRIX.md`, `?? docs/dev/HANDOFF_CLI_CAPABILITY_AUDIT.md`, `?? output.txt`.
+
+
+## M29 (profile field parity + season/best-time refinement)
+
+### Repository / branch / HEAD
+- Repo: `/data/data/com.termux/files/home/msw-online-sdk` (git root)
+- Branch: `main` (`main...origin/main [ahead 18]`)
+- HEAD at start: `cd52613 feat(cli): source-backed color inventory and item identity colors for M28 extension`
+- Working tree was dirty before this task and remains mixed with unrelated files; this task did not revert/reset them.
+
+### Dirty/unrelated files preserved (not committed by M29)
+- Modified (preexisting/unrelated or user-owned): `docs/dev/HANDOFF_CLI_UX_VALIDATION.md`, `docs/dev/HANDOFF_PROFILE_IDENTITY_RESOLUTION.md`, `examples/auth/authenticated_quickstart.py`
+- Untracked (preexisting): `docs/dev/CLI_CAPABILITY_MATRIX.md`, `docs/dev/HANDOFF_CLI_CAPABILITY_AUDIT.md`, `output.txt` (local redacted runtime snapshot used as evidence)
+
+### Task scope completed
+- Audited actual runtime/profile payload shape from local redacted snapshot (`output.txt`) and existing SDK model/parser code.
+- Implemented profile field parity for compact `profile show`: `Trophies`, `Best time`, `Efficiency`, `Mastery`, `Win streak`, `Arena points`, `Max difficulty`, `Endurance` (guarded), `Season ...` line.
+- Kept compact/detailed separation: compact is one-line overview; detailed keeps records/wins/bio and mode-best details (clearly labeled) without polluting compact Mastery/Win-streak lines.
+- Kept unknown-resource aggregation in compact output (`Unknown items: N entries`) and full unknown IDs/qty in `--detailed`.
+- Kept equipment formatting fixes (no redundant `type <slot>`, concise `q..%`/`u..` metadata, continuation indentation, no malformed punctuation).
+- Kept terminal readability rules (neutral ordinary stats, semantic only for rank/league/season/unknown; rarity/item identity colors unchanged and source-backed).
+
+### Field mapping (verified)
+
+| UI field | Source (verified path) | Formatting / notes |
+|---|---|---|
+| Name / country / online | `profile.username`, `profile.country`, `profile.online` | Identity header/subtitle |
+| Trophies / Global rank | `profile.user_stat.score`, `profile.user_stat.scoreRank` | `Trophies: <score> (TOP <scoreRank>)` |
+| Best time (3 values) | `profile.time_results["1".."3"].duration` (ms) | Rendered as whole seconds: `4 / 43 / 130`. Omitted when missing/partial. No unit guessing. |
+| Efficiency (3 values) | `profile.eff_results["1".."3"].eff100` (percent*100) | Rendered as whole percent: `133% / 116% / 103%`. Omitted when missing/partial. |
+| Experience | `profile.user_stat.exp` + `profile.all_talent_points` (fallback: `expAll` when different) | Compact: `Experience: 191,039 / 16` when talent points present. |
+| Mastery | `profile.user_stat.mastery1/2/3` | Single line: `Mastery: 80 / 31 / 8`. No time values appended. |
+| Win streak | `profile.user_stat.ws1/2/3` | Single line: `Win streak: 18 / 3 / 2`. No time values appended. |
+| Arena points | `profile.user_stat.arenaPoints` | Numeric value only. |
+| Max difficulty | `profile.user_stat.diff` | Numeric value only. |
+| Endurance | `profile.user_stat.endurance` or `endBestDuration` (duration-ms only) | Shown only when explicit duration field exists. `endBestPoints/end1` are **not** rendered as time (units/semantics not evidenced as ms). |
+| League | `profile.user_stat.leagueName` (or `league`) | Only shown when field exists; not fabricated. |
+| Season | `profile.season_user_stat.season` (fallback `user_stat.season`) + `season_user_stat.score` + `season_user_stat.eventItems` | Raw ID fallback: `Season 24,323: 353 / 57`. Both values preserved, order preserved. |
+
+### Best time investigation / decision
+- Confirmed `GetUserDetailDataWS` runtime-verified schema exposes `timeResults`/`effResults` as top-level fields (schema marks them unknown|null, but payload exists in real profile responses).
+- Local redacted snapshot (`output.txt`, user 36688562 / Anzuno) confirms structure: `time_results.{1,2,3}.duration` (ms) = 4710/43855/130478 and `eff_results.{1,2,3}.eff100` = 13333/11644/10299.
+- Chosen authoritative source for CLI Best time: `profile.time_results[level].duration` (ms), formatted to UI-style whole seconds. This matches reference values 4/43/130.
+- Not used: `timeDuration/timeLevel/...` (single selected mode record) because it does not provide the 3-value per-level best-time row.
+
+### Season investigation / decision
+- Raw payload contains `season_user_stat.season = 24323` (numeric/internal ID) and no `seasonCode`/`S###` field.
+- Local protocol/schema/assets/catalog search found no authoritative mapping from season numeric ID to display code like `S132`.
+- Therefore M29 **does not** resolve `24323 -> S132`. CLI shows raw ID fallback: `Season 24,323: 353 / 57`.
+- Implemented `resolve_season_code()` + `VERIFIED_SEASON_CODE_BY_ID` (empty by default) so a future verified mapping can be added without guessing; tests cover mapped/unmapped behavior via explicit test mapping.
+
+### Tests / validation run (M29)
+Commands:
+```bash
+PYTHONPATH=src python -m pytest -q tests/unit/test_cli_profile_presentation_m28.py
+PYTHONPATH=src python -m pytest -q tests/unit/test_cli_msw_sdk.py tests/unit/test_cli_architecture_m27.py tests/unit/test_cli_profile_presentation_m28.py
+PYTHONPATH=src python -m pytest -q
+ruff check src/minesweeper_sdk/cli tests/unit/test_cli_msw_sdk.py tests/unit/test_cli_architecture_m27.py tests/unit/test_cli_profile_presentation_m28.py
+PYTHONPATH=src python -m compileall -q src/minesweeper_sdk tests/unit/test_cli_msw_sdk.py tests/unit/test_cli_architecture_m27.py tests/unit/test_cli_profile_presentation_m28.py
+```
+Results:
+- Profile presentation tests: `28 passed`
+- Targeted CLI/profile tests: `61 passed`
+- Full suite: `338 passed, 1 skipped`
+- Ruff (touched CLI/tests): `All checks passed!`
+- Compileall (touched): pass
+
+### Remaining limitations / next safe steps
+- Season code mapping remains unresolved (no authoritative local evidence). Keep raw ID fallback until a verified mapping source is captured.
+- Endurance duration is only shown when explicit duration-ms fields exist; `endBestPoints` semantics are not guessed as time.
+- `leagueName` is rendered only when present; no league-number formatting is invented.
+- Equipment stat-name/unit semantics remain unresolved by local evidence; decoded prop names/units are still not guessed.

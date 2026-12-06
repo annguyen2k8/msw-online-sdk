@@ -746,8 +746,12 @@ def test_profile_human_output_is_name_first_and_grouped(
                     "games": 5752,
                     "winsAll": 1007,
                     "mastery1": 80,
+                    "mastery2": 31,
+                    "mastery3": 8,
                     "mastery1Time": 16060,
                     "ws1": 18,
+                    "ws2": 3,
+                    "ws3": 2,
                     "ws1Time": 22834,
                     "arenaPoints": 6,
                     "arenaDuration": 8307807,
@@ -789,20 +793,20 @@ def test_profile_human_output_is_name_first_and_grouped(
     code, out, err = run_cli(["profile", "--user-id", "36688562"], capsys)
     assert code == EXIT_OK
     assert err == ""
-    # player-oriented grouped summary (M28): name-first, no raw payload dump
+    # player-oriented grouped summary (M28+): name-first, no raw payload dump
     assert "Anzuno" in out
     assert "Identity" in out
-    assert "Performance" in out
-    assert "Mastery" in out
-    assert "Competition" in out
+    assert "Profile" in out
+    assert "Mastery:" in out
+    assert "Win streak:" in out
     assert "Resources" in out
     # resolved names present
     assert "Topaz" in out
     assert "Rare parts" in out
     assert "Copper arena coins" in out
-    # unknown is explicit, not fabricated
+    # unknown is explicit, not fabricated; compact mode aggregates unresolved entries
     assert "Unknown" in out
-    assert "(ID: 32)" in out
+    assert "Unknown items: 1 entries" in out
     # no raw dump / no secret leakage
     assert "raw_payload" not in out
     assert "SECRET" not in out
@@ -839,10 +843,9 @@ def test_profile_human_output_unknown_and_unresolved_do_not_fabricate(
     monkeypatch.setattr(cli_main_mod, "MinesweeperClient", FakeClient)
     code, out, _err = run_cli(["profile", "--user-id", "1"], capsys)
     assert code == EXIT_OK
-    # unresolved/unknown must be explicit labels with ID
+    # unresolved/unknown must be explicit; compact mode aggregates unresolved entries
     assert "Unknown" in out
-    assert "(ID: 32)" in out
-    assert "(ID: 59)" in out
+    assert "Unknown items: 2 entries" in out
     assert "(ID: 99999999999999999999)" in out
     # must not invent a fake pretty name
     assert "Magic" not in out

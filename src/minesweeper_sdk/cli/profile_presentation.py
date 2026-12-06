@@ -94,6 +94,59 @@ def profile_unknown_name(kind: str, raw_id: Any) -> str:
     return f"Unknown {kind} (ID: {raw_id})"
 
 
+def _get_level_result_map(profile: dict[str, Any], *keys: str) -> dict[str, Any]:
+    for key in keys:
+        val = profile.get(key)
+        if isinstance(val, dict) and val:
+            return val
+    return {}
+
+
+def _level_value(result_map: dict[str, Any], level: str, field: str) -> Any:
+    node = result_map.get(level)
+    if isinstance(node, dict):
+        return node.get(field)
+    node = result_map.get(int(level)) if level.isdigit() else None
+    if isinstance(node, dict):
+        return node.get(field)
+    return None
+
+
+def _format_best_time_seconds(ms_value: Any) -> str | None:
+    """Format best-time duration (ms) as seconds.
+
+    The profile UI shows whole-second best times (reference: 4710ms->4, 43855ms->43,
+    130478ms->130). We truncate to whole seconds for compact parity; detailed mode can
+    still expose precise durations elsewhere when needed.
+    """
+    if not _is_number(ms_value):
+        return None
+    total_ms = int(ms_value)
+    if total_ms < 0:
+        return None
+    # Truncate to whole seconds (matches observed profile UI display).
+    return str(total_ms // 1000)
+
+
+def _format_eff_percent(eff100_value: Any) -> str | None:
+    """Format eff100 (percent*100) as a percent string.
+
+    Observed payload uses integer eff100 (e.g. 13333 => 133.33%). The game profile UI
+    displays whole-percent values (reference: 133% / 116% / 103%). Round to nearest
+    whole percent for compact parity; raw eff100 remains available in JSON/profile payload.
+    """
+    if not _is_number(eff100_value):
+        return None
+    pct = round(float(eff100_value) / 100.0)
+    return f"{pct}%"
+
+
+def _joined_triple(values: list[str | None]) -> str | None:
+    if not values or any(v is None for v in values):
+        return None
+    return " / ".join(v for v in values if v is not None)
+
+
 def _load_profile_metadata_catalog_safe():
     try:
         from ..profile_metadata import load_profile_metadata_catalog
@@ -381,9 +434,71 @@ def _pick_stat(stats: dict[str, Any], *keys: str) -> Any:
     return None
 
 
+# Verified season-id -> display-code mappings.
+# ONLY add entries backed by authoritative evidence. Do not guess from numeric IDs.
+VERIFIED_SEASON_CODE_BY_ID: dict[str, str] = {}
+
+
+def resolve_season_code(season_id: Any, *, mapping: dict[str, str] | None = None) -> str | None:
+    """Resolve a season numeric/string ID to a verified display code (e.g. "S132").
+
+    Returns None when no verified mapping exists. Never derives code from ID.
+    """
+    if season_id is None:
+        return None
+    table = VERIFIED_SEASON_CODE_BY_ID if mapping is None else mapping
+    key = str(season_id).strip()
+    if not key:
+        return None
+    code = table.get(key)
+    if isinstance(code, str) and code.strip():
+        return code.strip()
+    return None
+
+
+def _resolve_season_display(profile: dict[str, Any], us: dict[str, Any]) -> tuple[str | None, dict[str, Any]]:
+    """Resolve season label and values from verified payload fields.
+
+    Evidence (local, no guessing):
+    - PlayerProfile.season_user_stat / user_stat may carry `season` (numeric ID in observed payloads).
+    - Season-level score and eventItems are present in season_user_stat (values match the
+      game profile reference pair: score / event items). Order preserved.
+    - No authoritative season-code mapping (e.g. numeric ID -> "S132") is present in local
+      protocol/schema/assets/catalog. Therefore display raw numeric ID with an explicit
+      'Season <id>' label when only ID is known. Never hardcode code mappings.
+    """
+    season_stat = profile.get("season_user_stat") if isinstance(profile.get("season_user_stat"), dict) else {}
+    season_id = _pick_stat(season_stat, "season") if season_stat else None
+    if season_id is None:
+        season_id = _pick_stat(us, "season", "currentSeason")
+
+    season_score = _pick_stat(season_stat, "score") if season_stat else None
+    season_event_items = _pick_stat(season_stat, "eventItems") if season_stat else None
+    season_wins = _pick_stat(season_stat, "winsAll") if season_stat else None
+    season_code = resolve_season_code(season_id)
+    meta = {
+        "season_id": season_id,
+        "season_score": season_score,
+        "season_event_items": season_event_items,
+        "season_wins": season_wins,
+        "season_source": "season_user_stat" if season_stat else "user_stat",
+        "season_code_mapped": season_code is not None,
+        "season_code": season_code,
+    }
+    if season_id is None:
+        return None, meta
+    if season_code:
+        label = f"Season {season_code}"
+    else:
+        # Raw ID fallback (explicit). No guessed S-number.
+        label = f"Season {_format_number(season_id) if _is_number(season_id) else season_id}"
+    return label, meta
+
+
 def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str, str | None, list[ProfileViewSection], dict[str, Any]]:
     profile = data.get("profile") if isinstance(data.get("profile"), dict) else {}
     us = profile.get("user_stat") if isinstance(profile.get("user_stat"), dict) else {}
+    season_us = profile.get("season_user_stat") if isinstance(profile.get("season_user_stat"), dict) else {}
     catalog = _load_profile_metadata_catalog_safe()
 
     username = _clean_text(profile.get("username")) or "Player"
@@ -400,21 +515,91 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
     info = _clean_text(profile.get("info"))
     if detailed and info:
         identity.append(f"Bio: {info}")
-    tr = _pick_stat(us, "tr")
-    if tr is not None:
-        identity.append(f"Trophy rank: {_format_number(tr)}")
     _add_section(sections, "Identity", identity)
 
-    progression: list[str] = []
-    exp = _pick_stat(us, "exp")
-    if exp is not None:
-        progression.append(f"Experience: {_format_number(exp)}")
-    score = _pick_stat(us, "score")
-    if score is not None:
-        progression.append(f"Score: {_format_number(score)}")
-    _add_section(sections, "Progression", progression)
+    # ---- Best time (from profile.time_results[*].duration ms) ----
+    time_results = _get_level_result_map(profile, "time_results", "timeResults")
+    best_time = _joined_triple([
+        _format_best_time_seconds(_level_value(time_results, "1", "duration")),
+        _format_best_time_seconds(_level_value(time_results, "2", "duration")),
+        _format_best_time_seconds(_level_value(time_results, "3", "duration")),
+    ])
 
-    performance: list[str] = []
+    # ---- Efficiency (from profile.eff_results[*].eff100, percent*100) ----
+    eff_results = _get_level_result_map(profile, "eff_results", "effResults")
+    efficiency = _joined_triple([
+        _format_eff_percent(_level_value(eff_results, "1", "eff100")),
+        _format_eff_percent(_level_value(eff_results, "2", "eff100")),
+        _format_eff_percent(_level_value(eff_results, "3", "eff100")),
+    ])
+
+    progression: list[str] = []
+    score = _pick_stat(us, "score")
+    tr = _pick_stat(us, "tr")
+    score_rank = _pick_stat(us, "scoreRank")
+    if score is not None:
+        line = f"Trophies: {_format_number(score)}"
+        if score_rank is not None:
+            line += f" (TOP {_format_number(score_rank)})"
+        elif tr is not None and detailed:
+            # Legacy/fallback rank field when global TOP rank is absent.
+            line += f" (Trophy rank {_format_number(tr)})"
+        progression.append(line)
+    elif tr is not None:
+        progression.append(f"Trophy rank: {_format_number(tr)}")
+    if best_time:
+        progression.append(f"Best time: {best_time}")
+    if efficiency:
+        progression.append(f"Efficiency: {efficiency}")
+    exp = _pick_stat(us, "exp")
+    exp_all = _pick_stat(us, "expAll")
+    all_talent_points = profile.get("all_talent_points") if isinstance(profile.get("all_talent_points"), (int, float)) and not isinstance(profile.get("all_talent_points"), bool) else None
+    if exp is not None:
+        line = f"Experience: {_format_number(exp)}"
+        # Show talent points as secondary when present (matches profile UI reference pair).
+        if all_talent_points is not None:
+            line += f" / {_format_number(all_talent_points)}"
+        elif exp_all is not None and exp_all != exp:
+            line += f" / {_format_number(exp_all)}"
+        progression.append(line)
+    elif exp_all is not None:
+        progression.append(f"Experience: {_format_number(exp_all)}")
+
+    mastery = _joined_triple([
+        _format_number(_pick_stat(us, "mastery1")) if _pick_stat(us, "mastery1") is not None else None,
+        _format_number(_pick_stat(us, "mastery2")) if _pick_stat(us, "mastery2") is not None else None,
+        _format_number(_pick_stat(us, "mastery3")) if _pick_stat(us, "mastery3") is not None else None,
+    ])
+    if mastery:
+        progression.append(f"Mastery: {mastery}")
+
+    win_streak = _joined_triple([
+        _format_number(_pick_stat(us, "ws1")) if _pick_stat(us, "ws1") is not None else None,
+        _format_number(_pick_stat(us, "ws2")) if _pick_stat(us, "ws2") is not None else None,
+        _format_number(_pick_stat(us, "ws3")) if _pick_stat(us, "ws3") is not None else None,
+    ])
+    if win_streak:
+        progression.append(f"Win streak: {win_streak}")
+
+    arena_points = _pick_stat(us, "arenaPoints")
+    if arena_points is not None:
+        progression.append(f"Arena points: {_format_number(arena_points)}")
+
+    diff = _pick_stat(us, "diff")
+    if diff is not None:
+        progression.append(f"Max difficulty: {_format_number(diff)}")
+
+    # Endurance: only display when an explicit duration-ms field is present.
+    # Do NOT treat endBestPoints/end1 as a duration (unit/semantics not evidenced as ms here).
+    end_ms = _pick_stat(us, "endurance", "endBestDuration")
+    end = format_duration_ms(end_ms)
+    if end:
+        progression.append(f"Endurance: {end}")
+
+    _add_section(sections, "Profile", progression)
+
+    # Detailed-only secondary stats (not shown as fake mastery/streak extras).
+    details: list[str] = []
     wins = _pick_stat(us, "winsAll")
     games = _pick_stat(us, "games")
     if games is not None:
@@ -425,79 +610,62 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
             if wr:
                 line += f", {wr}"
             line += ")"
-        performance.append(line)
+        details.append(line)
     elif wins is not None:
-        performance.append(f"Wins: {_format_number(wins)}")
+        details.append(f"Wins: {_format_number(wins)}")
     total_time = format_duration_ms(_pick_stat(us, "timeAll"))
     if total_time:
-        performance.append(f"Time played: {total_time}")
-    _add_section(sections, "Performance", performance)
-
-    gameplay: list[str] = []
-    if us.get("timePoints") is not None:
-        line = f"Time: {_format_number(us.get('timePoints'))} pts"
-        dur = format_duration_ms(us.get("timeDuration"))
-        if dur:
-            line += f" (best {dur})"
-        gameplay.append(line)
-    if us.get("effPoints") is not None:
-        gameplay.append(f"Efficiency: {_format_number(us.get('effPoints'))} pts")
-    if us.get("nfPoints") is not None:
-        gameplay.append(f"No-flag: {_format_number(us.get('nfPoints'))} pts")
-    if us.get("diff") is not None:
-        line = f"Max difficulty: {_format_number(us.get('diff'))}"
-        if us.get("diffBbbv") is not None:
-            line += f" ({_format_number(us.get('diffBbbv'))} 3BV)"
-        gameplay.append(line)
-    end = format_duration_ms(_pick_stat(us, "endBest", "endurance", "endBestDuration"))
-    end_pts = _pick_stat(us, "endBestPoints")
-    if end or end_pts is not None:
-        line = "Endurance: "
-        if end:
-            line += end
-        elif end_pts is not None:
-            line += f"{_format_number(end_pts)} pts"
-        if end and end_pts is not None:
-            line += f" ({_format_number(end_pts)} pts)"
-        gameplay.append(line)
-    _add_section(sections, "Gameplay", gameplay)
-
-    mastery_streaks: list[str] = []
-    for label, base in (("Mastery beginner", "mastery1"), ("Mastery intermediate", "mastery2"), ("Mastery expert", "mastery3")):
-        level = us.get(base)
-        if level is not None:
-            line = f"{label}: {_format_number(level)}"
-            dur = format_duration_ms(us.get(f"{base}Time"))
-            if dur and detailed:
-                line += f" ({dur})"
-            mastery_streaks.append(line)
-    for label, base in (("Streak beginner", "ws1"), ("Streak intermediate", "ws2"), ("Streak expert", "ws3")):
-        val = us.get(base)
-        if val is not None:
-            line = f"{label}: {_format_number(val)}"
-            dur = format_duration_ms(us.get(f"{base}Time"))
-            if dur and detailed:
-                line += f" ({dur})"
-            mastery_streaks.append(line)
-    _add_section(sections, "Mastery & Streaks", mastery_streaks)
-
-    competition: list[str] = []
-    arena_points = _pick_stat(us, "arenaPoints")
-    if arena_points is not None:
-        competition.append(f"Arena points: {_format_number(arena_points)}")
+        details.append(f"Time played: {total_time}")
     arena_dur = format_duration_ms(_pick_stat(us, "arenaDuration"))
     if arena_dur and detailed:
-        competition.append(f"Arena time: {arena_dur}")
+        details.append(f"Arena time: {arena_dur}")
+    diff_bbbv = _pick_stat(us, "diffBbbv")
+    if diff_bbbv is not None and detailed:
+        details.append(f"Max difficulty 3BV: {_format_number(diff_bbbv)}")
+    end_pts = _pick_stat(us, "endBestPoints")
+    if end_pts is not None and detailed:
+        details.append(f"Endurance points: {_format_number(end_pts)}")
+    if detailed:
+        # keep per-mode details only in detailed mode, clearly labeled as records.
+        for label, base in (("Mastery beginner best", "mastery1"), ("Mastery intermediate best", "mastery2"), ("Mastery expert best", "mastery3")):
+            level = us.get(base)
+            if level is not None:
+                line = f"{label}: level {_format_number(level)}"
+                dur = format_duration_ms(us.get(f"{base}Time"))
+                if dur:
+                    line += f", time {dur}"
+                details.append(line)
+        for label, base in (("Win streak beginner best", "ws1"), ("Win streak intermediate best", "ws2"), ("Win streak expert best", "ws3")):
+            val = us.get(base)
+            if val is not None:
+                line = f"{label}: {_format_number(val)}"
+                dur = format_duration_ms(us.get(f"{base}Time"))
+                if dur:
+                    line += f", time {dur}"
+                details.append(line)
+    _add_section(sections, "Details", details)
+
+    competition: list[str] = []
     league = _pick_stat(us, "leagueName", "league")
+    # No league field is present in verified local profile payload; keep only if actually present.
     if league is not None:
         competition.append(f"League: {_clean_text(league)}")
-    season = _pick_stat(us, "season", "currentSeason")
-    if season is not None:
-        competition.append(f"Season: {_format_number(season)}")
+    season_label, season_meta = _resolve_season_display(profile, us)
+    season_score = season_meta.get("season_score")
+    season_event_items = season_meta.get("season_event_items")
+    if season_label and (season_score is not None or season_event_items is not None):
+        parts = []
+        if season_score is not None:
+            parts.append(_format_number(season_score))
+        if season_event_items is not None:
+            parts.append(_format_number(season_event_items))
+        competition.append(f"{season_label}: {' / '.join(parts)}")
+    elif season_label:
+        competition.append(season_label)
     mmr = _pick_stat(us, "mmr")
     if mmr is not None and detailed:
         competition.append(f"MMR: {_format_number(mmr)}")
-    coins_season = _pick_stat(us, "coinsSeason")
+    coins_season = _pick_stat(us, "coinsSeason") if not season_us else _pick_stat(season_us, "coinsSeason", "coinsAll")
     if coins_season is not None and detailed:
         competition.append(f"Season coins: {_format_number(coins_season)}")
     _add_section(sections, "Competition", competition)
@@ -513,29 +681,51 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
                     equip_lines.append(f"{slot_name}: (empty)")
                 continue
             card = _equipment_card_from_item(item_id, catalog=catalog, slot=slot_name)
-            equip_lines.append(_format_equipment_inline(card))
+            equip_lines.extend(_format_equipment_lines(card))
     _add_section(sections, "Equipment", equip_lines)
 
-    # Resources summary (compact). Unknown IDs remain explicit.
+    # Resources summary. Compact mode aggregates unresolved entries;
+    # detailed mode preserves each unknown item ID and quantity.
     items = us.get("items") if isinstance(us.get("items"), dict) else {}
     resource_lines: list[str] = []
     if isinstance(items, dict):
-        # Show a compact, stable subset first; detailed shows more.
         priority = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29"]
         keys = [k for k in priority if k in items] + [k for k in items if k not in priority]
         limit = 10 if not detailed else 60
-        for raw_id in keys[:limit]:
+        known_keys: list[str] = []
+        unknown_keys: list[str] = []
+        for raw_id in keys:
             entry = resolve_item_display(raw_id, catalog=catalog, context="item")
             kind = str(entry.get("kind") or "item")
-            # Skip equipment payload-like IDs in compact resource summary; equipment section handles them.
+            # Skip equipment payload-like IDs in the resource summary; equipment section handles them.
             if kind in ("equipment", "equipment_item_type"):
                 continue
+            if entry.get("resolved"):
+                known_keys.append(raw_id)
+            else:
+                unknown_keys.append(raw_id)
+        # Compact mode shows a bounded subset of known resources; detailed shows all.
+        display_known = known_keys[:limit] if not detailed else known_keys
+        hidden_known = max(0, len(known_keys) - len(display_known))
+        for raw_id in display_known:
+            entry = resolve_item_display(raw_id, catalog=catalog, context="item")
             qty = items.get(raw_id)
             qty_text = _format_number(qty) if _is_number(qty) else str(qty)
             resource_lines.append(f"{entry['name']} x{qty_text}")
-        hidden = max(0, len([k for k in keys if str(resolve_item_display(k, catalog=catalog, context='item').get('kind')) not in ('equipment','equipment_item_type')]) - len(resource_lines))
-        if hidden > 0 and not detailed:
-            resource_lines.append("+more items (use --detailed)")
+        if not detailed:
+            # Aggregate unresolved entries in compact mode.
+            if unknown_keys:
+                resource_lines.append(f"Unknown items: {len(unknown_keys)} entries")
+            if hidden_known > 0:
+                resource_lines.append("+more items (use --detailed)")
+        else:
+            # Preserve full unresolved item list in detailed mode.
+            for raw_id in unknown_keys:
+                entry = resolve_item_display(raw_id, catalog=catalog, context="item")
+                qty = items.get(raw_id)
+                qty_text = _format_number(qty) if _is_number(qty) else str(qty)
+                resource_lines.append(f"{entry['name']} x{qty_text}")
+
     _add_section(sections, "Resources", resource_lines)
 
     records: list[str] = []
@@ -554,6 +744,7 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
     if detailed and info:
         _add_section(sections, "Bio", [info])
 
+    season_label, season_meta = _resolve_season_display(profile, us)
     summary = {
         "username": username,
         "country": country,
@@ -563,8 +754,20 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
         "time_played_ms": _pick_stat(us, "timeAll"),
         "arena_points": arena_points,
         "max_difficulty": _pick_stat(us, "diff"),
-        "endurance_best": _pick_stat(us, "endBest", "endurance"),
-        "endurance_best_points": end_pts,
+        "endurance_best_ms": _pick_stat(us, "endurance", "endBestDuration", "endBest"),
+        "endurance_best_points": _pick_stat(us, "endBestPoints"),
+        "best_time": best_time,
+        "efficiency": efficiency,
+        "mastery": mastery,
+        "win_streak": win_streak,
+        "trophies": _pick_stat(us, "score"),
+        "global_rank": _pick_stat(us, "scoreRank"),
+        "season_id": season_meta.get("season_id"),
+        "season_code": None,
+        "season_score": season_meta.get("season_score"),
+        "season_event_items": season_meta.get("season_event_items"),
+        "season_wins": season_meta.get("season_wins"),
+        "season_display": season_label,
     }
     return username, subtitle, sections, summary
 
@@ -635,8 +838,7 @@ def build_inventory_view(data: dict[str, Any]) -> dict[str, Any] | None:
             eq_lines.append(f"{slot_name}: (empty)")
             continue
         card = _equipment_card_from_item(item_id, catalog=catalog, slot=slot_name)
-        line = _format_equipment_inline(card)
-        eq_lines.append(line)
+        eq_lines.extend(_format_equipment_lines(card))
     _add_section(sections, "Equipped", eq_lines)
 
     summary_lines = []
@@ -653,55 +855,70 @@ def build_inventory_view(data: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def _format_equipment_inline(card: dict[str, Any], *, include_modifiers: bool = False) -> str:
+    """Return the primary equipment line (backward-compatible)."""
+    lines = _format_equipment_lines(card, include_modifiers=include_modifiers)
+    return " ".join(lines).strip()
+
+
+def _format_equipment_lines(card: dict[str, Any], *, include_modifiers: bool = False) -> list[str]:
+    """Return primary + indented metadata continuation lines for an equipment card."""
     slot = card.get("slot")
     prefix = f"{slot}: " if slot else ""
     if card.get("empty"):
-        return f"{prefix}(empty)"
+        return [f"{prefix}(empty)"]
     rarity = card.get("rarity")
     rarity_tag = f"[{str(rarity).upper()}] " if rarity else ""
     name = card.get("name") or "Unknown equipment"
     code = card.get("model_code")
-    bits = [f"{prefix}{rarity_tag}{name}"]
+    primary = f"{prefix}{rarity_tag}{name}"
     if code:
-        bits.append(str(code))
-    details = []
-    eq_type = card.get("equipment_type")
-    if eq_type:
-        details.append(f"type {eq_type}")
+        primary += f" {code}"
+
+    meta: list[str] = []
     q = card.get("quality")
     if q is not None:
-        details.append(f"quality {_format_number(q) if _is_number(q) else q}{'%' if _is_number(q) and float(q) <= 100 else ''}")
+        q_text = _format_number(q) if _is_number(q) else str(q)
+        if _is_number(q) and float(q) <= 100:
+            q_text = f"{q_text}%"
+        meta.append(f"q{q_text}")
     up = card.get("upgrade_level")
     if up is not None:
+        up_text = _format_number(up) if _is_number(up) else str(up)
         max_up = card.get("max_upgrade_level")
-        details.append(f"upgrade {_format_number(up) if _is_number(up) else up}" + (f"/{_format_number(max_up) if _is_number(max_up) else max_up}" if max_up is not None else ""))
+        if max_up is not None:
+            max_text = _format_number(max_up) if _is_number(max_up) else str(max_up)
+            meta.append(f"u{up_text}/{max_text}")
+        else:
+            meta.append(f"u{up_text}")
     boosted = card.get("boosted")
     if boosted is not None:
         if isinstance(boosted, bool):
-            details.append("boosted" if boosted else "not boosted")
+            meta.append("boosted" if boosted else "not boosted")
         elif _is_number(boosted):
-            # Unknown unit; preserve value without guessing. Show as reported value.
-            details.append(f"boost {_format_number(boosted)}")
+            meta.append(f"boost {_format_number(boosted)}")
         else:
-            details.append(f"boost {boosted}")
+            meta.append(f"boost {boosted}")
     est = card.get("estimated_price")
     if est is not None:
-        details.append(f"est. price {_format_number(est) if _is_number(est) else est}")
+        est_text = _format_number(est) if _is_number(est) else str(est)
+        meta.append(f"est. price {est_text}")
     if card.get("details") and not include_modifiers:
-        details.append(str(card["details"]))
+        meta.append(str(card["details"]))
     if not card.get("resolved") and card.get("id") is not None and not include_modifiers:
-        details.append(f"id {card['id']}")
-    if details:
-        bits.append(f"({'; '.join(details)})")
+        meta.append(f"id {card['id']}")
+
+    lines = [primary]
+    if meta:
+        lines.append("    " + " ".join(meta))
     if include_modifiers:
         mods = card.get("modifiers") or []
         if mods:
-            bits.append(" | Modifiers: " + "; ".join(str(m) for m in mods))
+            lines.append("    Modifiers: " + "; ".join(str(m) for m in mods))
         else:
-            bits.append(" | Modifiers: unavailable")
-        if not card.get("resolved") and card.get("id") is not None:
-            bits.append(f" | id: {card['id']}")
-    return " ".join(bits)
+            lines.append("    Modifiers: unavailable")
+        if not card.get("resolved") and card.get("id") is not None and not any(part.startswith("id ") for part in meta):
+            lines.append(f"    id: {card['id']}")
+    return lines
 
 
 def build_equipment_view(data: dict[str, Any]) -> dict[str, Any] | None:
@@ -723,7 +940,10 @@ def build_equipment_view(data: dict[str, Any]) -> dict[str, Any] | None:
             equipped_cards.append(_equipment_card_from_item(item, catalog=catalog, slot=slot_name))
 
     if equipped_cards:
-        _add_section(sections, "Equipped", [_format_equipment_inline(c, include_modifiers=True) for c in equipped_cards])
+        lines: list[str] = []
+        for c in equipped_cards:
+            lines.extend(_format_equipment_lines(c, include_modifiers=True))
+        _add_section(sections, "Equipped", lines)
 
     available = eq.get("availableEqItems") if "availableEqItems" in eq else eq.get("available_eq_items")
     available_cards: list[dict[str, Any]] = []
@@ -735,7 +955,10 @@ def build_equipment_view(data: dict[str, Any]) -> dict[str, Any] | None:
             available_cards.append(_equipment_card_from_item(item, catalog=catalog, slot=None))
 
     if available_cards:
-        _add_section(sections, "Available equipment", [_format_equipment_inline(c, include_modifiers=True) for c in available_cards])
+        lines2: list[str] = []
+        for c in available_cards:
+            lines2.extend(_format_equipment_lines(c, include_modifiers=True))
+        _add_section(sections, "Available equipment", lines2)
 
     # preserve other useful top-level fields as compact summary (no raw dump)
     summary = []

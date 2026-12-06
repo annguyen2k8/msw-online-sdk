@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import io
+import json
 
 from minesweeper_sdk.cli.output import emit_human_profile_aware
 from minesweeper_sdk.cli.profile_presentation import (
@@ -25,12 +26,14 @@ def _sample_profile_data() -> dict:
             "country": "VN",
             "online": False,
             "info": "I often play msw online cuz its fun",
+            "all_talent_points": 16,
             "user_stat": {
-                "tr": 494,
+                "tr": 16,
+                "score": 494,
+                "scoreRank": 42524,
                 "games": 5752,
                 "winsAll": 1012,
                 "exp": 191039,
-                "score": 12345,
                 "timeAll": 12345678,
                 "timePoints": 500,
                 "timeDuration": 4710,
@@ -42,19 +45,42 @@ def _sample_profile_data() -> dict:
                 "mastery1": 80,
                 "mastery2": 31,
                 "mastery3": 8,
+                "mastery1Time": 16060,
+                "mastery2Time": 75585,
+                "mastery3Time": 224938,
                 "ws1": 18,
                 "ws2": 3,
                 "ws3": 2,
+                "ws1Time": 22834,
+                "ws2Time": 60249,
+                "ws3Time": 255001,
                 "arenaPoints": 6,
                 "arenaDuration": 8307807,
                 "leagueName": "Iron",
-                "season": 132,
-                "coinsSeason": 353,
+                "season": 24323,
+                "coinsSeason": 9765,
                 "items": {"1": 3, "17": 3, "32": 2},
                 "eq": {"0": 456382710, "4": None},
                 "wins1": 640,
                 "wins2": 117,
                 "wins3": 31,
+            },
+            "season_user_stat": {
+                "season": 24323,
+                "score": 353,
+                "eventItems": 57,
+                "winsAll": 367,
+                "coinsSeason": 3191,
+            },
+            "time_results": {
+                "1": {"duration": 4710},
+                "2": {"duration": 43855},
+                "3": {"duration": 130478},
+            },
+            "eff_results": {
+                "1": {"eff100": 13333},
+                "2": {"eff100": 11644},
+                "3": {"eff100": 10299},
             },
         },
     }
@@ -68,11 +94,22 @@ def test_profile_compact_view_hides_raw_payload_and_internal_noise() -> None:
     assert view["kind"] == "profile_show"
     titles = [s["title"] for s in view["sections"]]
     assert "Identity" in titles
-    assert "Performance" in titles
+    assert "Profile" in titles
+    assert "Competition" in titles
     assert "Resources" in titles
     # compact should not include raw/details sections
     assert "Raw details (redacted)" not in titles
     assert "Bio" not in titles  # compact hides bio
+    all_lines = [line for s in view["sections"] for line in s["lines"]]
+    assert any(line == "Best time: 4 / 43 / 130" for line in all_lines)
+    assert any(line == "Efficiency: 133% / 116% / 103%" for line in all_lines)
+    assert any(line == "Mastery: 80 / 31 / 8" for line in all_lines)
+    assert any(line == "Win streak: 18 / 3 / 2" for line in all_lines)
+    # mastery/win streak lines must not include time values
+    for line in all_lines:
+        if line.startswith(("Mastery:", "Win streak:")):
+            assert "ms" not in line.lower()
+            assert "(" not in line
 
 
 def test_profile_detailed_view_includes_records_and_bio() -> None:
@@ -83,9 +120,13 @@ def test_profile_detailed_view_includes_records_and_bio() -> None:
     titles = [s["title"] for s in view["sections"]]
     assert "Records & Wins" in titles
     assert "Bio" in titles
+    assert "Details" in titles
     all_lines = "\n".join(line for s in view["sections"] for line in s["lines"])
     assert "Beginner: 640 wins" in all_lines
     assert "I often play msw online cuz its fun" in all_lines
+    # Detailed keeps mode best-times, but only in Details section (not in compact mastery/win-streak lines)
+    assert "Mastery beginner best:" in all_lines
+    assert "Win streak beginner best:" in all_lines
 
 
 def test_format_duration_ms_human_readable() -> None:
@@ -322,3 +363,342 @@ def test_item_identity_color_evidence_is_source_backed() -> None:
     assert "minecoin" in keys
     assert "gem_topaz" in keys
     assert all(row["source"] for row in inv)
+
+
+def test_narrow_terminal_widths_render_without_overflow(monkeypatch) -> None:
+    from minesweeper_sdk.cli.output import _render_presentation
+
+    data = _sample_profile_data()
+    # Long, but wrapable (spaces) so width enforcement is meaningful.
+    data["profile"]["username"] = "Avery very long player name for narrow terminal width wrapping test"
+    data["profile"]["user_stat"]["eq"] = {
+        "0": {
+            "itemId": "456382710",
+            "code": "RE-06077-G1-VERY-LONG-MODEL-CODE",
+            "quality": 21,
+            "upgradeLevel": 1,
+            "maxUpgradeLevel": 5,
+            "modifiers": {"Minecoins": "+12%", "Arena tickets": "+14%", "Daily quests": "+2"},
+        }
+    }
+    view = build_profile_presentation("profile.show", data, detailed=True)
+    assert view is not None
+
+    import re as _re
+    ansi_re = _re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+
+    for width in (40, 50, 80, 120):
+        monkeypatch.setenv("COLUMNS", str(width))
+        style = Style(enabled=False, truecolor=False)
+        lines = _render_presentation(view, style=style, width=terminal_width())
+        assert lines, f"no lines for width {width}"
+        for line in lines:
+            assert visible_len(line) <= width, f"line exceeds width {width}: {visible_len(line)} > {width}: {line!r}"
+        # no ANSI when style disabled
+        for line in lines:
+            assert not ansi_re.search(line)
+
+    # Now with style forced on to check escape sequence integrity and wrapping.
+    style = Style(enabled=True, truecolor=False)
+    lines = _render_presentation(view, style=style, width=50)
+    for line in lines:
+        # no broken ANSI: every ESC[ must start a complete sequence
+        for m in _re.finditer(r"\x1b\[", line):
+            assert ansi_re.match(line, m.start()) is not None, f"broken ANSI at {m.start()}: {line[m.start():m.start()+12]!r}"
+        assert visible_len(line) <= 50, f"line exceeds width 50: {visible_len(line)}: {line!r}"
+
+
+def test_color_inventory_contains_expected_source_backed_entries() -> None:
+    from minesweeper_sdk.cli.terminal import color_inventory
+
+    inv = color_inventory()
+    keys = {row["key"] for row in inv}
+    # equipment rarities incl. Ascended
+    for k in ("common", "rare", "unique", "legendary", "perfect", "ascended"):
+        assert k in keys
+    # item identity colors
+    for k in ("minecoin", "vip_coin", "gem_topaz", "gem_ruby", "gem_sapphire", "gem_amethyst", "gem_onyx", "gem_aquamarine", "gem_emerald", "gem_garnet", "gem_jade", "gem_diamond", "arena_coin_old", "arena_coin_gold", "arena_coin_copper", "arena_coin_silver", "arena_coin_nickel", "arena_coin_steel", "arena_coin_iron", "arena_coin_palladium", "arena_coin_titanium", "arena_coin_zinc", "arena_coin_platinum", "parts_rare", "parts_unique", "parts_legendary"):
+        assert k in keys
+    # arena ticket level evidence
+    for i in range(10):
+        assert f"ticket_{i}" in keys
+    # source_hex values are preserved (not guessed)
+    by_key = {row["key"]: row for row in inv}
+    assert by_key["common"]["source_hex"] == "#3C763D"
+    assert by_key["perfect"]["source_hex"] == "#A94442"
+    assert by_key["minecoin"]["source_hex"] == "#FFD578"
+    assert by_key["gem_topaz"]["source_hex"] == "#FF8844"
+    # Ascended is separate
+    assert by_key["ascended"]["source_hex"] == "#CC5555"
+    # ticket colors are verified CSS values
+    assert by_key["ticket_1"]["source_hex"] == "#CC2233"
+    assert by_key["ticket_8"]["source_hex"] == "#3C763D"
+
+
+def test_item_identity_color_keys_cover_catalog_names() -> None:
+    from minesweeper_sdk.cli.terminal import ITEM_NAME_COLOR_KEYS
+    # Known catalog display names for gems, arena coins, parts, coins
+    for name in (
+        "Topaz", "Ruby", "Sapphire", "Amethyst", "Onyx", "Aquamarine", "Emerald", "Garnet", "Jade", "Diamond",
+        "Old arena coins", "Gold arena coins", "Copper arena coins", "Silver arena coins", "Nickel arena coins",
+        "Steel arena coins", "Iron arena coins", "Palladium arena coins", "Titanium arena coins", "Zinc arena coins",
+        "Platinum arena coins",
+        "Rare parts", "Unique parts", "Legendary parts",
+        "Perfect topaz parts", "Perfect ruby parts", "Perfect sapphire parts", "Perfect amethyst parts",
+        "Perfect onyx parts", "Perfect aquamarine parts", "Perfect emerald parts", "Perfect garnet parts",
+        "Perfect jade parts", "Perfect diamond parts",
+    ):
+        assert name in ITEM_NAME_COLOR_KEYS, f"missing color key for {name}"
+    # unknown/generic are not mapped
+    assert "Arena tickets" not in ITEM_NAME_COLOR_KEYS
+    assert "Unknown item" not in ITEM_NAME_COLOR_KEYS
+
+
+def test_equipment_formatter_no_redundant_type_and_wrapped_metadata(monkeypatch) -> None:
+    from minesweeper_sdk.cli.output import _render_presentation
+
+    data = {"equipment": {"slots": {"0": {"itemId": "9", "code": "XE-99999-G0", "quality": 21, "upgradeLevel": 1, "maxUpgradeLevel": 5, "boosted": True, "estimatedPrice": 12345, "modifiers": {"Minecoins": "+12%", "Arena tickets": "+14%"}}}}}
+    view = build_profile_presentation("profile.equipment", data)
+    assert view is not None
+    lines = [line for s in view["sections"] for line in s["lines"]]
+    joined = "\n".join(lines)
+    assert "type Engine" not in joined
+    assert "type Torpedo" not in joined
+    assert "q21%" in joined
+    assert "u1/5" in joined
+    assert "Modifiers:" in joined
+    # primary + metadata continuation split (metadata starts with spaces)
+    assert any(l.startswith("    ") for l in lines)
+
+    monkeypatch.setenv("COLUMNS", "40")
+    style = Style(enabled=False, truecolor=False)
+    rendered = _render_presentation(view, style=style, width=terminal_width())
+    for line in rendered:
+        assert visible_len(line) <= 40
+        # no broken ANSI when disabled
+        assert "\x1b[" not in line
+
+
+def test_unknown_gem_punctuation_and_unknown_resource_aggregation() -> None:
+    data = {
+        "profile": {
+            "username": "u",
+            "user_stat": {
+                "items": {"32": 2, "59": 1},
+                "eq": {"0": None},
+            },
+        }
+    }
+    compact = build_profile_presentation("profile.show", data, detailed=False)
+    detailed = build_profile_presentation("profile.show", data, detailed=True)
+    assert compact and detailed
+    compact_text = "\n".join(line for s in compact["sections"] for line in s["lines"])
+    detailed_text = "\n".join(line for s in detailed["sections"] for line in s["lines"])
+    assert "Unknown items: 2 entries" in compact_text
+    assert "(ID: 32)" not in compact_text
+    assert "Unknown item (ID: 32) x2" in detailed_text
+    assert "Unknown item (ID: 59) x1" in detailed_text
+
+    # Unknown gem in details should not produce malformed double paren.
+    card_data = {"equipment": {"slots": {"0": {"itemId": "1", "code": "CE-00001-G0", "quality": 1, "modifiers": {"gem": "Unknown gem (ID: 11)"}}}}}
+    view = build_profile_presentation("profile.equipment", card_data)
+    assert view is not None
+    txt = "\n".join(line for s in view["sections"] for line in s["lines"])
+    assert "Unknown gem (ID: 11)" in txt
+    assert "ID: 11))" not in txt
+
+
+def test_styled_line_neutral_for_ordinary_stats(monkeypatch) -> None:
+    from minesweeper_sdk.cli.output import _render_presentation
+
+    data = _sample_profile_data()
+    view = build_profile_presentation("profile.show", data, detailed=False)
+    assert view is not None
+    # ensure ordinary stats are not colorized with performance/league semantics
+    style = Style(enabled=True, truecolor=False)
+    lines = _render_presentation(view, style=style, width=120)
+    joined = "\n".join(lines)
+    # rank/league/season and unknown may still be semantic; ordinary stat values should be neutral (value color)
+    assert "\x1b[38;5;" in joined  # has some styling
+    from minesweeper_sdk.cli.terminal import SEMANTIC_COLOR_SPECS
+    perf = str(SEMANTIC_COLOR_SPECS["performance"].ansi256)
+    league = str(SEMANTIC_COLOR_SPECS["league"].ansi256)
+    # performance/league semantic colors should not be used for ordinary numeric stats
+    assert f"38;5;{perf}m" not in joined
+    # league color only appears if a league-specific label is semantically styled; "Arena points" is ordinary now
+    assert f"38;5;{league}m" not in joined
+
+
+def test_profile_json_redaction_and_completeness_preserved(capsys, monkeypatch, tmp_path) -> None:
+    from minesweeper_sdk.auth.persistence import save_session_file
+    from minesweeper_sdk.auth.session import SessionInfo
+    from minesweeper_sdk.cli.main import main as cli_main
+
+    session_file = tmp_path / "s.json"
+    save_session_file(session_file, device_id="abc1234", session_token="SECRET")
+
+    class FakePlayer:
+        async def get_profile(self, user_id, timeout=None):
+            return {
+                "id": user_id,
+                "username": "X",
+                "user_stat": {"items": {"1": 3, "32": 1}},
+                "raw_payload": {"token": "SECRET", "nested": {"accessToken": "SECRET2"}},
+            }
+
+    class FakeClient:
+        auth = type("A", (), {"get_session_info": lambda self: SessionInfo(True, True, False, 7, "u", "abc1234", None, False, False, None, None, None, None, 1)})()
+        player = FakePlayer()
+        equipment = type("E", (), {})()
+        async def close(self): return None
+        async def connect_role(self, role="main"): return None
+
+    async def fake_from_session_file(path):
+        return FakeClient()
+
+    import minesweeper_sdk.cli.main as cli_main_mod
+
+    monkeypatch.setattr(cli_main_mod, "MinesweeperClient", type("X", (), {"from_session_file": staticmethod(fake_from_session_file)}))
+    code = cli_main(["profile", "show", "--json", "--session-file", str(session_file)])
+    out = capsys.readouterr()
+    assert code == 0
+    payload = json.loads(out.out)
+    assert payload["ok"] is True
+    # JSON remains complete and redacted
+    assert payload["data"]["profile"]["raw_payload"]["token"] == "[REDACTED]"
+    assert payload["data"]["profile"]["raw_payload"]["nested"]["accessToken"] == "[REDACTED]"
+    assert payload["data"]["profile"]["user_stat"]["items"]["32"] == 1
+    assert "presentation" in payload["data"]
+
+
+def test_best_time_efficiency_mastery_win_streak_from_verified_payload() -> None:
+    data = _sample_profile_data()
+    view = build_profile_presentation("profile.show", data, detailed=False)
+    assert view is not None
+    lines = [line for s in view["sections"] for line in s["lines"]]
+    assert "Best time: 4 / 43 / 130" in lines
+    assert "Efficiency: 133% / 116% / 103%" in lines
+    assert "Mastery: 80 / 31 / 8" in lines
+    assert "Win streak: 18 / 3 / 2" in lines
+    # order preserved
+    idx_bt = lines.index("Best time: 4 / 43 / 130")
+    idx_eff = lines.index("Efficiency: 133% / 116% / 103%")
+    idx_m = lines.index("Mastery: 80 / 31 / 8")
+    idx_ws = lines.index("Win streak: 18 / 3 / 2")
+    assert idx_bt < idx_eff < idx_m < idx_ws
+
+
+def test_best_time_missing_when_results_absent_or_partial() -> None:
+    # No time_results/eff_results => omit those lines (no fake data)
+    data = _sample_profile_data()
+    data["profile"].pop("time_results", None)
+    data["profile"].pop("eff_results", None)
+    view = build_profile_presentation("profile.show", data, detailed=False)
+    assert view is not None
+    lines = [line for s in view["sections"] for line in s["lines"]]
+    assert not any(line.startswith("Best time:") for line in lines)
+    assert not any(line.startswith("Efficiency:") for line in lines)
+    # mastery/streak still present from user_stat
+    assert any(line.startswith("Mastery:") for line in lines)
+    assert any(line.startswith("Win streak:") for line in lines)
+
+    # Partial best-time (missing level 3) => omit rather than guess
+    data2 = _sample_profile_data()
+    data2["profile"]["time_results"] = {"1": {"duration": 4710}, "2": {"duration": 43855}}
+    view2 = build_profile_presentation("profile.show", data2, detailed=False)
+    assert view2 is not None
+    lines2 = [line for s in view2["sections"] for line in s["lines"]]
+    assert not any(line.startswith("Best time:") for line in lines2)
+
+
+def test_mastery_win_streak_do_not_include_time_values() -> None:
+    data = _sample_profile_data()
+    view = build_profile_presentation("profile.show", data, detailed=False)
+    assert view is not None
+    for line in [line for s in view["sections"] for line in s["lines"]]:
+        if line.startswith(("Mastery:", "Win streak:")):
+            assert "16.06s" not in line
+            assert "22.834s" not in line
+            assert "ms" not in line.lower()
+            assert "time" not in line.lower()
+
+    # detailed keeps times only in Details as labeled best records
+    detailed = build_profile_presentation("profile.show", data, detailed=True)
+    assert detailed is not None
+    mastery_line = [line for s in detailed["sections"] for line in s["lines"] if line.startswith("Mastery:")]
+    streak_line = [line for s in detailed["sections"] for line in s["lines"] if line.startswith("Win streak:")]
+    assert mastery_line == ["Mastery: 80 / 31 / 8"]
+    assert streak_line == ["Win streak: 18 / 3 / 2"]
+    detail_lines = [line for s in detailed["sections"] if s["title"] == "Details" for line in s["lines"]]
+    assert any("Mastery beginner best:" in l and "time" in l for l in detail_lines)
+    assert any("Win streak beginner best:" in l and "time" in l for l in detail_lines)
+
+
+def test_season_mapping_known_and_unknown_fallback(monkeypatch) -> None:
+    from minesweeper_sdk.cli.profile_presentation import (
+        _resolve_season_display,
+        resolve_season_code,
+    )
+
+    # unknown/unmapped => raw ID fallback, no guessed code
+    profile = {"season_user_stat": {"season": 24323, "score": 353, "eventItems": 57}}
+    label, meta = _resolve_season_display(profile, {})
+    assert label == "Season 24,323"
+    assert meta["season_id"] == 24323
+    assert meta["season_code"] is None
+    assert meta["season_code_mapped"] is False
+    assert meta["season_score"] == 353
+    assert meta["season_event_items"] == 57
+
+    # known mapping (test-only mapping table)
+    assert resolve_season_code(24323, mapping={"24323": "S132"}) == "S132"
+    assert resolve_season_code(24323, mapping={}) is None
+    assert resolve_season_code(None, mapping={"24323": "S132"}) is None
+
+    # monkeypatch known mapping to prove resolver uses it without hardcoding
+    import minesweeper_sdk.cli.profile_presentation as pp
+    monkeypatch.setattr(pp, "VERIFIED_SEASON_CODE_BY_ID", {"24323": "S132"})
+    label2, meta2 = pp._resolve_season_display(profile, {})
+    assert label2 == "Season S132"
+    assert meta2["season_code"] == "S132"
+    assert meta2["season_code_mapped"] is True
+
+
+def test_season_line_keeps_both_values_and_raw_id_when_unmapped() -> None:
+    data = _sample_profile_data()
+    view = build_profile_presentation("profile.show", data, detailed=False)
+    assert view is not None
+    lines = [line for s in view["sections"] for line in s["lines"]]
+    # no verified mapping in default table => raw ID fallback, both values preserved
+    assert "Season 24,323: 353 / 57" in lines
+    assert not any("S132" in line for line in lines)
+
+
+def test_league_line_only_when_field_present() -> None:
+    data = _sample_profile_data()
+    # fixture has leagueName but reference in UI shows league without numeric; we preserve actual field
+    view = build_profile_presentation("profile.show", data, detailed=False)
+    assert view is not None
+    lines = [line for s in view["sections"] for line in s["lines"]]
+    assert "League: Iron" in lines
+
+    data2 = _sample_profile_data()
+    data2["profile"]["user_stat"].pop("leagueName", None)
+    view2 = build_profile_presentation("profile.show", data2, detailed=False)
+    lines2 = [line for s in view2["sections"] for line in s["lines"]]
+    assert not any(line.startswith("League:") for line in lines2)
+
+
+def test_endurance_not_guessed_from_points() -> None:
+    data = _sample_profile_data()
+    # has endBestPoints but no endurance/endBestDuration duration field
+    view = build_profile_presentation("profile.show", data, detailed=False)
+    assert view is not None
+    lines = [line for s in view["sections"] for line in s["lines"]]
+    assert not any(line.startswith("Endurance:") for line in lines)
+
+    data2 = _sample_profile_data()
+    data2["profile"]["user_stat"]["endBestDuration"] = 11040000  # 3h 4m
+    view2 = build_profile_presentation("profile.show", data2, detailed=False)
+    lines2 = [line for s in view2["sections"] for line in s["lines"]]
+    assert "Endurance: 3h 4m" in lines2

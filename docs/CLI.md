@@ -119,7 +119,7 @@ Error:
 
 Profile commands use existing SDK APIs (`client.player.get_profile()`, `client.equipment.get_user_items()`, etc.) and require network access. They do not perform login/save automatically.
 
-### Human-readable output (M28)
+### Human-readable output (M28/M29)
 
 Default human output is **player-oriented and compact** (name-first): it shows grouped sections (identity/progression/performance/gameplay/competition/resources/equipment summary) and omits raw payload dumps/internal IDs in normal output.
 
@@ -128,7 +128,14 @@ Default human output is **player-oriented and compact** (name-first): it shows g
 - `msw-sdk profile equipment ...`: equipment-focused view (equipped/available items, rarity tag, model code when available, quality/upgrade/boost/price fields only when present, modifiers when present).
 - `msw-sdk profile inventory ...`: inventory-focused name-first view.
 
-Unknown/unresolved metadata is shown explicitly (for example `Unknown item (ID: ...)` / `Unknown equipment ...`); the CLI does not fabricate names, units, or stat semantics.
+Field parity (when payload provides data):
+- `Best time`: `profile.time_results[1..3].duration` (ms), displayed as seconds (`4 / 43 / 130` style). Omitted when missing/partial.
+- `Efficiency`: `profile.eff_results[1..3].eff100` (percent*100), displayed as whole percents. Omitted when missing/partial.
+- `Mastery` / `Win streak`: `user_stat.mastery1..3` / `user_stat.ws1..3` as three values on one line. Per-mode best time records remain in `--detailed` Details only.
+- `Season`: uses `season_user_stat.season` (raw ID) and shows `season_user_stat.score / season_user_stat.eventItems` when present. Raw ID is shown as `Season <id>` when no verified code mapping exists; no ID->`S###` guessing.
+- Endurance is shown only when an explicit duration field is present (`endurance` / `endBestDuration`); points-only fields are not displayed as time.
+
+Equipment metadata is shown with concise labels (`q21%`, `u1/5`) on indented continuation lines when present; redundant slot-type labels are omitted. Unknown/unresolved metadata is shown explicitly (for example `Unknown item (ID: ...)` / `Unknown equipment ...`); the CLI does not fabricate names, units, or stat semantics. In compact profile output, unresolved resource entries are aggregated as `Unknown items: N entries`; `--detailed` preserves each unknown item ID and quantity.
 
 ### Equipment rarity colors (terminal)
 

@@ -142,13 +142,8 @@ def _styled_line(style: Style, line: str) -> str:
             value_s = style.unknown(value)
         elif any(x in low for x in ("rank", "trophy", "league", "season")):
             value_s = style.semantic(value, "rank")
-        elif any(x in low for x in ("time", "efficiency", "no-flag", "difficulty", "endurance", "games", "wins", "score", "experience")):
-            value_s = style.semantic(value, "performance")
-        elif any(x in low for x in ("arena", "mmr", "coins")):
-            value_s = style.semantic(value, "league")
-        elif any(x in low for x in ("country", "status", "bio")):
-            value_s = style.semantic(value, "identity")
         else:
+            # Ordinary numerical statistics use the neutral foreground.
             value_s = style.value(value)
         return f"{style.label(label + ':')} {value_s}"
     if line.startswith("[") and "]" in line:
@@ -225,9 +220,9 @@ def _render_presentation(presentation: dict[str, Any], *, style: Style, width: i
         header = f"{title} — Detailed"
     elif kind == "profile_show":
         header = f"{title} — Profile"
-    lines.append(style.heading(header))
+    lines.extend(_wrap_line(style.heading(header), width=width, indent="", cont_indent="    "))
     if subtitle:
-        lines.append(style.semantic(str(subtitle), "identity"))
+        lines.extend(_wrap_line(style.semantic(str(subtitle), "identity"), width=width, indent="", cont_indent="    "))
 
     for section in presentation.get("sections") or []:
         if not isinstance(section, dict):
@@ -237,14 +232,19 @@ def _render_presentation(presentation: dict[str, Any], *, style: Style, width: i
         if not isinstance(slines, list) or not slines:
             continue
         lines.append("")
-        lines.append(style.heading(stitle))
+        lines.extend(_wrap_line(style.heading(stitle), width=width, indent="", cont_indent="    "))
         for item in slines:
             text = str(item)
-            rendered = _styled_line(style, text)
+            is_cont = text.startswith("    ")
+            render_text = text[4:] if is_cont else text
+            rendered = _styled_line(style, render_text)
             # equipment lines already styled; avoid double styling confusion
-            if text.startswith("[") or (": [" in text):
-                rendered = _style_equipment_line(style, text)
-            lines.extend(_wrap_line("  - " + rendered, width=width, indent="  - ", cont_indent="    "))
+            if render_text.startswith("[") or (": [" in render_text):
+                rendered = _style_equipment_line(style, render_text)
+            if is_cont:
+                lines.extend(_wrap_line("    " + rendered, width=width, indent="    ", cont_indent="    "))
+            else:
+                lines.extend(_wrap_line("  - " + rendered, width=width, indent="  - ", cont_indent="    "))
     return lines
 
 
