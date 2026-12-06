@@ -242,3 +242,59 @@ Results:
 - Endurance duration is only shown when explicit duration-ms fields exist; `endBestPoints` semantics are not guessed as time.
 - `leagueName` is rendered only when present; no league-number formatting is invented.
 - Equipment stat-name/unit semantics remain unresolved by local evidence; decoded prop names/units are still not guessed.
+
+## M30 (final audit + refinement, local, uncommitted before commit)
+
+### Repository / branch / HEAD (verified before commit)
+- Repo: `/data/data/com.termux/files/home/msw-online-sdk`
+- Branch: `main` (`main...origin/main [ahead 18]` at inspection)
+- HEAD before M30 commit: `3a1be76` (`fix(cli): align profile show with verified UI field parity`)
+- Dirty/untracked files preserved (not part of M30 commit): `M docs/dev/HANDOFF_CLI_UX_VALIDATION.md`, `M docs/dev/HANDOFF_PROFILE_IDENTITY_RESOLUTION.md`, `M examples/auth/authenticated_quickstart.py`, `?? docs/dev/CLI_CAPABILITY_MATRIX.md`, `?? docs/dev/HANDOFF_CLI_CAPABILITY_AUDIT.md`, `?? output.txt`
+
+### M30 audit result (kept / reverted / unknown)
+
+| Mapping / field | Source -> Field -> Type/Unit -> Transform -> Output | Evidence | Status |
+|---|---|---|---|
+| Season code | `profile.season_user_stat.season` (int/string) -> season code string -> `S + (season_id - 24192 + 1)` -> `Season S132: 353 / 57` | Verified: `assets/index-1064.js` `g254(t){return"S"+(t-24192+1)}`; observed payload `output.txt` `season_user_stat.season=24323` | Verified (kept) |
+| Endurance points -> time | `profile.user_stat.endBestPoints/end1` (points/score units in 24h window) -> remaining ms `86400000 - points` (`g230`) -> `Endurance: 3h 4m` (compact) / `best 3:04:27 remaining` (detailed) | Verified: `assets/index-1064.js` `g230(t,...)` uses `864e5-t`; observed `output.txt` `endBestPoints=75,333,000` -> 3h4m27s | Verified (kept, guarded to `0 < points < 86400000`) |
+| Explicit endurance duration precedence | `profile.user_stat.endurance/endBestDuration` (duration-ms when present) -> `format_duration_ms` -> `Endurance: ...` | Verified by code contract/test + existing M29 rule; explicit duration wins over points fallback | Verified (kept) |
+| MMR -> PvP league | `profile.user_stat.mmr` (int) -> `m71(mmr)` rating, tier=`floor(rating/100)` -> `pvp_league_{tier}` label -> `League: Iron (95)` | Verified: `assets/index-1064.js` `m71(t)` and league UI uses `pvp_league_` + `m71`; `assets/en-1064.js` `pvp_league_0..6=Iron..Grandmaster`; observed `output.txt` `mmr=1190` | Verified (kept; shown only when `mmr>3` like UI gate) |
+| Rank (Captain etc.) | `profile.user_stat.score` (trophies) -> threshold lookup `R21/g298` -> `rank_*` label -> `Rank: Captain` | Verified: `assets/index-1064.js` `R21` + `g298`; `assets/en-1064.js` `rank_1..13` (Captain = rank_5, threshold 400) | Verified (kept) |
+| Best game per mode (detailed) | `profile.time_results[level].duration` (ms) + `user_stat.wins*` counts -> truncate ms to whole seconds for best display -> `Beginner: 640 wins (best 4s)` | Verified source/units: `time_results.*.duration` ms (same as Best time). Level IDs evidenced in bundle/stats (`1..4,11..15,50`) | Verified (kept, detailed only) |
+| Equipment upgrade/quality from decoded itemType | `eq` equipped itemType int -> `i152/g286` decode -> `upgrade`, `quality`, `gem_id` -> `Upgraded: 1 of 5`, `Quality: 21%` | Verified: `assets/index-1064.js` `i152`/`g286`; existing decoder tests/evidence in repo | Verified (kept) |
+| Equipment max upgrade fallback | decoded `gem_id` -> `g289(gem)` => `gem>=10?10:5` | Verified: `assets/index-1064.js` `g289`; UI uses same for max | Verified (kept; only when payload max missing) |
+| Boost timestamp per item | `profile.user_stat.boosts[itemType]` epoch-ms timestamp (observed) -> UTC date -> `Boosted: until YYYY-MM-DD UTC` | Verified: `assets/index-1064.js` compares `boosts[itemType] > Date.now()` and displays boost expiry; observed `output.txt` per-item timestamps differ (Engine 1803883465739, Hull 1798701553289 etc.) | Observed/Verified format (kept; per-item, no hardcoded 85d) |
+| Bio | `profile.info` string -> rendered as Bio section in detailed only | Observed in payload/schema/model; screenshot evidence also showed bio text in game profile | Observed (kept, detailed only) |
+| Equipment model code (`RE-...`) | not present in observed profile/equipment payload | `output.txt` has no model code fields; decoder gives type/rarity/gem/quality/upgrade only | Unknown (not fabricated) |
+| Modifier names/units/slot percentages | decoded prop indices (`props[0..4]`) exist but no local mapping to stat names/units/percent slots for equipped profile payload | `i152` only yields numeric prop values; no verified local mapping | Unknown (not fabricated) |
+| Estimated price | no price field in observed profile snapshot | `output.txt` has no est price field | Unknown (not fabricated) |
+| `endDuration` | raw numeric present (`9454`/`15663` observed) | no local code/schema proof of unit/semantics | Unknown (kept as raw labeled `unit unknown` in detailed) |
+| `tr` / TOP semantics beyond shown fields | `user_stat.tr` and `scoreRank` present | no local proof that `tr` is UI "Rank" label; screenshot needed separate verification; rank label is derived from score thresholds instead | Partially unknown (no guessed relabeling) |
+| Gem `11` / item `161` names | raw IDs present in resources | no catalog/locale evidence in build-1064 metadata | Unknown (kept as `Unknown item (ID: ...)`) |
+
+### M30 code/test changes (this turn)
+- `src/minesweeper_sdk/cli/profile_presentation.py`: added verified season formula, MMR->league derivation, score->rank derivation, endurance g230 fallback (guarded), per-mode best-game in detailed Records, equipment decoded quality/gem enrichment, boost timestamp per item, model-code-prefix name fallback for unresolved equipment when type/rarity prefix is evidenced, no fake modifiers/price/model code.
+- `tests/unit/test_cli_profile_presentation_m28.py`: restored after accidental truncation during patching, then updated for M30 mappings; added regressions for rank, per-item boost timestamps, no-fake modifiers/price, gem11 unknown.
+
+### Validation (M30 final)
+Commands:
+```bash
+PYTHONPATH=src python -m pytest -q tests/unit/test_cli_profile_presentation_m28.py
+PYTHONPATH=src python -m pytest -q tests/unit/test_cli_msw_sdk.py tests/unit/test_cli_architecture_m27.py tests/unit/test_cli_profile_presentation_m28.py
+PYTHONPATH=src python -m pytest -q
+ruff check src/minesweeper_sdk/cli tests/unit/test_cli_msw_sdk.py tests/unit/test_cli_architecture_m27.py tests/unit/test_cli_profile_presentation_m28.py
+PYTHONPATH=src python -m compileall -q src/minesweeper_sdk/cli src/minesweeper_sdk/profile_metadata.py src/minesweeper_sdk/equipment_codec.py tests/unit/test_cli_profile_presentation_m28.py
+```
+Results:
+- Profile presentation: `33 passed`
+- Targeted CLI/profile: `66 passed`
+- Full suite: `341 passed, 1 skipped`
+- Ruff: `All checks passed!`
+- Compileall: pass
+
+### Remaining unknowns / next safe steps
+- Do not guess equipment model codes (`RE-*`) or modifier names/units/slot percentages/estimated prices without payload+UI evidence.
+- Do not guess gem 11 / item 161 names without catalog evidence.
+- Do not interpret `endDuration` unit; keep raw labeled unknown.
+- If a live payload later exposes `leagueName`/equipment modifier fields/model codes/prices, render them with evidence labels and add regression tests.
+- If screenshot/tooltip evidence is promoted to raw payload evidence, map fields only with `Source -> Field -> Unit -> Transform -> Output`.

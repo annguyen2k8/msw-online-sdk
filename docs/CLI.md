@@ -129,13 +129,15 @@ Default human output is **player-oriented and compact** (name-first): it shows g
 - `msw-sdk profile inventory ...`: inventory-focused name-first view.
 
 Field parity (when payload provides data):
+- `Rank`: derived from `user_stat.score` using verified build-1064 thresholds (`assets/index-1064.js` `R21`/`g298`, labels `assets/en-1064.js` `rank_*`). Omitted when score is missing.
 - `Best time`: `profile.time_results[1..3].duration` (ms), displayed as seconds (`4 / 43 / 130` style). Omitted when missing/partial.
 - `Efficiency`: `profile.eff_results[1..3].eff100` (percent*100), displayed as whole percents. Omitted when missing/partial.
 - `Mastery` / `Win streak`: `user_stat.mastery1..3` / `user_stat.ws1..3` as three values on one line. Per-mode best time records remain in `--detailed` Details only.
-- `Season`: uses `season_user_stat.season` (raw ID) and shows `season_user_stat.score / season_user_stat.eventItems` when present. Raw ID is shown as `Season <id>` when no verified code mapping exists; no ID->`S###` guessing.
-- Endurance is shown only when an explicit duration field is present (`endurance` / `endBestDuration`); points-only fields are not displayed as time.
+- `Season`: `season_user_stat.season` displayed via verified build-1064 formula `S + (season_id - 24192 + 1)` (`g254`, `assets/index-1064.js`; observed `24323 -> S132`). Score/event items use `season_user_stat.score / season_user_stat.eventItems`. Explicit override mapping wins; raw `Season <id>` is fallback only when formula cannot be applied.
+- `League`: explicit `leagueName` is preserved when present; otherwise derived from `mmr` using verified build-1064 `m71` + `pvp_league_{tier}` (shown as `Name (rating)`, e.g. `Iron (95)` for `mmr=1190`), only when `mmr > 3` per UI gate.
+- `Endurance`: explicit duration-ms field (`endurance` / `endBestDuration`) takes precedence. If absent, `endBestPoints/end1` is rendered via verified build-1064 `g230` remaining-time formula (`86400000 - points`, 24h window); raw points remain in detailed details. `endDuration` is shown only as raw value labeled `unit unknown` (no ms/s guessing).
 
-Equipment metadata is shown with concise labels (`q21%`, `u1/5`) on indented continuation lines when present; redundant slot-type labels are omitted. Unknown/unresolved metadata is shown explicitly (for example `Unknown item (ID: ...)` / `Unknown equipment ...`); the CLI does not fabricate names, units, or stat semantics. In compact profile output, unresolved resource entries are aggregated as `Unknown items: N entries`; `--detailed` preserves each unknown item ID and quantity.
+Equipment metadata is shown with evidence-backed labels on indented continuation lines: `Upgraded: x of y` (decoded `upgrade` / `g289` max when payload max missing), `Quality: n%` (payload or decoded quality), `Gem: ...` (decoded gem name/ID when resolved), `Boosted: until YYYY-MM-DD UTC` (epoch-ms from `user_stat.boosts[itemId]`, rendered per item). No redundant rarity bracket when name already carries rarity. Model codes/modifier names+units/slot percentages/estimated prices are shown only when payload provides them; decoded prop indices are not guessed into stat names. Unknown/unresolved metadata remains explicit (`Unknown ... (ID: ...)`). In compact profile output, unresolved resource entries are aggregated as `Unknown items: N entries`; `--detailed` preserves each unknown item ID and quantity.
 
 ### Equipment rarity colors (terminal)
 

@@ -7,6 +7,7 @@ metadata resolvers. No network calls, no fabricated values.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from typing import Any
 
 from .context import json_ready
@@ -87,6 +88,102 @@ def _pct(numerator: Any, denominator: Any) -> str | None:
     if den <= 0:
         return None
     return f"{(float(numerator) / den) * 100:.1f}%"
+
+
+
+# Verified build-1064 PvP league names (assets/en-1064.js / index-1064.js pvp_league_{tier})
+_PVP_LEAGUE_NAMES = {
+    0: "Iron",
+    1: "Bronze",
+    2: "Silver",
+    3: "Gold",
+    4: "Platinum",
+    5: "Master",
+    6: "Grandmaster",
+}
+
+# Verified build-1064 rank thresholds (assets/index-1064.js: R21 + g298, en-1064.js rank_* labels).
+# g298(score): highest threshold <= score.
+_RANK_THRESHOLDS: list[tuple[int, str]] = [
+    (1, "Rookie"),
+    (100, "Private"),
+    (200, "Sergeant"),
+    (300, "Lieutenant"),
+    (400, "Captain"),
+    (500, "Major"),
+    (600, "Colonel"),
+    (700, "Brigadier General"),
+    (800, "Major General"),
+    (900, "Lieutenant General"),
+    (1000, "General of the Army"),
+    (1100, "Field Marshal"),
+    (1200, "Supreme Marshal"),
+]
+
+
+def _derive_rank_name(score: Any) -> str | None:
+    if not _is_number(score):
+        return None
+    s = int(score)
+    if s <= 0:
+        return "Rookie" if s == 0 else None
+    name: str | None = None
+    for threshold, rank_name in _RANK_THRESHOLDS:
+        if s >= threshold:
+            name = rank_name
+    return name
+
+
+def _derive_pvp_league(mmr: Any) -> tuple[str | None, int | None]:
+    """Derive PvP league name/rating from mmr (build-1064 verified).
+
+    Evidence (assets/index-1064.js):
+      m71(t): !t||t<=850 ? 0 : t<1100 ? floor((t-850)/5) : floor((t-1000)/2)
+      UI: show league when mmr > 3; else show "no league" progress.
+          i("pvp_league_"+floor(m71(mmr)/100)) + " (" + m71(mmr) + ")"
+    """
+    if not _is_number(mmr):
+        return None, None
+    t = int(mmr)
+    if t <= 3:
+        return None, None
+    if t <= 850:
+        rating = 0
+    elif t < 1100:
+        rating = (t - 850) // 5
+    else:
+        rating = (t - 1000) // 2
+    tier = max(0, min(6, rating // 100))
+    return _PVP_LEAGUE_NAMES.get(tier), rating
+
+def format_endurance_points(points: Any, *, short: bool = True) -> str | None:
+    """Format endurance score as remaining-time duration.
+
+    Verified from local build-1064 bundle (assets/index-1064.js, g230):
+      a = 864e5 - t; renders hours/minutes (and seconds when not short mode).
+    Also matches observed sample: endBestPoints=75,333,000 => 3h 4m 27s remaining.
+    Raw points must be preserved separately.
+    """
+    if not _is_number(points):
+        return None
+    pts = int(points)
+    # g230 domain: t is endurance value within a 24h window (86400000ms).
+    # 0/negative/no-result sentinels are not shown as a "best time".
+    if pts <= 0 or pts >= 86_400_000:
+        return None
+    remaining_ms = 86_400_000 - pts
+    total_seconds = round(remaining_ms / 1000)
+    hours, rem = divmod(total_seconds, 3600)
+    minutes, seconds = divmod(rem, 60)
+    if short:
+        if hours > 0:
+            return f"{hours}h {minutes}m"
+        if minutes > 0:
+            return f"{minutes}m {seconds}s"
+        return f"{seconds}s"
+    if hours > 0:
+        return f"{hours}:{minutes:02d}:{seconds:02d}"
+    return f"{minutes}:{seconds:02d}"
 
 
 def profile_unknown_name(kind: str, raw_id: Any) -> str:
@@ -336,7 +433,7 @@ def resolve_item_display(raw_id: Any, *, catalog: Any = None, context: str = "it
         }
 
 
-def _equipment_card_from_item(item: Any, *, catalog: Any = None, slot: str | None = None) -> dict[str, Any]:
+def _equipment_card_from_item(item: Any, *, catalog: Any = None, slot: str | None = None, boosts: dict[str, Any] | None = None) -> dict[str, Any]:
     payload = _normalize_eq_payload(item)
     if payload is None:
         return {"slot": slot, "name": "(empty)", "empty": True, "resolved": True, "rarity": None, "model_code": None}
@@ -363,12 +460,51 @@ def _equipment_card_from_item(item: Any, *, catalog: Any = None, slot: str | Non
 
         eq_type = EQUIPMENT_TYPE_BY_PREFIX.get(model_code[1].upper())
 
+    # Evidence-backed fallback: model-code prefixes encode rarity/type (terminal.py maps, used by CLI).
+    # Only when resolver could not produce a name.
+    if isinstance(display, dict) and not display.get("resolved"):
+        if isinstance(rarity, str) and isinstance(eq_type, str):
+            display = {**display, "name": f"{rarity.capitalize()} {eq_type}", "resolved": False, "status": "derived_from_model_code_prefix"}
+        elif isinstance(eq_type, str):
+            display = {**display, "name": eq_type, "resolved": False, "status": "derived_from_model_code_prefix"}
+
     # Keep only evidence-backed fields.
     upgrade_level = _pick(payload, "upgradeLevel", "upgrade_level", "level", "upgrade")
     max_upgrade = _pick(payload, "maxUpgradeLevel", "max_upgrade_level", "maxLevel", "max_level")
     quality = _pick(payload, "quality")
     boosted = _pick(payload, "boosted", "boostedUntil", "boosted_until", "boostDuration", "boost_duration")
     est_price = _pick(payload, "estimatedPrice", "estimated_price", "estPrice", "price")
+
+    # Boosted status can be derived from profile.user_stat.boosts[itemId] timestamp (ms).
+    # Evidence: index-1064.js compares boosts[itemType] > Date.now(). We do not guess active/expired
+    # without a timestamp; when only timestamp exists we display it as a timestamp value.
+    if boosted is None and isinstance(boosts, dict) and item_ref is not None:
+        bval = boosts.get(str(item_ref))
+        if bval is None and isinstance(item_ref, int):
+            bval = boosts.get(item_ref)
+        if bval is not None:
+            boosted = bval
+
+    decoded = display.get("decoded") if isinstance(display, dict) else None
+    if isinstance(decoded, dict):
+        if upgrade_level is None and decoded.get("upgrade") is not None:
+            # Verified build-1064 decode (i152/g286): upgrade level is encoded in item id.
+            upgrade_level = decoded.get("upgrade")
+        if quality is None and decoded.get("quality") is not None:
+            # Verified build-1064 decode (i152): quality is derived from encoded props/upgrade.
+            quality = decoded.get("quality")
+        # Enrich decoded gem with catalog name for display (no guessing; catalog-backed).
+        if decoded.get("gem_id") is not None and not decoded.get("gem_name"):
+            gem_entry = resolve_item_display(decoded.get("gem_id"), catalog=catalog, context="item")
+            if isinstance(gem_entry, dict) and gem_entry.get("resolved"):
+                decoded = {**decoded, "gem_name": gem_entry.get("name")}
+
+    # Max upgrade level: verified build-1064 g289(gem) => gem>=10 ? 10 : 5.
+    # Only used when payload lacks explicit max and decoded gem id is known.
+    if max_upgrade is None:
+        gem_id = decoded.get("gem_id") if isinstance(decoded, dict) else None
+        if isinstance(gem_id, int):
+            max_upgrade = 10 if gem_id >= 10 else 5
 
     modifiers = _pick(payload, "modifiers", "bonuses", "stats", "effects")
     if isinstance(modifiers, dict):
@@ -384,6 +520,10 @@ def _equipment_card_from_item(item: Any, *, catalog: Any = None, slot: str | Non
             if "bonus values" in str(attr):
                 modifier_lines.append(str(attr))
 
+    # Optional explicit stat labels are only used when payload provides labeled modifier objects.
+    # Decoded equipment prop indices (0..4) are intentionally NOT named here: no local evidence
+    # maps prop index -> stat name/slot percent (would be guessing).
+    # (keep `decoded` as enriched above; do not overwrite)
     card = {
         "slot": slot,
         "name": display.get("name"),
@@ -404,6 +544,13 @@ def _equipment_card_from_item(item: Any, *, catalog: Any = None, slot: str | Non
         "empty": False,
         "raw_ref_present": item_ref is not None,
         "notes": [],
+        "decoded": decoded,
+        "evidence": {
+            "model_code_source": "payload" if model_code else "unavailable",
+            "modifiers_source": "payload" if modifier_lines and isinstance(modifiers, (dict, list)) else "unavailable",
+            "quality_source": "payload_or_decoded_display" if quality is not None else "unavailable",
+            "max_upgrade_source": "payload" if _pick(payload, "maxUpgradeLevel", "max_upgrade_level", "maxLevel", "max_level") is not None else ("derived_from_gem_g289" if max_upgrade is not None else "unavailable"),
+        },
     }
     if item_ref is not None and not model_code:
         card["notes"].append("model code unavailable")
@@ -435,37 +582,55 @@ def _pick_stat(stats: dict[str, Any], *keys: str) -> Any:
 
 
 # Verified season-id -> display-code mappings.
-# ONLY add entries backed by authoritative evidence. Do not guess from numeric IDs.
+# ONLY add explicit entries backed by authoritative evidence. Do not guess.
 VERIFIED_SEASON_CODE_BY_ID: dict[str, str] = {}
+
+# Verified static formula from build-1064 bundle (assets/index-1064.js, g254):
+#   static g254(t){return"S"+(t-24192+1)}
+# Evidence: local bundled JS asset (build 1064). Observed sample: 24323 -> S132.
+_SEASON_CODE_BASE_ID = 24192
 
 
 def resolve_season_code(season_id: Any, *, mapping: dict[str, str] | None = None) -> str | None:
-    """Resolve a season numeric/string ID to a verified display code (e.g. "S132").
+    """Resolve a season numeric/string ID to a display code (e.g. "S132").
 
-    Returns None when no verified mapping exists. Never derives code from ID.
+    - mapping=None (default): use explicit verified overrides, then build-1064 g254 formula.
+    - mapping provided: use only that explicit mapping (no formula fallback).
+
+    Formula evidence (local build-1064, assets/index-1064.js g254):
+      return "S" + (t - 24192 + 1)
     """
     if season_id is None:
         return None
-    table = VERIFIED_SEASON_CODE_BY_ID if mapping is None else mapping
     key = str(season_id).strip()
     if not key:
         return None
-    code = table.get(key)
+    if mapping is not None:
+        code = mapping.get(key)
+        return code.strip() if isinstance(code, str) and code.strip() else None
+    code = VERIFIED_SEASON_CODE_BY_ID.get(key)
     if isinstance(code, str) and code.strip():
         return code.strip()
-    return None
+    # Verified build-1064 formula (g254): S + (season_id - 24192 + 1)
+    if isinstance(season_id, bool):
+        return None
+    try:
+        sid = int(key)
+    except (TypeError, ValueError):
+        return None
+    if sid < _SEASON_CODE_BASE_ID:
+        return None
+    return f"S{sid - _SEASON_CODE_BASE_ID + 1}"
 
 
 def _resolve_season_display(profile: dict[str, Any], us: dict[str, Any]) -> tuple[str | None, dict[str, Any]]:
     """Resolve season label and values from verified payload fields.
 
-    Evidence (local, no guessing):
+    Evidence (local):
     - PlayerProfile.season_user_stat / user_stat may carry `season` (numeric ID in observed payloads).
-    - Season-level score and eventItems are present in season_user_stat (values match the
-      game profile reference pair: score / event items). Order preserved.
-    - No authoritative season-code mapping (e.g. numeric ID -> "S132") is present in local
-      protocol/schema/assets/catalog. Therefore display raw numeric ID with an explicit
-      'Season <id>' label when only ID is known. Never hardcode code mappings.
+    - Season-level score and eventItems are present in season_user_stat.
+    - Season code is resolved via build-1064 g254 formula (assets/index-1064.js):
+      "S" + (season_id - 24192 + 1). Example: 24323 -> S132.
     """
     season_stat = profile.get("season_user_stat") if isinstance(profile.get("season_user_stat"), dict) else {}
     season_id = _pick_stat(season_stat, "season") if season_stat else None
@@ -490,7 +655,7 @@ def _resolve_season_display(profile: dict[str, Any], us: dict[str, Any]) -> tupl
     if season_code:
         label = f"Season {season_code}"
     else:
-        # Raw ID fallback (explicit). No guessed S-number.
+        # Raw ID fallback (explicit) when ID is non-numeric/unexpected.
         label = f"Season {_format_number(season_id) if _is_number(season_id) else season_id}"
     return label, meta
 
@@ -513,9 +678,9 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
     if status:
         identity.append(f"Status: {status}")
     info = _clean_text(profile.get("info"))
-    if detailed and info:
-        identity.append(f"Bio: {info}")
     _add_section(sections, "Identity", identity)
+    if detailed and info:
+        _add_section(sections, "Bio", [info])
 
     # ---- Best time (from profile.time_results[*].duration ms) ----
     time_results = _get_level_result_map(profile, "time_results", "timeResults")
@@ -537,6 +702,10 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
     score = _pick_stat(us, "score")
     tr = _pick_stat(us, "tr")
     score_rank = _pick_stat(us, "scoreRank")
+    rank_name = _derive_rank_name(score)
+    if rank_name:
+        # Verified mapping: build-1064 R21/g298 threshold on score.
+        progression.append(f"Rank: {rank_name}")
     if score is not None:
         line = f"Trophies: {_format_number(score)}"
         if score_rank is not None:
@@ -589,10 +758,13 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
     if diff is not None:
         progression.append(f"Max difficulty: {_format_number(diff)}")
 
-    # Endurance: only display when an explicit duration-ms field is present.
-    # Do NOT treat endBestPoints/end1 as a duration (unit/semantics not evidenced as ms here).
+    # Endurance: prefer explicit duration-ms fields when present.
+    # Fallback: endBestPoints is a score value rendered by client as remaining time (g230: 86400000 - points).
+    # Evidence: index-1064.js g230 computes 864e5-points and renders h/m (short) or h:m:s.
     end_ms = _pick_stat(us, "endurance", "endBestDuration")
     end = format_duration_ms(end_ms)
+    if not end:
+        end = format_endurance_points(_pick_stat(us, "endBestPoints", "end1"), short=True)
     if end:
         progression.append(f"Endurance: {end}")
 
@@ -622,9 +794,18 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
     diff_bbbv = _pick_stat(us, "diffBbbv")
     if diff_bbbv is not None and detailed:
         details.append(f"Max difficulty 3BV: {_format_number(diff_bbbv)}")
-    end_pts = _pick_stat(us, "endBestPoints")
+    end_pts = _pick_stat(us, "endBestPoints", "end1")
+    end_fmt = format_endurance_points(end_pts, short=False)
     if end_pts is not None and detailed:
-        details.append(f"Endurance points: {_format_number(end_pts)}")
+        line = f"Endurance points: {_format_number(end_pts)}"
+        if end_fmt:
+            line += f" (best {end_fmt} remaining)"
+        # endDuration is present in observed payloads but no local evidence proves its unit/semantics.
+        # Keep raw value labeled as unverified rather than guessing ms/s.
+        end_dur = _pick_stat(us, "endDuration")
+        if end_dur is not None and _is_number(end_dur):
+            line += f" [endDuration={_format_number(end_dur)} (raw, unit unknown)]"
+        details.append(line)
     if detailed:
         # keep per-mode details only in detailed mode, clearly labeled as records.
         for label, base in (("Mastery beginner best", "mastery1"), ("Mastery intermediate best", "mastery2"), ("Mastery expert best", "mastery3")):
@@ -647,9 +828,16 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
 
     competition: list[str] = []
     league = _pick_stat(us, "leagueName", "league")
-    # No league field is present in verified local profile payload; keep only if actually present.
+    # leagueName is not present in observed GetUserDetailDataWS payloads; derive PvP league
+    # from mmr using verified build-1064 formulas (index-1064.js): m71(mmr) -> rating,
+    # tier = floor(rating/100), name key pvp_league_{tier}. Evidence only; no guessing.
     if league is not None:
         competition.append(f"League: {_clean_text(league)}")
+    else:
+        mmr_val = _pick_stat(us, "mmr")
+        league_name, league_rating = _derive_pvp_league(mmr_val)
+        if league_name is not None and league_rating is not None:
+            competition.append(f"League: {league_name} ({_format_number(league_rating)})")
     season_label, season_meta = _resolve_season_display(profile, us)
     season_score = season_meta.get("season_score")
     season_event_items = season_meta.get("season_event_items")
@@ -672,6 +860,7 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
 
     # Equipment (equipped loadout). Name-first; unresolved IDs remain visible in labels.
     eq = us.get("eq") if isinstance(us.get("eq"), dict) else {}
+    boosts = us.get("boosts") if isinstance(us.get("boosts"), dict) else {}
     equip_lines: list[str] = []
     if isinstance(eq, dict):
         for slot_key, item_id in eq.items():
@@ -680,8 +869,9 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
                 if detailed:
                     equip_lines.append(f"{slot_name}: (empty)")
                 continue
-            card = _equipment_card_from_item(item_id, catalog=catalog, slot=slot_name)
-            equip_lines.extend(_format_equipment_lines(card))
+            card = _equipment_card_from_item(item_id, catalog=catalog, slot=slot_name, boosts=boosts)
+            # Detailed profile view includes modifiers only when payload provides them (evidence-backed).
+            equip_lines.extend(_format_equipment_lines(card, include_modifiers=detailed))
     _add_section(sections, "Equipment", equip_lines)
 
     # Resources summary. Compact mode aggregates unresolved entries;
@@ -717,7 +907,7 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
             if unknown_keys:
                 resource_lines.append(f"Unknown items: {len(unknown_keys)} entries")
             if hidden_known > 0:
-                resource_lines.append("+more items (use --detailed)")
+                resource_lines.append(f"+{hidden_known} more known items (use --detailed)")
         else:
             # Preserve full unresolved item list in detailed mode.
             for raw_id in unknown_keys:
@@ -730,19 +920,29 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
 
     records: list[str] = []
     if detailed:
-        # Wins breakdown
+        # Wins breakdown (wins* fields). Best-game times from time_results[level].duration (ms)
+        # where level IDs follow build-1064 level naming (1 Beg,2 Int,3 Exp,4 Custom,11-15 NG,50 PvP).
+        level_for_mode = {
+            "wins1": "1", "wins2": "2", "wins3": "3", "wins4": "4",
+            "wins11": "11", "wins12": "12", "wins13": "13", "wins14": "14", "wins15": "15", "wins50": "50",
+        }
         total = 0
         for key, label in MODE_LABELS.items():
             val = us.get(key)
             if _is_number(val):
-                records.append(f"{label}: {_format_number(val)} wins")
+                line = f"{label}: {_format_number(val)} wins"
+                dur = _level_value(time_results, level_for_mode.get(key, ""), "duration")
+                best = _format_best_time_seconds(dur)
+                if best is not None:
+                    line += f" (best {best}s)"
+                records.append(line)
                 total += int(val)
-        if total:
+        wins_all = _pick_stat(us, "winsAll")
+        if _is_number(wins_all):
+            records.append(f"Total: {_format_number(wins_all)} wins")
+        elif total:
             records.append(f"Total (listed): {_format_number(total)} wins")
     _add_section(sections, "Records & Wins" if detailed else "Highlights", records)
-
-    if detailed and info:
-        _add_section(sections, "Bio", [info])
 
     season_label, season_meta = _resolve_season_display(profile, us)
     summary = {
@@ -866,58 +1066,84 @@ def _format_equipment_lines(card: dict[str, Any], *, include_modifiers: bool = F
     prefix = f"{slot}: " if slot else ""
     if card.get("empty"):
         return [f"{prefix}(empty)"]
-    rarity = card.get("rarity")
-    rarity_tag = f"[{str(rarity).upper()}] " if rarity else ""
+
     name = card.get("name") or "Unknown equipment"
     code = card.get("model_code")
-    primary = f"{prefix}{rarity_tag}{name}"
+    # Rarity is encoded in resolved name/color (when known); avoid redundant "[RARE]" prefix.
+    primary = f"{prefix}{name}"
     if code:
-        primary += f" {code}"
+        primary += f" ({code})"
 
     meta: list[str] = []
-    q = card.get("quality")
-    if q is not None:
-        q_text = _format_number(q) if _is_number(q) else str(q)
-        if _is_number(q) and float(q) <= 100:
-            q_text = f"{q_text}%"
-        meta.append(f"q{q_text}")
     up = card.get("upgrade_level")
     if up is not None:
         up_text = _format_number(up) if _is_number(up) else str(up)
         max_up = card.get("max_upgrade_level")
         if max_up is not None:
             max_text = _format_number(max_up) if _is_number(max_up) else str(max_up)
-            meta.append(f"u{up_text}/{max_text}")
+            meta.append(f"Upgraded: {up_text} of {max_text}")
         else:
-            meta.append(f"u{up_text}")
+            meta.append(f"Upgraded: {up_text}")
+
+    q = card.get("quality")
+    if q is not None:
+        q_text = _format_number(q) if _is_number(q) else str(q)
+        # Build-1064 UI displays equipment quality as percent in equipment contexts.
+        if _is_number(q) and 0 <= float(q) <= 100:
+            q_text = f"{q_text}%"
+        meta.append(f"Quality: {q_text}")
+
+    decoded = card.get("decoded") if isinstance(card.get("decoded"), dict) else None
+    gem_label = None
+    if isinstance(decoded, dict):
+        gem_name = decoded.get("gem_name")
+        gem_id = decoded.get("gem_id")
+        if isinstance(gem_name, str) and gem_name:
+            gem_label = f"{gem_name} (ID {gem_id})" if gem_id is not None else gem_name
+        elif gem_id is not None:
+            gem_label = profile_unknown_name("gem", gem_id)
+    if gem_label:
+        meta.append(f"Gem: {gem_label}")
+
     boosted = card.get("boosted")
     if boosted is not None:
         if isinstance(boosted, bool):
-            meta.append("boosted" if boosted else "not boosted")
+            meta.append(f"Boosted: {'yes' if boosted else 'no'}")
         elif _is_number(boosted):
-            meta.append(f"boost {_format_number(boosted)}")
+            b = int(boosted)
+            # Observed boosts map values are epoch-ms timestamps.
+            if b > 10_000_000_000:
+                try:
+                    dt = datetime.fromtimestamp(b / 1000, tz=UTC).strftime("%Y-%m-%d")
+                except (ValueError, OSError, OverflowError):
+                    meta.append(f"Boosted: ts {_format_number(b)}")
+                else:
+                    meta.append(f"Boosted: until {dt} UTC")
+            else:
+                meta.append(f"Boosted: {_format_number(boosted)}")
         else:
-            meta.append(f"boost {boosted}")
+            meta.append(f"Boosted: {boosted}")
+
     est = card.get("estimated_price")
     if est is not None:
         est_text = _format_number(est) if _is_number(est) else str(est)
-        meta.append(f"est. price {est_text}")
-    if card.get("details") and not include_modifiers:
+        meta.append(f"Est. price: {est_text}")
+
+    if card.get("details") and not include_modifiers and not gem_label:
         meta.append(str(card["details"]))
-    if not card.get("resolved") and card.get("id") is not None and not include_modifiers:
-        meta.append(f"id {card['id']}")
 
     lines = [primary]
-    if meta:
-        lines.append("    " + " ".join(meta))
+    for m in meta:
+        lines.append("    " + m)
     if include_modifiers:
         mods = card.get("modifiers") or []
         if mods:
             lines.append("    Modifiers: " + "; ".join(str(m) for m in mods))
-        else:
-            lines.append("    Modifiers: unavailable")
-        if not card.get("resolved") and card.get("id") is not None and not any(part.startswith("id ") for part in meta):
-            lines.append(f"    id: {card['id']}")
+        # No fake names/units/slot percentages for decoded prop indices: omit when unavailable.
+        # Keep raw ID visible in detailed/equipment views when no model code is available.
+        item_id = card.get("id")
+        if item_id is not None and not code:
+            lines.append(f"    ID: {item_id}")
     return lines
 
 

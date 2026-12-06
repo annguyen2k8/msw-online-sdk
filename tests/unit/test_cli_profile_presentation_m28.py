@@ -129,6 +129,21 @@ def test_profile_detailed_view_includes_records_and_bio() -> None:
     assert "Win streak beginner best:" in all_lines
 
 
+def test_detailed_records_include_best_game_time_from_time_results() -> None:
+    data = _sample_profile_data()
+    # add NG/PvP sample levels (verified level IDs in observed payloads)
+    data["profile"]["time_results"]["11"] = {"duration": 5628}
+    data["profile"]["time_results"]["50"] = {"duration": 102647}
+    data["profile"]["user_stat"]["wins11"] = 52
+    data["profile"]["user_stat"]["wins50"] = 80
+    view = build_profile_presentation("profile.show", data, detailed=True)
+    lines = [line for s in view["sections"] if s["title"] == "Records & Wins" for line in s["lines"]]
+    assert "Beginner: 640 wins (best 4s)" in lines
+    assert "Easy NG: 52 wins (best 5s)" in lines
+    assert "PvP: 80 wins (best 102s)" in lines
+    assert "Total: 1,012 wins" in lines
+
+
 def test_format_duration_ms_human_readable() -> None:
     assert format_duration_ms(4710) == "4.71s"
     assert format_duration_ms(8307807) == "2h 18m 27s"
@@ -201,13 +216,14 @@ def test_equipment_view_renders_all_tiers_and_preserves_model_codes() -> None:
     data = {
         "equipment": {
             "slots": {
-                "0": {"itemId": "1", "code": "CE-00001-G0", "quality": 10, "upgradeLevel": 1, "maxUpgradeLevel": 5, "modifiers": {"Minecoins": "+1%"}},
-                "1": {"itemId": "2", "code": "RH-06077-G1", "quality": 21, "upgradeLevel": 1, "maxUpgradeLevel": 5, "modifiers": {"Minecoins": "+12%", "Arena tickets": "+14%"}},
+                # Non-decodable IDs avoid gem/decoded-equipment name collisions; name fallback is explicit.
+                "0": {"itemId": "eq1", "code": "CE-00001-G0", "quality": 10, "upgradeLevel": 1, "maxUpgradeLevel": 5, "modifiers": {"Minecoins": "+1%"}},
+                "1": {"itemId": "eq2", "code": "RH-06077-G1", "quality": 21, "upgradeLevel": 1, "maxUpgradeLevel": 5, "modifiers": {"Minecoins": "+12%", "Arena tickets": "+14%"}},
             },
             "availableEqItems": [
-                {"itemId": "3", "code": "UT-11111-G2", "quality": 50},
-                {"itemId": "4", "code": "LR-22222-G3", "quality": 99},
-                {"itemId": "5", "code": "PS-33333-G4", "quality": 200},
+                {"itemId": "eq3", "code": "UT-11111-G2", "quality": 50},
+                {"itemId": "eq4", "code": "LR-22222-G3", "quality": 99},
+                {"itemId": "eq5", "code": "PS-33333-G4", "quality": 200},
             ],
         }
     }
@@ -216,23 +232,29 @@ def test_equipment_view_renders_all_tiers_and_preserves_model_codes() -> None:
     lines = "\n".join(line for s in view["sections"] for line in s["lines"])
     for code in ("CE-00001-G0", "RH-06077-G1", "UT-11111-G2", "LR-22222-G3", "PS-33333-G4"):
         assert code in lines
-    for tag in ("[COMMON]", "[RARE]", "[UNIQUE]", "[LEGENDARY]", "[PERFECT]"):
-        assert tag in lines
+    # Rarity derived from verified model-code prefix (no bracket duplication).
+    assert "Common Engine (CE-00001-G0)" in lines
+    assert "Rare Hull (RH-06077-G1)" in lines
+    assert "Unique Torpedoes (UT-11111-G2)" in lines
+    assert "Legendary Radar (LR-22222-G3)" in lines
+    assert "Perfect Sonar (PS-33333-G4)" in lines
     assert "Modifiers:" in lines
     assert "Minecoins: +12%" in lines
 
 
 def test_equipment_unknown_prefix_does_not_fake_rarity() -> None:
-    data = {"equipment": {"availableEqItems": [{"itemId": "9", "code": "XE-99999-G0", "quality": 1}]}}
+    data = {"equipment": {"availableEqItems": [{"itemId": "eqx", "code": "XE-99999-G0", "quality": 1}]}}
     view = build_profile_presentation("profile.equipment", data)
     assert view is not None
     text = "\n".join(line for s in view["sections"] for line in s["lines"])
-    assert "XE-99999-G0" in text
-    assert "[COMMON]" not in text
-    assert "[RARE]" not in text
-    assert "[UNIQUE]" not in text
-    assert "[LEGENDARY]" not in text
-    assert "[PERFECT]" not in text
+    # Unknown model prefix => no rarity guessed. Type prefix E is evidence-backed (terminal.py map).
+    assert "(XE-99999-G0)" in text
+    assert "Engine (XE-99999-G0)" in text
+    assert "Common " not in text
+    assert "Rare " not in text
+    assert "Unique " not in text
+    assert "Legendary " not in text
+    assert "Perfect " not in text
 
 
 def test_human_output_narrow_width_wraps_and_has_no_ansi_when_not_tty(monkeypatch, capsys) -> None:
@@ -318,7 +340,7 @@ def test_profile_equipment_human_command(capsys, monkeypatch, tmp_path) -> None:
         async def get_equipment_data(self, timeout=None):
             return {
                 "slots": {"0": {"itemId": "456382710", "code": "RE-06077-G1", "quality": 21, "upgradeLevel": 1, "maxUpgradeLevel": 5, "modifiers": {"Minecoins": "+12%"}}},
-                "availableEqItems": [{"itemId": "999999", "code": "PS-33333-G4", "quality": 200}],
+                "availableEqItems": [{"itemId": "999999999", "code": "PS-33333-G4", "quality": 200}],
             }
 
     class FakeClient:
@@ -339,8 +361,11 @@ def test_profile_equipment_human_command(capsys, monkeypatch, tmp_path) -> None:
     assert code == 0
     assert "RE-06077-G1" in out.out
     assert "PS-33333-G4" in out.out
-    assert "[RARE]" in out.out
-    assert "[PERFECT]" in out.out
+    # name comes from decoded itemType (Rare Engine) + model code from payload
+    assert "Rare Engine (RE-06077-G1)" in out.out
+    # available item is a real encoded itemType in this test; renderer shows decoded name truthfully.
+    assert "(PS-33333-G4)" in out.out
+    assert "Sonar (PS-33333-G4)" in out.out
     assert "Modifiers:" in out.out
 
 
@@ -457,15 +482,16 @@ def test_item_identity_color_keys_cover_catalog_names() -> None:
 def test_equipment_formatter_no_redundant_type_and_wrapped_metadata(monkeypatch) -> None:
     from minesweeper_sdk.cli.output import _render_presentation
 
-    data = {"equipment": {"slots": {"0": {"itemId": "9", "code": "XE-99999-G0", "quality": 21, "upgradeLevel": 1, "maxUpgradeLevel": 5, "boosted": True, "estimatedPrice": 12345, "modifiers": {"Minecoins": "+12%", "Arena tickets": "+14%"}}}}}
+    data = {"equipment": {"slots": {"0": {"itemId": "999001", "code": "XE-99999-G0", "quality": 21, "upgradeLevel": 1, "maxUpgradeLevel": 5, "boosted": True, "estimatedPrice": 12345, "modifiers": {"Minecoins": "+12%", "Arena tickets": "+14%"}}}}}
     view = build_profile_presentation("profile.equipment", data)
     assert view is not None
     lines = [line for s in view["sections"] for line in s["lines"]]
     joined = "\n".join(lines)
     assert "type Engine" not in joined
     assert "type Torpedo" not in joined
-    assert "q21%" in joined
-    assert "u1/5" in joined
+    assert "Quality: 21%" in joined
+    assert "Upgraded: 1 of 5" in joined
+    assert "Boosted:" in joined
     assert "Modifiers:" in joined
     # primary + metadata continuation split (metadata starts with spaces)
     assert any(l.startswith("    ") for l in lines)
@@ -640,65 +666,156 @@ def test_season_mapping_known_and_unknown_fallback(monkeypatch) -> None:
         resolve_season_code,
     )
 
-    # unknown/unmapped => raw ID fallback, no guessed code
+    # Verified build-1064 formula (g254): S + (season_id - 24192 + 1)
     profile = {"season_user_stat": {"season": 24323, "score": 353, "eventItems": 57}}
     label, meta = _resolve_season_display(profile, {})
-    assert label == "Season 24,323"
+    assert label == "Season S132"
     assert meta["season_id"] == 24323
-    assert meta["season_code"] is None
-    assert meta["season_code_mapped"] is False
+    assert meta["season_code"] == "S132"
+    assert meta["season_code_mapped"] is True
     assert meta["season_score"] == 353
     assert meta["season_event_items"] == 57
 
-    # known mapping (test-only mapping table)
-    assert resolve_season_code(24323, mapping={"24323": "S132"}) == "S132"
+    # explicit mapping override takes precedence
+    assert resolve_season_code(24323, mapping={"24323": "S999"}) == "S999"
+    # explicit mapping table provided => no formula fallback
     assert resolve_season_code(24323, mapping={}) is None
     assert resolve_season_code(None, mapping={"24323": "S132"}) is None
+    # invalid/non-numeric id => no guessed code
+    assert resolve_season_code("not-a-season", mapping={}) is None
 
-    # monkeypatch known mapping to prove resolver uses it without hardcoding
+    # monkeypatch explicit override
     import minesweeper_sdk.cli.profile_presentation as pp
-    monkeypatch.setattr(pp, "VERIFIED_SEASON_CODE_BY_ID", {"24323": "S132"})
+    monkeypatch.setattr(pp, "VERIFIED_SEASON_CODE_BY_ID", {"24323": "S999"})
     label2, meta2 = pp._resolve_season_display(profile, {})
-    assert label2 == "Season S132"
-    assert meta2["season_code"] == "S132"
+    assert label2 == "Season S999"
+    assert meta2["season_code"] == "S999"
     assert meta2["season_code_mapped"] is True
 
 
-def test_season_line_keeps_both_values_and_raw_id_when_unmapped() -> None:
+def test_season_line_uses_verified_formula_and_keeps_values() -> None:
     data = _sample_profile_data()
     view = build_profile_presentation("profile.show", data, detailed=False)
     assert view is not None
     lines = [line for s in view["sections"] for line in s["lines"]]
-    # no verified mapping in default table => raw ID fallback, both values preserved
-    assert "Season 24,323: 353 / 57" in lines
-    assert not any("S132" in line for line in lines)
+    # Verified formula 24323 -> S132; score/eventItems preserved.
+    assert "Season S132: 353 / 57" in lines
+    assert not any("Season 24,323" in line for line in lines)
 
 
-def test_league_line_only_when_field_present() -> None:
+def test_league_line_uses_payload_or_mmr_derived_fallback() -> None:
     data = _sample_profile_data()
-    # fixture has leagueName but reference in UI shows league without numeric; we preserve actual field
+    # explicit leagueName preserved when present
     view = build_profile_presentation("profile.show", data, detailed=False)
     assert view is not None
     lines = [line for s in view["sections"] for line in s["lines"]]
     assert "League: Iron" in lines
 
+    # no leagueName: derive from mmr using verified build-1064 formula (m71)
     data2 = _sample_profile_data()
-    data2["profile"]["user_stat"].pop("leagueName", None)
+    us = data2["profile"]["user_stat"]
+    us.pop("leagueName", None)
+    us["mmr"] = 1190  # m71 => 95, tier 0 => Iron
     view2 = build_profile_presentation("profile.show", data2, detailed=False)
     lines2 = [line for s in view2["sections"] for line in s["lines"]]
-    assert not any(line.startswith("League:") for line in lines2)
+    assert "League: Iron (95)" in lines2
+
+    data3 = _sample_profile_data()
+    us3 = data3["profile"]["user_stat"]
+    us3.pop("leagueName", None)
+    us3.pop("mmr", None)
+    view3 = build_profile_presentation("profile.show", data3, detailed=False)
+    lines3 = [line for s in view3["sections"] for line in s["lines"]]
+    assert not any(line.startswith("League:") for line in lines3)
 
 
-def test_endurance_not_guessed_from_points() -> None:
+def test_endurance_uses_verified_points_formula_and_explicit_duration() -> None:
     data = _sample_profile_data()
-    # has endBestPoints but no endurance/endBestDuration duration field
+    # endBestPoints=999 => remaining 86399001ms ~ 23h 59m (formula: 86400000-points)
     view = build_profile_presentation("profile.show", data, detailed=False)
     assert view is not None
     lines = [line for s in view["sections"] for line in s["lines"]]
-    assert not any(line.startswith("Endurance:") for line in lines)
+    assert "Endurance: 23h 59m" in lines
 
     data2 = _sample_profile_data()
-    data2["profile"]["user_stat"]["endBestDuration"] = 11040000  # 3h 4m
+    data2["profile"]["user_stat"]["endBestDuration"] = 11040000  # explicit duration field wins
     view2 = build_profile_presentation("profile.show", data2, detailed=False)
     lines2 = [line for s in view2["sections"] for line in s["lines"]]
     assert "Endurance: 3h 4m" in lines2
+
+    # Real observed sample: 75,333,000 points => 3h 4m 27s remaining (display short as 3h 4m)
+    data3 = _sample_profile_data()
+    data3["profile"]["user_stat"]["endBestPoints"] = 75333000
+    view3 = build_profile_presentation("profile.show", data3, detailed=False)
+    lines3 = [line for s in view3["sections"] for line in s["lines"]]
+    assert "Endurance: 3h 4m" in lines3
+    view3d = build_profile_presentation("profile.show", data3, detailed=True)
+    detail_lines = [line for s in view3d["sections"] if s["title"] == "Details" for line in s["lines"]]
+    assert any("Endurance points: 75,333,000" in l and "3:04:27 remaining" in l for l in detail_lines)
+
+
+
+def test_rank_is_derived_from_score_via_verified_thresholds() -> None:
+    # Verified build-1064: R21/g298 in assets/index-1064.js, labels in assets/en-1064.js.
+    # score 494 -> rank_5 (>=400, <500) => Captain.
+    data = _sample_profile_data()
+    data["profile"]["user_stat"]["score"] = 494
+    view = build_profile_presentation("profile.show", data, detailed=False)
+    lines = [line for s in view["sections"] for line in s["lines"]]
+    assert "Rank: Captain" in lines
+
+    data2 = _sample_profile_data()
+    data2["profile"]["user_stat"]["score"] = 99  # below 100 => Rookie
+    view2 = build_profile_presentation("profile.show", data2, detailed=False)
+    lines2 = [line for s in view2["sections"] for line in s["lines"]]
+    assert "Rank: Rookie" in lines2
+
+    data3 = _sample_profile_data()
+    del data3["profile"]["user_stat"]["score"]
+    view3 = build_profile_presentation("profile.show", data3, detailed=False)
+    lines3 = [line for s in view3["sections"] for line in s["lines"]]
+    assert not any(line.startswith("Rank:") for line in lines3)
+
+
+def test_gem_11_remains_unknown_without_evidence() -> None:
+    from minesweeper_sdk.cli.profile_presentation import resolve_item_display
+    from minesweeper_sdk.profile_metadata import load_profile_metadata_catalog
+    cat = load_profile_metadata_catalog()
+    entry = resolve_item_display('11', catalog=cat, context='item')
+    assert entry['resolved'] is False
+    assert entry['name'] == 'Unknown item (ID: 11)'
+
+
+def test_profile_equipment_does_not_fake_modifiers_or_price_from_decoded_props() -> None:
+    data = _sample_profile_data()
+    data["profile"]["user_stat"]["eq"] = {"0": 456382710}
+    data["profile"]["user_stat"]["boosts"] = {"456382710": 1803883465739}
+    view = build_profile_presentation("profile.show", data, detailed=True)
+    lines = "\n".join(line for s in view["sections"] for line in s["lines"])
+    # Decoded prop indices have no verified stat-name/unit mapping in local evidence.
+    assert "Minecoins" not in lines
+    assert "Arena tickets" not in lines
+    assert "Daily quests" not in lines
+    assert "Est. price" not in lines
+    assert "Modifiers:" not in lines  # omitted when unavailable (no fake)
+
+
+def test_boost_timestamp_and_max_upgrade_derivation() -> None:
+    data = _sample_profile_data()
+    data["profile"]["user_stat"]["eq"] = {"0": 456382710}
+    data["profile"]["user_stat"]["boosts"] = {"456382710": 1803883465739}
+    view = build_profile_presentation("profile.show", data, detailed=True)
+    lines = "\n".join(line for s in view["sections"] for line in s["lines"])
+    # g289: gem 8 => max 5; boost timestamp rendered as date (UTC)
+    assert "Upgraded: 1 of 5" in lines
+    assert "Boosted: until 2027-03-01 UTC" in lines
+    assert "Quality: 21%" in lines
+    assert "Gem: Garnet (ID 8)" in lines
+
+    # Different item gets its own timestamp (no shared hardcoded duration).
+    data2 = _sample_profile_data()
+    data2["profile"]["user_stat"]["eq"] = {"1": 456382711}
+    data2["profile"]["user_stat"]["boosts"] = {"456382711": 1798702800000}  # 2026-12-31 05:00:00Z
+    view2 = build_profile_presentation("profile.show", data2, detailed=True)
+    lines2 = "\n".join(line for s in view2["sections"] for line in s["lines"])
+    assert "Boosted: until 2026-12-31 UTC" in lines2
