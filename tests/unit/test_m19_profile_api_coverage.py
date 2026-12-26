@@ -216,8 +216,9 @@ def test_m19_target_endpoint_safety_classifications() -> None:
         "UpdateProfileWS": SafetyClass.SENSITIVE,  # sensitive by name heuristic (profile mutation)
         "TerminateSessionWS": SafetyClass.SENSITIVE,
     }
-    from minesweeper_sdk.schemas.loader import SchemaLoader
     from pathlib import Path
+
+    from minesweeper_sdk.schemas.loader import SchemaLoader
     loader = SchemaLoader(Path(__file__).resolve().parents[2])
     ctrls = loader.load_controllers()
     for name, expected in cases.items():

@@ -1,7 +1,6 @@
 import pytest
 
-from minesweeper_sdk import ClientConfig, MinesweeperClient, ServerSelectionConfig
-from minesweeper_sdk import server_selection as ss
+from minesweeper_sdk import ClientConfig, MinesweeperClient, ServerSelectionConfig, server_selection as ss
 from minesweeper_sdk.auth.persistence import save_session_file
 
 

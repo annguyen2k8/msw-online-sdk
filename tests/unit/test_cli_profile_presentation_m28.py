@@ -462,6 +462,7 @@ def test_color_inventory_contains_expected_source_backed_entries() -> None:
 
 def test_item_identity_color_keys_cover_catalog_names() -> None:
     from minesweeper_sdk.cli.terminal import ITEM_NAME_COLOR_KEYS
+
     # Known catalog display names for gems, arena coins, parts, coins
     for name in (
         "Topaz", "Ruby", "Sapphire", "Amethyst", "Onyx", "Aquamarine", "Emerald", "Garnet", "Jade", "Diamond",
@@ -494,7 +495,7 @@ def test_equipment_formatter_no_redundant_type_and_wrapped_metadata(monkeypatch)
     assert "Boosted:" in joined
     assert "Modifiers:" in joined
     # primary + metadata continuation split (metadata starts with spaces)
-    assert any(l.startswith("    ") for l in lines)
+    assert any(line.startswith("    ") for line in lines)
 
     monkeypatch.setenv("COLUMNS", "40")
     style = Style(enabled=False, truecolor=False)
@@ -656,8 +657,8 @@ def test_mastery_win_streak_do_not_include_time_values() -> None:
     assert mastery_line == ["Mastery: 80 / 31 / 8"]
     assert streak_line == ["Win streak: 18 / 3 / 2"]
     detail_lines = [line for s in detailed["sections"] if s["title"] == "Details" for line in s["lines"]]
-    assert any("Mastery beginner best:" in l and "time" in l for l in detail_lines)
-    assert any("Win streak beginner best:" in l and "time" in l for l in detail_lines)
+    assert any("Mastery beginner best:" in line and "time" in line for line in detail_lines)
+    assert any("Win streak beginner best:" in line and "time" in line for line in detail_lines)
 
 
 def test_season_mapping_known_and_unknown_fallback(monkeypatch) -> None:
@@ -751,7 +752,7 @@ def test_endurance_uses_verified_points_formula_and_explicit_duration() -> None:
     assert "Endurance: 3h 4m" in lines3
     view3d = build_profile_presentation("profile.show", data3, detailed=True)
     detail_lines = [line for s in view3d["sections"] if s["title"] == "Details" for line in s["lines"]]
-    assert any("Endurance points: 75,333,000" in l and "3:04:27 remaining" in l for l in detail_lines)
+    assert any("Endurance points: 75,333,000" in line and "3:04:27 remaining" in line for line in detail_lines)
 
 
 

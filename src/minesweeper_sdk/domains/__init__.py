@@ -1,10 +1,5 @@
 """Domain-oriented service modules for the Minesweeper Online ecosystem."""
 
-from .account import AccountEntitlements, AccountService, UserSessionRecord, WalletSummary
-from .arena import ActiveArenaStatus, ArenaService
-from .championship import ChampArenaStatus, ChampionshipService
-from .chat import ChatService
-from .equipment import EquipmentQualityInfo, EquipmentService, SkillPointsTable, UserItemsInventory
 from ..models import (
     CustomTalentDetail,
     CustomTalentsSnapshot,
@@ -14,11 +9,16 @@ from ..models import (
     TalentsSnapshot,
     UserProfileSummary,
 )
+from .account import AccountEntitlements, AccountService, UserSessionRecord, WalletSummary
+from .arena import ActiveArenaStatus, ArenaService
+from .championship import ChampArenaStatus, ChampionshipService
+from .chat import ChatService
+from .equipment import EquipmentQualityInfo, EquipmentService, SkillPointsTable, UserItemsInventory
 from .events import EventsService
 from .gameplay import BoardDifficulty, GameplayService, MinesLimit
 from .help import HelpPage, HelpService
 from .leaderboards import LeaderboardsService, MaintenanceStatus, OnlinePlayersMap, ServerStats
-from .marketplace import EconomyOverview, EstimatedPrice, MarketPrice, MarketplaceService
+from .marketplace import EconomyOverview, EstimatedPrice, MarketplaceService, MarketPrice
 from .multiplayer import ActiveDuel, MultiplayerService, PvpStatus
 from .player import PlayerService
 from .quests import QuestsService
@@ -35,6 +35,8 @@ __all__ = [
     "ChampArenaStatus",
     "ChampionshipService",
     "ChatService",
+    "CustomTalentDetail",
+    "CustomTalentsSnapshot",
     "EconomyOverview",
     "EquipmentQualityInfo",
     "EquipmentService",
@@ -48,6 +50,7 @@ __all__ = [
     "MaintenanceStatus",
     "MarketPrice",
     "MarketplaceService",
+    "MercySystemSnapshot",
     "MinesLimit",
     "MultiplayerService",
     "OnlinePlayersMap",
@@ -58,11 +61,8 @@ __all__ = [
     "ServersService",
     "ShopService",
     "SkillPointsTable",
-    "TalentsSnapshot",
     "TalentPointsTableSnapshot",
-    "MercySystemSnapshot",
-    "CustomTalentDetail",
-    "CustomTalentsSnapshot",
+    "TalentsSnapshot",
     "UserItemsInventory",
     "UserProfileSummary",
     "UserSessionRecord",

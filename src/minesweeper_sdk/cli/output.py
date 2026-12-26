@@ -164,8 +164,7 @@ def _style_equipment_line(style: Style, line: str) -> str:
     # colorize slot prefix
     if ": " in out and not out.startswith("["):
         slot, rest = out.split(": ", 1)
-        out = style.label(slot + ":") + " " + _style_equipment_line(style, rest)
-        return out
+        return style.label(slot + ":") + " " + _style_equipment_line(style, rest)
     for tag, rarity in (("[COMMON]", "common"), ("[RARE]", "rare"), ("[UNIQUE]", "unique"), ("[LEGENDARY]", "legendary"), ("[PERFECT]", "perfect")):
         if out.startswith(tag + " "):
             rest = out[len(tag) + 1 :]

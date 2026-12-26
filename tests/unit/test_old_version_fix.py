@@ -15,8 +15,8 @@ from minesweeper_sdk import (
     AuthConfig,
     ClientConfig,
     MinesweeperClient,
-    RPCResponseError,
     ReconnectConfig,
+    RPCResponseError,
     TwoFactorRequiredError,
 )
 from minesweeper_sdk.config import CLIENT_BUILD_VERSION
@@ -551,7 +551,7 @@ async def test_old_version_event_triggers_single_refresh_and_no_auth_retry() -> 
             elif raw.startswith("42"):
                 ev = json.loads(raw[2:])
                 if ev[0] == "request":
-                    ctrl, params, rid, ver = ev[1]
+                    ctrl, _params, rid, ver = ev[1]
                     if ctrl == "SignInWS":
                         signin_versions.append(ver)
                         await ws.send_str("42" + json.dumps(["response", [rid, "OldVersionEvent", []]]))

@@ -226,3 +226,4 @@ __marimo__/
 *_raw.json
 *.bak
 .DS_Store
+output.txt

@@ -186,7 +186,7 @@ class TwoFactorChallenge:
         }
 
     @classmethod
-    def from_payload(cls, auth: dict[str, Any]) -> "TwoFactorChallenge":
+    def from_payload(cls, auth: dict[str, Any]) -> TwoFactorChallenge:
         token = auth.get("token")
         return cls(
             purpose=str(auth.get("purpose") or "login"),

@@ -10,18 +10,14 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-import pytest
-
 from minesweeper_sdk import (
     InventoryMetadataResolution,
     MetadataCatalog,
-    MetadataRecord,
     MetadataResolutionStatus,
     classify_inventory_item_category,
     decode_equipment_item_type,
     load_profile_metadata_catalog,
     resolve_decoded_equipment_metadata,
-    resolve_equipment_item_type,
     resolve_inventory_metadata,
     resolve_inventory_metadata_many,
 )

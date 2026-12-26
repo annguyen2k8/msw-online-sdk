@@ -17,7 +17,7 @@ def require_positive_int(value: Any, name: str) -> int:
 
 
 async def fetch_table_page(
-    client: "MinesweeperClient",
+    client: MinesweeperClient,
     controller: str,
     *,
     url: str,

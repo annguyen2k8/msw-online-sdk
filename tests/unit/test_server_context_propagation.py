@@ -1,10 +1,8 @@
 import pytest
 
-from minesweeper_sdk import ClientConfig, MinesweeperClient, ServerSelectionConfig
-from minesweeper_sdk import server_selection as ss
+from minesweeper_sdk import ClientConfig, MinesweeperClient, ServerSelectionConfig, server_selection as ss
 from minesweeper_sdk.auth.session import TwoFactorChallenge
 from minesweeper_sdk.server_selection import GameServerCatalog, RoleEndpointResolver
-from minesweeper_sdk.transport.http import HttpBootstrapClient
 
 
 class _DummySession:
@@ -15,7 +13,8 @@ class _DummySession:
         self.calls.append(url)
         class _Resp:
             status = 200
-            headers = {"Content-Type": "text/plain"}
+            def __init__(self) -> None:
+                self.headers = {"Content-Type": "text/plain"}
             async def text(self):
                 return "OK"
             async def __aenter__(self):
@@ -163,7 +162,7 @@ async def test_call_rpc_does_not_auto_failover_on_timeout(monkeypatch):
         failover_called = {"n": 0}
         async def fail(*args, **kwargs):
             failover_called["n"] += 1
-            return None
+            return
         monkeypatch.setattr(client, "failover_role", fail)
 
         with pytest.raises(RPCTimeoutError):

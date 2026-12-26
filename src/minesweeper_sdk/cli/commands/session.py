@@ -6,6 +6,7 @@ from typing import Any
 
 from ...auth.persistence import load_session_file
 from ..context import (
+    client_class,
     expand_path,
     require_existing_session_file,
     resolve_session_path,
@@ -15,14 +16,8 @@ from ..context import (
 from ..errors import EXIT_USAGE, CLIError
 
 
-def _main_module():
-    from .. import main as main_mod
-
-    return main_mod
-
-
-def _client_class():
-    return _main_module().MinesweeperClient
+def _client_class() -> Any:
+    return client_class()
 
 
 async def cmd_session_save(args: Any) -> dict[str, Any]:

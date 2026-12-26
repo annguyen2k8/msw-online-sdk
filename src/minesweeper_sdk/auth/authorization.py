@@ -1,17 +1,24 @@
 """Authorization lifecycle manager for /authorize, SignInWS, refresh, and logout."""
 
 import asyncio
-from collections.abc import Awaitable, Callable
 import logging
-from pathlib import Path
 import secrets
 import string
+from collections.abc import Awaitable, Callable
+from pathlib import Path
 from typing import Any
 
 import aiohttp
 
 from ..config import AuthConfig
-from ..exceptions import AuthorizationError, ConnectionClosedError, RPCTimeoutError, SessionExpiredError, TransportError, TwoFactorRequiredError
+from ..exceptions import (
+    AuthorizationError,
+    ConnectionClosedError,
+    RPCTimeoutError,
+    SessionExpiredError,
+    TransportError,
+    TwoFactorRequiredError,
+)
 from ..transport.http import HttpBootstrapClient
 from .persistence import load_session_file, save_session_file
 from .post_2fa import PendingPost2FAAuthorization
@@ -66,8 +73,8 @@ class AuthorizationManager:
         self._config = auth_config
         self.state = SessionState(device_id=auth_config.device_id or generate_device_id())
         self._http_session_getter: Callable[[], aiohttp.ClientSession] | None = None
-        self._sign_in_sender: Callable[[str, str], Awaitable[dict[str, Any]]] | None = None
-        self._user_2fa_sender: Callable[[dict[str, Any]], Awaitable[dict[str, Any]]] | None = None
+        self._sign_in_sender: Callable[..., Awaitable[dict[str, Any]]] | None = None
+        self._user_2fa_sender: Callable[..., Awaitable[dict[str, Any]]] | None = None
         self._disconnect_all: Callable[[], Awaitable[None]] | None = None
         self._on_user_change: Callable[[], None] | None = None
         self._pending_2fa: TwoFactorChallenge | None = None
@@ -429,7 +436,7 @@ class AuthorizationManager:
             else:
                 self.state.clear()
             raise
-        except (TransportError, asyncio.TimeoutError, TimeoutError, AuthorizationError, SessionExpiredError) as exc:
+        except (TransportError, TimeoutError, AuthorizationError, SessionExpiredError) as exc:
             if source == "2fa":
                 reason = "authorize_timeout" if isinstance(exc, (asyncio.TimeoutError, TimeoutError, TransportError)) and "timed out" in str(exc).lower() else "authorize_failed"
                 self._set_pending_post_2fa_authorization(creds, source=source, reason=reason)

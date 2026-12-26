@@ -1,6 +1,6 @@
 """Regression: quickstart should treat AuthorizedWaitTimeoutError as unconfirmed, no blind retry."""
 
-from minesweeper_sdk import AuthorizedWaitTimeoutError, MinesweeperSDKError, RPCTimeoutError, ConnectionClosedError
+from minesweeper_sdk import AuthorizedWaitTimeoutError, ConnectionClosedError, MinesweeperSDKError, RPCTimeoutError
 
 
 def classify(exc):

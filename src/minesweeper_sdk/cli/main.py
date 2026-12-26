@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import sys
+import types
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -52,7 +53,7 @@ __all__ = [
 
 # Make this module callable so `from minesweeper_sdk.cli import main` remains usable
 # even after Python binds the submodule to package attribute `main`.
-class _CallableModule(type(sys.modules[__name__])):
+class _CallableModule(types.ModuleType):
     def __call__(self, argv: Sequence[str] | None = None) -> int:  # pragma: no cover - import/compat shim
         return main(argv)
 
@@ -118,8 +119,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         args = parser.parse_args(argv_list)
     except SystemExit as exc:
         # argparse uses exit code 2 for usage errors; preserve.
-        code = exc.code if isinstance(exc.code, int) else EXIT_USAGE
-        return code
+        return exc.code if isinstance(exc.code, int) else EXIT_USAGE
 
     configure_debug(bool(getattr(args, "debug", False)))
     as_json = bool(getattr(args, "json", False))

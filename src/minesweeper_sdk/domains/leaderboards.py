@@ -45,7 +45,7 @@ class MaintenanceStatus:
 class LeaderboardsService:
     """Read-only global leaderboards, Hall of Fame, and online player tables."""
 
-    def __init__(self, client: "MinesweeperClient") -> None:
+    def __init__(self, client: MinesweeperClient) -> None:
         self._client = client
 
     async def get_ranks_table(self, *, timeout: float | None = None) -> dict[str, Any] | None:

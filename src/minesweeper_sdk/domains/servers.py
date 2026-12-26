@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 from ..server_selection import (
+    FailoverResult,
     GameServerNode,
     ServerProbeResult,
     ServerSelectionDecision,
@@ -17,7 +18,7 @@ if TYPE_CHECKING:
 class ServersService:
     """Public server selection facade for the redesign."""
 
-    def __init__(self, client: "MinesweeperClient") -> None:
+    def __init__(self, client: MinesweeperClient) -> None:
         self._client = client
 
     def list_game_servers(self, *, continent: str | None = None) -> list[GameServerNode]:
@@ -64,8 +65,7 @@ class ServersService:
         node = self._client.game_server_catalog.get(endpoint.node_id)
         if node is None:
             return []
-        res = await self._client.server_selection_policy.probe_candidates(session, [node], stagger_seconds=0.0)
-        return res
+        return await self._client.server_selection_policy.probe_candidates(session, [node], stagger_seconds=0.0)
 
     async def select_best(
         self,
@@ -89,5 +89,6 @@ class ServersService:
     async def set_preference(self, server: str, *, persist: bool | None = None, apply: bool = False, **kwargs: Any) -> ServerSelectionDecision:
         return await self._client.set_game_server(server, persist=persist, apply=apply, **kwargs)
 
-    async def failover(self, role: str = "main") -> dict[str, Any]:
-        return await self._client.failover_role(role)
+    async def failover(self, role: str = "main") -> FailoverResult:
+        res: FailoverResult = await self._client.failover_role(role)
+        return res

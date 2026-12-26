@@ -23,7 +23,7 @@ _SENSITIVE_KEY_PARTS = (
 )
 
 
-def _main_module():
+def _main_module() -> Any:
     # Lazy import to preserve monkeypatch points on cli.main and avoid import cycles.
     mod = sys.modules.get("minesweeper_sdk.cli.main")
     if mod is not None:
@@ -37,12 +37,16 @@ def _main_module():
     return importlib.import_module("minesweeper_sdk.cli.main")
 
 
+def client_class() -> Any:
+    return _main_module().MinesweeperClient
+
+
 def expand_path(value: str | Path) -> Path:
     return Path(value).expanduser()
 
 
 def default_session_file_value() -> Path:
-    return _main_module().DEFAULT_SESSION_FILE
+    return Path(_main_module().DEFAULT_SESSION_FILE)
 
 
 def default_session_path() -> Path:
@@ -105,7 +109,8 @@ def json_ready(value: Any, *, key: str | None = None) -> Any:
 
 
 def session_info_payload(info: Any, *, session_file: Path | None = None) -> dict[str, Any]:
-    data = json_ready(info)
+    raw = json_ready(info)
+    data: dict[str, Any] = dict(raw) if isinstance(raw, dict) else {"value": raw}
     if session_file is not None:
         data["session_file"] = str(session_file)
     return data
@@ -196,9 +201,8 @@ async def with_client(
     session_file: Path | None,
     connect: bool = True,
     role: str = "main",
-):
-    main_mod = _main_module()
-    client_cls = main_mod.MinesweeperClient
+) -> Any:
+    client_cls = client_class()
     if session_file is not None:
         require_existing_session_file(session_file)
         client = await client_cls.from_session_file(session_file)

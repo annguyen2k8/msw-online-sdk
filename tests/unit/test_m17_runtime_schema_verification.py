@@ -7,8 +7,6 @@ Synthetic fixtures are explicitly marked and must not be treated as runtime veri
 import json
 from pathlib import Path
 
-import pytest
-
 from minesweeper_sdk.evidence_pipeline import (
     build_contract_from_protocol_controller,
     build_profile_schema_inventory,
@@ -60,7 +58,7 @@ def test_runtime_candidate_fixture_builds_schema_contract_with_provenance() -> N
     assert "payload.items.*" in paths  # dynamic key map
     assert "payload.tokensUsed" in paths
     # null vs present distinction
-    tokens = [f for f in d["fields"] if f["field_path"] == "payload.tokensUsed"][0]
+    tokens = next(f for f in d["fields"] if f["field_path"] == "payload.tokensUsed")
     assert tokens["presence"] == "null"
     assert tokens["nullable"] is True
 
@@ -93,7 +91,7 @@ def test_missing_provenance_marks_incomplete() -> None:
         "redaction": {"redacted": True},
         # no provenance
     }
-    imported, report = import_fixture_json(json.dumps(raw))
+    imported, _report = import_fixture_json(json.dumps(raw))
     assert imported.status.value == "incomplete"
     assert any(i.code in {"missing_provenance_source", "missing_capture_timestamp"} for i in imported.validation.issues)
 
@@ -119,7 +117,7 @@ def test_nested_structures_and_dynamic_keys_observed() -> None:
     assert "payload.slots[].meta.x" in paths
     assert "payload.availableEqItems.*" in paths
     assert "payload.refreshment.nested.a" in paths
-    nested_a = [f for f in contract.fields if f.field_path == "payload.refreshment.nested.a"][0]
+    nested_a = next(f for f in contract.fields if f.field_path == "payload.refreshment.nested.a")
     assert nested_a.presence == "null"
 
 

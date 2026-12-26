@@ -103,7 +103,7 @@ class RPCDispatcher:
         try:
             await transport.send_event("request", wire)
             return await asyncio.wait_for(fut, timeout=eff_timeout)
-        except asyncio.TimeoutError as exc:
+        except TimeoutError as exc:
             self.tracker.cancel(node, req_id)
             raise RPCTimeoutError(f"RPC '{controller}' (req_id={req_id}) timed out after {eff_timeout}s") from exc
         except BaseException:

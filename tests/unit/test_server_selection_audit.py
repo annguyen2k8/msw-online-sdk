@@ -75,7 +75,8 @@ async def test_best_select_requires_user_id_no_guess():
     cfg = ClientConfig()
     catalog = GameServerCatalog(protocol_root=cfg.protocol_root)
     policy = ServerSelectionPolicy(catalog=catalog, mode="best")
-    class S: pass
+    class S:
+        pass
     d = await policy.select_best(S(), user_id=None, user_lat=51.5, user_lon=-0.1)
     assert d.fallback_required is True
     assert d.selected_node is None

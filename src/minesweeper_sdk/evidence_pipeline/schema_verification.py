@@ -8,11 +8,11 @@ runtime-verified.
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
 import json
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 from .models import FixtureClassification, VerificationStatus
 
@@ -21,7 +21,7 @@ MAX_SCHEMA_DEPTH = 8
 
 
 def _utc_now_iso() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    return datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def _json_type_name(value: Any) -> str:
@@ -55,7 +55,7 @@ def _is_dynamic_key_map(value: dict[str, Any]) -> bool:
     # Conservative: only mark dynamic when all keys are non-empty and mostly numeric-like.
     if not value:
         return False
-    keys = [str(k) for k in value.keys()]
+    keys = [str(k) for k in value]
     if any(not k for k in keys):
         return False
     numeric_like = sum(1 for k in keys if k.isdigit() or (k.startswith("-") and k[1:].isdigit()))
@@ -254,7 +254,7 @@ def _schema_nodes(
             # record a wildcard contract for dynamic-key values
             # inspect representative sample values by type shape.
             samples: dict[str, Any] = {}
-            for k, v in value.items():
+            for v in value.values():
                 t = _json_type_name(v)
                 if t not in samples:
                     samples[t] = v
@@ -358,12 +358,12 @@ def _schema_nodes(
         if not value:
             return
         # Sample up to first few distinct-typed items.
-        samples: list[Any] = []
+        item_samples: list[Any] = []
         seen_types: set[str] = set()
         for item in value:
             t = _json_type_name(item)
-            if t not in seen_types or len(samples) < 2:
-                samples.append(item)
+            if t not in seen_types or len(item_samples) < 2:
+                item_samples.append(item)
                 seen_types.add(t)
             if len(seen_types) >= 3:
                 break
@@ -387,7 +387,7 @@ def _schema_nodes(
             )
         )
         seen.add(item_path)
-        for sample in samples:
+        for sample in item_samples:
             _schema_nodes(
                 sample,
                 path=item_path,
@@ -520,8 +520,8 @@ def build_schema_contract_from_fixture(imported: Any, *, evidence_ref: str | Non
     # merge fixture provenance
     merged = dict(contract.provenance)
     merged["fixture_provenance"] = provenance
-    merged["redaction"] = getattr(getattr(imported, "redaction", None), "to_dict", lambda: {})()
-    merged["validation"] = getattr(getattr(imported, "validation", None), "to_dict", lambda: {})()
+    merged["redaction"] = getattr(getattr(imported, "redaction", None), "to_dict", dict)()
+    merged["validation"] = getattr(getattr(imported, "validation", None), "to_dict", dict)()
     return SchemaContract(
         endpoint=contract.endpoint,
         build=contract.build,
@@ -892,12 +892,15 @@ def build_contract_from_protocol_controller(
         return None
     endpoint = str(raw.get("controller") or controller_name)
     spec = _PROFILE_CONTROLLER_SPECS.get(endpoint, {})
-    runtime = raw.get("runtime_verification") if isinstance(raw.get("runtime_verification"), dict) else {}
-    resp = raw.get("response_schema") if isinstance(raw.get("response_schema"), dict) else {}
+    raw_runtime = raw.get("runtime_verification")
+    runtime: dict[str, Any] = raw_runtime if isinstance(raw_runtime, dict) else {}
+    raw_resp = raw.get("response_schema")
+    resp: dict[str, Any] = raw_resp if isinstance(raw_resp, dict) else {}
     runtime_status = str(runtime.get("status") or "static-only")
     response_fields = spec.get("response_fields", {}) if isinstance(spec, dict) else {}
     # Prefer explicit protocol response_schema.fields when present.
-    schema_fields = resp.get("fields") if isinstance(resp.get("fields"), dict) else None
+    raw_schema_fields = resp.get("fields")
+    schema_fields = raw_schema_fields if isinstance(raw_schema_fields, dict) else None
     if schema_fields:
         response_fields = {str(k): str(v) for k, v in schema_fields.items()}
     verification_status = _status_from_runtime_verification(runtime_status, has_field_map=bool(response_fields))

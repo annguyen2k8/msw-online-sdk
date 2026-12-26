@@ -21,7 +21,7 @@ class HelpPage:
 class HelpService:
     """Read-only localized help pages and guides."""
 
-    def __init__(self, client: "MinesweeperClient") -> None:
+    def __init__(self, client: MinesweeperClient) -> None:
         self._client = client
 
     async def get_help_page(

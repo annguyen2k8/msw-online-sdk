@@ -1,6 +1,6 @@
 """Typed models for the runtime profile evidence pipeline (M16, local-only)."""
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from enum import StrEnum
 from typing import Any
 

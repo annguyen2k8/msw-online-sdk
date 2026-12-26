@@ -49,7 +49,7 @@ async def _start_ecosystem_server():
             elif raw.startswith("42"):
                 ev = json.loads(raw[2:])
                 if ev[0] == "request":
-                    ctrl, req_obj, rid, _ = ev[1]
+                    ctrl, _req_obj, rid, _ = ev[1]
                     payload_map = {
                         "GetDifficultyWS": {"level": 4, "sizeX": 16, "sizeY": 16, "mines": 40, "isDuelNg": False, "avg3bv": 64.93, "min3bv": 30, "difficulty": 8, "winRate": 78.2, "ticketRate": 1},
                         "GetMinesLimitWS": {"width": 16, "height": 16, "mines": 40},

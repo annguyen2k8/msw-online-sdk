@@ -4,9 +4,9 @@ from minesweeper_sdk import ClientConfig, ServerSelectionConfig
 from minesweeper_sdk.auth.session import SessionState
 from minesweeper_sdk.events.dispatcher import EventDispatcher
 from minesweeper_sdk.events.registry import EventRegistry
-from minesweeper_sdk.rpc.correlation import PendingRequestTracker
 from minesweeper_sdk.roles.connection import RoleConnection
 from minesweeper_sdk.roles.manager import RoleManager
+from minesweeper_sdk.rpc.correlation import PendingRequestTracker
 from minesweeper_sdk.schemas.loader import SchemaLoader
 from minesweeper_sdk.server_selection import GameServerCatalog, RoleEndpointResolver
 
@@ -41,7 +41,7 @@ def _mk_manager(*, environment="production", base_domain="minesweeper.online", w
 
 @pytest.mark.asyncio
 async def test_role_manager_uses_resolver_ws_url_custom_base_domain_and_ws_path(monkeypatch):
-    cfg, mgr, _ = _mk_manager(environment="production", base_domain="example.test", ws_path="/ws-custom")
+    _cfg, mgr, _ = _mk_manager(environment="production", base_domain="example.test", ws_path="/ws-custom")
     captured = {}
 
     async def fake_connect(self, http_session, wait_authorized=True):
@@ -59,7 +59,7 @@ async def test_role_manager_uses_resolver_ws_url_custom_base_domain_and_ws_path(
 
 @pytest.mark.asyncio
 async def test_role_manager_game_role_uses_resolver_ws_url_for_resolved_instance(monkeypatch):
-    cfg, mgr, _ = _mk_manager(environment="production", base_domain="example.test", ws_path="/ws-custom")
+    _cfg, mgr, _ = _mk_manager(environment="production", base_domain="example.test", ws_path="/ws-custom")
     mgr.set_selected_game_node("lon2", resolved_instance="lon2")
     captured = {}
 
@@ -76,7 +76,7 @@ async def test_role_manager_game_role_uses_resolver_ws_url_for_resolved_instance
 
 @pytest.mark.asyncio
 async def test_role_manager_localhost_base_uses_local_transport_url(monkeypatch):
-    cfg, mgr, _ = _mk_manager(
+    _cfg, mgr, _ = _mk_manager(
         environment="development",
         base_domain="localhost",
         ws_path="/mine-websocket",

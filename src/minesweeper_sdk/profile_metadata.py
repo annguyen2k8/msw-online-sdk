@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
-from enum import Enum
+from enum import StrEnum
 from functools import lru_cache
 from importlib import resources
 from typing import Any
@@ -27,7 +27,7 @@ _OBSERVED_RESOURCE_IDS = {"15", "16", "104", "110"}
 
 
 
-class MetadataResolutionStatus(str, Enum):
+class MetadataResolutionStatus(StrEnum):
     """Outcome of a metadata resolution attempt."""
 
     RESOLVED = "resolved"
@@ -58,8 +58,8 @@ class InventoryMetadataResolution:
     resolution_status: MetadataResolutionStatus = MetadataResolutionStatus.UNRESOLVED
     localization_key: str = ""
     notes: str = ""
-    record: "MetadataRecord | None" = None
-    candidates: tuple["MetadataRecord", ...] = ()
+    record: MetadataRecord | None = None
+    candidates: tuple[MetadataRecord, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -93,7 +93,7 @@ class MetadataProvenance:
     extra: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any] | None) -> "MetadataProvenance":
+    def from_dict(cls, data: dict[str, Any] | None) -> MetadataProvenance:
         raw = data if isinstance(data, dict) else {}
         known = {"build", "locale", "source_assets", "git_evidence", "method", "constraints"}
         assets = raw.get("source_assets")
@@ -134,7 +134,8 @@ class MetadataRecord:
     notes: str = ""
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "MetadataRecord":
+    def from_dict(cls, data: dict[str, Any]) -> MetadataRecord:
+        raw_source = data.get("source")
         return cls(
             entity_type=str(data.get("entity_type") or ""),
             entity_id=str(data.get("id") or ""),
@@ -143,7 +144,7 @@ class MetadataRecord:
             localization_key=str(data.get("localization_key") or ""),
             evidence_level=str(data.get("evidence_level") or "observed"),
             confidence=str(data.get("confidence") or ""),
-            source=dict(data.get("source")) if isinstance(data.get("source"), dict) else {},
+            source=dict(raw_source) if isinstance(raw_source, dict) else {},
             notes=str(data.get("notes") or ""),
         )
 
@@ -174,17 +175,19 @@ class MetadataCatalog:
     _index: dict[tuple[str, str], MetadataRecord] = field(default_factory=dict, repr=False, compare=False)
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "MetadataCatalog":
+    def from_dict(cls, data: dict[str, Any]) -> MetadataCatalog:
         raw_records = data.get("records")
         records = tuple(MetadataRecord.from_dict(r) for r in raw_records if isinstance(r, dict)) if isinstance(raw_records, list) else ()
         index = {(r.entity_type, str(r.entity_id)): r for r in records}
+        raw_prov = data.get("provenance")
+        raw_stats = data.get("stats")
         return cls(
             schema_version=int(data.get("schema_version") or 0),
             catalog_kind=str(data.get("catalog_kind") or ""),
             generated_at=str(data.get("generated_at") or ""),
-            provenance=MetadataProvenance.from_dict(data.get("provenance") if isinstance(data.get("provenance"), dict) else None),
+            provenance=MetadataProvenance.from_dict(raw_prov if isinstance(raw_prov, dict) else None),
             records=records,
-            stats=dict(data.get("stats")) if isinstance(data.get("stats"), dict) else {},
+            stats=dict(raw_stats) if isinstance(raw_stats, dict) else {},
             _index=index,
         )
 
@@ -687,7 +690,7 @@ def resolve_decoded_equipment_metadata(
 
     raw_item_type = decoded_or_item_type
     if hasattr(decoded_or_item_type, "raw_item_type"):
-        raw_item_type = getattr(decoded_or_item_type, "raw_item_type")
+        raw_item_type = decoded_or_item_type.raw_item_type
     elif isinstance(decoded_or_item_type, dict) and "raw_item_type" in decoded_or_item_type:
         raw_item_type = decoded_or_item_type.get("raw_item_type")
     return resolve_inventory_metadata(raw_item_type, category="equipment_item_type", catalog=cat, build=cat.provenance.build, locale=cat.provenance.locale)

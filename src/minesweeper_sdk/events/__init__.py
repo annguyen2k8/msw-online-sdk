@@ -13,9 +13,9 @@ from .models import (
 from .registry import EventRegistry
 
 __all__ = [
+    "EVENT_DOMAIN_MAP",
     "AuthorizedEvent",
     "ContactsEvent",
-    "EVENT_DOMAIN_MAP",
     "EventDispatcher",
     "EventHandler",
     "EventRegistry",

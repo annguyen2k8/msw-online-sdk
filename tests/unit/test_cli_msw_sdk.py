@@ -18,8 +18,8 @@ from minesweeper_sdk.cli.main import (
     EXIT_NOT_FOUND,
     EXIT_OK,
     EXIT_USAGE,
+    main as cli_main,
 )
-from minesweeper_sdk.cli.main import main as cli_main
 from minesweeper_sdk.exceptions import TwoFactorRequiredError
 
 

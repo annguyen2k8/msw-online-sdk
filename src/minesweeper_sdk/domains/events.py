@@ -9,7 +9,7 @@ if TYPE_CHECKING:
 class EventsService:
     """Read-only seasonal event queries."""
 
-    def __init__(self, client: "MinesweeperClient") -> None:
+    def __init__(self, client: MinesweeperClient) -> None:
         self._client = client
 
     async def get_event_shop_data(self, *, timeout: float | None = None) -> dict[str, Any] | None:

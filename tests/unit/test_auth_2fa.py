@@ -361,7 +361,6 @@ async def test_2fa_resend_and_concurrent_lock() -> None:
 @pytest.mark.asyncio
 async def test_2fa_reconnects_when_main_socket_closes_after_signin() -> None:
     """If main socket drops or loses authorization after SignInWS, User2faWS reconnects without losing challenge."""
-    from minesweeper_sdk.exceptions import ConnectionClosedError, RPCTimeoutError
 
     future_exp = int((time.time() + 300) * 1000)
     cfg = ClientConfig(auth=AuthConfig(device_id="rec2fa1"))
@@ -378,7 +377,7 @@ async def test_2fa_reconnects_when_main_socket_closes_after_signin() -> None:
 
         async def send_event(self, _ev: str, wire: list[Any]) -> None:
             sent_wires.append(wire)
-            controller, payload, req_id, _ = wire
+            controller, _payload, req_id, _ = wire
             if controller == "SignInWS":
                 client.rpc.tracker.resolve(
                     "main5",
@@ -790,10 +789,10 @@ async def test_client_auth_rpc_uses_configured_timeout_and_override(monkeypatch:
     client.connect_role = fake_connect_role  # type: ignore[method-assign]
     await client.connect_role("main")
 
-    with pytest.raises(RPCTimeoutError, match="timed out after 0.01s"):
+    with pytest.raises(RPCTimeoutError, match=r"timed out after 0\.01s"):
         await client._send_user_2fa_rpc({"action": "verify", "token": "t", "code": "123456"})
 
     # Override should take precedence
-    with pytest.raises(RPCTimeoutError, match="timed out after 0.02s"):
+    with pytest.raises(RPCTimeoutError, match=r"timed out after 0\.02s"):
         await client._send_user_2fa_rpc({"action": "verify", "token": "t", "code": "123456"}, timeout=0.02)
     await client.close()

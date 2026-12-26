@@ -6,6 +6,7 @@ import asyncio
 import json
 import logging
 import time
+from contextlib import suppress
 from typing import Any
 
 import pytest
@@ -16,9 +17,9 @@ from minesweeper_sdk import (
     ClientConfig,
     MinesweeperClient,
     ProtocolError,
+    ReconnectConfig,
     RPCResponseError,
     RPCTimeoutError,
-    ReconnectConfig,
     ServerRPCError,
     TwoFactorRequiredError,
 )
@@ -142,10 +143,8 @@ async def _start_mock_server(ws_behavior: str):
         finally:
             if ping_task is not None:
                 ping_task.cancel()
-                try:
+                with suppress(asyncio.CancelledError):
                     await ping_task
-                except asyncio.CancelledError:
-                    pass
         return ws
 
     app.router.add_get("/authorize", authorize)

@@ -20,6 +20,8 @@ dev = [
     "pytest-cov>=5.0",
     "build>=1.0",
     "mypy>=1.10",
+    "ruff>=0.6",
+    "isort>=5.13",
 ]
 
 [project.scripts]
@@ -38,6 +40,7 @@ include = ["minesweeper_sdk*"]
 
 [tool.setuptools.package-data]
 minesweeper_sdk = [
+    "py.typed",
     "_protocol_data/protocol/*.json",
     "_protocol_data/protocol/controllers/*.json",
     "data/*.json",
@@ -47,6 +50,23 @@ minesweeper_sdk = [
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "PIE", "RET", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[tool.isort]
+profile = "black"
+line_length = 120
+combine_as_imports = true
+known_first_party = ["minesweeper_sdk"]
 
 [tool.mypy]
 python_version = "3.14"

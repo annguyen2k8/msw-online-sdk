@@ -7,9 +7,10 @@ conflicts are preserved explicitly.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field
 from enum import StrEnum
-from typing import Any, Mapping
+from typing import Any
 
 from .domains.equipment import EquipmentQualityInfo, SkillPointsTable, UserItemsInventory
 from .equipment_codec import resolve_equipment_item_type
@@ -279,18 +280,14 @@ def _integrate_scalar(field: str, observations: list[tuple[ProfileSourceRef, Any
     candidates: list[dict[str, Any]] = []
     present_values: list[tuple[dict[str, Any], Any, ProfileFieldProvenance]] = []
     notes: list[str] = []
-    saw_null = False
-    saw_missing = False
     for source, root, path, treat_unknown, note in observations:
         prov = _observe(source, root, path, unknown=treat_unknown, note=note)
         present, value = _has_path(root, path)
         cand = _candidate(source, path, value if present else None, prov.value_state, present=present, note=note)
         candidates.append(cand)
         if not present:
-            saw_missing = True
             continue
         if value is None:
-            saw_null = True
             present_values.append((cand, None, prov))
             continue
         if treat_unknown:
@@ -374,11 +371,9 @@ def _iter_id_count_entries(raw: Any) -> list[tuple[Any, Any, str]]:
                         item_id = item.get(key)
                         break
                 count = None
-                count_key = None
                 for key in ("count", "amount", "qty", "quantity", "value"):
                     if key in item:
                         count = item.get(key)
-                        count_key = key
                         break
                 if item_id is not None:
                     out.append((item_id, count, f"[{idx}]"))

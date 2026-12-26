@@ -14,7 +14,6 @@ from minesweeper_sdk import (
     MinesweeperClient,
     PlayerProfile,
     ReconnectConfig,
-    SessionExpiredError,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -87,7 +86,7 @@ async def _start_reliability_server():
 
 @pytest.mark.asyncio
 async def test_concurrent_auth_ops_and_repeated_logout():
-    runner, port, state = await _start_reliability_server()
+    runner, port, _state = await _start_reliability_server()
     try:
         cfg = ClientConfig(
             base_url=f"http://127.0.0.1:{port}",

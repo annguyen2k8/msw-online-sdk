@@ -1,10 +1,10 @@
 """Async event subscription, domain routing, async streaming, validation, and dispatch."""
 
 import asyncio
-from collections import defaultdict
-from collections.abc import Callable
 import inspect
 import json
+from collections import defaultdict
+from collections.abc import Callable
 from typing import Any, Literal
 
 from ..exceptions import StreamOverflowError
@@ -148,7 +148,7 @@ class EventDispatcher:
         domain: str | None = None,
         max_queue: int = 256,
         overflow_policy: OverflowPolicy = "drop_oldest",
-    ) -> "_EventStream":
+    ) -> _EventStream:
         """Create an async event stream subscribing immediately with configurable overflow policy."""
         return _EventStream(
             self,
@@ -255,7 +255,7 @@ class _EventStream:
                 pass
         self._queue.put_nowait(ev)
 
-    def __aiter__(self) -> "_EventStream":
+    def __aiter__(self) -> _EventStream:
         return self
 
     async def __anext__(self) -> PushEvent:
@@ -277,7 +277,7 @@ class _EventStream:
             self._closed = True
             self._unsub()
 
-    async def __aenter__(self) -> "_EventStream":
+    async def __aenter__(self) -> _EventStream:
         return self
 
     async def __aexit__(self, exc_type: Any, exc: Any, tb: Any) -> None:

@@ -7,7 +7,6 @@ import pytest
 
 from minesweeper_sdk.evidence_pipeline import (
     FixtureImportError,
-    import_fixture_file,
     import_fixture_json,
     load_fixture_file,
     redact_sensitive_data,
@@ -62,7 +61,7 @@ def test_malformed_json_rejected() -> None:
 def test_missing_endpoint_or_build_marks_incomplete() -> None:
     doc = _base_fixture()
     del doc["endpoint"]
-    imported, report = import_fixture_json(json.dumps(doc))
+    imported, _report = import_fixture_json(json.dumps(doc))
     assert imported.status.value == "incomplete"
     assert any(i.code == "missing_endpoint" for i in imported.validation.issues)
 
@@ -203,7 +202,7 @@ def test_missing_provenance_or_unsupported_endpoint_or_oversize() -> None:
 def test_decoder_comparison_handles_real_decoders_and_unknown_ids_safely() -> None:
     # Main repo has M14/M15 decoders; comparison should use them without crashing.
     doc = _base_fixture(payload={"items": [{"itemType": "999999", "count": 1}], "eq": []})
-    imported, report = import_fixture_json(json.dumps(doc))
+    _imported, report = import_fixture_json(json.dumps(doc))
     comps = report.decoder_comparisons
     assert isinstance(comps, tuple)
     assert len(comps) > 0
@@ -211,7 +210,7 @@ def test_decoder_comparison_handles_real_decoders_and_unknown_ids_safely() -> No
     raw_values = [c.get("raw_value") for c in comps]
     assert "999999" in raw_values
     # summary should report available decoders (main repo integration)
-    summary = [c for c in comps if c.get("status") == "summary"][0]
+    summary = next(c for c in comps if c.get("status") == "summary")
     assert "decode_equipment_item_type" in summary["decoded_value"]["available_decoders"]
     # no crash / no fake verification; statuses are observational
     allowed = {"match", "mismatch", "unknown", "unsupported", "error", "no_decoder_available", "summary"}

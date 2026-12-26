@@ -49,7 +49,7 @@ async def _start_v030_server():
             elif raw.startswith("42"):
                 ev = json.loads(raw[2:])
                 if ev[0] == "request":
-                    ctrl, req_obj, rid, _ = ev[1]
+                    ctrl, _req_obj, rid, _ = ev[1]
                     payload_map = {
                         "GetMarketPriceWS": {"itemType": "1", "price": 300},
                         "GetEstPriceWS": {"itemType": "1", "price": 282, "coinClass": ""},

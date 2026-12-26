@@ -8,6 +8,7 @@ from minesweeper_sdk import (
     AuthConfig,
     ClientConfig,
     MinesweeperClient,
+    MinesweeperSDKError,
     ReconnectConfig,
     ServerSelectionConfig,
 )
@@ -120,7 +121,7 @@ async def test_failover_role_returns_disabled_result():
 async def test_set_game_server_rejects_non_selectable():
     cfg = ClientConfig()
     async with MinesweeperClient(cfg) as client:
-        with pytest.raises(Exception):
+        with pytest.raises(MinesweeperSDKError):
             await client.set_game_server("fran3")  # extra instance, not selectable
-        with pytest.raises(Exception):
+        with pytest.raises(MinesweeperSDKError):
             await client.set_game_server("chat1")

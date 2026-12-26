@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 class PlayerService:
     """Domain wrapper delegating to MinesweeperClient player APIs."""
 
-    def __init__(self, client: "MinesweeperClient") -> None:
+    def __init__(self, client: MinesweeperClient) -> None:
         self._client = client
 
     async def search(
@@ -43,7 +43,7 @@ class PlayerService:
         timeout: float | None = None,
         use_cache: bool = True,
         return_exceptions: bool = False,
-    ) -> list[PlayerProfile | None | BaseException]:
+    ) -> list[PlayerProfile | BaseException | None]:
         return await self._client.get_player_profiles(
             user_ids,
             max_concurrency=max_concurrency,

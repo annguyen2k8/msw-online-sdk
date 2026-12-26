@@ -3,6 +3,8 @@
 import asyncio
 import logging
 import time
+from collections.abc import Awaitable, Callable
+from typing import Any
 
 import aiohttp
 
@@ -53,8 +55,8 @@ class RoleConnection:
         auth_manager: AuthorizationManager,
         tracker: PendingRequestTracker,
         event_dispatcher: EventDispatcher,
-        on_reconnect_exhausted=None,
-        on_old_version_event=None,
+        on_reconnect_exhausted: Callable[[], Awaitable[None]] | None = None,
+        on_old_version_event: Callable[[str, str | None, int | None], Any] | None = None,
         ws_url: str | None = None,
     ) -> None:
         self.role = role
@@ -198,7 +200,7 @@ class RoleConnection:
         if wait_authorized:
             try:
                 await asyncio.wait_for(self._authorized_event.wait(), timeout=self._config.connect_timeout)
-            except asyncio.TimeoutError as exc:
+            except TimeoutError as exc:
                 elapsed_ms = int((time.monotonic() - t0) * 1000)
                 logger.warning(
                     format_diag('role_connect_stage', {

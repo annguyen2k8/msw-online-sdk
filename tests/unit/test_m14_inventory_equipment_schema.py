@@ -7,7 +7,6 @@ Provenance:
 - Assertions labeled by evidence source; unknown IDs must remain unresolved.
 """
 
-import pytest
 
 from minesweeper_sdk import (
     classify_inventory_item_id,

@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-import asyncio
 import logging
 
 import pytest
 
-from minesweeper_sdk import ClientConfig, ConnectionClosedError, MinesweeperClient, RPCTimeoutError
-from minesweeper_sdk.models import RPCResponse
+from minesweeper_sdk import ClientConfig, MinesweeperClient, RPCTimeoutError
 from minesweeper_sdk.transport.socketio import SocketIOPacket, SocketIOPacketType
 
 
@@ -108,7 +106,7 @@ async def test_late_response_log_includes_fields_with_default_formatter(caplog: 
         tracker=client.rpc.tracker,
         event_dispatcher=client.events,
     )
-    req_id, fut = client.rpc.tracker.allocate_and_register(client.rpc._allocator, "main1", "SignInWS")
+    req_id, _fut = client.rpc.tracker.allocate_and_register(client.rpc._allocator, "main1", "SignInWS")
     client.rpc.tracker.cancel("main1", req_id)
     pkt = SocketIOPacket(packet_type=SocketIOPacketType.EVENT, data=["response", [req_id, "ApiEvent", [{"ok": True}]]])
     await conn._handle_packet(pkt)  # type: ignore[attr-defined]

@@ -10,7 +10,6 @@ import pytest
 
 from minesweeper_sdk import (
     AuthConfig,
-    AuthorizationError,
     ClientConfig,
     MinesweeperClient,
     TransportError,
@@ -62,14 +61,13 @@ def _make_client(
 
 @pytest.mark.asyncio
 async def test_http_authorize_timeout_normalized_to_transport_error(monkeypatch: pytest.MonkeyPatch) -> None:
-    import aiohttp
     from minesweeper_sdk.transport.http import HttpBootstrapClient
 
     client = HttpBootstrapClient(base_url="https://example.test", user_agent="ua", timeout=0.01)
 
     class _FakeRespCtx:
         async def __aenter__(self):
-            raise asyncio.TimeoutError()
+            raise TimeoutError()
 
         async def __aexit__(self, exc_type, exc, tb):
             return False
@@ -131,10 +129,10 @@ async def test_post_2fa_authorize_timeout_preserves_recoverable_state_without_fa
             }
         }
 
-    client, auth, auth_calls, get_disconnects = _make_client(
+    client, auth, _auth_calls, _get_disconnects = _make_client(
         authorize_responses=[
             {"ticket": "guest_tkt", "session": "guest_sess", "sessionId": 1, "userId": 10, "ticketExpiresAt": future_exp},
-            asyncio.TimeoutError(),  # post-2FA /authorize
+            TimeoutError(),  # post-2FA /authorize
         ],
         sign_in_payload={"auth": {"purpose": "login", "token": "tok_2fa", "email": "u***@e.com", "stage": 1, "expiresAt": future_exp}},
         user_2fa_handler=fake_2fa,
@@ -196,7 +194,7 @@ async def test_retry_post_2fa_authorization_calls_only_http_authorize() -> None:
     client, auth, auth_calls, get_disconnects = _make_client(
         authorize_responses=[
             {"ticket": "guest_tkt", "session": "guest_sess", "sessionId": 1, "userId": 10, "ticketExpiresAt": future_exp},
-            asyncio.TimeoutError(),  # post-2FA authorize fails
+            TimeoutError(),  # post-2FA authorize fails
             {"ticket": secret_ticket, "session": secret_session, "sessionId": 42, "userId": 777, "user": {"username": "u2fa"}, "ticketExpiresAt": future_exp},
         ],
         sign_in_payload={"auth": {"purpose": "login", "token": "tok_2fa", "email": "u***@e.com", "stage": 1, "expiresAt": future_exp}},
@@ -232,7 +230,7 @@ async def test_retry_post_2fa_authorization_failure_keeps_safe_state() -> None:
     client, auth, _, _ = _make_client(
         authorize_responses=[
             {"ticket": "guest_tkt", "session": "guest_sess", "sessionId": 1, "userId": 10, "ticketExpiresAt": future_exp},
-            asyncio.TimeoutError(),
+            TimeoutError(),
             TransportError("authorize failed again"),
         ],
         sign_in_payload={"auth": {"purpose": "login", "token": "tok_2fa", "expiresAt": future_exp}},
@@ -262,7 +260,7 @@ async def test_client_close_cleans_pending_post_2fa_state() -> None:
     client, auth, _, _ = _make_client(
         authorize_responses=[
             {"ticket": "guest_tkt", "session": "guest_sess", "sessionId": 1, "userId": 10, "ticketExpiresAt": future_exp},
-            asyncio.TimeoutError(),
+            TimeoutError(),
         ],
         sign_in_payload={"auth": {"purpose": "login", "token": "tok_2fa", "expiresAt": future_exp}},
         user_2fa_handler=fake_2fa,

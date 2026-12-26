@@ -90,7 +90,7 @@ class SkillPointsTable:
 class EquipmentService:
     """Read-only equipment, inventory, and talent queries."""
 
-    def __init__(self, client: "MinesweeperClient") -> None:
+    def __init__(self, client: MinesweeperClient) -> None:
         self._client = client
 
     async def get_equipment_data(self, *, timeout: float | None = None) -> EquipmentSnapshot | None:
@@ -169,10 +169,7 @@ class EquipmentService:
         timeout: float | None = None,
     ) -> UserItemsInventory | None:
         """Fetch public/user item inventory via GetUserItemsWS."""
-        if user_id is not None:
-            uid = require_positive_int(user_id, "user_id")
-        else:
-            uid = self._client.auth.state.user_id or 0
+        uid = require_positive_int(user_id, "user_id") if user_id is not None else self._client.auth.state.user_id or 0
         resp = await self._client.call_rpc("GetUserItemsWS", {"userId": uid}, timeout=timeout)
         if resp and isinstance(resp.payload, dict):
             p = resp.payload
@@ -197,10 +194,7 @@ class EquipmentService:
         timeout: float | None = None,
     ) -> CustomTalentsSnapshot | None:
         """Fetch custom talents data via GetCustomTalentsDataWS."""
-        if user_id is not None:
-            uid = require_positive_int(user_id, "user_id")
-        else:
-            uid = self._client.auth.state.user_id or 0
+        uid = require_positive_int(user_id, "user_id") if user_id is not None else self._client.auth.state.user_id or 0
         resp = await self._client.call_rpc("GetCustomTalentsDataWS", {"userId": uid}, timeout=timeout)
         if resp and isinstance(resp.payload, dict):
             p = resp.payload

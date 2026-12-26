@@ -3,10 +3,10 @@
 No network access. No account access. No automatic runtime verification.
 """
 
+import json
 from copy import deepcopy
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
-import json
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -91,7 +91,7 @@ class ImportedFixture:
 
 
 def _utc_now_iso() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    return datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
 def _safe_json_size(data: Any) -> int:
@@ -367,7 +367,7 @@ def _validate_schema_and_metadata(doc: dict[str, Any]) -> tuple[list[ValidationI
                     ValidationIssue(
                         "error",
                         "invalid_payload_shape",
-                        f"GetSkillPointsTableWS.payload.result has unsupported type when present.",
+                        "GetSkillPointsTableWS.payload.result has unsupported type when present.",
                         f"payload.{key}",
                     )
                 )
@@ -440,9 +440,7 @@ def _build_report(imported: ImportedFixture, *, decoder_comparisons: tuple[dict[
         ambiguities.append("Fixture claims runtime_verified but pipeline capped status to avoid unproven verification.")
 
     for issue in imported.validation.issues:
-        if issue.severity == "error":
-            unresolved.append(f"{issue.code}: {issue.message}")
-        elif issue.code in {"missing_capture_timestamp", "invalid_capture_timestamp", "missing_provenance_source", "redaction_not_declared"}:
+        if issue.severity == "error" or issue.code in {"missing_capture_timestamp", "invalid_capture_timestamp", "missing_provenance_source", "redaction_not_declared"}:
             unresolved.append(f"{issue.code}: {issue.message}")
 
     # Decoder comparison observations are never "verified facts".
@@ -526,7 +524,7 @@ def import_fixture_json(
                             return all(_all_redacted(vv) for vv in x.values())
                         if isinstance(x, list):
                             return all(_all_redacted(vv) for vv in x)
-                        return x == REDACTED_VALUE
+                        return bool(x == REDACTED_VALUE)
 
                     if not _all_redacted(v):
                         remaining_sensitive_paths.append(child)

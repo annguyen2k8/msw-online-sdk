@@ -1,7 +1,6 @@
 import pytest
 
-from minesweeper_sdk import ClientConfig, MinesweeperClient, ServerSelectionConfig
-from minesweeper_sdk import server_selection as ss
+from minesweeper_sdk import ClientConfig, MinesweeperClient, ServerSelectionConfig, server_selection as ss
 
 
 class _DummyHttpSession:
@@ -37,7 +36,7 @@ async def test_connect_accepts_game_server_preference_before_auth(monkeypatch):
 
         async def fake_connect_role(role="main", node=None):
             calls.append((role, node, client.server_preference, client.selected_game_server))
-            return None
+            return
 
         monkeypatch.setattr(client.auth, "initialize", fake_initialize)
         monkeypatch.setattr(client, "connect_role", fake_connect_role)
@@ -99,7 +98,7 @@ async def test_from_session_file_accepts_game_server_and_connect_role(tmp_path, 
 
     async def fake_connect_role(self, role="main", node=None):
         connected.append((role, node))
-        return None
+        return
 
     monkeypatch.setattr("minesweeper_sdk.client.AuthorizationManager.restore_session", fake_restore)
     monkeypatch.setattr("minesweeper_sdk.client.MinesweeperClient.connect_role", fake_connect_role)

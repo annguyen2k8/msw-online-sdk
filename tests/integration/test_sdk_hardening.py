@@ -16,7 +16,6 @@ from minesweeper_sdk import (
     ProtocolError,
     ReconnectConfig,
     SafetyClass,
-    SessionExpiredError,
     UnsafeControllerError,
     ValidationError,
 )
@@ -71,7 +70,7 @@ async def _start_hardening_server(mode: str = "out_of_order"):
             elif raw.startswith("42"):
                 ev = json.loads(raw[2:])
                 if ev[0] == "request":
-                    ctrl, req_obj, rid, _ = ev[1]
+                    ctrl, _req_obj, rid, _ = ev[1]
                     state["received_rids"].append(rid)
                     state["send_times"].append(asyncio.get_running_loop().time())
                     if mode == "drop_with_pending":

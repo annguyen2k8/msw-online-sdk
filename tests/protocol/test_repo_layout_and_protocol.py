@@ -1,8 +1,8 @@
 """Repository layout, src/ packaging, protocol catalog sync, and link integrity tests."""
 
 import json
-from pathlib import Path
 import re
+from pathlib import Path
 
 import minesweeper_sdk
 from tests.fixtures.paths import DISCOVERY_DIR, EVIDENCE_DIR, PROTOCOL_DIR, REPO_ROOT, SRC_DIR

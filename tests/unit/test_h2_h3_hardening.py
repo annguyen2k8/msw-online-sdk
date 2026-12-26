@@ -17,8 +17,8 @@ from minesweeper_sdk import (
     ConnectionClosedError,
     MinesweeperClient,
     ProtocolError,
-    RPCResponseError,
     ReconnectConfig,
+    RPCResponseError,
     ServerRPCError,
 )
 from minesweeper_sdk.roles.connection import RoleConnection
@@ -96,7 +96,7 @@ def _make_role_conn(
         ),
         (
             "heartbeat_timeout",
-            [asyncio.TimeoutError()],
+            [TimeoutError()],
             None,
             "remote_disconnect",
             "heartbeat_timeout",

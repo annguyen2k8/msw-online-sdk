@@ -4,22 +4,18 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import time
 from typing import Any
 
 import pytest
 
 from minesweeper_sdk import (
     AuthConfig,
-    AuthorizationError,
     AuthorizedWaitTimeoutError,
     ClientConfig,
     ConnectionClosedError,
     MinesweeperClient,
     RPCTimeoutError,
-    TwoFactorRequiredError,
 )
-from minesweeper_sdk.models import RPCResponse
 from minesweeper_sdk.transport.socketio import SocketIOPacket, SocketIOPacketType
 
 

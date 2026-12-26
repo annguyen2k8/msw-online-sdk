@@ -10,6 +10,7 @@ from typing import Any
 
 import aiohttp
 
+from ._diagnostics import format_diag
 from .auth.authorization import AuthorizationManager
 from .auth.persistence import load_session_file
 from .auth.session import SessionInfo
@@ -35,10 +36,15 @@ from .domains._helpers import require_positive_int
 from .events.dispatcher import EventDispatcher, EventHandler
 from .events.registry import EventRegistry
 from .exceptions import ConfigError, ConnectionClosedError, RPCResponseError, RPCTimeoutError, ValidationError
-from .models import CapabilitySummary, ClientDiagnostics, ConnectionStatus, ControllerMetadata, PlayerProfile, PlayerSearchResult, RPCResponse
-from ._diagnostics import format_diag
-
-logger = logging.getLogger("minesweeper_sdk.client")
+from .models import (
+    CapabilitySummary,
+    ClientDiagnostics,
+    ConnectionStatus,
+    ControllerMetadata,
+    PlayerProfile,
+    PlayerSearchResult,
+    RPCResponse,
+)
 from .roles.manager import KNOWN_ROLES, RoleManager
 from .rpc.dispatcher import RPCDispatcher
 from .rpc.registry import ControllerRegistry
@@ -53,6 +59,8 @@ from .server_selection import (
     ServerSelectionPolicy,
 )
 from .transport.http import HttpBootstrapClient
+
+logger = logging.getLogger("minesweeper_sdk.client")
 
 
 class MinesweeperClient:
@@ -129,7 +137,7 @@ class MinesweeperClient:
         self._active_client_version = self.config.client_version
         self._client_version_stale = False
         self._client_version_refresh_lock = asyncio.Lock()
-        self._client_version_refresh_task: asyncio.Task[bool] | None = None
+        self._client_version_refresh_task: asyncio.Task[Any] | None = None
         self._closed = False
 
         self.auth.bind_client_hooks(
@@ -171,7 +179,7 @@ class MinesweeperClient:
         user_country: str | None = None,
         maintenance_for: set[str] | None = None,
         connect_role: str | None = None,
-    ) -> "MinesweeperClient":
+    ) -> MinesweeperClient:
         """Create and authenticate a MinesweeperClient from an opt-in session file.
 
         If `game_server` is provided, the selectable game server preference is set
@@ -220,7 +228,7 @@ class MinesweeperClient:
             await client.close()
             raise
 
-    async def __aenter__(self) -> "MinesweeperClient":
+    async def __aenter__(self) -> MinesweeperClient:
         self._closed = False
         if self._http_session is None or self._http_session.closed:
             self._http_session = aiohttp.ClientSession()
@@ -281,7 +289,7 @@ class MinesweeperClient:
         return self.roles.resolved_game_instance
 
     @property
-    def server_selector(self):
+    def server_selector(self) -> Any:
         """Backward-compatible alias to catalog+policy facade."""
         from .server_selection import ServerSelector
         return ServerSelector(
@@ -433,7 +441,7 @@ class MinesweeperClient:
                 },
             )
             return resp.payload if isinstance(resp.payload, dict) else {}
-        except asyncio.TimeoutError as exc:
+        except TimeoutError as exc:
             self.rpc.tracker.cancel(conn.node, req_id)
             logger.warning(
                 format_diag('auth_rpc_stage', {
@@ -745,6 +753,7 @@ class MinesweeperClient:
             if self._client_version_refresh_task is task:
                 self._client_version_refresh_task = None
         self._client_version_stale = False
+        changed = bool(changed)
         if changed:
             await self.events.dispatch(
                 "client_version_changed",
@@ -963,14 +972,16 @@ class MinesweeperClient:
                 target_node = self.roles.resolved_game_instance
         await self.roles.connect_role(role, self._http_session, node=target_node)
 
-    async def failover_role(self, role: str = "main"):
+    async def failover_role(self, role: str = "main") -> Any:
         """V1 automatic failover removed.
 
         Safety: identity-bound roles, pending RPCs, and session portability are
         too risky for automatic switching. Use set_game_server/reinitialize_server_context.
         """
         from .server_selection import FailoverResult
-        node = self.roles.get_connection(role).node if self.roles.get_connection(role) else None
+
+        conn = self.roles.get_connection(role)
+        node = conn.node if conn is not None else None
         return FailoverResult(
             switched=False,
             from_node=node,
@@ -1154,7 +1165,7 @@ class MinesweeperClient:
         timeout: float | None = None,
         use_cache: bool = True,
         return_exceptions: bool = False,
-    ) -> list[PlayerProfile | None | BaseException]:
+    ) -> list[PlayerProfile | BaseException | None]:
         """Fetch multiple public player profiles preserving input order."""
         if max_concurrency < 1:
             raise ValidationError("max_concurrency must be >= 1")
@@ -1169,7 +1180,7 @@ class MinesweeperClient:
             await self.connect_role("main")
 
         sem = asyncio.Semaphore(max_concurrency)
-        results_by_id: dict[int, PlayerProfile | None | BaseException] = {}
+        results_by_id: dict[int, PlayerProfile | BaseException | None] = {}
 
         async def _fetch(uid: int) -> None:
             async with sem:

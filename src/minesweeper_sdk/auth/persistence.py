@@ -1,8 +1,8 @@
 """Opt-in local session credential persistence with restricted file permissions."""
 
-from dataclasses import dataclass, field
 import json
 import os
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from ..config import AuthConfig

@@ -6,8 +6,8 @@ guarantee removal of all sensitive data. Users must review redacted output
 before sharing.
 """
 
-from copy import deepcopy
 import re
+from copy import deepcopy
 from typing import Any
 
 from .models import RedactionSummary
@@ -248,14 +248,14 @@ def redact_sensitive_data(
         redacted_paths=redacted_paths,
         rule_names=rule_names,
     )
-    notes = (
+    notes: tuple[str, ...] = (
         "Key-based redaction is best-effort and cannot guarantee removal of all sensitive data.",
         "Review redacted output manually before sharing.",
     )
     if "unsafe_value_copy_root_fallback" in rule_names:
-        notes = notes + ("Payload could not be fully deep-copied; unsafe values were fail-closed redacted.",)
+        notes = (*notes, "Payload could not be fully deep-copied; unsafe values were fail-closed redacted.")
     if redact_value_patterns:
-        notes = notes + ("Narrow value-pattern redaction was enabled; it may miss secrets and avoids broad mutations.",)
+        notes = (*notes, "Narrow value-pattern redaction was enabled; it may miss secrets and avoids broad mutations.")
     summary = RedactionSummary(
         redacted=bool(redacted_paths),
         redacted_field_paths=tuple(redacted_paths),

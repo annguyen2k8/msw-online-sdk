@@ -1,5 +1,6 @@
 """Data models and safety classifications for minesweeper_sdk."""
 
+from collections.abc import ItemsView, Iterator, KeysView
 from dataclasses import asdict, dataclass, field
 from enum import StrEnum
 from typing import Any
@@ -296,13 +297,13 @@ class UserProfileSummary:
         except KeyError:
             return default
 
-    def keys(self):
+    def keys(self) -> KeysView[str]:
         return {"id": self.id, "username": self.username, "country": self.country, **self.extra}.keys()
 
-    def items(self):
+    def items(self) -> ItemsView[str, Any]:
         return {"id": self.id, "username": self.username, "country": self.country, **self.extra}.items()
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[str]:
         return iter({"id": self.id, "username": self.username, "country": self.country, **self.extra})
 
     def __len__(self) -> int:
@@ -356,8 +357,43 @@ class EquipmentSlot:
         return asdict(self)
 
 
-@dataclass(frozen=True, slots=True)
-class EquipmentSnapshot:
+class _PayloadMappingMixin:
+    """Shared read-only dict-like compatibility mixin for snapshot models."""
+
+    def _as_payload(self) -> dict[str, Any]:
+        raise NotImplementedError
+
+    def to_dict(self) -> dict[str, Any]:
+        return self._as_payload()
+
+    def __getitem__(self, key: str) -> Any:
+        return self._as_payload()[key]
+
+    def get(self, key: str, default: Any = None) -> Any:
+        return self._as_payload().get(key, default)
+
+    def keys(self) -> KeysView[str]:
+        return self._as_payload().keys()
+
+    def items(self) -> ItemsView[str, Any]:
+        return self._as_payload().items()
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._as_payload())
+
+    def __len__(self) -> int:
+        return len(self._as_payload())
+
+    def __eq__(self, other: object) -> bool:
+        if type(self) is type(other):
+            return self._as_payload() == other._as_payload()
+        if isinstance(other, dict):
+            return self._as_payload() == other
+        return NotImplemented
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class EquipmentSnapshot(_PayloadMappingMixin):
     """Typed view over GetEquipmentDataWS top-level fields.
 
     Top-level field names are runtime-response-verified in protocol schema; internal
@@ -375,49 +411,23 @@ class EquipmentSnapshot:
     raw_payload: dict[str, Any] | None = None
 
     def _as_payload(self) -> dict[str, Any]:
-        base = dict(self.raw_payload) if isinstance(self.raw_payload, dict) else {}
-        if not base:
-            base = {
-                "userStat": self.user_stat,
-                "availableEqItems": self.available_eq_items,
-                "slots": self.slots,
-                "refreshment": self.refreshment,
-                "actualBoosts": self.actual_boosts,
-                "bonuses": self.bonuses,
-                "eliteAdded": self.elite_added,
-            }
-            base.update(self.extra)
+        if isinstance(self.raw_payload, dict):
+            return dict(self.raw_payload)
+        base = {
+            "userStat": self.user_stat,
+            "availableEqItems": self.available_eq_items,
+            "slots": self.slots,
+            "refreshment": self.refreshment,
+            "actualBoosts": self.actual_boosts,
+            "bonuses": self.bonuses,
+            "eliteAdded": self.elite_added,
+        }
+        base.update(self.extra)
         return base
 
-    def to_dict(self) -> dict[str, Any]:
-        return self._as_payload()
 
-    def __getitem__(self, key: str) -> Any:
-        return self._as_payload()[key]
-
-    def get(self, key: str, default: Any = None) -> Any:
-        return self._as_payload().get(key, default)
-
-    def keys(self):
-        return self._as_payload().keys()
-
-    def items(self):
-        return self._as_payload().items()
-
-    def __iter__(self):
-        return iter(self._as_payload())
-
-    def __len__(self) -> int:
-        return len(self._as_payload())
-
-    def __eq__(self, other: object) -> bool:
-        if isinstance(other, dict):
-            return self._as_payload() == other
-        return object.__eq__(self, other)
-
-
-@dataclass(frozen=True, slots=True)
-class TalentsSnapshot:
+@dataclass(frozen=True, slots=True, eq=False)
+class TalentsSnapshot(_PayloadMappingMixin):
     """Observed GetTalentsDataWS payload wrapper.
 
     Callsite evidence shows possible fields like userExp/userItems/userTalents/talentPoints,
@@ -430,35 +440,9 @@ class TalentsSnapshot:
     def _as_payload(self) -> dict[str, Any]:
         return dict(self.raw_payload) if isinstance(self.raw_payload, dict) else dict(self.data)
 
-    def to_dict(self) -> dict[str, Any]:
-        return self._as_payload()
 
-    def __getitem__(self, key: str) -> Any:
-        return self._as_payload()[key]
-
-    def get(self, key: str, default: Any = None) -> Any:
-        return self._as_payload().get(key, default)
-
-    def keys(self):
-        return self._as_payload().keys()
-
-    def items(self):
-        return self._as_payload().items()
-
-    def __iter__(self):
-        return iter(self._as_payload())
-
-    def __len__(self) -> int:
-        return len(self._as_payload())
-
-    def __eq__(self, other: object) -> bool:
-        if isinstance(other, dict):
-            return self._as_payload() == other
-        return object.__eq__(self, other)
-
-
-@dataclass(frozen=True, slots=True)
-class CustomTalentsSnapshot:
+@dataclass(frozen=True, slots=True, eq=False)
+class CustomTalentsSnapshot(_PayloadMappingMixin):
     """Observed GetCustomTalentsDataWS payload wrapper with raw preservation."""
 
     user_items: Any = None
@@ -472,49 +456,23 @@ class CustomTalentsSnapshot:
     raw_payload: dict[str, Any] | None = None
 
     def _as_payload(self) -> dict[str, Any]:
-        base = dict(self.raw_payload) if isinstance(self.raw_payload, dict) else {}
-        if not base:
-            base = {
-                "userItems": self.user_items,
-                "userCt": self.user_ct,
-                "customTalentData": self.custom_talent_data,
-                "maxSlots": self.max_slots,
-                "sales": self.sales,
-                "user": self.user,
-                "estPrice": self.est_price,
-            }
-            base.update(self.extra)
+        if isinstance(self.raw_payload, dict):
+            return dict(self.raw_payload)
+        base = {
+            "userItems": self.user_items,
+            "userCt": self.user_ct,
+            "customTalentData": self.custom_talent_data,
+            "maxSlots": self.max_slots,
+            "sales": self.sales,
+            "user": self.user,
+            "estPrice": self.est_price,
+        }
+        base.update(self.extra)
         return base
 
-    def to_dict(self) -> dict[str, Any]:
-        return self._as_payload()
 
-    def __getitem__(self, key: str) -> Any:
-        return self._as_payload()[key]
-
-    def get(self, key: str, default: Any = None) -> Any:
-        return self._as_payload().get(key, default)
-
-    def keys(self):
-        return self._as_payload().keys()
-
-    def items(self):
-        return self._as_payload().items()
-
-    def __iter__(self):
-        return iter(self._as_payload())
-
-    def __len__(self) -> int:
-        return len(self._as_payload())
-
-    def __eq__(self, other: object) -> bool:
-        if isinstance(other, dict):
-            return self._as_payload() == other
-        return object.__eq__(self, other)
-
-
-@dataclass(frozen=True, slots=True)
-class CustomTalentDetail:
+@dataclass(frozen=True, slots=True, eq=False)
+class CustomTalentDetail(_PayloadMappingMixin):
     """Observed GetCustomTalentDetailDataWS payload wrapper with raw preservation."""
 
     talent: Any = None
@@ -527,48 +485,22 @@ class CustomTalentDetail:
     raw_payload: dict[str, Any] | None = None
 
     def _as_payload(self) -> dict[str, Any]:
-        base = dict(self.raw_payload) if isinstance(self.raw_payload, dict) else {}
-        if not base:
-            base = {
-                "talent": self.talent,
-                "logs": self.logs,
-                "userData": self.user_data,
-                "trade": self.trade,
-                "estPrice": self.est_price,
-                "inUse": self.in_use,
-            }
-            base.update(self.extra)
+        if isinstance(self.raw_payload, dict):
+            return dict(self.raw_payload)
+        base = {
+            "talent": self.talent,
+            "logs": self.logs,
+            "userData": self.user_data,
+            "trade": self.trade,
+            "estPrice": self.est_price,
+            "inUse": self.in_use,
+        }
+        base.update(self.extra)
         return base
 
-    def to_dict(self) -> dict[str, Any]:
-        return self._as_payload()
 
-    def __getitem__(self, key: str) -> Any:
-        return self._as_payload()[key]
-
-    def get(self, key: str, default: Any = None) -> Any:
-        return self._as_payload().get(key, default)
-
-    def keys(self):
-        return self._as_payload().keys()
-
-    def items(self):
-        return self._as_payload().items()
-
-    def __iter__(self):
-        return iter(self._as_payload())
-
-    def __len__(self) -> int:
-        return len(self._as_payload())
-
-    def __eq__(self, other: object) -> bool:
-        if isinstance(other, dict):
-            return self._as_payload() == other
-        return object.__eq__(self, other)
-
-
-@dataclass(frozen=True, slots=True)
-class MercySystemSnapshot:
+@dataclass(frozen=True, slots=True, eq=False)
+class MercySystemSnapshot(_PayloadMappingMixin):
     """GetMercySystemWS payload wrapper.
 
     Verified top-level field: `mercySystem` (protocol runtime-response-verified).
@@ -586,35 +518,9 @@ class MercySystemSnapshot:
         payload.update(self.extra)
         return payload
 
-    def to_dict(self) -> dict[str, Any]:
-        return self._as_payload()
 
-    def __getitem__(self, key: str) -> Any:
-        return self._as_payload()[key]
-
-    def get(self, key: str, default: Any = None) -> Any:
-        return self._as_payload().get(key, default)
-
-    def keys(self):
-        return self._as_payload().keys()
-
-    def items(self):
-        return self._as_payload().items()
-
-    def __iter__(self):
-        return iter(self._as_payload())
-
-    def __len__(self) -> int:
-        return len(self._as_payload())
-
-    def __eq__(self, other: object) -> bool:
-        if isinstance(other, dict):
-            return self._as_payload() == other
-        return object.__eq__(self, other)
-
-
-@dataclass(frozen=True, slots=True)
-class TalentPointsTableSnapshot:
+@dataclass(frozen=True, slots=True, eq=False)
+class TalentPointsTableSnapshot(_PayloadMappingMixin):
     """GetTalentPointsTableWS payload wrapper.
 
     Verified top-level field: `expToTp` (protocol runtime-response-verified).
@@ -631,29 +537,3 @@ class TalentPointsTableSnapshot:
         payload = {"expToTp": self.exp_to_tp}
         payload.update(self.extra)
         return payload
-
-    def to_dict(self) -> dict[str, Any]:
-        return self._as_payload()
-
-    def __getitem__(self, key: str) -> Any:
-        return self._as_payload()[key]
-
-    def get(self, key: str, default: Any = None) -> Any:
-        return self._as_payload().get(key, default)
-
-    def keys(self):
-        return self._as_payload().keys()
-
-    def items(self):
-        return self._as_payload().items()
-
-    def __iter__(self):
-        return iter(self._as_payload())
-
-    def __len__(self) -> int:
-        return len(self._as_payload())
-
-    def __eq__(self, other: object) -> bool:
-        if isinstance(other, dict):
-            return self._as_payload() == other
-        return object.__eq__(self, other)

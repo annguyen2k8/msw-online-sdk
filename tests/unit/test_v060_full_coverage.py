@@ -10,6 +10,7 @@ from minesweeper_sdk import (
     AuthorizedEvent,
     ChampArenaStatus,
     ContactsEvent,
+    CustomTalentsSnapshot,
     EconomyOverview,
     EquipmentQualityInfo,
     MaintenanceStatus,
@@ -126,6 +127,9 @@ async def test_v060_public_domain_apis_and_models() -> None:
 
     ct = await client.equipment.get_custom_talents_data(42)
     assert ct == {"maxSlots": 3}
+    assert ct == CustomTalentsSnapshot(max_slots=3, raw_payload={"maxSlots": 3})
+    assert CustomTalentsSnapshot(raw_payload={}) == {}
+    assert CustomTalentsSnapshot(raw_payload={}).to_dict() == {}
 
     champ_arena = await client.championship.get_champ_arena_data()
     assert isinstance(champ_arena, ChampArenaStatus)

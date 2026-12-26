@@ -4,6 +4,7 @@ import asyncio
 import logging
 import time
 from collections.abc import Awaitable, Callable
+from contextlib import suppress
 from typing import Any
 
 import aiohttp
@@ -198,7 +199,7 @@ class SocketIOWebSocketTransport:
                     term_reason = "normal_close" if self._closing else "cancelled"
                     term_stage = "receive"
                     return
-                except asyncio.TimeoutError:
+                except TimeoutError:
                     term_reason = "remote_disconnect"
                     term_stage = "heartbeat_timeout"
                     term_exc = ConnectionClosedError("Engine.IO heartbeat timeout exceeded")
@@ -323,10 +324,8 @@ class SocketIOWebSocketTransport:
                 ws = self._ws
                 self._ws = None
                 if not ws.closed:
-                    try:
+                    with suppress(Exception):
                         await ws.close()
-                    except Exception:
-                        pass
             elif not self._closing:
                 self._ws = None
 
@@ -399,21 +398,15 @@ class SocketIOWebSocketTransport:
         current = asyncio.current_task()
         if self._reader_task is not None and self._reader_task is not current and not self._reader_task.done():
             self._reader_task.cancel()
-            try:
+            with suppress(asyncio.CancelledError):
                 await self._reader_task
-            except asyncio.CancelledError:
-                pass
         self._reader_task = None
         if self._ws is not None and not self._ws.closed:
-            try:
+            with suppress(Exception):
                 sio_disc = encode_socketio(SocketIOPacketType.DISCONNECT)
                 await self._ws.send_str(encode_engineio(EngineIOPacketType.MESSAGE, sio_disc))
-            except Exception:
-                pass
-            try:
+            with suppress(Exception):
                 await self._ws.close()
-            except Exception:
-                pass
         self._ws = None
         if was_connected:
             self._notify_disconnect_once(reason="normal_close")

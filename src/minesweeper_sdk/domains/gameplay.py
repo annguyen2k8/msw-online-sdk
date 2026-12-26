@@ -37,7 +37,7 @@ class MinesLimit:
 class GameplayService:
     """Read-only gameplay metadata and board configuration helpers."""
 
-    def __init__(self, client: "MinesweeperClient") -> None:
+    def __init__(self, client: MinesweeperClient) -> None:
         self._client = client
 
     async def get_difficulty(

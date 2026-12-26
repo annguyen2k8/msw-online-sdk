@@ -65,7 +65,7 @@ class WalletSummary:
 class AccountService:
     """Read-only account entitlement, session list, wallet, and routing metadata."""
 
-    def __init__(self, client: "MinesweeperClient") -> None:
+    def __init__(self, client: MinesweeperClient) -> None:
         self._client = client
 
     def get_entitlements(self) -> AccountEntitlements:

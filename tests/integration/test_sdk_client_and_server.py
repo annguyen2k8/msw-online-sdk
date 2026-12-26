@@ -11,8 +11,8 @@ from minesweeper_sdk import (
     AuthConfig,
     ClientConfig,
     MinesweeperClient,
-    RPCTimeoutError,
     ReconnectConfig,
+    RPCTimeoutError,
     ServerRPCError,
     UnsafeControllerError,
 )
@@ -65,7 +65,7 @@ async def _start_mock_server():
             elif raw.startswith("42"):
                 ev = json.loads(raw[2:])
                 if ev[0] == "request":
-                    ctrl, req_obj, rid, ver = ev[1]
+                    ctrl, _req_obj, rid, _ver = ev[1]
                     if ctrl == "GetRanksTableWS":
                         await ws.send_str("42" + json.dumps(["response", [rid, "ApiEvent", [{"ranksCount": {"count100": 1}}]]]))
                     elif ctrl == "GetContactsWS":

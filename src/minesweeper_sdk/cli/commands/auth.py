@@ -10,6 +10,7 @@ from typing import Any
 from ...config import AuthConfig, ClientConfig
 from ...exceptions import MinesweeperSDKError, TwoFactorRequiredError
 from ..context import (
+    client_class,
     require_existing_session_file,
     resolve_session_path,
     session_file_metadata,
@@ -18,22 +19,8 @@ from ..context import (
 from ..errors import EXIT_AUTH, EXIT_USAGE, CLIError
 
 
-def _main_module():
-    import importlib
-    import sys
-
-    mod = sys.modules.get("minesweeper_sdk.cli.main")
-    if mod is not None:
-        return mod
-    main_mod = sys.modules.get("__main__")
-    main_file = getattr(main_mod, "__file__", "") or ""
-    if main_mod is not None and main_file.replace("\\", "/").endswith("minesweeper_sdk/cli/main.py"):
-        return main_mod
-    return importlib.import_module("minesweeper_sdk.cli.main")
-
-
-def _client_class():
-    return _main_module().MinesweeperClient
+def _client_class() -> Any:
+    return client_class()
 
 
 async def cmd_auth_login(args: Any) -> dict[str, Any]:

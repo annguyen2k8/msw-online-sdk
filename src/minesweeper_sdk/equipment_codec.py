@@ -179,9 +179,9 @@ def decode_equipment_item_type(item_type: object) -> EquipmentItemTypeDecoded:
     if t >= P20_ENCODED_BASE:
         # Observed custom/perfect encoding branch (i152).
         quality = 100
-        l = (t - P20_ENCODED_BASE - type_id) // 5
-        for d in range(0, 15):
-            if (l & (1 << d)) != 0:
+        gem_mask = (t - P20_ENCODED_BASE - type_id) // 5
+        for d in range(15):
+            if (gem_mask & (1 << d)) != 0:
                 gems.append(d + 1)
                 if d == 14:
                     quality += 15

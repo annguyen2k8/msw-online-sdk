@@ -30,7 +30,7 @@ class ChampArenaStatus:
 class ChampionshipService:
     """Read-only championship and seasonal competition queries."""
 
-    def __init__(self, client: "MinesweeperClient") -> None:
+    def __init__(self, client: MinesweeperClient) -> None:
         self._client = client
 
     async def get_all_championships(self, *, timeout: float | None = None) -> list[dict[str, Any]]:

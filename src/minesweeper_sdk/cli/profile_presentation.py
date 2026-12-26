@@ -199,7 +199,7 @@ def _get_level_result_map(profile: dict[str, Any], *keys: str) -> dict[str, Any]
     return {}
 
 
-def _level_value(result_map: dict[str, Any], level: str, field: str) -> Any:
+def _level_value(result_map: dict[Any, Any], level: str, field: str) -> Any:
     node = result_map.get(level)
     if isinstance(node, dict):
         return node.get(field)
@@ -244,12 +244,12 @@ def _joined_triple(values: list[str | None]) -> str | None:
     return " / ".join(v for v in values if v is not None)
 
 
-def _load_profile_metadata_catalog_safe():
+def _load_profile_metadata_catalog_safe() -> Any:
     try:
         from ..profile_metadata import load_profile_metadata_catalog
 
         return load_profile_metadata_catalog()
-    except Exception:  # noqa: BLE001
+    except Exception:
         return None
 
 
@@ -262,7 +262,7 @@ def _normalize_eq_payload(item: Any) -> dict[str, Any] | None:
         try:
             out = item.to_dict()
             return out if isinstance(out, dict) else {"value": out}
-        except Exception:  # noqa: BLE001
+        except Exception:
             return {"value": str(item)}
     # Raw ID / scalar reference (common in profile.user_stat.eq and inventory.eq).
     if isinstance(item, (str, int, float, bool)):
@@ -418,7 +418,7 @@ def resolve_item_display(raw_id: Any, *, catalog: Any = None, context: str = "it
             "color_key": color_key,
             "provenance": {"catalog_build": meta.build, "catalog_locale": meta.locale, "evidence_level": meta.evidence_level},
         }
-    except Exception:  # noqa: BLE001
+    except Exception:
         return {
             "name": profile_unknown_name(context, rid),
             "id": rid,
@@ -479,9 +479,10 @@ def _equipment_card_from_item(item: Any, *, catalog: Any = None, slot: str | Non
     # Evidence: index-1064.js compares boosts[itemType] > Date.now(). We do not guess active/expired
     # without a timestamp; when only timestamp exists we display it as a timestamp value.
     if boosted is None and isinstance(boosts, dict) and item_ref is not None:
-        bval = boosts.get(str(item_ref))
+        boosts_any: dict[Any, Any] = boosts
+        bval = boosts_any.get(str(item_ref))
         if bval is None and isinstance(item_ref, int):
-            bval = boosts.get(item_ref)
+            bval = boosts_any.get(item_ref)
         if bval is not None:
             boosted = bval
 
@@ -661,9 +662,12 @@ def _resolve_season_display(profile: dict[str, Any], us: dict[str, Any]) -> tupl
 
 
 def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str, str | None, list[ProfileViewSection], dict[str, Any]]:
-    profile = data.get("profile") if isinstance(data.get("profile"), dict) else {}
-    us = profile.get("user_stat") if isinstance(profile.get("user_stat"), dict) else {}
-    season_us = profile.get("season_user_stat") if isinstance(profile.get("season_user_stat"), dict) else {}
+    raw_profile = data.get("profile")
+    profile: dict[str, Any] = raw_profile if isinstance(raw_profile, dict) else {}
+    raw_us = profile.get("user_stat")
+    us: dict[str, Any] = raw_us if isinstance(raw_us, dict) else {}
+    raw_season_us = profile.get("season_user_stat")
+    season_us: dict[str, Any] = raw_season_us if isinstance(raw_season_us, dict) else {}
     catalog = _load_profile_metadata_catalog_safe()
 
     username = _clean_text(profile.get("username")) or "Player"
@@ -929,7 +933,7 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
         total = 0
         for key, label in MODE_LABELS.items():
             val = us.get(key)
-            if _is_number(val):
+            if _is_number(val) and val is not None:
                 line = f"{label}: {_format_number(val)} wins"
                 dur = _level_value(time_results, level_for_mode.get(key, ""), "duration")
                 best = _format_best_time_seconds(dur)

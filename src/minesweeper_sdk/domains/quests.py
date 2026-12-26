@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 class QuestsService:
     """Read-only quest state and paginated quest table queries."""
 
-    def __init__(self, client: "MinesweeperClient") -> None:
+    def __init__(self, client: MinesweeperClient) -> None:
         self._client = client
 
     async def get_quests(self, *, timeout: float | None = None) -> dict[str, Any] | None:

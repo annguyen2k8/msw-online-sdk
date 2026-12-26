@@ -1,8 +1,8 @@
 """Tests for v0.8.0 DX improvements: domain subscriptions, async stream, client.connect(), and CLI."""
 
 import asyncio
-from contextlib import aclosing
 import json
+from contextlib import aclosing
 from pathlib import Path
 
 import pytest

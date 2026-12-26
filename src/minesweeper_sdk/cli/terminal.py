@@ -379,11 +379,11 @@ def terminal_width(*, default: int = 80, min_width: int = 30, max_width: int = 2
     env = os.environ.get("COLUMNS")
     if env:
         try:
-            cols = int(env)
+            env_cols = int(env)
         except (TypeError, ValueError):
-            cols = None
+            pass
         else:
-            return max(min_width, min(max_width, cols))
+            return max(min_width, min(max_width, env_cols))
     try:
         cols = os.get_terminal_size().columns
     except OSError:

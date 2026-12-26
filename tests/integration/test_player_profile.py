@@ -12,8 +12,8 @@ from minesweeper_sdk import (
     ConnectionClosedError,
     MinesweeperClient,
     PlayerProfile,
-    RPCTimeoutError,
     ReconnectConfig,
+    RPCTimeoutError,
     ValidationError,
 )
 

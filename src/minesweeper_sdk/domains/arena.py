@@ -21,7 +21,7 @@ class ActiveArenaStatus:
 class ArenaService:
     """Read-only arena status and paginated arena history queries."""
 
-    def __init__(self, client: "MinesweeperClient") -> None:
+    def __init__(self, client: MinesweeperClient) -> None:
         self._client = client
 
     async def check_active_arena(self, *, timeout: float | None = None) -> ActiveArenaStatus | None:
@@ -83,10 +83,7 @@ class ArenaService:
         timeout: float | None = None,
     ) -> TablePage | None:
         """Fetch paginated arena best results via FetchArenaBestResultTableWS."""
-        if user_id is not None:
-            uid = require_positive_int(user_id, "user_id")
-        else:
-            uid = self._client.auth.state.user_id or 0
+        uid = require_positive_int(user_id, "user_id") if user_id is not None else self._client.auth.state.user_id or 0
         return await fetch_table_page(
             self._client,
             "FetchArenaBestResultTableWS",

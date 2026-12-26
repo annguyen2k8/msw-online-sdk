@@ -1,8 +1,8 @@
 """Regression tests for quickstart service calls, session_id metadata, redaction, and opt-in persistence."""
 
-from pathlib import Path
 import stat
 import time
+from pathlib import Path
 
 import pytest
 

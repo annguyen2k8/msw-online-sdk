@@ -1,6 +1,8 @@
 """Role-based connection manager for main, chat, game, watcher, and hint roles."""
 
 import asyncio
+from collections.abc import Awaitable, Callable
+from typing import Any
 
 import aiohttp
 
@@ -28,7 +30,7 @@ class RoleManager:
         event_dispatcher: EventDispatcher,
         catalog: GameServerCatalog | None = None,
         endpoint_resolver: RoleEndpointResolver | None = None,
-        on_old_version_event=None,
+        on_old_version_event: Callable[[str, str | None, int | None], Any] | None = None,
     ) -> None:
         self._config = config
         self._auth = auth_manager
@@ -124,7 +126,7 @@ class RoleManager:
             self._connections[role] = conn
             return conn
 
-    def _make_reconnect_exhausted_handler(self, role: str, node: str):
+    def _make_reconnect_exhausted_handler(self, role: str, node: str) -> Callable[[], Awaitable[None]]:
         async def _handler() -> None:
             # Redesign safety: no automatic failover/switch. Emit explicit event.
             await self._events.dispatch(

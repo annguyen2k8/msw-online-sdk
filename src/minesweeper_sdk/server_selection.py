@@ -11,9 +11,10 @@ import asyncio
 import json
 import math
 import os
-import statistics
 import random
+import statistics
 import time
+from contextlib import suppress
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Literal
@@ -377,9 +378,16 @@ class GameServerCatalog:
                 parent_by_extra.setdefault(ex, nid)
 
         for nid, nd in nodes_raw.items():
-            role = nd.get("role") if isinstance(nd.get("role"), str) else "unknown"
-            port = nd.get("port") if isinstance(nd.get("port"), int) else 443
-            hostname = nd.get("hostname") if isinstance(nd.get("hostname"), str) else _host_for_node(nid, environment=self.environment, base_domain=self.base_domain)
+            raw_role = nd.get("role")
+            role: str = raw_role if isinstance(raw_role, str) else "unknown"
+            raw_port = nd.get("port")
+            port: int = raw_port if isinstance(raw_port, int) and not isinstance(raw_port, bool) else 443
+            raw_hostname = nd.get("hostname")
+            hostname: str = (
+                raw_hostname
+                if isinstance(raw_hostname, str)
+                else _host_for_node(nid, environment=self.environment, base_domain=self.base_domain)
+            )
             ll = nd.get("ll")
             lat = float(ll[0]) if isinstance(ll, list) and len(ll) == 2 and isinstance(ll[0], (int, float)) else None
             lon = float(ll[1]) if isinstance(ll, list) and len(ll) == 2 and isinstance(ll[1], (int, float)) else None
@@ -392,7 +400,7 @@ class GameServerCatalog:
                 port=port,
                 name=nd.get("name") if isinstance(nd.get("name"), str) else None,
                 country=nd.get("country") if isinstance(nd.get("country"), str) else None,
-                continent=nd.get("continent") if isinstance(nd.get("continent"), str) else (None if "continent" in nd else None),
+                continent=nd.get("continent") if isinstance(nd.get("continent"), str) else None,
                 latitude=lat,
                 longitude=lon,
                 use_cache=nd.get("useCache") if isinstance(nd.get("useCache"), bool) else None,
@@ -412,7 +420,7 @@ class GameServerCatalog:
         return out
 
     def to_legacy_candidates(self, *, role: str | None = None) -> list[ServerCandidate]:
-        nodes = self._all_nodes.values()
+        nodes = list(self._all_nodes.values())
         if role is not None:
             nodes = [n for n in nodes if n.role == role]
         return [ServerCandidate(n.node_id, n.hostname, n.role, n.port, n.country, n.name, n.continent) for n in nodes]
@@ -548,10 +556,8 @@ async def probe_ws_handshake(
         return ProbeSample(ok=False, latency_ms=None, error=type(exc).__name__, stage="ws_handshake")
     finally:
         if ws is not None and not ws.closed:
-            try:
+            with suppress(Exception):
                 await ws.close()
-            except Exception:
-                pass
 
 
 async def probe_node(
@@ -651,10 +657,7 @@ class ServerSelectionPolicy:
     def record_latency(self, node_id: str, value_ms: float) -> float:
         prev = self._latency_cache.get(node_id)
         smoothed = max(1.0, float(value_ms))
-        if prev is not None and smoothed > prev:
-            smoothed = round((smoothed + prev) / 2.0)
-        else:
-            smoothed = round(smoothed)
+        smoothed = round((smoothed + prev) / 2.0) if prev is not None and smoothed > prev else round(smoothed)
         self._latency_cache[node_id] = smoothed
         return smoothed
 
@@ -770,7 +773,7 @@ class ServerSelectionPolicy:
         # Wait until first success or all done.
         pending = set(tasks)
         while pending and winner is None:
-            done, pending = await asyncio.wait(pending, return_when=asyncio.FIRST_COMPLETED)
+            _done, pending = await asyncio.wait(pending, return_when=asyncio.FIRST_COMPLETED)
             # loop continues; winner may be set
             if winner is not None:
                 break
@@ -956,10 +959,8 @@ class ServerPreferenceStore:
                 f.flush()
                 os.fsync(f.fileno())
             os.replace(tmp, self.path)
-            try:
+            with suppress(Exception):
                 os.chmod(self.path, 0o600)
-            except Exception:
-                pass
         finally:
             try:
                 if tmp.exists():
@@ -1078,8 +1079,12 @@ class ServerSelector:
         best = healthy[0]
         if current_node and current_node != best.node_id:
             cur = next((p for p in healthy if p.node_id == current_node), None)
-            if cur is not None and cur.median_latency_ms is not None and best.median_latency_ms is not None:
-                if cur.median_latency_ms <= best.median_latency_ms + self.switch_margin_ms:
+            if (
+                cur is not None
+                and cur.median_latency_ms is not None
+                and best.median_latency_ms is not None
+                and cur.median_latency_ms <= best.median_latency_ms + self.switch_margin_ms
+            ):
                     return ServerSelectionDecision(current_node, mode, f"keeping {current_node}: within hysteresis margin ({self.switch_margin_ms}ms)", candidates, tuple(probes), requested_server=current_node, resolved_instance=current_node)
         reason = f"selected {best.node_id} median={best.median_latency_ms:.1f}ms"
         if mode == "preferred" and preferred and best.node_id != preferred:

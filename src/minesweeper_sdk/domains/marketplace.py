@@ -51,7 +51,7 @@ class EconomyOverview:
 class MarketplaceService:
     """Read-only marketplace pricing, trade listings, and exchange queries."""
 
-    def __init__(self, client: "MinesweeperClient") -> None:
+    def __init__(self, client: MinesweeperClient) -> None:
         self._client = client
 
     async def get_market_price(

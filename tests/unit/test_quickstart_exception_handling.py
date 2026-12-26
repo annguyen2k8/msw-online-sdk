@@ -2,14 +2,11 @@
 
 from __future__ import annotations
 
-import asyncio
-
 import pytest
 
 import examples.auth.authenticated_quickstart as quickstart
 from minesweeper_sdk import (
     AuthorizationError,
-    MinesweeperSDKError,
     TransportError,
 )
 
@@ -40,9 +37,9 @@ async def test_quickstart_does_not_mask_original_authorization_error(monkeypatch
             return None
 
         def get_session_info(self):
-            class I:
+            class _Info:
                 authenticated = False
-            return I()
+            return _Info()
 
     class FakeClient:
         auth = FakeAuth()

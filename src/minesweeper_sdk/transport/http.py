@@ -105,7 +105,7 @@ class HttpBootstrapClient:
                 return data
         except asyncio.CancelledError:
             raise
-        except (asyncio.TimeoutError, TimeoutError) as exc:
+        except TimeoutError as exc:
             raise TransportError("HTTP /authorize timed out") from exc
         except aiohttp.ClientError as exc:
             raise TransportError("HTTP /authorize request failed") from exc
@@ -123,7 +123,7 @@ class HttpBootstrapClient:
                 return resp.status == 200 and text.strip() == "OK"
         except asyncio.CancelledError:
             raise
-        except (asyncio.TimeoutError, TimeoutError) as exc:
+        except TimeoutError as exc:
             raise TransportError("HTTP /ping timed out") from exc
         except aiohttp.ClientError as exc:
             raise TransportError("HTTP /ping request failed") from exc
@@ -150,7 +150,7 @@ class HttpBootstrapClient:
                         return None, False
                     html = await resp.text()
                     return parse_client_build_version(html), True
-            except (aiohttp.ClientError, asyncio.TimeoutError, AttributeError):
+            except (TimeoutError, aiohttp.ClientError, AttributeError):
                 return None, False
 
         parsed, ok = await _fetch_with_ua(self._user_agent)

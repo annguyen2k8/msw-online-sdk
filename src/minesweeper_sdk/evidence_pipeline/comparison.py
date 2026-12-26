@@ -5,9 +5,8 @@ observational only: it never mutates fixture payloads and never upgrades a
 fixture to runtime_verified.
 """
 
-from typing import Any, Callable
-
-from .models import ValidationIssue
+from collections.abc import Callable
+from typing import Any
 
 _DECODER_NAMES = (
     "decode_equipment_item_type",
@@ -22,7 +21,7 @@ def discover_decoders() -> dict[str, Callable[..., Any]]:
     found: dict[str, Callable[..., Any]] = {}
     # Primary location in main repo.
     try:
-        from .. import equipment_codec as _equipment_codec  # type: ignore
+        from .. import equipment_codec as _equipment_codec
 
         for name in _DECODER_NAMES:
             fn = getattr(_equipment_codec, name, None)
@@ -34,7 +33,7 @@ def discover_decoders() -> dict[str, Callable[..., Any]]:
     # Fallback: package exports (stable API).
     if len(found) < len(_DECODER_NAMES):
         try:
-            import minesweeper_sdk as _sdk  # type: ignore
+            import minesweeper_sdk as _sdk
 
             for name in _DECODER_NAMES:
                 if name in found:
