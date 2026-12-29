@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Build canonical evidence/EVIDENCE_REGISTRY.json and regenerate discovery/COVERAGE_MATRIX.md."""
 
-from collections import Counter
 import json
-from pathlib import Path
 import sys
+from collections import Counter
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -14,17 +14,46 @@ from minesweeper_sdk.schemas.loader import SchemaLoader  # noqa: E402
 
 
 def _find_sdk_controllers() -> dict[str, list[str]]:
+    """Find controllers actually wrapped in SDK RPC modules (client, domains, auth)."""
     sdk_dir = ROOT / "src" / "minesweeper_sdk"
     ctrl_names = {p.stem for p in (ROOT / "protocol" / "controllers").glob("*.json")}
+    wrapper_files: list[Path] = []
+    client_py = sdk_dir / "client.py"
+    if client_py.is_file():
+        wrapper_files.append(client_py)
+    wrapper_files.extend(sorted((sdk_dir / "domains").glob("*.py")))
+    wrapper_files.extend(sorted((sdk_dir / "auth").glob("*.py")))
+
     found: dict[str, list[str]] = {}
-    for py in sorted(sdk_dir.rglob("*.py")):
-        if "_protocol_data" in py.parts or py.name == "loader.py":
-            continue
+    for py in wrapper_files:
         text = py.read_text(encoding="utf-8")
         rel = str(py.relative_to(ROOT))
         for name in ctrl_names:
-            if f'"{name}"' in text:
+            if f'"{name}"' in text or f"'{name}'" in text:
                 found.setdefault(name, []).append(rel)
+    for paths in found.values():
+        paths.sort()
+    return found
+
+
+def _find_pipeline_referenced_controllers() -> dict[str, list[str]]:
+    """Find controllers passively referenced in evidence_pipeline and profile_integration."""
+    sdk_dir = ROOT / "src" / "minesweeper_sdk"
+    ctrl_names = {p.stem for p in (ROOT / "protocol" / "controllers").glob("*.json")}
+    pipeline_files: list[Path] = sorted((sdk_dir / "evidence_pipeline").glob("*.py"))
+    pi_py = sdk_dir / "profile_integration.py"
+    if pi_py.is_file():
+        pipeline_files.append(pi_py)
+
+    found: dict[str, list[str]] = {}
+    for py in pipeline_files:
+        text = py.read_text(encoding="utf-8")
+        rel = str(py.relative_to(ROOT))
+        for name in ctrl_names:
+            if f'"{name}"' in text or f"'{name}'" in text:
+                found.setdefault(name, []).append(rel)
+    for paths in found.values():
+        paths.sort()
     return found
 
 
@@ -56,6 +85,7 @@ def main() -> None:
     )["results"]
 
     sdk_ctrls = _find_sdk_controllers()
+    pipeline_ctrls = _find_pipeline_referenced_controllers()
     mock_ctrls = _find_mock_verified_controllers()
 
     registry_entries: dict[str, dict] = {}
@@ -78,6 +108,7 @@ def main() -> None:
             or bool(sv)
         )
         sdk_files = sdk_ctrls.get(name, [])
+        pipeline_files = pipeline_ctrls.get(name, [])
         sdk_implemented = bool(sdk_files)
         test_files = mock_ctrls.get(name, [])
         mock_verified = bool(test_files)
@@ -142,6 +173,7 @@ def main() -> None:
             "mock_verified": mock_verified,
             "sdk_implemented": sdk_implemented,
             "sdk_files": sdk_files,
+            "pipeline_files": pipeline_files,
             "coverage_classification": classification,
             "evidence_sources": evidence_sources,
         }

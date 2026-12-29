@@ -5,13 +5,13 @@
     "runtime_invoked": 40,
     "runtime_response_verified": 40,
     "capture_available": 10,
-    "mock_verified": 68,
-    "sdk_implemented": 65,
+    "mock_verified": 77,
+    "sdk_implemented": 68,
     "coverage_classifications": {
       "BLOCKED": 125,
-      "IMPLEMENTED": 25,
+      "IMPLEMENTED": 28,
       "LIVE_VERIFIED": 40,
-      "SCHEMA_KNOWN": 44,
+      "SCHEMA_KNOWN": 41,
       "UNSUPPORTED": 16
     }
   },
@@ -28,6 +28,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@154499"
@@ -45,6 +46,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@740305"
@@ -62,6 +64,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@578578"
@@ -79,6 +82,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@750041"
@@ -96,6 +100,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@992226"
@@ -113,6 +118,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@578373"
@@ -130,6 +136,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@749841"
@@ -147,6 +154,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@750137"
@@ -164,6 +172,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@775459"
@@ -181,6 +190,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@1016611"
@@ -198,6 +208,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@992417"
@@ -215,6 +226,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@743992"
@@ -232,6 +244,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@743893"
@@ -249,6 +262,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@775562"
@@ -266,6 +280,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@740401"
@@ -283,6 +298,7 @@
       "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@749948",
@@ -302,6 +318,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@974901"
@@ -319,6 +336,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@360666"
@@ -336,6 +354,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@578777"
@@ -353,6 +372,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@784467"
@@ -370,6 +390,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@770982"
@@ -387,6 +408,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@992323"
@@ -404,6 +426,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@772841"
@@ -421,6 +444,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@986706"
@@ -438,6 +462,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@911419"
@@ -455,6 +480,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@785883"
@@ -472,6 +498,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@945255"
@@ -489,6 +516,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@960756"
@@ -506,6 +534,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@745970"
@@ -523,6 +552,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@745873"
@@ -540,6 +570,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@994594"
@@ -557,6 +588,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@578676"
@@ -574,6 +606,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@750535"
@@ -591,6 +624,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@578474"
@@ -608,6 +642,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@586605"
@@ -625,6 +660,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@750337"
@@ -642,6 +678,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@750238"
@@ -659,6 +696,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@785782"
@@ -676,6 +714,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@749743"
@@ -693,6 +732,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@785990"
@@ -710,6 +750,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@771077"
@@ -727,6 +768,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@750440"
@@ -744,6 +786,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@994367"
@@ -761,6 +804,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@1002998"
@@ -778,6 +822,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
         "assets/index-1064.js@593369"
@@ -795,6 +840,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@431644"
@@ -812,6 +858,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@431733"
@@ -829,6 +876,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@233531"
@@ -846,6 +894,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@253843"
@@ -863,6 +912,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@387538"
@@ -880,6 +930,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@229458"
@@ -897,6 +948,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@1139506"
@@ -914,6 +966,7 @@
       "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@240578",
@@ -932,6 +985,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@381308"
@@ -949,6 +1003,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@379281"
@@ -966,6 +1021,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@268950"
@@ -983,6 +1039,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@264166"
@@ -1000,6 +1057,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@256529"
@@ -1017,6 +1075,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@729831"
@@ -1034,6 +1093,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@994270"
@@ -1051,6 +1111,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
         "assets/index-1064.js@233235"
@@ -1068,6 +1129,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
         "assets/index-1064.js@233334"
@@ -1085,6 +1147,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@1156313"
@@ -1102,6 +1165,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
         "assets/index-1064.js@829295"
@@ -1119,6 +1183,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
         "assets/index-1064.js@650194"
@@ -1136,6 +1201,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
         "assets/index-1064.js@650095"
@@ -1153,6 +1219,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
         "assets/index-1064.js@641288"
@@ -1172,6 +1239,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/arena.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@140162",
@@ -1192,6 +1260,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@529700"
@@ -1209,6 +1278,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@804804"
@@ -1228,6 +1298,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/championship.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@803440",
@@ -1246,6 +1317,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@488796"
@@ -1265,6 +1337,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/marketplace.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@262008",
@@ -1286,6 +1359,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@1226604",
@@ -1304,6 +1378,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@955981"
@@ -1321,6 +1396,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@870463"
@@ -1338,6 +1414,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@510232"
@@ -1357,6 +1434,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@913564",
@@ -1377,6 +1455,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/shop.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@641394",
@@ -1398,6 +1477,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/marketplace.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@264261",
@@ -1420,6 +1500,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/marketplace.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@284030",
@@ -1440,6 +1521,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@450937"
@@ -1457,6 +1539,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@555397"
@@ -1474,6 +1557,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@555201"
@@ -1491,6 +1575,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@555294"
@@ -1508,6 +1593,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@284142"
@@ -1525,6 +1611,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
         "assets/index-1064.js@847577"
@@ -1542,6 +1629,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@431554"
@@ -1559,6 +1647,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@604577"
@@ -1576,6 +1665,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@171284"
@@ -1593,6 +1683,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@980039"
@@ -1607,12 +1698,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
-        "assets/index-1064.js@873161"
+        "assets/index-1064.js@873161",
+        "tests/unit/test_runtime_profile_evidence_pipeline.py"
       ]
     },
     "DeleteFriendQuestWS": {
@@ -1627,6 +1720,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
         "assets/index-1064.js@555027"
@@ -1644,6 +1738,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@237379"
@@ -1661,6 +1756,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@373001"
@@ -1678,6 +1774,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
         "assets/index-1064.js@555497"
@@ -1695,6 +1792,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@714530"
@@ -1712,6 +1810,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@469185"
@@ -1729,6 +1828,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@404986"
@@ -1748,6 +1848,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/arena.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@1060919",
@@ -1769,6 +1870,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/arena.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@1012561",
@@ -1790,6 +1892,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@1031360",
@@ -1809,6 +1912,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@804903"
@@ -1826,6 +1930,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@1014544"
@@ -1845,6 +1950,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/marketplace.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@264454",
@@ -1864,6 +1970,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@1035374"
@@ -1881,6 +1988,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@926774"
@@ -1900,6 +2008,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@730121",
@@ -1921,6 +2030,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/quests.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@1029487",
@@ -1942,6 +2052,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/marketplace.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@284310",
@@ -1958,12 +2069,19 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
+      "pipeline_files": [
+        "src/minesweeper_sdk/profile_integration.py"
+      ],
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@1016707"
+        "assets/index-1064.js@1016707",
+        "tests/unit/test_m19_profile_api_coverage.py",
+        "tests/unit/test_m20_profile_data_integration.py"
       ]
     },
     "FetchUserResultNewsTableWS": {
@@ -1975,12 +2093,19 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
+      "pipeline_files": [
+        "src/minesweeper_sdk/profile_integration.py"
+      ],
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@1025217"
+        "assets/index-1064.js@1025217",
+        "tests/unit/test_m19_profile_api_coverage.py",
+        "tests/unit/test_m20_profile_data_integration.py"
       ]
     },
     "FetchUserStatTableWS": {
@@ -1997,6 +2122,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@192449",
@@ -2013,12 +2139,19 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
+      "pipeline_files": [
+        "src/minesweeper_sdk/profile_integration.py"
+      ],
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@931332"
+        "assets/index-1064.js@931332",
+        "tests/unit/test_m19_profile_api_coverage.py",
+        "tests/unit/test_m20_profile_data_integration.py"
       ]
     },
     "FinishArenaWS": {
@@ -2033,6 +2166,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@529608"
@@ -2050,6 +2184,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
         "assets/index-1064.js@1209824"
@@ -2067,6 +2202,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@384494"
@@ -2084,6 +2220,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@921456"
@@ -2103,6 +2240,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/multiplayer.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@154392",
@@ -2124,6 +2262,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/championship.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@791228",
@@ -2145,6 +2284,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/events.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@190708",
@@ -2167,6 +2307,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/arena.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@529519",
@@ -2189,6 +2330,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/arena.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@787513",
@@ -2207,6 +2349,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@365489"
@@ -2224,6 +2367,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@269627"
@@ -2241,6 +2385,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@253751"
@@ -2260,6 +2405,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/championship.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@802415",
@@ -2278,6 +2424,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@829199"
@@ -2297,12 +2444,14 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/chat.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@444583",
         "evidence/LIVE_VERIFIED/raw_capture_redacted.json",
         "tests/integration/test_ecosystem_domains.py",
-        "tests/integration/test_sdk_client_and_server.py"
+        "tests/integration/test_sdk_client_and_server.py",
+        "tests/unit/test_h2_h3_hardening.py"
       ]
     },
     "GetConvertLogWS": {
@@ -2319,6 +2468,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/events.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@842760",
@@ -2339,10 +2489,18 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/equipment.py"
       ],
+      "pipeline_files": [
+        "src/minesweeper_sdk/evidence_pipeline/comparison.py",
+        "src/minesweeper_sdk/evidence_pipeline/importer.py",
+        "src/minesweeper_sdk/evidence_pipeline/schema_verification.py",
+        "src/minesweeper_sdk/profile_integration.py"
+      ],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@1003098",
-        "tests/unit/test_v010_coverage.py"
+        "tests/unit/test_m12_profile_api.py",
+        "tests/unit/test_m17_runtime_schema_verification.py",
+        "tests/unit/test_m19_profile_api_coverage.py"
       ]
     },
     "GetCustomTalentsDataWS": {
@@ -2359,10 +2517,18 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/equipment.py"
       ],
+      "pipeline_files": [
+        "src/minesweeper_sdk/evidence_pipeline/comparison.py",
+        "src/minesweeper_sdk/evidence_pipeline/importer.py",
+        "src/minesweeper_sdk/evidence_pipeline/schema_verification.py",
+        "src/minesweeper_sdk/profile_integration.py"
+      ],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@395602",
-        "tests/unit/test_v060_full_coverage.py"
+        "tests/unit/test_m12_profile_api.py",
+        "tests/unit/test_m15_runtime_profile_evidence.py",
+        "tests/unit/test_m17_runtime_schema_verification.py"
       ]
     },
     "GetDifficultyWS": {
@@ -2379,6 +2545,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/gameplay.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@178933",
@@ -2400,6 +2567,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/multiplayer.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@540187",
@@ -2420,6 +2588,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/marketplace.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@931241",
@@ -2438,6 +2607,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@923342"
@@ -2457,10 +2627,18 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/equipment.py"
       ],
+      "pipeline_files": [
+        "src/minesweeper_sdk/evidence_pipeline/comparison.py",
+        "src/minesweeper_sdk/evidence_pipeline/importer.py",
+        "src/minesweeper_sdk/evidence_pipeline/schema_verification.py",
+        "src/minesweeper_sdk/profile_integration.py"
+      ],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@926685",
-        "tests/unit/test_v060_full_coverage.py"
+        "tests/unit/test_m15_runtime_profile_evidence.py",
+        "tests/unit/test_m17_runtime_schema_verification.py",
+        "tests/unit/test_m19_profile_api_coverage.py"
       ]
     },
     "GetEquipmentDataWS": {
@@ -2477,11 +2655,19 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/equipment.py"
       ],
+      "pipeline_files": [
+        "src/minesweeper_sdk/evidence_pipeline/comparison.py",
+        "src/minesweeper_sdk/evidence_pipeline/importer.py",
+        "src/minesweeper_sdk/evidence_pipeline/schema_verification.py",
+        "src/minesweeper_sdk/profile_integration.py"
+      ],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@469371",
         "protocol/controllers/GetEquipmentDataWS.json",
-        "tests/integration/test_ecosystem_domains.py"
+        "tests/integration/test_ecosystem_domains.py",
+        "tests/unit/test_m12_profile_api.py",
+        "tests/unit/test_m15_runtime_profile_evidence.py"
       ]
     },
     "GetEstPriceWS": {
@@ -2498,6 +2684,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/marketplace.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@1201282",
@@ -2519,6 +2706,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/events.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@233438",
@@ -2540,6 +2728,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/marketplace.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@847862",
@@ -2558,6 +2747,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@903779"
@@ -2575,6 +2765,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@555678"
@@ -2594,6 +2785,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/help.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@347072",
@@ -2615,6 +2807,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@834501"
@@ -2634,6 +2827,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/help.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@426608",
@@ -2655,6 +2849,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@349394",
@@ -2675,6 +2870,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@1006845"
@@ -2692,6 +2888,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@945352"
@@ -2709,6 +2906,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@951457"
@@ -2728,6 +2926,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/marketplace.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@1201391",
@@ -2749,6 +2948,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/multiplayer.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@968424",
@@ -2769,6 +2969,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/marketplace.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@1201170",
@@ -2790,11 +2991,19 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/equipment.py"
       ],
+      "pipeline_files": [
+        "src/minesweeper_sdk/evidence_pipeline/comparison.py",
+        "src/minesweeper_sdk/evidence_pipeline/importer.py",
+        "src/minesweeper_sdk/evidence_pipeline/schema_verification.py",
+        "src/minesweeper_sdk/profile_integration.py"
+      ],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@384403",
         "protocol/controllers/GetMercySystemWS.json",
-        "tests/integration/test_v030_expansion.py"
+        "tests/integration/test_v030_expansion.py",
+        "tests/unit/test_m19_profile_api_coverage.py",
+        "tests/unit/test_m20_profile_data_integration.py"
       ]
     },
     "GetMinesLimitWS": {
@@ -2811,6 +3020,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/gameplay.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@181490",
@@ -2830,6 +3040,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@847964"
@@ -2847,6 +3058,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@256621"
@@ -2864,6 +3076,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@1090081"
@@ -2883,13 +3096,14 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@729922",
         "protocol/controllers/GetPlayersOnlineCountWS.json",
         "tests/integration/test_ecosystem_domains.py",
         "tests/integration/test_v090_reliability.py",
-        "tests/unit/test_v010_coverage.py"
+        "tests/unit/test_server_context_propagation.py"
       ]
     },
     "GetPlayersOnlineMapWS": {
@@ -2906,6 +3120,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@964735",
@@ -2926,6 +3141,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/multiplayer.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@154700",
@@ -2947,6 +3163,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/multiplayer.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@546291",
@@ -2967,6 +3184,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/quests.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@555592",
@@ -2988,6 +3206,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@135599",
@@ -3009,6 +3228,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@620694"
@@ -3026,6 +3246,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@492245"
@@ -3045,6 +3266,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@176985",
@@ -3065,6 +3287,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@353029",
@@ -3084,6 +3307,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@549346"
@@ -3103,6 +3327,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@906409",
@@ -3123,9 +3348,11 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/account.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@768570",
+        "tests/unit/test_m19_profile_api_coverage.py",
         "tests/unit/test_v060_full_coverage.py"
       ]
     },
@@ -3143,6 +3370,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/shop.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@650288",
@@ -3164,9 +3392,17 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/equipment.py"
       ],
+      "pipeline_files": [
+        "src/minesweeper_sdk/evidence_pipeline/comparison.py",
+        "src/minesweeper_sdk/evidence_pipeline/importer.py",
+        "src/minesweeper_sdk/evidence_pipeline/schema_verification.py",
+        "src/minesweeper_sdk/profile_integration.py"
+      ],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@909903",
+        "tests/unit/test_m19_profile_api_coverage.py",
+        "tests/unit/test_m20_profile_data_integration.py",
         "tests/unit/test_v070_models_and_events.py"
       ]
     },
@@ -3179,12 +3415,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
-        "assets/index-1064.js@874595"
+        "assets/index-1064.js@874595",
+        "tests/unit/test_m19_profile_api_coverage.py"
       ]
     },
     "GetStatAggregateWS": {
@@ -3201,6 +3439,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@1035474",
@@ -3221,11 +3460,19 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/equipment.py"
       ],
+      "pipeline_files": [
+        "src/minesweeper_sdk/evidence_pipeline/comparison.py",
+        "src/minesweeper_sdk/evidence_pipeline/importer.py",
+        "src/minesweeper_sdk/evidence_pipeline/schema_verification.py",
+        "src/minesweeper_sdk/profile_integration.py"
+      ],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@416302",
         "protocol/controllers/GetTalentPointsTableWS.json",
-        "tests/integration/test_v030_expansion.py"
+        "tests/integration/test_v030_expansion.py",
+        "tests/unit/test_m19_profile_api_coverage.py",
+        "tests/unit/test_m20_profile_data_integration.py"
       ]
     },
     "GetTalentsDataWS": {
@@ -3242,11 +3489,19 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/equipment.py"
       ],
+      "pipeline_files": [
+        "src/minesweeper_sdk/evidence_pipeline/comparison.py",
+        "src/minesweeper_sdk/evidence_pipeline/importer.py",
+        "src/minesweeper_sdk/evidence_pipeline/schema_verification.py",
+        "src/minesweeper_sdk/profile_integration.py"
+      ],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@406917",
         "evidence/LIVE_VERIFIED/selective_verification_redacted.json",
-        "tests/integration/test_ecosystem_domains.py"
+        "tests/integration/test_ecosystem_domains.py",
+        "tests/unit/test_m12_profile_api.py",
+        "tests/unit/test_m19_profile_api_coverage.py"
       ]
     },
     "GetTradeDetailDataWS": {
@@ -3263,6 +3518,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/marketplace.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@276593",
@@ -3283,12 +3539,18 @@
       "sdk_files": [
         "src/minesweeper_sdk/client.py"
       ],
+      "pipeline_files": [
+        "src/minesweeper_sdk/evidence_pipeline/importer.py",
+        "src/minesweeper_sdk/evidence_pipeline/schema_verification.py",
+        "src/minesweeper_sdk/profile_integration.py"
+      ],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@120981",
         "protocol/controllers/GetUserDetailDataWS.json",
         "tests/integration/test_player_profile.py",
-        "tests/integration/test_player_stats_and_batch.py"
+        "tests/integration/test_player_stats_and_batch.py",
+        "tests/unit/test_m12_profile_api.py"
       ]
     },
     "GetUserInfoWS": {
@@ -3305,11 +3567,16 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/account.py"
       ],
+      "pipeline_files": [
+        "src/minesweeper_sdk/profile_integration.py"
+      ],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@170258",
         "protocol/controllers/GetUserInfoWS.json",
-        "tests/unit/test_v060_full_coverage.py"
+        "tests/unit/test_h2_h3_hardening.py",
+        "tests/unit/test_m12_profile_api.py",
+        "tests/unit/test_m19_profile_api_coverage.py"
       ]
     },
     "GetUserItemsWS": {
@@ -3326,10 +3593,18 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/equipment.py"
       ],
+      "pipeline_files": [
+        "src/minesweeper_sdk/evidence_pipeline/comparison.py",
+        "src/minesweeper_sdk/evidence_pipeline/importer.py",
+        "src/minesweeper_sdk/evidence_pipeline/schema_verification.py",
+        "src/minesweeper_sdk/profile_integration.py"
+      ],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@843905",
-        "tests/unit/test_v060_full_coverage.py"
+        "tests/unit/test_m12_profile_api.py",
+        "tests/unit/test_m15_runtime_profile_evidence.py",
+        "tests/unit/test_m17_runtime_schema_verification.py"
       ]
     },
     "GetWalletDataWS": {
@@ -3346,9 +3621,11 @@
       "sdk_files": [
         "src/minesweeper_sdk/domains/account.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@983008",
+        "tests/unit/test_m19_profile_api_coverage.py",
         "tests/unit/test_v060_full_coverage.py"
       ]
     },
@@ -3364,6 +3641,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@713060"
@@ -3381,6 +3659,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@145785"
@@ -3398,6 +3677,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@994470"
@@ -3415,6 +3695,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@620792"
@@ -3432,6 +3713,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
         "assets/index-1064.js@664940"
@@ -3446,12 +3728,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
-        "assets/index-1064.js@460030"
+        "assets/index-1064.js@460030",
+        "tests/unit/test_h2_h3_hardening.py"
       ]
     },
     "JoinGameWS": {
@@ -3466,6 +3750,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@726212"
@@ -3483,6 +3768,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@145895"
@@ -3500,6 +3786,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@730037"
@@ -3517,6 +3804,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@834598"
@@ -3534,6 +3822,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@154610"
@@ -3551,6 +3840,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@454180"
@@ -3568,6 +3858,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
         "assets/index-1064.js@644368"
@@ -3585,6 +3876,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@431466"
@@ -3599,12 +3891,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
-        "assets/index-1064.js@726128"
+        "assets/index-1064.js@726128",
+        "tests/unit/test_h2_h3_hardening.py"
       ]
     },
     "ObserveDuelWS": {
@@ -3619,6 +3913,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@540303"
@@ -3636,6 +3931,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@554818"
@@ -3653,6 +3949,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@945161"
@@ -3670,6 +3967,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@151552"
@@ -3687,6 +3985,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@243011"
@@ -3704,6 +4003,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@431284"
@@ -3721,6 +4021,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@923429"
@@ -3738,6 +4039,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@554725"
@@ -3755,6 +4057,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@431374"
@@ -3772,6 +4075,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@725207"
@@ -3789,6 +4093,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@1143719"
@@ -3806,6 +4111,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@847673"
@@ -3823,6 +4129,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@716208"
@@ -3840,6 +4147,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@371109"
@@ -3857,6 +4165,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@395703"
@@ -3874,6 +4183,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@847769"
@@ -3891,6 +4201,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@1089993"
@@ -3908,6 +4219,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@371017"
@@ -3925,6 +4237,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@256439"
@@ -3944,6 +4257,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/client.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@168360",
@@ -3965,6 +4279,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@549449"
@@ -3979,12 +4294,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
-        "assets/index-1064.js@459487"
+        "assets/index-1064.js@459487",
+        "tests/unit/test_h2_h3_hardening.py"
       ]
     },
     "SendPasswordResetEmailWS": {
@@ -3999,6 +4316,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@865670"
@@ -4016,6 +4334,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@444669"
@@ -4033,6 +4352,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@264069"
@@ -4050,6 +4370,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@549545"
@@ -4069,6 +4390,7 @@
       "sdk_files": [
         "src/minesweeper_sdk/client.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@795145",
@@ -4089,6 +4411,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@514232"
@@ -4106,6 +4429,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@523966"
@@ -4123,6 +4447,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@834401"
@@ -4140,6 +4465,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@729737"
@@ -4157,6 +4483,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "UNSUPPORTED",
       "evidence_sources": [
         "assets/index-1064.js@968312"
@@ -4171,12 +4498,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@768658"
+        "assets/index-1064.js@768658",
+        "tests/unit/test_m19_profile_api_coverage.py"
       ]
     },
     "ToggleHintWS": {
@@ -4191,6 +4520,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@716296"
@@ -4208,6 +4538,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@469275"
@@ -4225,6 +4556,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@717255"
@@ -4242,6 +4574,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@109930"
@@ -4259,6 +4592,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@431196"
@@ -4276,6 +4610,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@469464"
@@ -4293,6 +4628,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@874689"
@@ -4310,6 +4646,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@554923"
@@ -4327,10 +4664,12 @@
       "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@366575",
-        "tests/integration/test_sdk_hardening.py"
+        "tests/integration/test_sdk_hardening.py",
+        "tests/unit/test_m19_profile_api_coverage.py"
       ]
     },
     "UpdateRecapWS": {
@@ -4345,6 +4684,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@492334"
@@ -4362,6 +4702,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@449453"
@@ -4379,6 +4720,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@376092"
@@ -4396,6 +4738,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@244406"
@@ -4413,6 +4756,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@1229532"
@@ -4430,6 +4774,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@870586"
@@ -4449,10 +4794,12 @@
       "sdk_files": [
         "src/minesweeper_sdk/client.py"
       ],
+      "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@795269",
-        "tests/unit/test_auth_2fa.py"
+        "tests/unit/test_auth_2fa.py",
+        "tests/unit/test_signin_forensics_hypotheses.py"
       ]
     },
     "VerifyGameStateWS": {
@@ -4467,6 +4814,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@1099547"
@@ -4484,6 +4832,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@1207917"
@@ -4501,6 +4850,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@459942"
@@ -4518,6 +4868,7 @@
       "mock_verified": false,
       "sdk_implemented": false,
       "sdk_files": [],
+      "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@346982"

@@ -1,0 +1,1325 @@
+{
+  "milestone": "M31",
+  "baseline_build": 1064,
+  "summary": {
+    "total_controllers": 250,
+    "sdk_implemented": 68,
+    "runtime_response_verified": 40,
+    "capture_available": 10,
+    "live_verified_without_capture": 30,
+    "mock_verified": 77,
+    "coverage_classifications": {
+      "BLOCKED": 125,
+      "IMPLEMENTED": 28,
+      "LIVE_VERIFIED": 40,
+      "SCHEMA_KNOWN": 41,
+      "UNSUPPORTED": 16
+    },
+    "http_endpoints_count": 11,
+    "unwrapped_safe_count": 26,
+    "wrapped_static_only_count": 28,
+    "unknown_safety_count": 16,
+    "partial_controllers_count": 24
+  },
+  "breakdowns": {
+    "by_safety_class": {
+      "PublicReadOnly": {
+        "total": 73,
+        "sdk_implemented": 54,
+        "live_verified": 28,
+        "capture_saved": 4
+      },
+      "SessionScoped": {
+        "total": 19,
+        "sdk_implemented": 12,
+        "live_verified": 12,
+        "capture_saved": 6
+      },
+      "StateChanging": {
+        "total": 74,
+        "sdk_implemented": 0,
+        "live_verified": 0,
+        "capture_saved": 0
+      },
+      "Sensitive": {
+        "total": 21,
+        "sdk_implemented": 2,
+        "live_verified": 0,
+        "capture_saved": 0
+      },
+      "Administrative": {
+        "total": 47,
+        "sdk_implemented": 0,
+        "live_verified": 0,
+        "capture_saved": 0
+      },
+      "Unknown": {
+        "total": 16,
+        "sdk_implemented": 0,
+        "live_verified": 0,
+        "capture_saved": 0
+      }
+    },
+    "by_role": {
+      "chat": 13,
+      "game": 9,
+      "hint": 1,
+      "main": 222,
+      "watcher": 5
+    },
+    "by_category": {
+      "auth_and_account": 18,
+      "chat": 13,
+      "competitive_and_events": 40,
+      "economy_and_payments": 63,
+      "gameplay": 9,
+      "general": 50,
+      "hints": 1,
+      "moderation_and_admin": 27,
+      "profiles_and_leaderboards": 24,
+      "spectator_and_queue": 5
+    },
+    "by_communication_class": {
+      "event-subscription": 3,
+      "fire-and-forget": 22,
+      "request-response": 225
+    },
+    "by_mapping_completeness": {
+      "complete": 226,
+      "partial": 24
+    },
+    "partial_request_kind_breakdown": {
+      "expression": 10,
+      "table_query_object": 14
+    }
+  },
+  "http_endpoints": [
+    {
+      "id": "http-home",
+      "method": "GET",
+      "path": "/",
+      "category": "document_ssr",
+      "auth_required": false,
+      "sdk_coverage": "covered",
+      "sdk_files": "src/minesweeper_sdk/transport/http.py, src/minesweeper_sdk/client.py",
+      "notes": "Used by refresh_client_version() for index-{build}.js auto-discovery."
+    },
+    {
+      "id": "http-spa-fallback",
+      "method": "GET",
+      "path": "/<spa-route>",
+      "category": "spa_shell",
+      "auth_required": false,
+      "sdk_coverage": "not_needed",
+      "sdk_files": "",
+      "notes": "Browser SPA HTML shell only."
+    },
+    {
+      "id": "http-authorize",
+      "method": "GET",
+      "path": "/authorize",
+      "category": "authentication_bootstrap",
+      "auth_required": false,
+      "sdk_coverage": "covered",
+      "sdk_files": "src/minesweeper_sdk/transport/http.py, src/minesweeper_sdk/auth/authorization.py",
+      "notes": "Core session bootstrap, restore, and ticket refresh."
+    },
+    {
+      "id": "http-ping-root",
+      "method": "GET",
+      "path": "/ping",
+      "category": "healthcheck",
+      "auth_required": false,
+      "sdk_coverage": "covered",
+      "sdk_files": "src/minesweeper_sdk/transport/http.py",
+      "notes": "Health check helper GET /ping."
+    },
+    {
+      "id": "http-ping-subdomain",
+      "method": "GET",
+      "path": "/ping",
+      "category": "latency_and_healthcheck",
+      "auth_required": false,
+      "sdk_coverage": "covered",
+      "sdk_files": "src/minesweeper_sdk/transport/http.py, src/minesweeper_sdk/server_selection.py",
+      "notes": "Used by ServerSelectionPolicy http_ping probes (6s timeout, body 'OK')."
+    },
+    {
+      "id": "http-socketio-polling",
+      "method": "GET/POST",
+      "path": "/mine-websocket/",
+      "category": "realtime_transport",
+      "auth_required": false,
+      "sdk_coverage": "covered_ws_only",
+      "sdk_files": "src/minesweeper_sdk/transport/websocket.py, src/minesweeper_sdk/roles/connection.py",
+      "notes": "SDK connects directly over EIO=4 WebSocket transport (no polling fallback)."
+    },
+    {
+      "id": "http-robots",
+      "method": "GET",
+      "path": "/robots.txt",
+      "category": "metadata",
+      "auth_required": false,
+      "sdk_coverage": "static_only",
+      "sdk_files": "",
+      "notes": "Metadata file captured in evidence/LIVE_VERIFIED/robots.txt."
+    },
+    {
+      "id": "http-sitemap",
+      "method": "GET",
+      "path": "/sitemap.xml",
+      "category": "metadata",
+      "auth_required": false,
+      "sdk_coverage": "static_only",
+      "sdk_files": "",
+      "notes": "Metadata file captured in evidence/LIVE_VERIFIED/sitemap.xml."
+    },
+    {
+      "id": "http-manifest",
+      "method": "GET",
+      "path": "/img/manifest/en.webmanifest",
+      "category": "pwa_manifest",
+      "auth_required": false,
+      "sdk_coverage": "static_only",
+      "sdk_files": "",
+      "notes": "PWA manifest archived in assets/en.webmanifest."
+    },
+    {
+      "id": "http-browserconfig",
+      "method": "GET",
+      "path": "/img/icons2/browserconfig.xml",
+      "category": "metadata",
+      "auth_required": false,
+      "sdk_coverage": "static_only",
+      "sdk_files": "",
+      "notes": "Browser icon config archived in assets/browserconfig.xml."
+    },
+    {
+      "id": "http-static-bundles",
+      "method": "GET",
+      "path": "/js/*-1064.js, /css/styles-1064.css",
+      "category": "static_assets",
+      "auth_required": false,
+      "sdk_coverage": "static_baseline_1064",
+      "sdk_files": "src/minesweeper_sdk/profile_metadata_catalog.en-1064.json",
+      "notes": "Static assets pinned at build 1064; live homepage serves newer build."
+    }
+  ],
+  "unwrapped_safe": [
+    {
+      "controller": "CheckArenaFinishedWS",
+      "safety_class": "SessionScoped",
+      "role": "main",
+      "category": "competitive_and_events",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "arenaId"
+      ],
+      "phase2_wave": "caution",
+      "risk": "side_effect_caution",
+      "notes": "Called alongside FinishArenaWS when gameNumber >= r.games; do not auto-invoke on live account."
+    },
+    {
+      "controller": "CheckChampRewardIssuedWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "competitive_and_events",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "null",
+      "request_fields": [],
+      "phase2_wave": "2C",
+      "risk": "safe_read",
+      "notes": "Returns boolean isIssued flag."
+    },
+    {
+      "controller": "CheckEventCompensationWS",
+      "safety_class": "SessionScoped",
+      "role": "main",
+      "category": "competitive_and_events",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "null",
+      "request_fields": [],
+      "phase2_wave": "caution",
+      "risk": "side_effect_caution",
+      "notes": "Callback receives {comp} and opens compensation dialog; do not auto-invoke on live account."
+    },
+    {
+      "controller": "CheckPvpSeasonRewardWS",
+      "safety_class": "SessionScoped",
+      "role": "main",
+      "category": "competitive_and_events",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "null",
+      "request_fields": [],
+      "phase2_wave": "caution",
+      "risk": "side_effect_caution",
+      "notes": "Callback receives {pvpSeasonReward, operation} and opens reward dialog; do not auto-invoke."
+    },
+    {
+      "controller": "FetchChampBestResultTableWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "competitive_and_events",
+      "communication_class": "request-response",
+      "mapping_completeness": "partial",
+      "request_kind": "table_query_object",
+      "request_fields": [],
+      "phase2_wave": "2B",
+      "risk": "safe_read",
+      "notes": "Paginated table (partial schema)."
+    },
+    {
+      "controller": "FetchChatMessageTableWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "mapping_completeness": "partial",
+      "request_kind": "table_query_object",
+      "request_fields": [],
+      "phase2_wave": "2B",
+      "risk": "safe_read",
+      "notes": "Paginated table (partial schema)."
+    },
+    {
+      "controller": "FetchLevelStatTableWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "communication_class": "request-response",
+      "mapping_completeness": "partial",
+      "request_kind": "table_query_object",
+      "request_fields": [],
+      "phase2_wave": "2B",
+      "risk": "safe_read",
+      "notes": "Paginated table (partial schema)."
+    },
+    {
+      "controller": "FetchNftTableWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "mapping_completeness": "partial",
+      "request_kind": "table_query_object",
+      "request_fields": [],
+      "phase2_wave": "2B",
+      "risk": "safe_read",
+      "notes": "Paginated table (partial schema)."
+    },
+    {
+      "controller": "GetBestOfferTradeWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "itemPrice",
+        "itemType"
+      ],
+      "phase2_wave": "2A",
+      "risk": "safe_read",
+      "notes": "Best offer price lookup."
+    },
+    {
+      "controller": "GetBurnDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "itemType"
+      ],
+      "phase2_wave": "2A",
+      "risk": "safe_read",
+      "notes": "Item burn preview/metadata."
+    },
+    {
+      "controller": "GetChampLobbiesWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "competitive_and_events",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "champId"
+      ],
+      "phase2_wave": "2C",
+      "risk": "safe_read",
+      "notes": "Championship lobbies lookup."
+    },
+    {
+      "controller": "GetEmcDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "null",
+      "request_fields": [],
+      "phase2_wave": "2A",
+      "risk": "safe_read",
+      "notes": "EMC overview data."
+    },
+    {
+      "controller": "GetGameSeriesWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "category",
+        "gameId"
+      ],
+      "phase2_wave": "2C",
+      "risk": "safe_read",
+      "notes": "Game series lookup."
+    },
+    {
+      "controller": "GetGlobalQuestPositionsWS",
+      "safety_class": "SessionScoped",
+      "role": "main",
+      "category": "competitive_and_events",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "globalQuestId",
+        "isLimit"
+      ],
+      "phase2_wave": "2C",
+      "risk": "safe_read",
+      "notes": "Session-scoped global quest ranks."
+    },
+    {
+      "controller": "GetHauntedBoardsWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "champId"
+      ],
+      "phase2_wave": "2C",
+      "risk": "safe_read",
+      "notes": "Haunted event boards lookup."
+    },
+    {
+      "controller": "GetInitiationDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "null",
+      "request_fields": [],
+      "phase2_wave": "2A",
+      "risk": "safe_read",
+      "notes": "Static/public initiation metadata."
+    },
+    {
+      "controller": "GetNewExchangeDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "buyerId"
+      ],
+      "phase2_wave": "2A",
+      "risk": "safe_read",
+      "notes": "New exchange buyer metadata."
+    },
+    {
+      "controller": "GetNewTradeDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "category"
+      ],
+      "phase2_wave": "2A",
+      "risk": "safe_read",
+      "notes": "New trade category metadata."
+    },
+    {
+      "controller": "GetNftWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "isUpdate",
+        "userId"
+      ],
+      "phase2_wave": "2A",
+      "risk": "caution_flag",
+      "notes": "Default isUpdate=False; isUpdate=True may refresh/mutate backend token cache."
+    },
+    {
+      "controller": "GetRatesGraphDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "currency",
+        "dateFrom",
+        "item"
+      ],
+      "phase2_wave": "2A",
+      "risk": "safe_read",
+      "notes": "Market item/currency rates time series."
+    },
+    {
+      "controller": "GetRecapWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "userId",
+        "year"
+      ],
+      "phase2_wave": "2A",
+      "risk": "safe_read",
+      "notes": "Annual user recap lookup."
+    },
+    {
+      "controller": "GetSendFriendQuestDataWS",
+      "safety_class": "SessionScoped",
+      "role": "main",
+      "category": "competitive_and_events",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "friendId"
+      ],
+      "phase2_wave": "2C",
+      "risk": "safe_read",
+      "notes": "Session-scoped friend quest preview."
+    },
+    {
+      "controller": "GetWatchersWS",
+      "safety_class": "PublicReadOnly",
+      "role": "game",
+      "category": "gameplay",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "g"
+      ],
+      "phase2_wave": "2C",
+      "risk": "event_driven",
+      "notes": "role=game fire-and-forget; server emits GameWatchersEvent."
+    },
+    {
+      "controller": "GetWheelDataWS",
+      "safety_class": "SessionScoped",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "initRender"
+      ],
+      "phase2_wave": "2C",
+      "risk": "safe_read",
+      "notes": "Session-scoped wheel state lookup."
+    },
+    {
+      "controller": "GetWorthGraphDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "currency",
+        "dateFrom",
+        "userId"
+      ],
+      "phase2_wave": "2A",
+      "risk": "safe_read",
+      "notes": "Account/user net-worth time series."
+    },
+    {
+      "controller": "LoadMoreWS",
+      "safety_class": "SessionScoped",
+      "role": "chat",
+      "category": "chat",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "request_kind": "object",
+      "request_fields": [
+        "channelId",
+        "fromMessageId"
+      ],
+      "phase2_wave": "2C",
+      "risk": "event_driven",
+      "notes": "role=chat fire-and-forget; server emits ChatLoadMoreEvent."
+    }
+  ],
+  "wrapped_static_only": [
+    {
+      "controller": "CheckChampRewardWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/championship.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "side_effect_caution",
+      "notes": "Opens reward dialog; skip live auto-invoke until confirmed read-only."
+    },
+    {
+      "controller": "CheckMaintenanceWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "CheckSeasonRewardWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "side_effect_caution",
+      "notes": "Callback receives {operation}; skip live auto-invoke until confirmed read-only."
+    },
+    {
+      "controller": "FetchUserResultMyTableWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "FetchUserResultNewsTableWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "FetchUserWorthTableWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetArenaDetailDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/arena.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetChampArenaDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/championship.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetConvertLogWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/events.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetCustomTalentDetailDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/equipment.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetCustomTalentsDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/equipment.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetDuelInfoWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/multiplayer.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetEconomyDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/marketplace.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetEqQualityWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/equipment.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetExchangeDetailDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/marketplace.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetLobbyDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/multiplayer.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetPlayersOnlineMapWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetPvpGameDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/multiplayer.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetRewardsTableWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetServersStatsWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetSessionsWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/account.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "authenticated_read_only",
+      "notes": "Requires authenticated session; redact IPs."
+    },
+    {
+      "controller": "GetSkillPointsTableWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/equipment.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetStatAggregateWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetTradeDetailDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/marketplace.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetUserItemsWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/equipment.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
+      "controller": "GetWalletDataWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/account.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "authenticated_read_only",
+      "notes": "Requires authenticated session guard."
+    },
+    {
+      "controller": "SignInWS",
+      "safety_class": "Sensitive",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/client.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "auth_mutating_excluded",
+      "notes": "Excluded from read-only verification."
+    },
+    {
+      "controller": "User2faWS",
+      "safety_class": "Sensitive",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/client.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "auth_mutating_excluded",
+      "notes": "Excluded from read-only verification."
+    }
+  ],
+  "live_verified_without_capture": [
+    "CheckExchangesExistWS",
+    "CheckSpecialOffersWS",
+    "CheckSuccessExchangesWS",
+    "CheckSuccessTradesWS",
+    "FetchArenaBestResultTableWS",
+    "FetchArenaTableWS",
+    "FetchBestResultTableWS",
+    "FetchExchangeTableWS",
+    "FetchPlayersOnlineTableWS",
+    "FetchQuestTableWS",
+    "FetchTradeTableWS",
+    "FetchUserStatTableWS",
+    "GetAllChampsWS",
+    "GetAllEventsWS",
+    "GetArenaDataWS",
+    "GetDifficultyWS",
+    "GetEquipmentDataWS",
+    "GetEstPriceWS",
+    "GetEventShopDataWS",
+    "GetItemsPriceWS",
+    "GetMarketPriceWS",
+    "GetMercySystemWS",
+    "GetMinesLimitWS",
+    "GetPlayersOnlineCountWS",
+    "GetScoresTableWS",
+    "GetShopDataWS",
+    "GetTalentPointsTableWS",
+    "GetUserDetailDataWS",
+    "GetUserInfoWS",
+    "SearchUserWS"
+  ],
+  "unknown_safety": [
+    {
+      "controller": "AnalyseBoardWS",
+      "role": "hint",
+      "category": "hints",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "gameId"
+      ],
+      "response_fields": [
+        "gameId",
+        "hint",
+        "lastClick"
+      ],
+      "bucket": "read_bootstrap_sync_candidate",
+      "reclassification_candidate": "PublicReadOnly/SessionScoped",
+      "notes": "Hint-role board analyzer request; does not mutate game state."
+    },
+    {
+      "controller": "ChangeEventShopGemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "slotId",
+        "mod"
+      ],
+      "response_fields": [],
+      "bucket": "state_changing_or_financial",
+      "reclassification_candidate": "StateChanging",
+      "notes": "Event shop slot mutation."
+    },
+    {
+      "controller": "ChangeEventShopPropertyWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "slotId",
+        "mod"
+      ],
+      "response_fields": [],
+      "bucket": "state_changing_or_financial",
+      "reclassification_candidate": "StateChanging",
+      "notes": "Event shop slot mutation."
+    },
+    {
+      "controller": "ChangeLobbyWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "code",
+        "champId",
+        "champSlot"
+      ],
+      "response_fields": [],
+      "bucket": "state_changing_or_financial",
+      "reclassification_candidate": "StateChanging",
+      "notes": "Modifies championship lobby assignment."
+    },
+    {
+      "controller": "ChangeShopGemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "slotId",
+        "mod"
+      ],
+      "response_fields": [],
+      "bucket": "state_changing_or_financial",
+      "reclassification_candidate": "StateChanging",
+      "notes": "Shop slot mutation."
+    },
+    {
+      "controller": "ChangeShopPropertyWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "slotId",
+        "mod"
+      ],
+      "response_fields": [],
+      "bucket": "state_changing_or_financial",
+      "reclassification_candidate": "StateChanging",
+      "notes": "Shop slot mutation."
+    },
+    {
+      "controller": "ChangeSpecialOfferProductWS",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "specialOfferId",
+        "product"
+      ],
+      "response_fields": [],
+      "bucket": "state_changing_or_financial",
+      "reclassification_candidate": "StateChanging",
+      "notes": "Special offer product mutation."
+    },
+    {
+      "controller": "ConfirmExchangeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "exchangeData"
+      ],
+      "response_fields": [],
+      "bucket": "state_changing_or_financial",
+      "reclassification_candidate": "StateChanging",
+      "notes": "High-risk financial mutation; Unknown only because prefix 'Confirm' is absent from loader heuristics."
+    },
+    {
+      "controller": "DeleteFriendQuestWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "questId"
+      ],
+      "response_fields": [],
+      "bucket": "state_changing_or_financial",
+      "reclassification_candidate": "StateChanging",
+      "notes": "Deletes a friend quest."
+    },
+    {
+      "controller": "DowngradeQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "questId"
+      ],
+      "response_fields": [],
+      "bucket": "state_changing_or_financial",
+      "reclassification_candidate": "StateChanging",
+      "notes": "Downgrades a quest tier."
+    },
+    {
+      "controller": "GameClickWS",
+      "role": "game",
+      "category": "gameplay",
+      "communication_class": "fire-and-forget",
+      "request_kind": "expression",
+      "request_fields": [
+        "expression"
+      ],
+      "response_fields": [],
+      "bucket": "state_changing_or_financial",
+      "reclassification_candidate": "StateChanging",
+      "notes": "role=game fire-and-forget; submits board click."
+    },
+    {
+      "controller": "InitBillingWS",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "request_kind": "null",
+      "request_fields": [],
+      "response_fields": [
+        "rates",
+        "ratesYesterday",
+        "userScore",
+        "userExp",
+        "userItems",
+        "bonuses",
+        "premiumTo",
+        "specialOffers"
+      ],
+      "bucket": "read_bootstrap_sync_candidate",
+      "reclassification_candidate": "SessionScoped",
+      "notes": "Billing dialog bootstrap read; null request payload. Verify side-effects before wrapping."
+    },
+    {
+      "controller": "InitChatWS",
+      "role": "chat",
+      "category": "chat",
+      "communication_class": "fire-and-forget",
+      "request_kind": "object",
+      "request_fields": [
+        "generalChannels",
+        "needNotesChannel"
+      ],
+      "response_fields": [
+        "InitChatEvent"
+      ],
+      "bucket": "read_bootstrap_sync_candidate",
+      "reclassification_candidate": "SessionScoped",
+      "notes": "role=chat fire-and-forget bootstrap; server pushes InitChatEvent."
+    },
+    {
+      "controller": "MakeVipPurchaseWS",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "coins",
+        "itemType",
+        "itemAmount",
+        "slotId",
+        "isDiscount"
+      ],
+      "response_fields": [],
+      "bucket": "state_changing_or_financial",
+      "reclassification_candidate": "StateChanging",
+      "notes": "High-risk VIP shop purchase mutation."
+    },
+    {
+      "controller": "NewGameWS",
+      "role": "game",
+      "category": "gameplay",
+      "communication_class": "fire-and-forget",
+      "request_kind": "expression",
+      "request_fields": [
+        "expression"
+      ],
+      "response_fields": [],
+      "bucket": "state_changing_or_financial",
+      "reclassification_candidate": "StateChanging",
+      "notes": "role=game fire-and-forget; starts a new gameplay session."
+    },
+    {
+      "controller": "SyncLobbyStateWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "code"
+      ],
+      "response_fields": [
+        "lobby",
+        "player1InGame",
+        "player2InGame"
+      ],
+      "bucket": "read_bootstrap_sync_candidate",
+      "reclassification_candidate": "PublicReadOnly/SessionScoped",
+      "notes": "skipRateLimit=True lobby state poll."
+    }
+  ],
+  "events_audit": {
+    "typed_events_total": 47,
+    "typed_events_confirmed": 2,
+    "typed_events_unobserved": 45,
+    "typed_events_with_payload_schema": 0,
+    "typed_event_subclasses_in_models": [
+      "AuthorizedEvent",
+      "SessionRevokedEvent",
+      "ContactsEvent"
+    ],
+    "protocol_events_total": 9,
+    "protocol_events_confirmed": 6,
+    "protocol_events_unobserved": [
+      "connect_error",
+      "server_error",
+      "session_revoked"
+    ],
+    "in_catalog_missing_from_domain_map": [],
+    "in_domain_map_missing_from_catalog": [
+      "LoadMoreEvent",
+      "client_version_changed"
+    ],
+    "synthetic_sdk_events_unregistered": [
+      "client_version_changed",
+      "server_selection_changed",
+      "server_selection_apply_failed",
+      "server_selection_failover"
+    ],
+    "phase3_defects": [
+      {
+        "id": "EV-1",
+        "summary": "4 synthetic SDK events (client_version_changed, server_selection_changed, server_selection_apply_failed, server_selection_failover) are missing from EventRegistry and get dispatched as UnknownPushEvent(domain='unknown')."
+      },
+      {
+        "id": "EV-2",
+        "summary": "EVENT_DOMAIN_MAP contains typo 'LoadMoreEvent' (catalog name is 'ChatLoadMoreEvent') and omits server_selection_* events."
+      },
+      {
+        "id": "EV-3",
+        "summary": "RoleConnection._handle_packet() does not dispatch 'connect_error' or 'disconnect' to EventDispatcher."
+      }
+    ]
+  },
+  "build_drift": {
+    "observed_date": "2026-12-29",
+    "baseline_build": 1064,
+    "live_build": 1089,
+    "source": "read-only GET https://minesweeper.online/ and /js/index-1089.js",
+    "baseline_controllers": 250,
+    "live_controllers": 254,
+    "baseline_typed_events": 47,
+    "live_typed_events": 47,
+    "added_controllers": [
+      {
+        "controller": "AdminGetSameIpsWS",
+        "role": "main",
+        "candidate_safety": "Administrative",
+        "request_fields": [
+          "userId",
+          "countOnly"
+        ],
+        "notes": "Moderation/admin duplicate-IP lookup; permanently excluded from SDK wrappers."
+      },
+      {
+        "controller": "GetAllTalentsWS",
+        "role": "main",
+        "candidate_safety": "PublicReadOnly",
+        "request_fields": [
+          "page"
+        ],
+        "notes": "Paginated talents catalog lookup observed in index-1089.js."
+      },
+      {
+        "controller": "GetGuessesWS",
+        "role": "hint",
+        "candidate_safety": "PublicReadOnly",
+        "request_fields": [
+          "gameId"
+        ],
+        "response_fields": [
+          "guesses",
+          "guessCalculationMs"
+        ],
+        "notes": "Hint/analyzer guess breakdown for a gameId observed in index-1089.js."
+      },
+      {
+        "controller": "GetWinChanceWS",
+        "role": "hint",
+        "candidate_safety": "PublicReadOnly",
+        "request_fields": [
+          "gameId"
+        ],
+        "response_fields": [
+          "probability"
+        ],
+        "notes": "Hint/analyzer win probability lookup for a gameId observed in index-1089.js."
+      }
+    ],
+    "removed_controllers": [],
+    "role_changes": [],
+    "added_typed_events": [],
+    "removed_typed_events": [],
+    "policy": "Keep canonical protocol/ at build 1064 (250 controllers) during Phases 1-2 so existing invariants and msw-market-agent remain green; coordinate build-1089 catalog refresh in Phase 3."
+  },
+  "sdk_edge_cases": [
+    {
+      "file": "src/minesweeper_sdk/domains/marketplace.py",
+      "issue": "str(p.get('itemType', item_type)) and str(p.get('coinClass', coin_class)) coerce JSON null to 'None'.",
+      "target_phase": "Phase 2"
+    },
+    {
+      "file": "src/minesweeper_sdk/auth/session.py",
+      "issue": "Numeric isinstance(..., (int, float)) checks do not exclude bool.",
+      "target_phase": "Phase 2"
+    },
+    {
+      "file": "src/minesweeper_sdk/auth/post_2fa.py",
+      "issue": "isinstance(..., int) checks do not exclude bool.",
+      "target_phase": "Phase 2"
+    },
+    {
+      "file": "src/minesweeper_sdk/domains/account.py",
+      "issue": "session_id isinstance(sid, (int, float)) check does not exclude bool.",
+      "target_phase": "Phase 2"
+    },
+    {
+      "file": "src/minesweeper_sdk/domains/leaderboards.py",
+      "issue": "count and maintenance_time isinstance(..., (int, float)) checks do not exclude bool.",
+      "target_phase": "Phase 2"
+    },
+    {
+      "file": "src/minesweeper_sdk/server_selection.py",
+      "issue": "lat/lon/distanceFactor/cnDistanceFactor isinstance(..., (int, float)) checks do not exclude bool.",
+      "target_phase": "Phase 2"
+    }
+  ]
+}

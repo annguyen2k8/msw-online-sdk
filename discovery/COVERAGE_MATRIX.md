@@ -6,8 +6,8 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 
 - **Total Controllers**: **250**
 - **LIVE_VERIFIED (`runtime_response_verified`)**: **40** (`10` with saved captures in `evidence/LIVE_VERIFIED/`, `30` verified in `protocol/controllers/*.json` without raw capture)
-- **IMPLEMENTED (SDK-wrapped, `static-only` protocol)**: **25**
-- **SCHEMA_KNOWN (unwrapped safe or complete-schema)**: **44**
+- **IMPLEMENTED (SDK-wrapped, `static-only` protocol)**: **28**
+- **SCHEMA_KNOWN (unwrapped safe or complete-schema)**: **41**
 - **BLOCKED (gated by `SafetyClass`)**: **125**
 - **UNSUPPORTED (`Unknown` safety class)**: **16**
 
@@ -123,10 +123,10 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 | `FetchPlayersOnlineTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
 | `FetchQuestTableWS` | competitive_and_events | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
 | `FetchTradeTableWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `FetchUserResultMyTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
-| `FetchUserResultNewsTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
+| `FetchUserResultMyTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
+| `FetchUserResultNewsTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `FetchUserStatTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `FetchUserWorthTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
+| `FetchUserWorthTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `FinishArenaWS` | competitive_and_events | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `GameClickWS` | gameplay | `game` | `Unknown` | `expression` | `SkipEvent\|None` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
 | `GenerateCustomTalentWS` | general | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
