@@ -1,0 +1,3220 @@
+{
+  "verified_at": "2026-12-29T08:00:10.182465Z",
+  "auth_mode": "authenticated",
+  "session_status": "active",
+  "active_client_version": 1089,
+  "node": "main3",
+  "timeout_seconds": 8.0,
+  "spacing_seconds": 0.35,
+  "summary": {
+    "total_probed": 69,
+    "runtime-response-verified": 47,
+    "rpc_error": 17,
+    "skipped_no_sample_id": 5
+  },
+  "results": {
+    "GetPlayersOnlineCountWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "count"
+      ],
+      "payload_preview": {
+        "count": 1776
+      },
+      "elapsed_ms": 296,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "count"
+        ],
+        "field_types": {
+          "count": "int"
+        }
+      }
+    },
+    "GetPlayersOnlineMapWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "count",
+        "countries"
+      ],
+      "payload_preview": {
+        "count": 1778,
+        "countries": {
+          "AD": 1,
+          "AE": 2,
+          "AL": 1,
+          "AM": 1,
+          "AT": 10,
+          "AU": 23,
+          "BA": 8,
+          "BD": 1,
+          "BE": 7,
+          "BG": 4,
+          "BN": 2,
+          "BR": 7,
+          "BW": 1,
+          "BY": 3,
+          "CA": 36,
+          "_truncated_total_keys": 84
+        }
+      },
+      "elapsed_ms": 301,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "count",
+          "countries"
+        ],
+        "field_types": {
+          "count": "int",
+          "countries": "dict"
+        }
+      }
+    },
+    "CheckMaintenanceWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "maintenanceTime"
+      ],
+      "payload_preview": {
+        "maintenanceTime": 1796601600000
+      },
+      "elapsed_ms": 296,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "maintenanceTime"
+        ],
+        "field_types": {
+          "maintenanceTime": "int"
+        }
+      }
+    },
+    "GetEconomyDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "itemValues",
+        "itemValuesYesterday",
+        "marketCap",
+        "marketCapYesterday",
+        "worthLastDay"
+      ],
+      "payload_preview": {
+        "itemValues": {
+          "coins1bValue": 298952,
+          "day": "2026-12-29T00:00:00.000Z",
+          "id": 4756,
+          "values1k": {
+            "1": 283678,
+            "10": 323718,
+            "111": 419514,
+            "112": 737143,
+            "113": 1409667,
+            "114": 2399271,
+            "115": 3949875,
+            "116": 5999000,
+            "117": 5000000,
+            "118": 4788000,
+            "121": 429500,
+            "122": 809881,
+            "123": 1655292,
+            "124": 2374362,
+            "125": 5782500,
+            "_truncated_total_keys": 146
+          }
+        },
+        "itemValuesYesterday": {
+          "coins1bValue": 300603,
+          "day": "2026-12-28T00:00:00.000Z",
+          "id": 4755,
+          "values1k": {
+            "1": 284177,
+            "10": 317946,
+            "111": 446264,
+            "112": 771108,
+            "113": 1433300,
+            "114": 2480000,
+            "115": 3949875,
+            "116": 5999000,
+            "117": 5000000,
+            "118": 4655000,
+            "121": 426003,
+            "122": 869167,
+            "123": 1658600,
+            "124": 2392750,
+            "125": 5898900,
+            "_truncated_total_keys": 146
+          },
+          "xid": 4755
+        },
+        "marketCap": 255009252056,
+        "marketCapYesterday": 253875826550,
+        "worthLastDay": "2026-12-29"
+      },
+      "elapsed_ms": 567,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "itemValues",
+          "itemValuesYesterday",
+          "marketCap",
+          "marketCapYesterday",
+          "worthLastDay"
+        ],
+        "field_types": {
+          "itemValues": "dict",
+          "itemValuesYesterday": "dict",
+          "marketCap": "int",
+          "marketCapYesterday": "int",
+          "worthLastDay": "str"
+        }
+      }
+    },
+    "GetEqQualityWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "eqQuality"
+      ],
+      "payload_preview": {
+        "eqQuality": 34
+      },
+      "elapsed_ms": 298,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "eqQuality"
+        ],
+        "field_types": {
+          "eqQuality": "int"
+        }
+      }
+    },
+    "GetRewardsTableWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "rewards"
+      ],
+      "payload_preview": {
+        "rewards": [
+          {
+            "awarded": 1133114,
+            "done": true,
+            "needed": 5,
+            "progress": 121,
+            "type": 12
+          },
+          {
+            "awarded": 587650,
+            "done": true,
+            "needed": 5,
+            "progress": 5,
+            "type": 1
+          },
+          {
+            "awarded": 712463,
+            "done": true,
+            "needed": 5000,
+            "progress": 0,
+            "type": 10
+          },
+          {
+            "_truncated_total_len": 20
+          }
+        ]
+      },
+      "elapsed_ms": 795,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "rewards"
+        ],
+        "field_types": {
+          "rewards": "list"
+        }
+      }
+    },
+    "GetServersStatsWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "server",
+        "stats"
+      ],
+      "payload_preview": {
+        "server": "main1",
+        "stats": null
+      },
+      "elapsed_ms": 309,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "server",
+          "stats"
+        ],
+        "field_types": {
+          "server": "str",
+          "stats": "null"
+        }
+      }
+    },
+    "GetSkillPointsTableWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "result",
+        "type"
+      ],
+      "payload_preview": {
+        "result": [
+          {
+            "level": 3,
+            "mastery": 70,
+            "points": 53000003
+          },
+          {
+            "level": 3,
+            "mastery": 69,
+            "points": 52000003
+          },
+          {
+            "level": 3,
+            "mastery": 68,
+            "points": 51000003
+          },
+          {
+            "_truncated_total_len": 270
+          }
+        ],
+        "type": "mastery"
+      },
+      "elapsed_ms": 330,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "result",
+          "type"
+        ],
+        "field_types": {
+          "result": "list",
+          "type": "str"
+        }
+      }
+    },
+    "GetAllChampsWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "allChamps"
+      ],
+      "payload_preview": {
+        "allChamps": [
+          {
+            "myPos": 41958,
+            "myStat": {
+              "arenaId": null,
+              "best5": null,
+              "champId": 24322,
+              "country": "VN",
+              "diff": 8,
+              "game1Id": 6861138178,
+              "game2Id": null,
+              "game3Id": null,
+              "game4Id": null,
+              "id": 44243714,
+              "mastery": null,
+              "masteryTime": null,
+              "points1": 75,
+              "points2": 1127332,
+              "userId": "<REDACTED>",
+              "_truncated_total_keys": 19
+            },
+            "season": 24322,
+            "stat": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 71
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 71
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 71
+              },
+              {
+                "_truncated_total_len": 10
+              }
+            ]
+          },
+          {
+            "myPos": null,
+            "myStat": null,
+            "season": 24321,
+            "stat": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 71
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 71
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 71
+              },
+              {
+                "_truncated_total_len": 10
+              }
+            ]
+          },
+          {
+            "myPos": null,
+            "myStat": null,
+            "season": 24320,
+            "stat": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 71
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 71
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 71
+              },
+              {
+                "_truncated_total_len": 10
+              }
+            ]
+          },
+          {
+            "_truncated_total_len": 60
+          }
+        ]
+      },
+      "elapsed_ms": 2024,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "allChamps"
+        ],
+        "field_types": {
+          "allChamps": "list"
+        }
+      }
+    },
+    "GetChampArenaDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "activeArenaId",
+        "champType",
+        "cooldown",
+        "isNoChamp",
+        "level"
+      ],
+      "payload_preview": {
+        "activeArenaId": null,
+        "champType": null,
+        "cooldown": 0,
+        "isNoChamp": true,
+        "level": null
+      },
+      "elapsed_ms": 302,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "activeArenaId",
+          "champType",
+          "cooldown",
+          "isNoChamp",
+          "level"
+        ],
+        "field_types": {
+          "activeArenaId": "null",
+          "champType": "null",
+          "cooldown": "int",
+          "isNoChamp": "bool",
+          "level": "null"
+        }
+      }
+    },
+    "GetEmcDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "isTokenGenerated",
+        "userStat"
+      ],
+      "payload_preview": {
+        "isTokenGenerated": "<REDACTED>",
+        "userStat": {
+          "activityTotal": 1353,
+          "arenaCoinsAll": 467,
+          "arenaDuration": 13848458,
+          "arenaPoints": 10,
+          "bank": null,
+          "bbbvActive": 320599,
+          "bbbvAll": 318005,
+          "boosts": {
+            "1061898497": 1804914269994,
+            "152988362": 1800905346817,
+            "153020385": 1799748654282,
+            "1613235908": 1810098273149,
+            "1695412846": 1799695148768,
+            "20896787": 1798699470452,
+            "53947111": 1800440516754,
+            "702494209": 1804914276020,
+            "81924574": 1798699473924,
+            "91683937": 1799692759685
+          },
+          "coins": 26331,
+          "coinsAll": 45480,
+          "coinsSeason": 35774,
+          "country": "VN",
+          "ct": null,
+          "ctData": null,
+          "diff": 1012,
+          "_truncated_total_keys": 102
+        }
+      },
+      "elapsed_ms": 298,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "isTokenGenerated",
+          "userStat"
+        ],
+        "field_types": {
+          "isTokenGenerated": "bool",
+          "userStat": "dict"
+        }
+      }
+    },
+    "GetInitiationDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "eqQuality",
+        "isPro",
+        "talentPoints"
+      ],
+      "payload_preview": {
+        "eqQuality": 34,
+        "isPro": false,
+        "talentPoints": 32
+      },
+      "elapsed_ms": 302,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "eqQuality",
+          "isPro",
+          "talentPoints"
+        ],
+        "field_types": {
+          "eqQuality": "int",
+          "isPro": "bool",
+          "talentPoints": "int"
+        }
+      }
+    },
+    "GetConvertLogWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "operations"
+      ],
+      "payload_preview": {
+        "operations": [
+          {
+            "coins": 0,
+            "createdAt": "2026-12-03T23:41:09.000Z",
+            "items": {
+              "16": 264,
+              "545": -264
+            }
+          },
+          {
+            "coins": 0,
+            "createdAt": "2026-11-03T23:36:21.000Z",
+            "items": {
+              "15": -24,
+              "16": 21,
+              "544": -9
+            }
+          },
+          {
+            "coins": 0,
+            "createdAt": "2026-10-03T23:36:08.000Z",
+            "items": {
+              "15": -23,
+              "16": 15,
+              "543": -3
+            }
+          },
+          {
+            "_truncated_total_len": 6
+          }
+        ]
+      },
+      "elapsed_ms": 309,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "operations"
+        ],
+        "field_types": {
+          "operations": "list"
+        }
+      }
+    },
+    "GetNewTradeDataWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 300,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "GetBurnDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "burnEs"
+      ],
+      "payload_preview": {
+        "burnEs": 0
+      },
+      "elapsed_ms": 297,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "burnEs"
+        ],
+        "field_types": {
+          "burnEs": "int"
+        }
+      }
+    },
+    "GetMarketPriceWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "itemType",
+        "price"
+      ],
+      "payload_preview": {
+        "itemType": "1",
+        "price": null
+      },
+      "elapsed_ms": 306,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "itemType",
+          "price"
+        ],
+        "field_types": {
+          "itemType": "str",
+          "price": "null"
+        }
+      }
+    },
+    "GetEstPriceWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "coinClass",
+        "itemType",
+        "price"
+      ],
+      "payload_preview": {
+        "coinClass": "",
+        "itemType": "1",
+        "price": 284
+      },
+      "elapsed_ms": 293,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "coinClass",
+          "itemType",
+          "price"
+        ],
+        "field_types": {
+          "coinClass": "str",
+          "itemType": "str",
+          "price": "int"
+        }
+      }
+    },
+    "GetRatesGraphDataWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 298,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "GetBestOfferTradeWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "trade",
+        "userCoins"
+      ],
+      "payload_preview": {
+        "trade": null,
+        "userCoins": 26331
+      },
+      "elapsed_ms": 302,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "trade",
+          "userCoins"
+        ],
+        "field_types": {
+          "trade": "null",
+          "userCoins": "int"
+        }
+      }
+    },
+    "CheckChampRewardIssuedWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "isIssued"
+      ],
+      "payload_preview": {
+        "isIssued": true
+      },
+      "elapsed_ms": 294,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "isIssued"
+        ],
+        "field_types": {
+          "isIssued": "bool"
+        }
+      }
+    },
+    "FetchTradeTableWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 298,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "FetchExchangeTableWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 298,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "FetchArenaTableWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 312,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "FetchUserWorthTableWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 297,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "FetchUserResultMyTableWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 311,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "FetchUserResultNewsTableWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 308,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "FetchChampBestResultTableWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 295,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "FetchLevelStatTableWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 308,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "FetchNftTableWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 296,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "FetchChatMessageTableWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 297,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "SearchUserWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "isActive",
+        "result",
+        "userId"
+      ],
+      "payload_preview": {
+        "isActive": false,
+        "result": [
+          {
+            "country": "UA",
+            "id": 5071,
+            "username": "<REDACTED>"
+          },
+          {
+            "country": "UA",
+            "id": 336987,
+            "username": "<REDACTED>"
+          },
+          {
+            "country": "KR",
+            "id": 1160417,
+            "username": "<REDACTED>"
+          },
+          {
+            "_truncated_total_len": 10
+          }
+        ],
+        "userId": "<REDACTED>"
+      },
+      "elapsed_ms": 303,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "isActive",
+          "result",
+          "userId"
+        ],
+        "field_types": {
+          "isActive": "bool",
+          "result": "list",
+          "userId": "null"
+        }
+      }
+    },
+    "GetUserDetailDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "allTalentPoints",
+        "arenaResults",
+        "canReceivePremiumGift",
+        "customTalentData",
+        "effResults",
+        "noUserStatExp",
+        "popupRandId",
+        "seasonUserStat",
+        "timeResults",
+        "tokensUsed",
+        "user",
+        "userStat"
+      ],
+      "payload_preview": {
+        "allTalentPoints": 0,
+        "arenaResults": [],
+        "canReceivePremiumGift": false,
+        "customTalentData": {},
+        "effResults": {},
+        "noUserStatExp": 0,
+        "popupRandId": null,
+        "seasonUserStat": null,
+        "timeResults": {},
+        "tokensUsed": "<REDACTED>",
+        "user": {
+          "country": "UA",
+          "deletedBy": null,
+          "eliteAt": null,
+          "fromMobile": false,
+          "id": 5071,
+          "info": null,
+          "online": false,
+          "username": "<REDACTED>"
+        },
+        "userStat": null
+      },
+      "elapsed_ms": 303,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "allTalentPoints",
+          "arenaResults",
+          "canReceivePremiumGift",
+          "customTalentData",
+          "effResults",
+          "noUserStatExp",
+          "popupRandId",
+          "seasonUserStat",
+          "timeResults",
+          "tokensUsed",
+          "user",
+          "userStat"
+        ],
+        "field_types": {
+          "allTalentPoints": "int",
+          "arenaResults": "list",
+          "canReceivePremiumGift": "bool",
+          "customTalentData": "dict",
+          "effResults": "dict",
+          "noUserStatExp": "int",
+          "popupRandId": "null",
+          "seasonUserStat": "null",
+          "timeResults": "dict",
+          "tokensUsed": "dict",
+          "user": "dict",
+          "userStat": "null"
+        }
+      }
+    },
+    "GetUserInfoWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "user"
+      ],
+      "payload_preview": {
+        "user": {
+          "country": "UA",
+          "id": 5071,
+          "username": "<REDACTED>"
+        }
+      },
+      "elapsed_ms": 294,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "user"
+        ],
+        "field_types": {
+          "user": "dict"
+        }
+      }
+    },
+    "GetUserItemsWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "ct",
+        "customTalentData",
+        "eq",
+        "items",
+        "tokensUsed",
+        "userCoins",
+        "userId"
+      ],
+      "payload_preview": {
+        "ct": null,
+        "customTalentData": {},
+        "eq": null,
+        "items": {},
+        "tokensUsed": "<REDACTED>",
+        "userCoins": 0,
+        "userId": "<REDACTED>"
+      },
+      "elapsed_ms": 311,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "ct",
+          "customTalentData",
+          "eq",
+          "items",
+          "tokensUsed",
+          "userCoins",
+          "userId"
+        ],
+        "field_types": {
+          "ct": "null",
+          "customTalentData": "dict",
+          "eq": "null",
+          "items": "dict",
+          "tokensUsed": "dict",
+          "userCoins": "int",
+          "userId": "int"
+        }
+      }
+    },
+    "GetStatAggregateWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "aggregate"
+      ],
+      "payload_preview": {
+        "aggregate": {
+          "activityTotal": 0,
+          "bbbvAll": 0,
+          "coinsAll": 0,
+          "eventItems": 0,
+          "expAll": 0,
+          "extraStat": {},
+          "games": 0,
+          "timeAll": 0,
+          "winsAll": 0
+        }
+      },
+      "elapsed_ms": 300,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "aggregate"
+        ],
+        "field_types": {
+          "aggregate": "dict"
+        }
+      }
+    },
+    "GetWorthGraphDataWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 303,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "GetNftWS": {
+      "status": "rpc_error",
+      "response_event": "NotFoundEvent",
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 295,
+      "error_type": "RPCResponseError",
+      "error_message": "RPC failed with protocol error handler 'NotFoundEvent' (req_id=1036)"
+    },
+    "GetRecapWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 297,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "GetNewExchangeDataWS": {
+      "status": "rpc_error",
+      "response_event": "NotFoundEvent",
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 301,
+      "error_type": "RPCResponseError",
+      "error_message": "RPC failed with protocol error handler 'NotFoundEvent' (req_id=1038)"
+    },
+    "GetTradeDetailDataWS": {
+      "status": "skipped_no_sample_id",
+      "required_sample": "trade_id",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 0
+    },
+    "GetExchangeDetailDataWS": {
+      "status": "skipped_no_sample_id",
+      "required_sample": "exchange_id",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 0
+    },
+    "GetArenaDetailDataWS": {
+      "status": "skipped_no_sample_id",
+      "required_sample": "arena_id",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 0
+    },
+    "GetChampLobbiesWS": {
+      "status": "skipped_no_sample_id",
+      "required_sample": "champ_id",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 0
+    },
+    "GetHauntedBoardsWS": {
+      "status": "skipped_no_sample_id",
+      "required_sample": "champ_id",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 0
+    },
+    "GetCustomTalentsDataWS": {
+      "status": "rpc_error",
+      "response_event": "NotFoundEvent",
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 292,
+      "error_type": "RPCResponseError",
+      "error_message": "RPC failed with protocol error handler 'NotFoundEvent' (req_id=1039)"
+    },
+    "GetShopDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "bestSlots",
+        "epPurchaseLimit",
+        "itemMdPrices",
+        "minecoinsMdPrice",
+        "slots"
+      ],
+      "payload_preview": {
+        "bestSlots": [],
+        "epPurchaseLimit": 10000,
+        "itemMdPrices": {
+          "1": 0.084806105456,
+          "10": 0.096776143536,
+          "104": 0.024999980580800003,
+          "111": 0.125414549328,
+          "112": 0.220370374136,
+          "113": 0.42142276898399994,
+          "114": 0.7172668639920001,
+          "115": 1.180823031,
+          "116": 1.793413048,
+          "116727928": 32.6050653516,
+          "117": 1.49476,
+          "118": 1.431382176,
+          "121": 0.128399884,
+          "122": 0.24211554471199997,
+          "123": 0.494852853984,
+          "_truncated_total_keys": 172
+        },
+        "minecoinsMdPrice": 0.298952,
+        "slots": [
+          {
+            "createdAt": "2026-12-29T08:00:44.478Z",
+            "day": "2026-12-29T08:00:44.478Z",
+            "id": 5026346,
+            "itemType": "116727928",
+            "series": [
+              "73937665",
+              "96779021",
+              "118252577",
+              {
+                "_truncated_total_len": 5
+              }
+            ],
+            "seriesAmount": [
+              1,
+              1,
+              1,
+              {
+                "_truncated_total_len": 5
+              }
+            ],
+            "slot": 0,
+            "userId": "<REDACTED>"
+          },
+          {
+            "createdAt": "2026-12-29T08:00:44.478Z",
+            "day": "2026-12-29T08:00:44.478Z",
+            "id": 5026347,
+            "itemType": "33043159",
+            "series": [
+              "57130810",
+              "136873781",
+              "159838137",
+              {
+                "_truncated_total_len": 5
+              }
+            ],
+            "seriesAmount": [
+              1,
+              1,
+              1,
+              {
+                "_truncated_total_len": 5
+              }
+            ],
+            "slot": 1,
+            "userId": "<REDACTED>"
+          },
+          {
+            "createdAt": "2026-12-29T08:00:44.479Z",
+            "day": "2026-12-29T08:00:44.479Z",
+            "id": 5026348,
+            "itemType": "204205045",
+            "series": [
+              "204205045",
+              "61261511",
+              "183784542",
+              {
+                "_truncated_total_len": 5
+              }
+            ],
+            "seriesAmount": [
+              1,
+              1,
+              1,
+              {
+                "_truncated_total_len": 5
+              }
+            ],
+            "slot": 2,
+            "userId": "<REDACTED>"
+          }
+        ]
+      },
+      "elapsed_ms": 301,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "bestSlots",
+          "epPurchaseLimit",
+          "itemMdPrices",
+          "minecoinsMdPrice",
+          "slots"
+        ],
+        "field_types": {
+          "bestSlots": "list",
+          "epPurchaseLimit": "int",
+          "itemMdPrices": "dict",
+          "minecoinsMdPrice": "float",
+          "slots": "list"
+        }
+      }
+    },
+    "GetEventShopDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "bonuses",
+        "isFreeResetAvailable",
+        "pack2Percents",
+        "pack3Percents",
+        "resourceType",
+        "shopSlots",
+        "userItems"
+      ],
+      "payload_preview": {
+        "bonuses": {
+          "1": 20,
+          "11": 16,
+          "140": 2.5,
+          "2": 84,
+          "3": 78,
+          "35": 56,
+          "4": 64,
+          "5": 2,
+          "6": 2,
+          "9": 20
+        },
+        "isFreeResetAvailable": false,
+        "pack2Percents": [
+          59,
+          25,
+          11,
+          {
+            "_truncated_total_len": 4
+          }
+        ],
+        "pack3Percents": [
+          57,
+          26,
+          11,
+          {
+            "_truncated_total_len": 4
+          }
+        ],
+        "resourceType": "546",
+        "shopSlots": [
+          {
+            "amount": 1000000,
+            "createdAt": "2026-12-04T00:28:53.000Z",
+            "id": 28520088,
+            "itemType": "16",
+            "perfectPrices": null,
+            "priceItems": {
+              "546": 1
+            },
+            "season": 24323,
+            "series": null,
+            "seriesAmount": null,
+            "slot": 0,
+            "specialItemType": null,
+            "userId": "<REDACTED>"
+          },
+          {
+            "amount": 1000,
+            "createdAt": "2026-12-04T00:28:53.000Z",
+            "id": 28520089,
+            "itemType": "10",
+            "perfectPrices": null,
+            "priceItems": {
+              "546": 5
+            },
+            "season": 24323,
+            "series": null,
+            "seriesAmount": null,
+            "slot": 1,
+            "specialItemType": null,
+            "userId": "<REDACTED>"
+          },
+          {
+            "amount": 20,
+            "createdAt": "2026-12-04T00:28:53.000Z",
+            "id": 28520090,
+            "itemType": null,
+            "perfectPrices": null,
+            "priceItems": {
+              "546": 50
+            },
+            "season": 24323,
+            "series": null,
+            "seriesAmount": null,
+            "slot": 2,
+            "specialItemType": "100",
+            "userId": "<REDACTED>"
+          },
+          {
+            "_truncated_total_len": 18
+          }
+        ],
+        "userItems": {
+          "1": 9,
+          "10": 4,
+          "15": 21,
+          "152988362": 1,
+          "153020385": 1,
+          "156": 1,
+          "16": 230,
+          "1613235908": 1,
+          "2": 7,
+          "32": 3,
+          "4": 11,
+          "42": 234,
+          "44": 10,
+          "45": 22,
+          "46": 81,
+          "_truncated_total_keys": 50
+        }
+      },
+      "elapsed_ms": 295,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "bonuses",
+          "isFreeResetAvailable",
+          "pack2Percents",
+          "pack3Percents",
+          "resourceType",
+          "shopSlots",
+          "userItems"
+        ],
+        "field_types": {
+          "bonuses": "dict",
+          "isFreeResetAvailable": "bool",
+          "pack2Percents": "list",
+          "pack3Percents": "list",
+          "resourceType": "str",
+          "shopSlots": "list",
+          "userItems": "dict"
+        }
+      }
+    },
+    "GetDifficultyWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "avg3bv",
+        "difficulty",
+        "isDuelNg",
+        "level",
+        "min3bv",
+        "mines",
+        "sizeX",
+        "sizeY",
+        "ticketRate",
+        "winRate"
+      ],
+      "payload_preview": {
+        "avg3bv": 15.59,
+        "difficulty": 1,
+        "isDuelNg": false,
+        "level": 1,
+        "min3bv": 5,
+        "mines": 10,
+        "sizeX": 9,
+        "sizeY": 9,
+        "ticketRate": "<REDACTED>",
+        "winRate": 91.65
+      },
+      "elapsed_ms": 308,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "avg3bv",
+          "difficulty",
+          "isDuelNg",
+          "level",
+          "min3bv",
+          "mines",
+          "sizeX",
+          "sizeY",
+          "ticketRate",
+          "winRate"
+        ],
+        "field_types": {
+          "avg3bv": "float",
+          "difficulty": "int",
+          "isDuelNg": "bool",
+          "level": "int",
+          "min3bv": "int",
+          "mines": "int",
+          "sizeX": "int",
+          "sizeY": "int",
+          "ticketRate": "int",
+          "winRate": "float"
+        }
+      }
+    },
+    "GetMinesLimitWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "height",
+        "mines",
+        "width"
+      ],
+      "payload_preview": {
+        "height": 9,
+        "mines": 10,
+        "width": 9
+      },
+      "elapsed_ms": 300,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "height",
+          "mines",
+          "width"
+        ],
+        "field_types": {
+          "height": "int",
+          "mines": "int",
+          "width": "int"
+        }
+      }
+    },
+    "GetRanksTableWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "ranksCount"
+      ],
+      "payload_preview": {
+        "ranksCount": {
+          "count1": 11268955,
+          "count100": 953640,
+          "count1000": 1412,
+          "count1100": 362,
+          "count1200": 3,
+          "count200": 241650,
+          "count300": 102830,
+          "count400": 64025,
+          "count500": 42085,
+          "count600": 27203,
+          "count700": 15824,
+          "count800": 8202,
+          "count900": 3559
+        }
+      },
+      "elapsed_ms": 643,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "ranksCount"
+        ],
+        "field_types": {
+          "ranksCount": "dict"
+        }
+      }
+    },
+    "GetHofTableWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "result"
+      ],
+      "payload_preview": {
+        "result": [
+          {
+            "prefix": [
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 2
+                }
+              ],
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 4
+                }
+              ]
+            ],
+            "user": {
+              "country": "BH",
+              "id": 884096,
+              "username": "<REDACTED>"
+            }
+          },
+          {
+            "prefix": [
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 2
+                }
+              ],
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 4
+                }
+              ]
+            ],
+            "user": {
+              "country": "PL",
+              "id": 1258417,
+              "username": "<REDACTED>"
+            }
+          },
+          {
+            "prefix": [
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 2
+                }
+              ],
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 4
+                }
+              ]
+            ],
+            "user": {
+              "country": "GB",
+              "id": 733893,
+              "username": "<REDACTED>"
+            }
+          },
+          {
+            "_truncated_total_len": 85
+          }
+        ]
+      },
+      "elapsed_ms": 313,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "result"
+        ],
+        "field_types": {
+          "result": "list"
+        }
+      }
+    },
+    "GetTalentPointsTableWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "expToTp"
+      ],
+      "payload_preview": {
+        "expToTp": [
+          [
+            0,
+            0
+          ],
+          [
+            100000,
+            10
+          ],
+          [
+            250000,
+            20
+          ],
+          {
+            "_truncated_total_len": 15
+          }
+        ]
+      },
+      "elapsed_ms": 300,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "expToTp"
+        ],
+        "field_types": {
+          "expToTp": "list"
+        }
+      }
+    },
+    "GetMercySystemWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "mercySystem"
+      ],
+      "payload_preview": {
+        "mercySystem": null
+      },
+      "elapsed_ms": 294,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "mercySystem"
+        ],
+        "field_types": {
+          "mercySystem": "null"
+        }
+      }
+    },
+    "GetScoresTableWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "scores"
+      ],
+      "payload_preview": {
+        "scores": {
+          "arenaScore": {
+            "1": 1,
+            "10": 1,
+            "100": 80,
+            "11": 1.2,
+            "12": 1.4,
+            "13": 1.6,
+            "14": 1.8,
+            "15": 2,
+            "16": 2.2,
+            "17": 2.4,
+            "18": 2.6,
+            "19": 2.8,
+            "2": 1,
+            "20": 3,
+            "21": 3.2,
+            "_truncated_total_keys": 100
+          },
+          "coinsSeasonScore": {
+            "1": 50,
+            "10": 500,
+            "100": 500000,
+            "101": 550000,
+            "102": 600000,
+            "103": 650000,
+            "104": 700000,
+            "105": 750000,
+            "106": 800000,
+            "107": 850000,
+            "108": 900000,
+            "109": 950000,
+            "11": 550,
+            "110": 1000000,
+            "111": 1100000,
+            "_truncated_total_keys": 150
+          },
+          "diffScore": {
+            "1": 1000,
+            "10": 1000,
+            "100": 100000,
+            "11": 1000,
+            "12": 1000,
+            "13": 1000,
+            "14": 1000,
+            "15": 1000,
+            "16": 1000,
+            "17": 1000,
+            "18": 1000,
+            "19": 1000,
+            "2": 1000,
+            "20": 1000,
+            "21": 1000,
+            "_truncated_total_keys": 100
+          },
+          "effScore": {
+            "10": 100,
+            "100": 170,
+            "12": 101,
+            "14": 102,
+            "16": 103,
+            "18": 104,
+            "20": 105,
+            "22": 106,
+            "24": 107,
+            "26": 108,
+            "28": 109,
+            "30": 110,
+            "31": 111,
+            "32": 112,
+            "33": 113,
+            "_truncated_total_keys": 71
+          },
+          "endScore": {
+            "100": {
+              "level": 3,
+              "time": 68400000
+            },
+            "20": {
+              "level": 1,
+              "time": 1
+            },
+            "21": {
+              "level": 1,
+              "time": 1
+            },
+            "22": {
+              "level": 1,
+              "time": 1
+            },
+            "23": {
+              "level": 1,
+              "time": 1
+            },
+            "24": {
+              "level": 1,
+              "time": 1
+            },
+            "25": {
+              "level": 1,
+              "time": 1
+            },
+            "26": {
+              "level": 1,
+              "time": 1
+            },
+            "27": {
+              "level": 1,
+              "time": 1
+            },
+            "28": {
+              "level": 1,
+              "time": 1
+            },
+            "29": {
+              "level": 1,
+              "time": 1
+            },
+            "30": {
+              "level": 1,
+              "time": 1
+            },
+            "31": {
+              "level": 1,
+              "time": 1
+            },
+            "32": {
+              "level": 1,
+              "time": 1
+            },
+            "33": {
+              "level": 1,
+              "time": 1
+            },
+            "_truncated_total_keys": 81
+          },
+          "expScore": {
+            "1": 500,
+            "10": 5000,
+            "100": 5000000,
+            "101": 5500000,
+            "102": 6000000,
+            "103": 6500000,
+            "104": 7000000,
+            "105": 7500000,
+            "106": 8000000,
+            "107": 8500000,
+            "108": 9000000,
+            "109": 9500000,
+            "11": 5500,
+            "110": 10000000,
+            "111": 11000000,
+            "_truncated_total_keys": 150
+          },
+          "masteryScore": {
+            "1": 20,
+            "10": 63,
+            "100": 100,
+            "11": 65,
+            "12": 67,
+            "13": 68,
+            "14": 69,
+            "15": 71,
+            "16": 73,
+            "17": 74,
+            "18": 75,
+            "19": 76,
+            "2": 25,
+            "20": 77,
+            "21": 78,
+            "_truncated_total_keys": 40
+          },
+          "qualityScore": {
+            "1": 1,
+            "10": 5,
+            "100": 60,
+            "101": 62,
+            "102": 64,
+            "103": 66,
+            "104": 68,
+            "105": 70,
+            "106": 72,
+            "107": 74,
+            "108": 76,
+            "109": 78,
+            "11": 5.5,
+            "110": 80,
+            "111": 82,
+            "_truncated_total_keys": 150
+          },
+          "rewardsScore": {
+            "1": 1,
+            "10": 2,
+            "100": 20,
+            "11": 2.1999999999999993,
+            "12": 2.3999999999999986,
+            "13": 2.6000000000000014,
+            "14": 2.8000000000000007,
+            "15": 3,
+            "16": 3.1999999999999993,
+            "17": 3.3999999999999986,
+            "18": 3.6000000000000014,
+            "19": 3.8000000000000007,
+            "2": 1,
+            "20": 4,
+            "21": 4.199999999999999,
+            "_truncated_total_keys": 100
+          },
+          "timeScore": {
+            "1": 3100000,
+            "10": 45850,
+            "100": 600,
+            "11": 43100,
+            "12": 40350,
+            "13": 37600,
+            "14": 34850,
+            "15": 32100,
+            "16": 29350,
+            "17": 26600,
+            "18": 23850,
+            "19": 21100,
+            "2": 3054800,
+            "20": 18350,
+            "21": 17440,
+            "_truncated_total_keys": 100
+          },
+          "winsScore": {
+            "1": 1,
+            "10": 10,
+            "100": 100000,
+            "11": 19,
+            "12": 28,
+            "13": 37,
+            "14": 46,
+            "15": 55,
+            "16": 64,
+            "17": 73,
+            "18": 82,
+            "19": 91,
+            "2": 2,
+            "20": 100,
+            "21": 140,
+            "_truncated_total_keys": 100
+          },
+          "wsScore": {
+            "1": 5,
+            "10": 16,
+            "100": 100,
+            "11": 18,
+            "12": 20,
+            "13": 21,
+            "14": 22,
+            "15": 23,
+            "16": 24,
+            "17": 25,
+            "18": 26,
+            "19": 27,
+            "2": 6,
+            "20": 28,
+            "21": 29,
+            "_truncated_total_keys": 80
+          }
+        }
+      },
+      "elapsed_ms": 1768,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "scores"
+        ],
+        "field_types": {
+          "scores": "dict"
+        }
+      }
+    },
+    "GetWalletDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "activeWithdrawal",
+        "balance",
+        "operations"
+      ],
+      "payload_preview": {
+        "activeWithdrawal": null,
+        "balance": null,
+        "operations": []
+      },
+      "elapsed_ms": 370,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "activeWithdrawal",
+          "balance",
+          "operations"
+        ],
+        "field_types": {
+          "activeWithdrawal": "null",
+          "balance": "null",
+          "operations": "list"
+        }
+      }
+    },
+    "GetSessionsWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "sessions"
+      ],
+      "payload_preview": {
+        "sessions": "<REDACTED>"
+      },
+      "elapsed_ms": 339,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "sessions"
+        ],
+        "field_types": {
+          "sessions": "list"
+        }
+      }
+    },
+    "GetEquipmentDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "actualBoosts",
+        "availableEqItems",
+        "bonuses",
+        "eliteAdded",
+        "refreshment",
+        "slots",
+        "userStat"
+      ],
+      "payload_preview": {
+        "actualBoosts": {
+          "1061898497": 1804914269994,
+          "152988362": 1800905346817,
+          "153020385": 1799748654282,
+          "1613235908": 1810098273149,
+          "1695412846": 1799695148768,
+          "20896787": 1798699470452,
+          "53947111": 1800440516754,
+          "702494209": 1804914276020,
+          "81924574": 1798699473924,
+          "91683937": 1799692759685
+        },
+        "availableEqItems": {
+          "152988362": 1,
+          "153020385": 1,
+          "1613235908": 1,
+          "53947111": 1,
+          "702494209": 1
+        },
+        "bonuses": {
+          "1": 20,
+          "11": 16,
+          "140": 2.5,
+          "2": 84,
+          "3": 78,
+          "35": 56,
+          "4": 64,
+          "5": 2,
+          "6": 2,
+          "9": 20
+        },
+        "eliteAdded": false,
+        "refreshment": {
+          "id": 5299466,
+          "refreshPrice": 0,
+          "refreshesAt": "2026-12-29T12:00:00.000Z",
+          "refreshments": 0,
+          "userId": "<REDACTED>"
+        },
+        "slots": [
+          {
+            "createdAt": "2026-12-29T08:00:53.609Z",
+            "gemType": "10",
+            "id": 76581006,
+            "isSold": false,
+            "itemType": "184387249",
+            "price": [
+              2000,
+              3,
+              0,
+              {
+                "_truncated_total_len": 5
+              }
+            ],
+            "quality": 20,
+            "refreshesAt": "2026-12-29T12:00:00.000Z",
+            "slot": 4,
+            "userId": "<REDACTED>"
+          },
+          {
+            "createdAt": "2026-12-29T08:00:53.609Z",
+            "gemType": "2",
+            "id": 76581005,
+            "isSold": false,
+            "itemType": "20712673",
+            "price": [
+              7000,
+              16,
+              0,
+              {
+                "_truncated_total_len": 5
+              }
+            ],
+            "quality": 33,
+            "refreshesAt": "2026-12-29T12:00:00.000Z",
+            "slot": 3,
+            "userId": "<REDACTED>"
+          },
+          {
+            "createdAt": "2026-12-29T08:00:53.607Z",
+            "gemType": "6",
+            "id": 76581002,
+            "isSold": false,
+            "itemType": "102520700",
+            "price": [
+              9000,
+              20,
+              0,
+              {
+                "_truncated_total_len": 5
+              }
+            ],
+            "quality": 35,
+            "refreshesAt": "2026-12-29T12:00:00.000Z",
+            "slot": 0,
+            "userId": "<REDACTED>"
+          },
+          {
+            "_truncated_total_len": 10
+          }
+        ],
+        "userStat": {
+          "activityTotal": 1353,
+          "arenaCoinsAll": 467,
+          "arenaDuration": 13848458,
+          "arenaPoints": 10,
+          "bank": null,
+          "bbbvActive": 320599,
+          "bbbvAll": 318005,
+          "boosts": {
+            "1061898497": 1804914269994,
+            "152988362": 1800905346817,
+            "153020385": 1799748654282,
+            "1613235908": 1810098273149,
+            "1695412846": 1799695148768,
+            "20896787": 1798699470452,
+            "53947111": 1800440516754,
+            "702494209": 1804914276020,
+            "81924574": 1798699473924,
+            "91683937": 1799692759685
+          },
+          "coins": 26331,
+          "coinsAll": 45480,
+          "coinsSeason": 35774,
+          "country": "VN",
+          "ct": null,
+          "ctData": null,
+          "diff": 1012,
+          "_truncated_total_keys": 102
+        }
+      },
+      "elapsed_ms": 310,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "actualBoosts",
+          "availableEqItems",
+          "bonuses",
+          "eliteAdded",
+          "refreshment",
+          "slots",
+          "userStat"
+        ],
+        "field_types": {
+          "actualBoosts": "dict",
+          "availableEqItems": "dict",
+          "bonuses": "dict",
+          "eliteAdded": "bool",
+          "refreshment": "dict",
+          "slots": "list",
+          "userStat": "dict"
+        }
+      }
+    },
+    "GetTalentsDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "hpValue",
+        "isFreeResetAvailable",
+        "mercySystem",
+        "nextExp",
+        "resetPrice",
+        "talentPoints",
+        "userExp",
+        "userItems",
+        "userTalents"
+      ],
+      "payload_preview": {
+        "hpValue": 66.90032000000001,
+        "isFreeResetAvailable": false,
+        "mercySystem": null,
+        "nextExp": 24770,
+        "resetPrice": 100,
+        "talentPoints": 32,
+        "userExp": 500230,
+        "userItems": {
+          "1": 9,
+          "10": 4,
+          "15": 21,
+          "152988362": 1,
+          "153020385": 1,
+          "156": 1,
+          "16": 230,
+          "1613235908": 1,
+          "2": 7,
+          "32": 3,
+          "4": 11,
+          "42": 234,
+          "44": 10,
+          "45": 22,
+          "46": 81,
+          "_truncated_total_keys": 50
+        },
+        "userTalents": {
+          "95": 1
+        }
+      },
+      "elapsed_ms": 298,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "hpValue",
+          "isFreeResetAvailable",
+          "mercySystem",
+          "nextExp",
+          "resetPrice",
+          "talentPoints",
+          "userExp",
+          "userItems",
+          "userTalents"
+        ],
+        "field_types": {
+          "hpValue": "float",
+          "isFreeResetAvailable": "bool",
+          "mercySystem": "null",
+          "nextExp": "int",
+          "resetPrice": "int",
+          "talentPoints": "int",
+          "userExp": "int",
+          "userItems": "dict",
+          "userTalents": "dict"
+        }
+      }
+    },
+    "GetQuestsWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "allGlobalQuests",
+        "allowFriendQuests",
+        "bonuses",
+        "champQuests",
+        "clubQuests",
+        "dailyLoginReward",
+        "dailyQuests",
+        "friendQuestExchanges",
+        "globalPositions",
+        "newFriendQuests",
+        "receivedFriendQuests",
+        "replacesAvailable",
+        "seasonQuests",
+        "sentFriendQuests",
+        "userGlobalQuests",
+        "userStat",
+        "wheelQuests"
+      ],
+      "payload_preview": {
+        "allGlobalQuests": [
+          [
+            "id",
+            "createdAt",
+            "period",
+            {
+              "_truncated_total_len": 11
+            }
+          ],
+          [
+            [
+              15000,
+              "2026-12-29T08:00:00.000Z",
+              10,
+              {
+                "_truncated_total_len": 11
+              }
+            ],
+            [
+              14999,
+              "2026-12-29T08:00:00.000Z",
+              10,
+              {
+                "_truncated_total_len": 11
+              }
+            ],
+            [
+              14998,
+              "2026-12-29T07:00:00.000Z",
+              10,
+              {
+                "_truncated_total_len": 11
+              }
+            ],
+            {
+              "_truncated_total_len": 1218
+            }
+          ]
+        ],
+        "allowFriendQuests": true,
+        "bonuses": {
+          "1": 20,
+          "11": 16,
+          "140": 2.5,
+          "2": 84,
+          "3": 78,
+          "35": 56,
+          "4": 64,
+          "5": 2,
+          "6": 2,
+          "9": 20
+        },
+        "champQuests": [],
+        "clubQuests": [],
+        "dailyLoginReward": null,
+        "dailyQuests": [
+          {
+            "bonus": 0,
+            "coins": 0,
+            "completed": 0,
+            "createdAt": "2026-12-27T07:53:18.000Z",
+            "daynum": 2432327,
+            "exp": 0,
+            "expiresAt": null,
+            "friendQuestId": null,
+            "globalQuestId": null,
+            "id": 191283044,
+            "isElite": 0,
+            "items": null,
+            "level": 4,
+            "operationId": null,
+            "options": null,
+            "_truncated_total_keys": 24
+          },
+          {
+            "bonus": 0,
+            "coins": 0,
+            "completed": 0,
+            "createdAt": "2026-12-28T05:57:48.000Z",
+            "daynum": 2432328,
+            "exp": 0,
+            "expiresAt": null,
+            "friendQuestId": null,
+            "globalQuestId": null,
+            "id": 191338082,
+            "isElite": 0,
+            "items": null,
+            "level": 7,
+            "operationId": null,
+            "options": null,
+            "_truncated_total_keys": 24
+          },
+          {
+            "bonus": 0,
+            "coins": 0,
+            "completed": 0,
+            "createdAt": "2026-12-28T05:57:48.000Z",
+            "daynum": 2432328,
+            "exp": 0,
+            "expiresAt": null,
+            "friendQuestId": null,
+            "globalQuestId": null,
+            "id": 191338083,
+            "isElite": 0,
+            "items": null,
+            "level": 4,
+            "operationId": null,
+            "options": null,
+            "_truncated_total_keys": 24
+          },
+          {
+            "_truncated_total_len": 5
+          }
+        ],
+        "friendQuestExchanges": {},
+        "globalPositions": {
+          "14941": {
+            "count": 721,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "14942": {
+            "count": 107,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "14943": {
+            "count": 320,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "14944": {
+            "count": 66,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "14945": {
+            "count": 283,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "14946": {
+            "count": 76,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "14947": {
+            "count": 514,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "14948": {
+            "count": 315,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "14949": {
+            "count": 483,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "14950": {
+            "count": 115,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "14951": {
+            "count": 180,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "14952": {
+            "count": 50,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "14953": {
+            "count": 134,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "14954": {
+            "count": 38,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "14955": {
+            "count": 705,
+            "positions": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 9
+              },
+              {
+                "_truncated_total_len": 5
+              }
+            ]
+          },
+          "_truncated_total_keys": 60
+        },
+        "newFriendQuests": [
+          [],
+          []
+        ],
+        "receivedFriendQuests": [
+          [],
+          []
+        ],
+        "replacesAvailable": 1,
+        "seasonQuests": [
+          {
+            "bonus": 0,
+            "coins": 558,
+            "completed": 1,
+            "createdAt": "2026-12-15T05:54:45.000Z",
+            "daynum": null,
+            "exp": 3600,
+            "expiresAt": null,
+            "friendQuestId": null,
+            "globalQuestId": null,
+            "id": 189070760,
+            "isElite": 0,
+            "items": {
+              "8": 3
+            },
+            "level": 3,
+            "operationId": 196145613,
+            "options": {
+              "level": 2
+            },
+            "_truncated_total_keys": 24
+          },
+          {
+            "bonus": 0,
+            "coins": 930,
+            "completed": 1,
+            "createdAt": "2026-12-01T06:35:49.000Z",
+            "daynum": null,
+            "exp": 6000,
+            "expiresAt": null,
+            "friendQuestId": null,
+            "globalQuestId": null,
+            "id": 189070761,
+            "isElite": 0,
+            "items": {
+              "8": 5
+            },
+            "level": 5,
+            "operationId": 196189669,
+            "options": null,
+            "_truncated_total_keys": 24
+          },
+          {
+            "bonus": 0,
+            "coins": 900,
+            "completed": 1,
+            "createdAt": "2026-12-01T06:35:49.000Z",
+            "daynum": null,
+            "exp": 9630,
+            "expiresAt": null,
+            "friendQuestId": null,
+            "globalQuestId": null,
+            "id": 189070762,
+            "isElite": 1,
+            "items": {
+              "8": 5
+            },
+            "level": 3,
+            "operationId": 195668426,
+            "options": {
+              "level": 1
+            },
+            "_truncated_total_keys": 24
+          },
+          {
+            "_truncated_total_len": 5
+          }
+        ],
+        "sentFriendQuests": [
+          [],
+          []
+        ],
+        "userGlobalQuests": [
+          [
+            "id",
+            "createdAt",
+            "userId",
+            {
+              "_truncated_total_len": 24
+            }
+          ],
+          [
+            [
+              191339263,
+              "2026-12-28T06:19:28.000Z",
+              36688562,
+              {
+                "_truncated_total_len": 24
+              }
+            ],
+            [
+              191339248,
+              "2026-12-28T06:19:17.000Z",
+              36688562,
+              {
+                "_truncated_total_len": 24
+              }
+            ],
+            [
+              191283167,
+              "2026-12-27T07:55:35.000Z",
+              36688562,
+              {
+                "_truncated_total_len": 24
+              }
+            ],
+            {
+              "_truncated_total_len": 78
+            }
+          ]
+        ],
+        "_truncated_total_keys": 17
+      },
+      "elapsed_ms": 1628,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "allGlobalQuests",
+          "allowFriendQuests",
+          "bonuses",
+          "champQuests",
+          "clubQuests",
+          "dailyLoginReward",
+          "dailyQuests",
+          "friendQuestExchanges",
+          "globalPositions",
+          "newFriendQuests",
+          "receivedFriendQuests",
+          "replacesAvailable",
+          "seasonQuests",
+          "sentFriendQuests",
+          "userGlobalQuests",
+          "userStat",
+          "wheelQuests"
+        ],
+        "field_types": {
+          "allGlobalQuests": "list",
+          "allowFriendQuests": "bool",
+          "bonuses": "dict",
+          "champQuests": "list",
+          "clubQuests": "list",
+          "dailyLoginReward": "null",
+          "dailyQuests": "list",
+          "friendQuestExchanges": "dict",
+          "globalPositions": "dict",
+          "newFriendQuests": "list",
+          "receivedFriendQuests": "list",
+          "replacesAvailable": "int",
+          "seasonQuests": "list",
+          "sentFriendQuests": "list",
+          "userGlobalQuests": "list",
+          "userStat": "dict",
+          "wheelQuests": "list"
+        }
+      }
+    },
+    "GetArenaDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "arenaDisabled",
+        "bestPoints",
+        "bonuses",
+        "eventItems",
+        "score",
+        "tickets",
+        "userItems"
+      ],
+      "payload_preview": {
+        "arenaDisabled": false,
+        "bestPoints": {
+          "1": 3,
+          "2": 2,
+          "5": 1,
+          "6": 2,
+          "7": 1,
+          "8": 1
+        },
+        "bonuses": {
+          "1": 20,
+          "11": 16,
+          "140": 2.5,
+          "2": 84,
+          "3": 78,
+          "35": 56,
+          "4": 64,
+          "5": 2,
+          "6": 2,
+          "9": 20
+        },
+        "eventItems": 769,
+        "score": 614,
+        "tickets": "<REDACTED>",
+        "userItems": {
+          "1": 9,
+          "10": 4,
+          "15": 21,
+          "152988362": 1,
+          "153020385": 1,
+          "156": 1,
+          "16": 230,
+          "1613235908": 1,
+          "2": 7,
+          "32": 3,
+          "4": 11,
+          "42": 234,
+          "44": 10,
+          "45": 22,
+          "46": 81,
+          "_truncated_total_keys": 50
+        }
+      },
+      "elapsed_ms": 314,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "arenaDisabled",
+          "bestPoints",
+          "bonuses",
+          "eventItems",
+          "score",
+          "tickets",
+          "userItems"
+        ],
+        "field_types": {
+          "arenaDisabled": "bool",
+          "bestPoints": "dict",
+          "bonuses": "dict",
+          "eventItems": "int",
+          "score": "int",
+          "tickets": "dict",
+          "userItems": "dict"
+        }
+      }
+    },
+    "CheckActiveArenaWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "activeArenaExpired",
+        "activeArenaId"
+      ],
+      "payload_preview": {
+        "activeArenaExpired": false,
+        "activeArenaId": null
+      },
+      "elapsed_ms": 296,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "activeArenaExpired",
+          "activeArenaId"
+        ],
+        "field_types": {
+          "activeArenaExpired": "bool",
+          "activeArenaId": "null"
+        }
+      }
+    },
+    "CheckSpecialOffersWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "specialOffers"
+      ],
+      "payload_preview": {
+        "specialOffers": [
+          {
+            "createdAt": "2026-12-29T08:00:55.000Z",
+            "eqReached": null,
+            "expReached": 500000,
+            "expiresAt": "2026-12-30T08:00:55.000Z",
+            "id": 743215,
+            "isBought": false,
+            "product": 3015,
+            "turboBoost": null,
+            "userId": "<REDACTED>"
+          }
+        ]
+      },
+      "elapsed_ms": 300,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "specialOffers"
+        ],
+        "field_types": {
+          "specialOffers": "list"
+        }
+      }
+    },
+    "CheckExchangesExistWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "exchangesExist"
+      ],
+      "payload_preview": {
+        "exchangesExist": true
+      },
+      "elapsed_ms": 289,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "exchangesExist"
+        ],
+        "field_types": {
+          "exchangesExist": "bool"
+        }
+      }
+    },
+    "CheckSuccessExchangesWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "count"
+      ],
+      "payload_preview": {
+        "count": 0
+      },
+      "elapsed_ms": 299,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "count"
+        ],
+        "field_types": {
+          "count": "int"
+        }
+      }
+    },
+    "CheckSuccessTradesWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "count"
+      ],
+      "payload_preview": {
+        "count": 0
+      },
+      "elapsed_ms": 292,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "count"
+        ],
+        "field_types": {
+          "count": "int"
+        }
+      }
+    },
+    "GetActiveDuelWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "activeDuelId",
+        "activeLobbyCode",
+        "activeServer"
+      ],
+      "payload_preview": {
+        "activeDuelId": null,
+        "activeLobbyCode": null,
+        "activeServer": null
+      },
+      "elapsed_ms": 306,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "activeDuelId",
+          "activeLobbyCode",
+          "activeServer"
+        ],
+        "field_types": {
+          "activeDuelId": "null",
+          "activeLobbyCode": "null",
+          "activeServer": "null"
+        }
+      }
+    },
+    "GetPvpDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "activeDuelId",
+        "activeLobbyCode",
+        "activeServer",
+        "mmr"
+      ],
+      "payload_preview": {
+        "activeDuelId": null,
+        "activeLobbyCode": null,
+        "activeServer": null,
+        "mmr": 1485
+      },
+      "elapsed_ms": 291,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "activeDuelId",
+          "activeLobbyCode",
+          "activeServer",
+          "mmr"
+        ],
+        "field_types": {
+          "activeDuelId": "null",
+          "activeLobbyCode": "null",
+          "activeServer": "null",
+          "mmr": "int"
+        }
+      }
+    },
+    "GetWheelDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "activity",
+        "attempts",
+        "initRender",
+        "resetPending",
+        "userItems"
+      ],
+      "payload_preview": {
+        "activity": 21,
+        "attempts": 0,
+        "initRender": true,
+        "resetPending": true,
+        "userItems": {
+          "1": 9,
+          "10": 4,
+          "15": 21,
+          "152988362": 1,
+          "153020385": 1,
+          "156": 1,
+          "16": 230,
+          "1613235908": 1,
+          "2": 7,
+          "32": 3,
+          "4": 11,
+          "42": 234,
+          "44": 10,
+          "45": 22,
+          "46": 81,
+          "_truncated_total_keys": 50
+        }
+      },
+      "elapsed_ms": 297,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "activity",
+          "attempts",
+          "initRender",
+          "resetPending",
+          "userItems"
+        ],
+        "field_types": {
+          "activity": "int",
+          "attempts": "int",
+          "initRender": "bool",
+          "resetPending": "bool",
+          "userItems": "dict"
+        }
+      }
+    },
+    "GetSendFriendQuestDataWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "favoriteContacts",
+        "friendData",
+        "isFull",
+        "isIncognito"
+      ],
+      "payload_preview": {
+        "favoriteContacts": [],
+        "friendData": null,
+        "isFull": false,
+        "isIncognito": false
+      },
+      "elapsed_ms": 297,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "favoriteContacts",
+          "friendData",
+          "isFull",
+          "isIncognito"
+        ],
+        "field_types": {
+          "favoriteContacts": "list",
+          "friendData": "null",
+          "isFull": "bool",
+          "isIncognito": "bool"
+        }
+      }
+    }
+  }
+}

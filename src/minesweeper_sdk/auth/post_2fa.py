@@ -26,12 +26,12 @@ class PendingPost2FAAuthorization:
     @property
     def session_id(self) -> int | None:
         sid = self._credentials.get("sessionId")
-        return sid if isinstance(sid, int) else None
+        return sid if isinstance(sid, int) and not isinstance(sid, bool) else None
 
     @property
     def ticket_expires_at_ms(self) -> int | None:
         val = self._credentials.get("ticketExpiresAt")
-        return val if isinstance(val, int) else None
+        return val if isinstance(val, int) and not isinstance(val, bool) else None
 
     def to_safe_dict(self) -> dict[str, Any]:
         return {

@@ -42,8 +42,10 @@
   },
   "runtime_verification": {
     "status": "runtime-response-verified",
-    "run2_classification": "static-only",
-    "selective_6s_check": null
+    "verified_at": "2026-12-29T08:00:10.182465Z",
+    "source": "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+    "response_event": "ApiEvent",
+    "payload_type": "dict"
   },
   "mapping_completeness": "complete",
   "confidence": "high"

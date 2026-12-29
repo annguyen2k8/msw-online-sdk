@@ -42,12 +42,10 @@
   },
   "runtime_verification": {
     "status": "runtime-response-verified",
-    "run2_classification": "runtime-invoked",
-    "selective_6s_check": {
-      "status": "timeout_6s",
-      "request_sent": null,
-      "note": "No response within 6s; not proof of non-support"
-    }
+    "verified_at": "2026-12-29T08:00:10.182465Z",
+    "source": "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+    "response_event": "ApiEvent",
+    "payload_type": "dict"
   },
   "mapping_completeness": "complete",
   "confidence": "high"

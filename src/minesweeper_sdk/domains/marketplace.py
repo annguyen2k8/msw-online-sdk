@@ -75,7 +75,9 @@ class MarketplaceService:
         if resp is None or not isinstance(resp.payload, dict):
             return None
         p: dict[str, Any] = resp.payload
-        return MarketPrice(item_type=str(p.get("itemType", item_type)), price=p.get("price"))
+        raw_item_type = p.get("itemType")
+        resolved_item_type = str(item_type) if raw_item_type is None else str(raw_item_type)
+        return MarketPrice(item_type=resolved_item_type, price=p.get("price"))
 
     async def get_estimated_price(
         self,
@@ -95,10 +97,14 @@ class MarketplaceService:
         if resp is None or not isinstance(resp.payload, dict):
             return None
         p: dict[str, Any] = resp.payload
+        raw_item_type = p.get("itemType")
+        resolved_item_type = str(item_type) if raw_item_type is None else str(raw_item_type)
+        raw_coin_class = p.get("coinClass")
+        resolved_coin_class = str(coin_class) if raw_coin_class is None else str(raw_coin_class)
         return EstimatedPrice(
-            item_type=str(p.get("itemType", item_type)),
+            item_type=resolved_item_type,
             price=p.get("price"),
-            coin_class=str(p.get("coinClass", coin_class)),
+            coin_class=resolved_coin_class,
         )
 
     async def get_items_price(
@@ -243,3 +249,116 @@ class MarketplaceService:
             if isinstance(cnt, (int, float)) and not isinstance(cnt, bool):
                 return int(cnt)
         return None
+
+    async def get_best_offer_trade(
+        self,
+        item_type: str,
+        item_price: int | float,
+        *,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Fetch best matching trade offer via GetBestOfferTradeWS."""
+        if not str(item_type).strip():
+            raise ValidationError("item_type must be non-empty")
+        if isinstance(item_price, bool) or not isinstance(item_price, (int, float)) or item_price < 0:
+            raise ValidationError("item_price must be a non-negative number")
+        resp = await self._client.call_rpc(
+            "GetBestOfferTradeWS",
+            {"itemType": str(item_type), "itemPrice": item_price},
+            timeout=timeout,
+        )
+        return resp.payload if resp and isinstance(resp.payload, dict) else None
+
+    async def get_new_trade_data(
+        self,
+        category: int | str = 0,
+        *,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Fetch metadata for creating a new trade listing via GetNewTradeDataWS."""
+        resp = await self._client.call_rpc(
+            "GetNewTradeDataWS",
+            {"category": category},
+            timeout=timeout,
+        )
+        return resp.payload if resp and isinstance(resp.payload, dict) else None
+
+    async def get_new_exchange_data(
+        self,
+        buyer_id: int,
+        *,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Fetch metadata for creating a new exchange via GetNewExchangeDataWS."""
+        require_positive_int(buyer_id, "buyer_id")
+        resp = await self._client.call_rpc(
+            "GetNewExchangeDataWS",
+            {"buyerId": buyer_id},
+            timeout=timeout,
+        )
+        return resp.payload if resp and isinstance(resp.payload, dict) else None
+
+    async def get_rates_graph_data(
+        self,
+        *,
+        date_from: int,
+        item: str,
+        currency: str | int,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Fetch historical item exchange rate series via GetRatesGraphDataWS."""
+        if isinstance(date_from, bool) or not isinstance(date_from, int) or date_from < 0:
+            raise ValidationError("date_from must be a non-negative integer")
+        if not str(item).strip():
+            raise ValidationError("item must be non-empty")
+        if isinstance(currency, bool):
+            raise ValidationError("currency must not be a boolean")
+        resp = await self._client.call_rpc(
+            "GetRatesGraphDataWS",
+            {"dateFrom": date_from, "item": str(item), "currency": currency},
+            timeout=timeout,
+        )
+        return resp.payload if resp and isinstance(resp.payload, dict) else None
+
+    async def get_worth_graph_data(
+        self,
+        *,
+        date_from: int,
+        currency: str | int,
+        user_id: int | None = None,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Fetch historical account worth series via GetWorthGraphDataWS."""
+        if isinstance(date_from, bool) or not isinstance(date_from, int) or date_from < 0:
+            raise ValidationError("date_from must be a non-negative integer")
+        if isinstance(currency, bool):
+            raise ValidationError("currency must not be a boolean")
+        uid = require_positive_int(user_id, "user_id") if user_id is not None else (self._client.auth.state.user_id or 0)
+        resp = await self._client.call_rpc(
+            "GetWorthGraphDataWS",
+            {"dateFrom": date_from, "currency": currency, "userId": uid},
+            timeout=timeout,
+        )
+        return resp.payload if resp and isinstance(resp.payload, dict) else None
+
+    async def fetch_nft_table(
+        self,
+        *,
+        params: dict[str, Any] | None = None,
+        limit: int = 10,
+        offset: int = 0,
+        data_type: int = 3,
+        url: str = "/emc",
+        timeout: float | None = None,
+    ) -> TablePage | None:
+        """Fetch paginated NFT listings via FetchNftTableWS."""
+        return await fetch_table_page(
+            self._client,
+            "FetchNftTableWS",
+            url=url,
+            data_type=data_type,
+            params=dict(params or {}),
+            limit=limit,
+            offset=offset,
+            timeout=timeout,
+        )

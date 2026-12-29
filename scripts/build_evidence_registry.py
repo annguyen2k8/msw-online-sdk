@@ -83,6 +83,8 @@ def main() -> None:
     sel_ver = json.loads(
         (ROOT / "evidence" / "LIVE_VERIFIED" / "selective_verification_redacted.json").read_text(encoding="utf-8")
     )["results"]
+    ro_ver_path = ROOT / "evidence" / "LIVE_VERIFIED" / "readonly_verification_redacted.json"
+    ro_ver = json.loads(ro_ver_path.read_text(encoding="utf-8")).get("results", {}) if ro_ver_path.exists() else {}
 
     sdk_ctrls = _find_sdk_controllers()
     pipeline_ctrls = _find_pipeline_referenced_controllers()
@@ -97,15 +99,22 @@ def main() -> None:
         raw = json.loads((ROOT / "protocol" / "controllers" / f"{name}.json").read_text(encoding="utf-8"))
         rv = rpc_ver.get(name, {})
         sv = sel_ver.get(name) or {}
+        rov = ro_ver.get(name) or {}
 
         run2_cls = rv.get("classification", "static-only")
         sel_cls = sv.get("status")
-        capture_available = run2_cls == "runtime-response-verified" or sel_cls == "runtime-response-verified"
+        ro_cls = rov.get("status")
+        capture_available = (
+            run2_cls == "runtime-response-verified"
+            or sel_cls == "runtime-response-verified"
+            or ro_cls == "runtime-response-verified"
+        )
         runtime_response_verified = meta.runtime_status == "runtime-response-verified"
         runtime_invoked = (
             runtime_response_verified
             or run2_cls in ("runtime-invoked", "runtime-response-verified")
             or bool(sv)
+            or bool(rov and ro_cls not in ("skipped_requires_auth", "skipped_no_sample_id"))
         )
         sdk_files = sdk_ctrls.get(name, [])
         pipeline_files = pipeline_ctrls.get(name, [])
@@ -118,6 +127,8 @@ def main() -> None:
             evidence_sources.append("evidence/LIVE_VERIFIED/raw_capture_redacted.json")
         if sel_cls == "runtime-response-verified":
             evidence_sources.append("evidence/LIVE_VERIFIED/selective_verification_redacted.json")
+        if ro_cls == "runtime-response-verified":
+            evidence_sources.append("evidence/LIVE_VERIFIED/readonly_verification_redacted.json")
         if runtime_response_verified and not capture_available:
             evidence_sources.append(f"protocol/controllers/{name}.json")
         for tf in test_files[:3]:

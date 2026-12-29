@@ -11,6 +11,9 @@ from pathlib import Path
 from typing import Any
 
 from .._version import __version__
+from ..config import _default_protocol_root
+from ..models import SafetyClass
+from ..schemas.loader import SchemaLoader
 from .comparison import compare_fixture_to_decoders
 from .models import (
     EvidenceReport,
@@ -24,9 +27,8 @@ from .redaction import REDACTED_VALUE, redact_sensitive_data
 
 MAX_FIXTURE_BYTES = 256 * 1024
 
-# Endpoints we can structurally/semantically compare in this milestone.
-# Intentionally narrow and based on existing SDK profile/equipment surfaces.
-SUPPORTED_ENDPOINTS: frozenset[str] = frozenset(
+# Original M16/M17 profile/equipment endpoints preserved for backward compatibility.
+PROFILE_SUPPORTED_ENDPOINTS: frozenset[str] = frozenset(
     {
         "GetUserDetailDataWS",
         "GetEquipmentDataWS",
@@ -40,6 +42,16 @@ SUPPORTED_ENDPOINTS: frozenset[str] = frozenset(
         "GetTalentPointsTableWS",
         "GetSkillPointsTableWS",
     }
+)
+
+_safe_ctrls = SchemaLoader(_default_protocol_root()).load_controllers()
+
+# Endpoints we can structurally/semantically compare in the read-only evidence pipeline.
+# Covers all original M16/M17 profile endpoints plus all safe read-only controllers.
+SUPPORTED_ENDPOINTS: frozenset[str] = PROFILE_SUPPORTED_ENDPOINTS | frozenset(
+    name
+    for name, meta in _safe_ctrls.items()
+    if meta.safety_class in {SafetyClass.PUBLIC_READ_ONLY, SafetyClass.SESSION_SCOPED}
 )
 
 _KNOWN_ENDPOINTS: frozenset[str] = SUPPORTED_ENDPOINTS
@@ -176,7 +188,7 @@ def _validate_schema_and_metadata(doc: dict[str, Any]) -> tuple[list[ValidationI
             ValidationIssue(
                 "error",
                 "unsupported_endpoint",
-                f"Unsupported endpoint for M16 runtime profile evidence pipeline: {endpoint}",
+                f"Unsupported endpoint for read-only evidence pipeline: {endpoint}",
                 "endpoint",
             )
         )

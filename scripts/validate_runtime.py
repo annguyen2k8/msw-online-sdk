@@ -72,10 +72,14 @@ def main() -> None:
             errors.append(f"Static baseline missing: {rel}")
 
     # Check redaction across protocol/runtime/ and live WS capture files
-    runtime_files = list((ROOT / "protocol" / "runtime").rglob("*")) + [
+    runtime_files = [
+        *(ROOT / "protocol" / "runtime").rglob("*"),
         ROOT / "evidence" / "LIVE_VERIFIED" / "raw_capture_redacted.json",
         ROOT / "evidence" / "LIVE_VERIFIED" / "selective_verification_redacted.json",
     ]
+    ro_capture = ROOT / "evidence" / "LIVE_VERIFIED" / "readonly_verification_redacted.json"
+    if ro_capture.exists():
+        runtime_files.append(ro_capture)
     for p in runtime_files:
         if p.is_file() and p.suffix in (".json", ".md", ".txt"):
             content = p.read_text(encoding="utf-8", errors="replace")

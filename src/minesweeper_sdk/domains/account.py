@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 from ..exceptions import AuthorizationError
 from ..models import UserProfileSummary
+from ._helpers import require_positive_int
 
 if TYPE_CHECKING:
     from ..client import MinesweeperClient
@@ -130,7 +131,7 @@ class AccountService:
             sid = entry.get("id", entry.get("sessionId"))
             out.append(
                 UserSessionRecord(
-                    session_id=int(sid) if isinstance(sid, (int, float)) else None,
+                    session_id=int(sid) if isinstance(sid, (int, float)) and not isinstance(sid, bool) else None,
                     device=entry.get("device"),
                     ip=entry.get("ip"),
                     created_at=entry.get("createdAt"),
@@ -155,3 +156,51 @@ class AccountService:
             operations=[o for o in ops if isinstance(o, dict)] if isinstance(ops, list) else [],
             active_withdrawal=p.get("activeWithdrawal"),
         )
+
+    async def get_emc_data(self, *, timeout: float | None = None) -> dict[str, Any] | None:
+        """Fetch EMC (emerald coin) data via GetEmcDataWS."""
+        resp = await self._client.call_rpc("GetEmcDataWS", None, timeout=timeout)
+        return resp.payload if resp and isinstance(resp.payload, dict) else None
+
+    async def get_nft(
+        self,
+        user_id: int | None = None,
+        *,
+        is_update: bool = False,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Fetch NFT data for a user via GetNftWS.
+
+        The default ``is_update=False`` is safe read-only. Passing ``is_update=True``
+        may trigger a backend token-cache refresh.
+        """
+        uid = user_id if user_id is not None else self._client.auth.state.user_id
+        if uid is None:
+            raise AuthorizationError("user_id is required when no active session is initialized")
+        require_positive_int(uid, "user_id")
+        resp = await self._client.call_rpc(
+            "GetNftWS",
+            {"isUpdate": bool(is_update), "userId": uid},
+            timeout=timeout,
+        )
+        return resp.payload if resp and isinstance(resp.payload, dict) else None
+
+    async def get_recap(
+        self,
+        year: int,
+        *,
+        user_id: int | None = None,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Fetch annual recap data for a user via GetRecapWS."""
+        require_positive_int(year, "year")
+        uid = user_id if user_id is not None else self._client.auth.state.user_id
+        if uid is None:
+            raise AuthorizationError("user_id is required when no active session is initialized")
+        require_positive_int(uid, "user_id")
+        resp = await self._client.call_rpc(
+            "GetRecapWS",
+            {"userId": uid, "year": year},
+            timeout=timeout,
+        )
+        return resp.payload if resp and isinstance(resp.payload, dict) else None

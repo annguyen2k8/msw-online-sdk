@@ -109,6 +109,8 @@ def main() -> None:
         sel_ver = json.loads(
             (ROOT / "evidence" / "LIVE_VERIFIED" / "selective_verification_redacted.json").read_text(encoding="utf-8")
         )["results"]
+        ro_ver_path = ROOT / "evidence" / "LIVE_VERIFIED" / "readonly_verification_redacted.json"
+        ro_ver = json.loads(ro_ver_path.read_text(encoding="utf-8")).get("results", {}) if ro_ver_path.exists() else {}
         for cname, entry in ev_ctrls.items():
             rec = ctrl_records.get(cname, {})
             expected_rv = rec.get("runtime_verification", {}).get("status") == "runtime-response-verified"
@@ -117,6 +119,7 @@ def main() -> None:
             expected_cap = (
                 rpc_ver.get(cname) == "runtime-response-verified"
                 or (sel_ver.get(cname) or {}).get("status") == "runtime-response-verified"
+                or (ro_ver.get(cname) or {}).get("status") == "runtime-response-verified"
             )
             if entry.get("capture_available") != expected_cap:
                 errors.append(f"EVIDENCE_REGISTRY mismatch for {cname}: capture_available != {expected_cap}")

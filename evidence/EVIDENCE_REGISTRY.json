@@ -2,16 +2,16 @@
   "summary": {
     "total_controllers": 250,
     "static_discovered": 250,
-    "runtime_invoked": 40,
-    "runtime_response_verified": 40,
-    "capture_available": 10,
-    "mock_verified": 77,
-    "sdk_implemented": 68,
+    "runtime_invoked": 74,
+    "runtime_response_verified": 60,
+    "capture_available": 50,
+    "mock_verified": 104,
+    "sdk_implemented": 91,
     "coverage_classifications": {
       "BLOCKED": 125,
-      "IMPLEMENTED": 28,
-      "LIVE_VERIFIED": 40,
-      "SCHEMA_KNOWN": 41,
+      "IMPLEMENTED": 31,
+      "LIVE_VERIFIED": 60,
+      "SCHEMA_KNOWN": 18,
       "UNSUPPORTED": 16
     }
   },
@@ -303,7 +303,8 @@
       "evidence_sources": [
         "assets/index-1064.js@749948",
         "tests/integration/test_sdk_client_and_server.py",
-        "tests/integration/test_sdk_hardening.py"
+        "tests/integration/test_sdk_hardening.py",
+        "tests/unit/test_m32_evidence_pipeline_expansion.py"
       ]
     },
     "AdminGetDeviceDataWS": {
@@ -1018,13 +1019,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@268950"
+        "assets/index-1064.js@268950",
+        "tests/unit/test_m32_evidence_pipeline_expansion.py"
       ]
     },
     "CancelExchangeWS": {
@@ -1244,6 +1246,7 @@
       "evidence_sources": [
         "assets/index-1064.js@140162",
         "evidence/LIVE_VERIFIED/raw_capture_redacted.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py",
         "tests/integration/test_sdk_hardening.py"
       ]
@@ -1257,13 +1260,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
-        "assets/index-1064.js@529700"
+        "assets/index-1064.js@529700",
+        "tests/unit/test_m32_verify_readonly_live.py"
       ]
     },
     "CheckChampRewardIssuedWS": {
@@ -1272,16 +1276,20 @@
       "category": "competitive_and_events",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/championship.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
-        "assets/index-1064.js@804804"
+        "assets/index-1064.js@804804",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+        "tests/unit/test_m32_domains_wave_2bc.py"
       ]
     },
     "CheckChampRewardWS": {
@@ -1302,6 +1310,7 @@
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@803440",
+        "tests/unit/test_m32_verify_readonly_live.py",
         "tests/unit/test_v010_coverage.py"
       ]
     },
@@ -1314,13 +1323,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
-        "assets/index-1064.js@488796"
+        "assets/index-1064.js@488796",
+        "tests/unit/test_m32_verify_readonly_live.py"
       ]
     },
     "CheckExchangesExistWS": {
@@ -1331,7 +1341,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -1341,7 +1351,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@262008",
-        "protocol/controllers/CheckExchangesExistWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_v040_advanced.py"
       ]
     },
@@ -1351,18 +1361,21 @@
       "category": "general",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
       "pipeline_files": [],
-      "coverage_classification": "IMPLEMENTED",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@1226604",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+        "tests/unit/test_m32_domains_wave_2bc.py",
+        "tests/unit/test_m32_evidence_pipeline_expansion.py",
         "tests/unit/test_v060_full_coverage.py"
       ]
     },
@@ -1411,13 +1424,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
-        "assets/index-1064.js@510232"
+        "assets/index-1064.js@510232",
+        "tests/unit/test_m32_verify_readonly_live.py"
       ]
     },
     "CheckSeasonRewardWS": {
@@ -1438,6 +1452,7 @@
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@913564",
+        "tests/unit/test_m32_verify_readonly_live.py",
         "tests/unit/test_v060_full_coverage.py"
       ]
     },
@@ -1449,7 +1464,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -1459,7 +1474,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@641394",
-        "protocol/controllers/CheckSpecialOffersWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_v030_expansion.py"
       ]
     },
@@ -1471,7 +1486,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -1481,7 +1496,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@264261",
-        "protocol/controllers/CheckSuccessExchangesWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_v040_advanced.py",
         "tests/unit/test_v010_coverage.py"
       ]
@@ -1494,7 +1509,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -1504,7 +1519,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@284030",
-        "protocol/controllers/CheckSuccessTradesWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_v040_advanced.py",
         "tests/unit/test_v010_coverage.py"
       ]
@@ -1705,6 +1720,7 @@
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@873161",
+        "tests/unit/test_m32_evidence_pipeline_expansion.py",
         "tests/unit/test_runtime_profile_evidence_pipeline.py"
       ]
     },
@@ -1906,16 +1922,19 @@
       "category": "competitive_and_events",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/championship.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@804903"
+        "assets/index-1064.js@804903",
+        "tests/unit/test_m32_domains_wave_2bc.py"
       ]
     },
     "FetchChatMessageTableWS": {
@@ -1924,16 +1943,19 @@
       "category": "general",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@1014544"
+        "assets/index-1064.js@1014544",
+        "tests/unit/test_m32_domains_wave_2bc.py"
       ]
     },
     "FetchExchangeTableWS": {
@@ -1964,16 +1986,19 @@
       "category": "profiles_and_leaderboards",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@1035374"
+        "assets/index-1064.js@1035374",
+        "tests/unit/test_m32_domains_wave_2bc.py"
       ]
     },
     "FetchNftTableWS": {
@@ -1982,16 +2007,19 @@
       "category": "economy_and_payments",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/marketplace.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@926774"
+        "assets/index-1064.js@926774",
+        "tests/unit/test_m32_edge_cases_and_market_wave.py"
       ]
     },
     "FetchPlayersOnlineTableWS": {
@@ -2057,7 +2085,9 @@
       "evidence_sources": [
         "assets/index-1064.js@284310",
         "protocol/controllers/FetchTradeTableWS.json",
-        "tests/integration/test_v040_advanced.py"
+        "tests/integration/test_v040_advanced.py",
+        "tests/unit/test_m32_evidence_pipeline_expansion.py",
+        "tests/unit/test_m32_verify_readonly_live.py"
       ]
     },
     "FetchUserResultMyTableWS": {
@@ -2066,7 +2096,7 @@
       "category": "profiles_and_leaderboards",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
       "mock_verified": true,
@@ -2090,7 +2120,7 @@
       "category": "profiles_and_leaderboards",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
       "mock_verified": true,
@@ -2136,7 +2166,7 @@
       "category": "profiles_and_leaderboards",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
       "mock_verified": true,
@@ -2245,6 +2275,7 @@
       "evidence_sources": [
         "assets/index-1064.js@154392",
         "evidence/LIVE_VERIFIED/raw_capture_redacted.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py"
       ]
     },
@@ -2256,7 +2287,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -2266,7 +2297,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@791228",
-        "protocol/controllers/GetAllChampsWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py"
       ]
     },
@@ -2301,7 +2332,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -2311,7 +2342,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@529519",
-        "protocol/controllers/GetArenaDataWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_sdk_client_and_server.py",
         "tests/integration/test_v040_advanced.py"
       ]
@@ -2361,16 +2392,21 @@
       "category": "economy_and_payments",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/marketplace.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
-        "assets/index-1064.js@269627"
+        "assets/index-1064.js@269627",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+        "tests/unit/test_m32_edge_cases_and_market_wave.py",
+        "tests/unit/test_m32_evidence_pipeline_expansion.py"
       ]
     },
     "GetBurnDataWS": {
@@ -2379,20 +2415,46 @@
       "category": "general",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/equipment.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
-        "assets/index-1064.js@253751"
+        "assets/index-1064.js@253751",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+        "tests/unit/test_m32_domains_wave_2bc.py"
       ]
     },
     "GetChampArenaDataWS": {
       "controller": "GetChampArenaDataWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "PublicReadOnly",
+      "static_discovered": true,
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/championship.py"
+      ],
+      "pipeline_files": [],
+      "coverage_classification": "LIVE_VERIFIED",
+      "evidence_sources": [
+        "assets/index-1064.js@802415",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+        "tests/unit/test_v060_full_coverage.py"
+      ]
+    },
+    "GetChampLobbiesWS": {
+      "controller": "GetChampLobbiesWS",
       "role": "main",
       "category": "competitive_and_events",
       "safety_class": "PublicReadOnly",
@@ -2408,26 +2470,8 @@
       "pipeline_files": [],
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@802415",
-        "tests/unit/test_v060_full_coverage.py"
-      ]
-    },
-    "GetChampLobbiesWS": {
-      "controller": "GetChampLobbiesWS",
-      "role": "main",
-      "category": "competitive_and_events",
-      "safety_class": "PublicReadOnly",
-      "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
-      "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
-      "evidence_sources": [
-        "assets/index-1064.js@829199"
+        "assets/index-1064.js@829199",
+        "tests/unit/test_m32_domains_wave_2bc.py"
       ]
     },
     "GetContactsWS": {
@@ -2460,18 +2504,19 @@
       "category": "general",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
         "src/minesweeper_sdk/domains/events.py"
       ],
       "pipeline_files": [],
-      "coverage_classification": "IMPLEMENTED",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@842760",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/unit/test_v010_coverage.py"
       ]
     },
@@ -2509,7 +2554,7 @@
       "category": "general",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
       "mock_verified": true,
@@ -2539,7 +2584,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -2549,7 +2594,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@178933",
-        "protocol/controllers/GetDifficultyWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py"
       ]
     },
@@ -2580,18 +2625,20 @@
       "category": "general",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
         "src/minesweeper_sdk/domains/marketplace.py"
       ],
       "pipeline_files": [],
-      "coverage_classification": "IMPLEMENTED",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@931241",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+        "tests/unit/test_m32_evidence_pipeline_expansion.py",
         "tests/unit/test_v060_full_coverage.py"
       ]
     },
@@ -2601,16 +2648,20 @@
       "category": "general",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/account.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
-        "assets/index-1064.js@923342"
+        "assets/index-1064.js@923342",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+        "tests/unit/test_m32_edge_cases_and_market_wave.py"
       ]
     },
     "GetEqQualityWS": {
@@ -2619,9 +2670,9 @@
       "category": "general",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -2633,9 +2684,10 @@
         "src/minesweeper_sdk/evidence_pipeline/schema_verification.py",
         "src/minesweeper_sdk/profile_integration.py"
       ],
-      "coverage_classification": "IMPLEMENTED",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@926685",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/unit/test_m15_runtime_profile_evidence.py",
         "tests/unit/test_m17_runtime_schema_verification.py",
         "tests/unit/test_m19_profile_api_coverage.py"
@@ -2649,7 +2701,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -2664,7 +2716,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@469371",
-        "protocol/controllers/GetEquipmentDataWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py",
         "tests/unit/test_m12_profile_api.py",
         "tests/unit/test_m15_runtime_profile_evidence.py"
@@ -2678,7 +2730,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -2688,8 +2740,9 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@1201282",
-        "protocol/controllers/GetEstPriceWS.json",
-        "tests/integration/test_v030_expansion.py"
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+        "tests/integration/test_v030_expansion.py",
+        "tests/unit/test_m32_edge_cases_and_market_wave.py"
       ]
     },
     "GetEventShopDataWS": {
@@ -2700,7 +2753,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -2710,7 +2763,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@233438",
-        "protocol/controllers/GetEventShopDataWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py"
       ]
     },
@@ -2744,13 +2797,16 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/leaderboards.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@903779"
+        "assets/index-1064.js@903779",
+        "tests/unit/test_m32_domains_wave_2bc.py"
       ]
     },
     "GetGlobalQuestPositionsWS": {
@@ -2762,13 +2818,16 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/quests.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@555678"
+        "assets/index-1064.js@555678",
+        "tests/unit/test_m32_domains_wave_2bc.py"
       ]
     },
     "GetGuidesWS": {
@@ -2804,13 +2863,16 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/championship.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@834501"
+        "assets/index-1064.js@834501",
+        "tests/unit/test_m32_domains_wave_2bc.py"
       ]
     },
     "GetHelpPageWS": {
@@ -2854,8 +2916,10 @@
       "evidence_sources": [
         "assets/index-1064.js@349394",
         "evidence/LIVE_VERIFIED/selective_verification_redacted.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py",
-        "tests/integration/test_sdk_client_and_server.py"
+        "tests/integration/test_sdk_client_and_server.py",
+        "tests/unit/test_m32_verify_readonly_live.py"
       ]
     },
     "GetInitiationDataWS": {
@@ -2864,16 +2928,20 @@
       "category": "general",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/equipment.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
-        "assets/index-1064.js@1006845"
+        "assets/index-1064.js@1006845",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+        "tests/unit/test_m32_domains_wave_2bc.py"
       ]
     },
     "GetInvoiceDetailDataWS": {
@@ -2963,7 +3031,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -2973,8 +3041,10 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@1201170",
-        "protocol/controllers/GetMarketPriceWS.json",
-        "tests/integration/test_v030_expansion.py"
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+        "tests/integration/test_v030_expansion.py",
+        "tests/unit/test_m32_edge_cases_and_market_wave.py",
+        "tests/unit/test_m32_evidence_pipeline_expansion.py"
       ]
     },
     "GetMercySystemWS": {
@@ -2985,7 +3055,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -3000,7 +3070,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@384403",
-        "protocol/controllers/GetMercySystemWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_v030_expansion.py",
         "tests/unit/test_m19_profile_api_coverage.py",
         "tests/unit/test_m20_profile_data_integration.py"
@@ -3014,7 +3084,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -3024,7 +3094,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@181490",
-        "protocol/controllers/GetMinesLimitWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py"
       ]
     },
@@ -3034,16 +3104,19 @@
       "category": "economy_and_payments",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/marketplace.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@847964"
+        "assets/index-1064.js@847964",
+        "tests/unit/test_m32_edge_cases_and_market_wave.py"
       ]
     },
     "GetNewTradeDataWS": {
@@ -3052,16 +3125,19 @@
       "category": "economy_and_payments",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/marketplace.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@256621"
+        "assets/index-1064.js@256621",
+        "tests/unit/test_m32_edge_cases_and_market_wave.py"
       ]
     },
     "GetNftWS": {
@@ -3070,16 +3146,20 @@
       "category": "economy_and_payments",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/account.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@1090081"
+        "assets/index-1064.js@1090081",
+        "tests/unit/test_m32_edge_cases_and_market_wave.py",
+        "tests/unit/test_m32_verify_readonly_live.py"
       ]
     },
     "GetPlayersOnlineCountWS": {
@@ -3090,7 +3170,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -3100,10 +3180,10 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@729922",
-        "protocol/controllers/GetPlayersOnlineCountWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py",
         "tests/integration/test_v090_reliability.py",
-        "tests/unit/test_server_context_propagation.py"
+        "tests/unit/test_m32_verify_readonly_live.py"
       ]
     },
     "GetPlayersOnlineMapWS": {
@@ -3112,18 +3192,21 @@
       "category": "profiles_and_leaderboards",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
       "pipeline_files": [],
-      "coverage_classification": "IMPLEMENTED",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@964735",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+        "tests/unit/test_m32_domains_wave_2bc.py",
+        "tests/unit/test_m32_evidence_pipeline_expansion.py",
         "tests/unit/test_v060_full_coverage.py"
       ]
     },
@@ -3146,6 +3229,7 @@
       "evidence_sources": [
         "assets/index-1064.js@154700",
         "evidence/LIVE_VERIFIED/raw_capture_redacted.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py"
       ]
     },
@@ -3189,6 +3273,7 @@
       "evidence_sources": [
         "assets/index-1064.js@555592",
         "evidence/LIVE_VERIFIED/selective_verification_redacted.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py"
       ]
     },
@@ -3211,6 +3296,7 @@
       "evidence_sources": [
         "assets/index-1064.js@135599",
         "evidence/LIVE_VERIFIED/raw_capture_redacted.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py",
         "tests/integration/test_sdk_client_and_server.py",
         "tests/integration/test_sdk_hardening.py"
@@ -3222,16 +3308,19 @@
       "category": "general",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/marketplace.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@620694"
+        "assets/index-1064.js@620694",
+        "tests/unit/test_m32_edge_cases_and_market_wave.py"
       ]
     },
     "GetRecapWS": {
@@ -3240,16 +3329,19 @@
       "category": "general",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/account.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@492245"
+        "assets/index-1064.js@492245",
+        "tests/unit/test_m32_edge_cases_and_market_wave.py"
       ]
     },
     "GetRewardsTableWS": {
@@ -3258,18 +3350,19 @@
       "category": "general",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
       "pipeline_files": [],
-      "coverage_classification": "IMPLEMENTED",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@176985",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/unit/test_v060_full_coverage.py"
       ]
     },
@@ -3281,7 +3374,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -3291,7 +3384,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@353029",
-        "protocol/controllers/GetScoresTableWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_v040_advanced.py"
       ]
     },
@@ -3301,16 +3394,20 @@
       "category": "competitive_and_events",
       "safety_class": "SessionScoped",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/quests.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
-        "assets/index-1064.js@549346"
+        "assets/index-1064.js@549346",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+        "tests/unit/test_m32_domains_wave_2bc.py"
       ]
     },
     "GetServersStatsWS": {
@@ -3319,18 +3416,19 @@
       "category": "profiles_and_leaderboards",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
       "pipeline_files": [],
-      "coverage_classification": "IMPLEMENTED",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@906409",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/unit/test_v060_full_coverage.py"
       ]
     },
@@ -3340,20 +3438,22 @@
       "category": "auth_and_account",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
         "src/minesweeper_sdk/domains/account.py"
       ],
       "pipeline_files": [],
-      "coverage_classification": "IMPLEMENTED",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@768570",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/unit/test_m19_profile_api_coverage.py",
-        "tests/unit/test_v060_full_coverage.py"
+        "tests/unit/test_m32_edge_cases_and_market_wave.py",
+        "tests/unit/test_m32_evidence_pipeline_expansion.py"
       ]
     },
     "GetShopDataWS": {
@@ -3364,7 +3464,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -3374,7 +3474,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@650288",
-        "protocol/controllers/GetShopDataWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py"
       ]
     },
@@ -3384,9 +3484,9 @@
       "category": "general",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -3398,9 +3498,10 @@
         "src/minesweeper_sdk/evidence_pipeline/schema_verification.py",
         "src/minesweeper_sdk/profile_integration.py"
       ],
-      "coverage_classification": "IMPLEMENTED",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@909903",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/unit/test_m19_profile_api_coverage.py",
         "tests/unit/test_m20_profile_data_integration.py",
         "tests/unit/test_v070_models_and_events.py"
@@ -3431,18 +3532,19 @@
       "category": "profiles_and_leaderboards",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
       ],
       "pipeline_files": [],
-      "coverage_classification": "IMPLEMENTED",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@1035474",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/unit/test_v060_full_coverage.py"
       ]
     },
@@ -3454,7 +3556,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -3469,7 +3571,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@416302",
-        "protocol/controllers/GetTalentPointsTableWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_v030_expansion.py",
         "tests/unit/test_m19_profile_api_coverage.py",
         "tests/unit/test_m20_profile_data_integration.py"
@@ -3499,6 +3601,7 @@
       "evidence_sources": [
         "assets/index-1064.js@406917",
         "evidence/LIVE_VERIFIED/selective_verification_redacted.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py",
         "tests/unit/test_m12_profile_api.py",
         "tests/unit/test_m19_profile_api_coverage.py"
@@ -3522,6 +3625,8 @@
       "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@276593",
+        "tests/unit/test_m32_evidence_pipeline_expansion.py",
+        "tests/unit/test_m32_verify_readonly_live.py",
         "tests/unit/test_v010_coverage.py"
       ]
     },
@@ -3533,7 +3638,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -3547,7 +3652,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@120981",
-        "protocol/controllers/GetUserDetailDataWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_player_profile.py",
         "tests/integration/test_player_stats_and_batch.py",
         "tests/unit/test_m12_profile_api.py"
@@ -3561,7 +3666,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -3573,7 +3678,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@170258",
-        "protocol/controllers/GetUserInfoWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/unit/test_h2_h3_hardening.py",
         "tests/unit/test_m12_profile_api.py",
         "tests/unit/test_m19_profile_api_coverage.py"
@@ -3585,9 +3690,9 @@
       "category": "economy_and_payments",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -3599,9 +3704,10 @@
         "src/minesweeper_sdk/evidence_pipeline/schema_verification.py",
         "src/minesweeper_sdk/profile_integration.py"
       ],
-      "coverage_classification": "IMPLEMENTED",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@843905",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/unit/test_m12_profile_api.py",
         "tests/unit/test_m15_runtime_profile_evidence.py",
         "tests/unit/test_m17_runtime_schema_verification.py"
@@ -3613,20 +3719,22 @@
       "category": "economy_and_payments",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
         "src/minesweeper_sdk/domains/account.py"
       ],
       "pipeline_files": [],
-      "coverage_classification": "IMPLEMENTED",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@983008",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/unit/test_m19_profile_api_coverage.py",
-        "tests/unit/test_v060_full_coverage.py"
+        "tests/unit/test_m32_evidence_pipeline_expansion.py",
+        "tests/unit/test_m32_verify_readonly_live.py"
       ]
     },
     "GetWatchersWS": {
@@ -3638,13 +3746,16 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/gameplay.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@713060"
+        "assets/index-1064.js@713060",
+        "tests/unit/test_m32_domains_wave_2bc.py"
       ]
     },
     "GetWheelDataWS": {
@@ -3653,16 +3764,20 @@
       "category": "general",
       "safety_class": "SessionScoped",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/events.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
-        "assets/index-1064.js@145785"
+        "assets/index-1064.js@145785",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+        "tests/unit/test_m32_domains_wave_2bc.py"
       ]
     },
     "GetWithdrawalDetailDataWS": {
@@ -3689,16 +3804,20 @@
       "category": "general",
       "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/marketplace.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@620792"
+        "assets/index-1064.js@620792",
+        "tests/unit/test_m32_edge_cases_and_market_wave.py",
+        "tests/unit/test_m32_evidence_pipeline_expansion.py"
       ]
     },
     "InitBillingWS": {
@@ -3837,13 +3956,16 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/chat.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "SCHEMA_KNOWN",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@454180"
+        "assets/index-1064.js@454180",
+        "tests/unit/test_m32_domains_wave_2bc.py"
       ]
     },
     "MakeVipPurchaseWS": {
@@ -4251,7 +4373,7 @@
       "static_discovered": true,
       "runtime_invoked": true,
       "runtime_response_verified": true,
-      "capture_available": false,
+      "capture_available": true,
       "mock_verified": true,
       "sdk_implemented": true,
       "sdk_files": [
@@ -4261,7 +4383,7 @@
       "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
         "assets/index-1064.js@168360",
-        "protocol/controllers/SearchUserWS.json",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py",
         "tests/integration/test_player_profile.py",
         "tests/integration/test_player_search.py"
@@ -4799,6 +4921,7 @@
       "evidence_sources": [
         "assets/index-1064.js@795269",
         "tests/unit/test_auth_2fa.py",
+        "tests/unit/test_m32_verify_readonly_live.py",
         "tests/unit/test_signin_forensics_hypotheses.py"
       ]
     },

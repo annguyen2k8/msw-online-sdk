@@ -29,7 +29,7 @@ def test_evidence_registry_matches_actual_sdk_wrappers() -> None:
     actual_implemented = _actual_sdk_wrapped_controllers()
 
     assert reg_implemented == actual_implemented
-    assert len(reg_implemented) == 68
+    assert len(reg_implemented) == 91
     assert registry["summary"]["sdk_implemented"] == len(reg_implemented)
     assert all("pipeline_files" in info and isinstance(info["pipeline_files"], list) for info in ctrls.values())
 
@@ -40,9 +40,9 @@ def test_coverage_matrix_matches_evidence_registry() -> None:
     summary = registry["summary"]
 
     assert summary["total_controllers"] == 250
-    assert summary["sdk_implemented"] == 68
-    assert summary["runtime_response_verified"] == 40
-    assert summary["capture_available"] == 10
+    assert summary["sdk_implemented"] == 91
+    assert summary["runtime_response_verified"] == 60
+    assert summary["capture_available"] == 50
     assert sum(1 for v in ctrls.values() if v["sdk_implemented"]) == summary["sdk_implemented"]
     assert sum(1 for v in ctrls.values() if v["runtime_response_verified"]) == summary["runtime_response_verified"]
     assert sum(1 for v in ctrls.values() if v["capture_available"]) == summary["capture_available"]
@@ -75,10 +75,10 @@ def test_api_inventory_audit_json_consistency() -> None:
     summary = audit["summary"]
     assert summary["total_controllers"] == 250
     assert summary["http_endpoints_count"] == len(audit["http_endpoints"]) == 11
-    assert summary["unwrapped_safe_count"] == len(audit["unwrapped_safe"]) == 26
+    assert summary["unwrapped_safe_count"] == len(audit["unwrapped_safe"]) == 3
     assert summary["unknown_safety_count"] == len(audit["unknown_safety"]) == 16
-    assert summary["wrapped_static_only_count"] == len(audit["wrapped_static_only"]) == 28
-    assert summary["live_verified_without_capture"] == len(audit["live_verified_without_capture"]) == 30
+    assert summary["wrapped_static_only_count"] == len(audit["wrapped_static_only"]) == 31
+    assert summary["live_verified_without_capture"] == len(audit["live_verified_without_capture"]) == 10
 
     unwrapped_names = {item["controller"] for item in audit["unwrapped_safe"]}
     assert unwrapped_names.isdisjoint(reg_implemented)

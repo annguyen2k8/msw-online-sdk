@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from ..exceptions import ValidationError
+from ._helpers import require_positive_int
 
 if TYPE_CHECKING:
     from ..client import MinesweeperClient
@@ -95,4 +96,21 @@ class GameplayService:
             width=int(p.get("width", size_x)),
             height=int(p.get("height", size_y)),
             mines=int(p.get("mines", mines)),
+        )
+
+    async def request_watchers(
+        self,
+        game_id: int,
+        *,
+        node: str | None = None,
+        timeout: float | None = None,
+    ) -> None:
+        """Request watchers for a game via GetWatchersWS (fire-and-forget; emits GameWatchersEvent)."""
+        require_positive_int(game_id, "game_id")
+        await self._client.call_rpc(
+            "GetWatchersWS",
+            {"g": game_id},
+            node=node,
+            expect_response=False,
+            timeout=timeout,
         )

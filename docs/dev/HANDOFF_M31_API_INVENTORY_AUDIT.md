@@ -13,14 +13,14 @@
 Updated `_find_sdk_controllers()` in [build_evidence_registry.py](../../scripts/build_evidence_registry.py) to scan only real RPC wrapper modules (`src/minesweeper_sdk/client.py`, `src/minesweeper_sdk/domains/*.py`, `src/minesweeper_sdk/auth/*.py`) with both single- and double-quote matching. Added `pipeline_files` via `_find_pipeline_referenced_controllers()` for passive references in `evidence_pipeline/` and `profile_integration.py`.
 
 - Resolved 3 drifted M19 controllers (`FetchUserWorthTableWS`, `FetchUserResultMyTableWS`, `FetchUserResultNewsTableWS`): now correctly marked `sdk_implemented=true` and `IMPLEMENTED` in [COVERAGE_MATRIX.md](../../discovery/COVERAGE_MATRIX.md).
-- Reconciled summary counts: `sdk_implemented=68`, `LIVE_VERIFIED=40` (`capture_available=10`), `IMPLEMENTED=28`, `SCHEMA_KNOWN=41`, `BLOCKED=125`, `UNSUPPORTED=16`, `mock_verified=77`.
+- Reconciled summary counts: `sdk_implemented=91`, `LIVE_VERIFIED=60` (`capture_available=50`), `IMPLEMENTED=31`, `SCHEMA_KNOWN=18`, `BLOCKED=125`, `UNSUPPORTED=16`, `mock_verified=104`.
 
 ## 2. Controller Breakdown (250 Total, Build 1064)
 
 | SafetyClass | Total | SDK Implemented | Live Verified | Capture Saved |
 | :--- | ---: | ---: | ---: | ---: |
-| `PublicReadOnly` | 73 | 54 | 28 | 4 |
-| `SessionScoped` | 19 | 12 | 12 | 6 |
+| `PublicReadOnly` | 73 | 73 | 46 | 36 |
+| `SessionScoped` | 19 | 16 | 14 | 14 |
 | `StateChanging` | 74 | 0 | 0 | 0 |
 | `Sensitive` | 21 | 2 | 0 | 0 |
 | `Administrative` | 47 | 0 | 0 | 0 |
@@ -52,31 +52,8 @@ Updated `_find_sdk_controllers()` in [build_evidence_registry.py](../../scripts/
 | Controller | Safety | Role | Comm | Completeness | Request Fields | Wave | Risk | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `CheckArenaFinishedWS` | `SessionScoped` | `main` | `request-response` | `complete` | `arenaId` | `caution` | `side_effect_caution` | Called alongside FinishArenaWS when gameNumber >= r.games; do not auto-invoke on live account. |
-| `CheckChampRewardIssuedWS` | `PublicReadOnly` | `main` | `request-response` | `complete` | `-` | `2C` | `safe_read` | Returns boolean isIssued flag. |
 | `CheckEventCompensationWS` | `SessionScoped` | `main` | `request-response` | `complete` | `-` | `caution` | `side_effect_caution` | Callback receives {comp} and opens compensation dialog; do not auto-invoke on live account. |
 | `CheckPvpSeasonRewardWS` | `SessionScoped` | `main` | `request-response` | `complete` | `-` | `caution` | `side_effect_caution` | Callback receives {pvpSeasonReward, operation} and opens reward dialog; do not auto-invoke. |
-| `FetchChampBestResultTableWS` | `PublicReadOnly` | `main` | `request-response` | `partial` | `-` | `2B` | `safe_read` | Paginated table (partial schema). |
-| `FetchChatMessageTableWS` | `PublicReadOnly` | `main` | `request-response` | `partial` | `-` | `2B` | `safe_read` | Paginated table (partial schema). |
-| `FetchLevelStatTableWS` | `PublicReadOnly` | `main` | `request-response` | `partial` | `-` | `2B` | `safe_read` | Paginated table (partial schema). |
-| `FetchNftTableWS` | `PublicReadOnly` | `main` | `request-response` | `partial` | `-` | `2B` | `safe_read` | Paginated table (partial schema). |
-| `GetBestOfferTradeWS` | `PublicReadOnly` | `main` | `request-response` | `complete` | `itemPrice, itemType` | `2A` | `safe_read` | Best offer price lookup. |
-| `GetBurnDataWS` | `PublicReadOnly` | `main` | `request-response` | `complete` | `itemType` | `2A` | `safe_read` | Item burn preview/metadata. |
-| `GetChampLobbiesWS` | `PublicReadOnly` | `main` | `request-response` | `complete` | `champId` | `2C` | `safe_read` | Championship lobbies lookup. |
-| `GetEmcDataWS` | `PublicReadOnly` | `main` | `request-response` | `complete` | `-` | `2A` | `safe_read` | EMC overview data. |
-| `GetGameSeriesWS` | `PublicReadOnly` | `main` | `request-response` | `complete` | `category, gameId` | `2C` | `safe_read` | Game series lookup. |
-| `GetGlobalQuestPositionsWS` | `SessionScoped` | `main` | `request-response` | `complete` | `globalQuestId, isLimit` | `2C` | `safe_read` | Session-scoped global quest ranks. |
-| `GetHauntedBoardsWS` | `PublicReadOnly` | `main` | `request-response` | `complete` | `champId` | `2C` | `safe_read` | Haunted event boards lookup. |
-| `GetInitiationDataWS` | `PublicReadOnly` | `main` | `request-response` | `complete` | `-` | `2A` | `safe_read` | Static/public initiation metadata. |
-| `GetNewExchangeDataWS` | `PublicReadOnly` | `main` | `request-response` | `complete` | `buyerId` | `2A` | `safe_read` | New exchange buyer metadata. |
-| `GetNewTradeDataWS` | `PublicReadOnly` | `main` | `request-response` | `complete` | `category` | `2A` | `safe_read` | New trade category metadata. |
-| `GetNftWS` | `PublicReadOnly` | `main` | `request-response` | `complete` | `isUpdate, userId` | `2A` | `caution_flag` | Default isUpdate=False; isUpdate=True may refresh/mutate backend token cache. |
-| `GetRatesGraphDataWS` | `PublicReadOnly` | `main` | `request-response` | `complete` | `currency, dateFrom, item` | `2A` | `safe_read` | Market item/currency rates time series. |
-| `GetRecapWS` | `PublicReadOnly` | `main` | `request-response` | `complete` | `userId, year` | `2A` | `safe_read` | Annual user recap lookup. |
-| `GetSendFriendQuestDataWS` | `SessionScoped` | `main` | `request-response` | `complete` | `friendId` | `2C` | `safe_read` | Session-scoped friend quest preview. |
-| `GetWatchersWS` | `PublicReadOnly` | `game` | `fire-and-forget` | `complete` | `g` | `2C` | `event_driven` | role=game fire-and-forget; server emits GameWatchersEvent. |
-| `GetWheelDataWS` | `SessionScoped` | `main` | `request-response` | `complete` | `initRender` | `2C` | `safe_read` | Session-scoped wheel state lookup. |
-| `GetWorthGraphDataWS` | `PublicReadOnly` | `main` | `request-response` | `complete` | `currency, dateFrom, userId` | `2A` | `safe_read` | Account/user net-worth time series. |
-| `LoadMoreWS` | `SessionScoped` | `chat` | `fire-and-forget` | `complete` | `channelId, fromMessageId` | `2C` | `event_driven` | role=chat fire-and-forget; server emits ChatLoadMoreEvent. |
 
 ### Side-Effect Caution List (Do Not Blindly Auto-Invoke in Phase 2)
 
@@ -87,37 +64,40 @@ Updated `_find_sdk_controllers()` in [build_evidence_registry.py](../../scripts/
 
 ## 5. Wrapped `static-only` Controllers (28 Total) & Capture Gaps
 
-- **30/40** `LIVE_VERIFIED` controllers currently lack saved redacted captures in `evidence/LIVE_VERIFIED/`.
-- **28** SDK-wrapped controllers remain `static-only`:
+- **10/60** `LIVE_VERIFIED` controllers currently lack saved redacted captures in `evidence/LIVE_VERIFIED/`.
+- **31** SDK-wrapped controllers remain `static-only`:
 
 | Controller | Safety | Role | Verification Bucket | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | `CheckChampRewardWS` | `PublicReadOnly` | `main` | `side_effect_caution` | Opens reward dialog; skip live auto-invoke until confirmed read-only. |
-| `CheckMaintenanceWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `CheckSeasonRewardWS` | `PublicReadOnly` | `main` | `side_effect_caution` | Callback receives {operation}; skip live auto-invoke until confirmed read-only. |
+| `FetchChampBestResultTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `FetchChatMessageTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `FetchLevelStatTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `FetchNftTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `FetchUserResultMyTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `FetchUserResultNewsTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `FetchUserWorthTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetArenaDetailDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetChampArenaDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetConvertLogWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `GetChampLobbiesWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetCustomTalentDetailDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetCustomTalentsDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetDuelInfoWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetEconomyDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetEqQualityWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetExchangeDetailDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `GetGameSeriesWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `GetGlobalQuestPositionsWS` | `SessionScoped` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `GetHauntedBoardsWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetLobbyDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetPlayersOnlineMapWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `GetNewExchangeDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `GetNewTradeDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `GetNftWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetPvpGameDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetRewardsTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetServersStatsWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetSessionsWS` | `PublicReadOnly` | `main` | `authenticated_read_only` | Requires authenticated session; redact IPs. |
-| `GetSkillPointsTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetStatAggregateWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `GetRatesGraphDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `GetRecapWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetTradeDetailDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetUserItemsWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetWalletDataWS` | `PublicReadOnly` | `main` | `authenticated_read_only` | Requires authenticated session guard. |
+| `GetWatchersWS` | `PublicReadOnly` | `game` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `GetWorthGraphDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `LoadMoreWS` | `SessionScoped` | `chat` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `SignInWS` | `Sensitive` | `main` | `auth_mutating_excluded` | Excluded from read-only verification. |
 | `User2faWS` | `Sensitive` | `main` | `auth_mutating_excluded` | Excluded from read-only verification. |
 

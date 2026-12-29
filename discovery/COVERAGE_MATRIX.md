@@ -5,9 +5,9 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 ## Summary
 
 - **Total Controllers**: **250**
-- **LIVE_VERIFIED (`runtime_response_verified`)**: **40** (`10` with saved captures in `evidence/LIVE_VERIFIED/`, `30` verified in `protocol/controllers/*.json` without raw capture)
-- **IMPLEMENTED (SDK-wrapped, `static-only` protocol)**: **28**
-- **SCHEMA_KNOWN (unwrapped safe or complete-schema)**: **41**
+- **LIVE_VERIFIED (`runtime_response_verified`)**: **60** (`50` with saved captures in `evidence/LIVE_VERIFIED/`, `10` verified in `protocol/controllers/*.json` without raw capture)
+- **IMPLEMENTED (SDK-wrapped, `static-only` protocol)**: **31**
+- **SCHEMA_KNOWN (unwrapped safe or complete-schema)**: **18**
 - **BLOCKED (gated by `SafetyClass`)**: **125**
 - **UNSUPPORTED (`Unknown` safety class)**: **16**
 
@@ -82,18 +82,18 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 | `ChangeSpecialOfferProductWS` | general | `main` | `Unknown` | `object` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
 | `CheckActiveArenaWS` | competitive_and_events | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `CheckArenaFinishedWS` | competitive_and_events | `main` | `SessionScoped` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe SessionScoped RPC not yet wrapped in domain service |
-| `CheckChampRewardIssuedWS` | competitive_and_events | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
+| `CheckChampRewardIssuedWS` | competitive_and_events | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `CheckChampRewardWS` | competitive_and_events | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `CheckEventCompensationWS` | competitive_and_events | `main` | `SessionScoped` | `null` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe SessionScoped RPC not yet wrapped in domain service |
-| `CheckExchangesExistWS` | economy_and_payments | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `CheckMaintenanceWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
+| `CheckExchangesExistWS` | economy_and_payments | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `CheckMaintenanceWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `CheckPaidInvoiceWS` | economy_and_payments | `main` | `Sensitive` | `null` | `SkipEvent\|None` | `SCHEMA_KNOWN` | P2 | Sensitive RPC (gated behind allow_unsafe_controllers); static schema known |
 | `CheckPasswordResetHashWS` | auth_and_account | `main` | `Sensitive` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P2 | Sensitive RPC (gated behind allow_unsafe_controllers); static schema known |
 | `CheckPvpSeasonRewardWS` | competitive_and_events | `main` | `SessionScoped` | `null` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe SessionScoped RPC not yet wrapped in domain service |
 | `CheckSeasonRewardWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `CheckSpecialOffersWS` | general | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `CheckSuccessExchangesWS` | economy_and_payments | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `CheckSuccessTradesWS` | economy_and_payments | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
+| `CheckSpecialOffersWS` | general | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `CheckSuccessExchangesWS` | economy_and_payments | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `CheckSuccessTradesWS` | economy_and_payments | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `CloseChannelWS` | chat | `chat` | `StateChanging` | `object` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `CollectDailyLoginRewardWS` | auth_and_account | `main` | `StateChanging` | `null` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `CollectQuestWS` | competitive_and_events | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
@@ -115,11 +115,11 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 | `FetchArenaBestResultTableWS` | competitive_and_events | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
 | `FetchArenaTableWS` | competitive_and_events | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
 | `FetchBestResultTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `FetchChampBestResultTableWS` | competitive_and_events | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
-| `FetchChatMessageTableWS` | general | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
+| `FetchChampBestResultTableWS` | competitive_and_events | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
+| `FetchChatMessageTableWS` | general | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `FetchExchangeTableWS` | economy_and_payments | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `FetchLevelStatTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
-| `FetchNftTableWS` | economy_and_payments | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
+| `FetchLevelStatTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
+| `FetchNftTableWS` | economy_and_payments | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `FetchPlayersOnlineTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
 | `FetchQuestTableWS` | competitive_and_events | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
 | `FetchTradeTableWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
@@ -132,73 +132,73 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 | `GenerateCustomTalentWS` | general | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `GenerateTokenWS` | general | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `GetActiveDuelWS` | competitive_and_events | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
-| `GetAllChampsWS` | competitive_and_events | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
+| `GetAllChampsWS` | competitive_and_events | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetAllEventsWS` | competitive_and_events | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `GetArenaDataWS` | competitive_and_events | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
+| `GetArenaDataWS` | competitive_and_events | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetArenaDetailDataWS` | competitive_and_events | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `GetAuthCodeWS` | auth_and_account | `main` | `Sensitive` | `null` | `ApiEvent` | `SCHEMA_KNOWN` | P2 | Sensitive RPC (gated behind allow_unsafe_controllers); static schema known |
-| `GetBestOfferTradeWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
-| `GetBurnDataWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
-| `GetChampArenaDataWS` | competitive_and_events | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `GetChampLobbiesWS` | competitive_and_events | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
+| `GetBestOfferTradeWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetBurnDataWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetChampArenaDataWS` | competitive_and_events | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetChampLobbiesWS` | competitive_and_events | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `GetContactsWS` | chat | `chat` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
-| `GetConvertLogWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
+| `GetConvertLogWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetCustomTalentDetailDataWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `GetCustomTalentsDataWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `GetDifficultyWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
+| `GetDifficultyWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetDuelInfoWS` | competitive_and_events | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `GetEconomyDataWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `GetEmcDataWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
-| `GetEqQualityWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `GetEquipmentDataWS` | economy_and_payments | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `GetEstPriceWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `GetEventShopDataWS` | economy_and_payments | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
+| `GetEconomyDataWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetEmcDataWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetEqQualityWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetEquipmentDataWS` | economy_and_payments | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetEstPriceWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetEventShopDataWS` | economy_and_payments | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetExchangeDetailDataWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `GetGameSeriesWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
-| `GetGlobalQuestPositionsWS` | competitive_and_events | `main` | `SessionScoped` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe SessionScoped RPC not yet wrapped in domain service |
+| `GetGameSeriesWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
+| `GetGlobalQuestPositionsWS` | competitive_and_events | `main` | `SessionScoped` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `GetGuidesWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
-| `GetHauntedBoardsWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
+| `GetHauntedBoardsWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `GetHelpPageWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetHofTableWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
-| `GetInitiationDataWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
+| `GetInitiationDataWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetInvoiceDetailDataWS` | economy_and_payments | `main` | `Sensitive` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P2 | Sensitive RPC (gated behind allow_unsafe_controllers); static schema known |
 | `GetInvoicesWS` | economy_and_payments | `main` | `Sensitive` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P2 | Sensitive RPC (gated behind allow_unsafe_controllers); static schema known |
 | `GetItemsPriceWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
 | `GetLobbyDataWS` | competitive_and_events | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `GetMarketPriceWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `GetMercySystemWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `GetMinesLimitWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `GetNewExchangeDataWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
-| `GetNewTradeDataWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
-| `GetNftWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
-| `GetPlayersOnlineCountWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `GetPlayersOnlineMapWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
+| `GetMarketPriceWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetMercySystemWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetMinesLimitWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetNewExchangeDataWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
+| `GetNewTradeDataWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
+| `GetNftWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
+| `GetPlayersOnlineCountWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetPlayersOnlineMapWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetPvpDataWS` | competitive_and_events | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetPvpGameDataWS` | competitive_and_events | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `GetQuestsWS` | competitive_and_events | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetRanksTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
-| `GetRatesGraphDataWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
-| `GetRecapWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
-| `GetRewardsTableWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `GetScoresTableWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `GetSendFriendQuestDataWS` | competitive_and_events | `main` | `SessionScoped` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe SessionScoped RPC not yet wrapped in domain service |
-| `GetServersStatsWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `GetSessionsWS` | auth_and_account | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `GetShopDataWS` | economy_and_payments | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `GetSkillPointsTableWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
+| `GetRatesGraphDataWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
+| `GetRecapWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
+| `GetRewardsTableWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetScoresTableWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetSendFriendQuestDataWS` | competitive_and_events | `main` | `SessionScoped` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetServersStatsWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetSessionsWS` | auth_and_account | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetShopDataWS` | economy_and_payments | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetSkillPointsTableWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetSocialAccountsWS` | auth_and_account | `main` | `Sensitive` | `null` | `ApiEvent` | `SCHEMA_KNOWN` | P2 | Sensitive RPC (gated behind allow_unsafe_controllers); static schema known |
-| `GetStatAggregateWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `GetTalentPointsTableWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
+| `GetStatAggregateWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetTalentPointsTableWS` | general | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetTalentsDataWS` | general | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetTradeDetailDataWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `GetUserDetailDataWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `GetUserInfoWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
-| `GetUserItemsWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `GetWalletDataWS` | economy_and_payments | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `GetWatchersWS` | gameplay | `game` | `PublicReadOnly` | `object` | `SkipEvent\|None` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
-| `GetWheelDataWS` | general | `main` | `SessionScoped` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe SessionScoped RPC not yet wrapped in domain service |
+| `GetUserDetailDataWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetUserInfoWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetUserItemsWS` | economy_and_payments | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetWalletDataWS` | economy_and_payments | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `GetWatchersWS` | gameplay | `game` | `PublicReadOnly` | `object` | `SkipEvent\|None` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
+| `GetWheelDataWS` | general | `main` | `SessionScoped` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetWithdrawalDetailDataWS` | economy_and_payments | `main` | `Sensitive` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P2 | Sensitive RPC (gated behind allow_unsafe_controllers); static schema known |
-| `GetWorthGraphDataWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe PublicReadOnly RPC not yet wrapped in domain service |
+| `GetWorthGraphDataWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `InitBillingWS` | general | `main` | `Unknown` | `null` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
 | `InitChatWS` | chat | `chat` | `Unknown` | `object` | `SkipEvent\|None` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
 | `JoinGameWS` | gameplay | `game` | `StateChanging` | `object` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
@@ -206,7 +206,7 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 | `LeaveGameWS` | gameplay | `game` | `StateChanging` | `null` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `LeaveHauntedGameWS` | general | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `LeaveQueueWS` | spectator_and_queue | `watcher` | `StateChanging` | `null` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
-| `LoadMoreWS` | chat | `chat` | `SessionScoped` | `object` | `SkipEvent\|None` | `SCHEMA_KNOWN` | P1 | Safe SessionScoped RPC not yet wrapped in domain service |
+| `LoadMoreWS` | chat | `chat` | `SessionScoped` | `object` | `SkipEvent\|None` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `MakeVipPurchaseWS` | general | `main` | `Unknown` | `object` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
 | `MarkMessageWS` | chat | `chat` | `StateChanging` | `object` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `NewGameWS` | gameplay | `game` | `Unknown` | `expression` | `SkipEvent\|None` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
@@ -229,7 +229,7 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 | `SaveNftWS` | economy_and_payments | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `SaveTalentsWS` | general | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `SaveTradeWS` | economy_and_payments | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
-| `SearchUserWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Runtime-response-verified in protocol/controllers (no raw capture saved) |
+| `SearchUserWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `SendFriendQuestWS` | competitive_and_events | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `SendMessageWS` | chat | `chat` | `Sensitive` | `object` | `SkipEvent\|None` | `SCHEMA_KNOWN` | P2 | Sensitive RPC (gated behind allow_unsafe_controllers); static schema known |
 | `SendPasswordResetEmailWS` | auth_and_account | `main` | `Sensitive` | `expression` | `ApiEvent` | `BLOCKED` | P2 | Sensitive RPC; gated behind allow_unsafe_controllers |

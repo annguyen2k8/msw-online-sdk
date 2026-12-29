@@ -7,6 +7,7 @@ perform network access, account access, or automatic runtime verification.
 from .comparison import compare_fixture_to_decoders, discover_decoders
 from .importer import (
     MAX_FIXTURE_BYTES,
+    PROFILE_SUPPORTED_ENDPOINTS,
     SUPPORTED_ENDPOINTS,
     EvidencePipelineError,
     FixtureImportError,
@@ -34,6 +35,7 @@ from .schema_verification import (
     SchemaFieldContract,
     build_contract_from_protocol_controller,
     build_profile_schema_inventory,
+    build_readonly_schema_inventory,
     build_schema_contract_from_fixture,
     compare_schema_contracts,
     load_schema_contract,
@@ -45,6 +47,7 @@ from .schema_verification import (
 __all__ = [
     "DEFAULT_SENSITIVE_KEYS",
     "MAX_FIXTURE_BYTES",
+    "PROFILE_SUPPORTED_ENDPOINTS",
     "REDACTED_VALUE",
     "SUPPORTED_ENDPOINTS",
     "EvidencePipelineError",
@@ -64,6 +67,7 @@ __all__ = [
     "VerificationStatus",
     "build_contract_from_protocol_controller",
     "build_profile_schema_inventory",
+    "build_readonly_schema_inventory",
     "build_schema_contract_from_fixture",
     "compare_fixture_to_decoders",
     "compare_schema_contracts",

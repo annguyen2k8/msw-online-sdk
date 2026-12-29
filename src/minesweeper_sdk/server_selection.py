@@ -389,8 +389,22 @@ class GameServerCatalog:
                 else _host_for_node(nid, environment=self.environment, base_domain=self.base_domain)
             )
             ll = nd.get("ll")
-            lat = float(ll[0]) if isinstance(ll, list) and len(ll) == 2 and isinstance(ll[0], (int, float)) else None
-            lon = float(ll[1]) if isinstance(ll, list) and len(ll) == 2 and isinstance(ll[1], (int, float)) else None
+            lat = (
+                float(ll[0])
+                if isinstance(ll, list)
+                and len(ll) == 2
+                and isinstance(ll[0], (int, float))
+                and not isinstance(ll[0], bool)
+                else None
+            )
+            lon = (
+                float(ll[1])
+                if isinstance(ll, list)
+                and len(ll) == 2
+                and isinstance(ll[1], (int, float))
+                and not isinstance(ll[1], bool)
+                else None
+            )
             extra = nd.get("extraInstances")
             extra_tuple = tuple(x for x in extra if isinstance(x, str)) if isinstance(extra, list) else ()
             out[nid] = GameServerNode(
@@ -404,8 +418,18 @@ class GameServerCatalog:
                 latitude=lat,
                 longitude=lon,
                 use_cache=nd.get("useCache") if isinstance(nd.get("useCache"), bool) else None,
-                distance_factor=float(nd.get("distanceFactor", 1.0)) if isinstance(nd.get("distanceFactor"), (int, float)) else 1.0,
-                cn_distance_factor=float(nd["cnDistanceFactor"]) if isinstance(nd.get("cnDistanceFactor"), (int, float)) else None,
+                distance_factor=(
+                    float(nd.get("distanceFactor", 1.0))
+                    if isinstance(nd.get("distanceFactor"), (int, float))
+                    and not isinstance(nd.get("distanceFactor"), bool)
+                    else 1.0
+                ),
+                cn_distance_factor=(
+                    float(nd["cnDistanceFactor"])
+                    if isinstance(nd.get("cnDistanceFactor"), (int, float))
+                    and not isinstance(nd.get("cnDistanceFactor"), bool)
+                    else None
+                ),
                 extra_instances=extra_tuple,
                 is_extra_instance=nid in parent_by_extra or (role == "game" and nd.get("continent") is None and nid in parent_by_extra),
                 parent_node_id=parent_by_extra.get(nid),

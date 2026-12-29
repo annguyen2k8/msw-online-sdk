@@ -188,11 +188,18 @@ class TwoFactorChallenge:
     @classmethod
     def from_payload(cls, auth: dict[str, Any]) -> TwoFactorChallenge:
         token = auth.get("token")
+        stage = auth.get("stage")
+        expires_at = auth.get("expiresAt")
+        resend_at = auth.get("resendAt")
         return cls(
             purpose=str(auth.get("purpose") or "login"),
             email=str(auth["email"]) if auth.get("email") is not None else None,
-            stage=int(auth["stage"]) if isinstance(auth.get("stage"), (int, float)) else None,
-            expires_at_ms=int(auth["expiresAt"]) if isinstance(auth.get("expiresAt"), (int, float)) else None,
-            resend_at_ms=int(auth["resendAt"]) if isinstance(auth.get("resendAt"), (int, float)) else None,
+            stage=int(stage) if isinstance(stage, (int, float)) and not isinstance(stage, bool) else None,
+            expires_at_ms=(
+                int(expires_at) if isinstance(expires_at, (int, float)) and not isinstance(expires_at, bool) else None
+            ),
+            resend_at_ms=(
+                int(resend_at) if isinstance(resend_at, (int, float)) and not isinstance(resend_at, bool) else None
+            ),
             _token=str(token) if isinstance(token, str) else "",
         )

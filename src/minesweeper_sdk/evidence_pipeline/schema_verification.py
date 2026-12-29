@@ -14,6 +14,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from ..config import _default_protocol_root
+from ..models import SafetyClass
+from ..schemas.loader import SchemaLoader
 from .models import FixtureClassification, VerificationStatus
 
 MAX_SCHEMA_NODES = 2000
@@ -983,6 +986,56 @@ def build_profile_schema_inventory(*, protocol_root: str | Path = "protocol/cont
             continue
         inventory[endpoint] = {
             "endpoint": endpoint,
+            "evidence_status": contract.verification_status,
+            "contract": contract.to_dict(),
+            "summary": summarize_schema_contract(contract),
+        }
+    return inventory
+
+
+def _resolve_protocol_paths(protocol_root: str | Path) -> tuple[Path, Path]:
+    """Resolve (loader_root, controllers_dir) from either a parent dir or protocol/controllers."""
+    candidate = Path(protocol_root)
+    if (candidate / "protocol" / "controllers").is_dir():
+        return candidate, candidate / "protocol" / "controllers"
+    if candidate.name == "controllers" and candidate.parent.name == "protocol" and candidate.is_dir():
+        return candidate.parent.parent, candidate
+    if candidate.name == "protocol" and (candidate / "controllers").is_dir():
+        return candidate.parent, candidate / "controllers"
+    if str(protocol_root) == "protocol/controllers":
+        default_root = _default_protocol_root()
+        return default_root, default_root / "protocol" / "controllers"
+    return candidate, candidate
+
+
+def build_readonly_schema_inventory(*, protocol_root: str | Path = "protocol/controllers") -> dict[str, dict[str, Any]]:
+    """Build offline schema contracts for all safe read-only controllers.
+
+    Enumerates PublicReadOnly and SessionScoped controllers via SchemaLoader.
+    Never performs network calls and never claims runtime_verified status.
+    """
+    loader_root, controllers_dir = _resolve_protocol_paths(protocol_root)
+    controllers = SchemaLoader(loader_root).load_controllers()
+    safe_tiers = {SafetyClass.PUBLIC_READ_ONLY, SafetyClass.SESSION_SCOPED}
+    inventory: dict[str, dict[str, Any]] = {}
+    for endpoint, meta in sorted(controllers.items()):
+        if meta.safety_class not in safe_tiers:
+            continue
+        contract = build_contract_from_protocol_controller(endpoint, protocol_root=controllers_dir)
+        if contract is None:
+            inventory[endpoint] = {
+                "endpoint": endpoint,
+                "safety_class": meta.safety_class.value,
+                "role": meta.role,
+                "evidence_status": "missing_protocol_schema",
+                "contract": None,
+                "summary": None,
+            }
+            continue
+        inventory[endpoint] = {
+            "endpoint": endpoint,
+            "safety_class": meta.safety_class.value,
+            "role": meta.role,
             "evidence_status": contract.verification_status,
             "contract": contract.to_dict(),
             "summary": summarize_schema_contract(contract),

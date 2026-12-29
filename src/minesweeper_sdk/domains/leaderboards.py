@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
+from ..exceptions import ValidationError
 from ..models import TablePage
 from ._helpers import fetch_table_page, require_positive_int
 
@@ -174,8 +175,9 @@ class LeaderboardsService:
         if resp and isinstance(resp.payload, dict):
             p = resp.payload
             countries = p.get("countries")
+            cnt = p.get("count")
             return OnlinePlayersMap(
-                count=int(p["count"]) if isinstance(p.get("count"), (int, float)) else None,
+                count=int(cnt) if isinstance(cnt, (int, float)) and not isinstance(cnt, bool) else None,
                 countries=dict(countries) if isinstance(countries, dict) else {},
             )
         return None
@@ -204,7 +206,7 @@ class LeaderboardsService:
         if resp and isinstance(resp.payload, dict):
             mt = resp.payload.get("maintenanceTime")
             return MaintenanceStatus(
-                maintenance_time=int(mt) if isinstance(mt, (int, float)) else None
+                maintenance_time=int(mt) if isinstance(mt, (int, float)) and not isinstance(mt, bool) else None
             )
         return None
 
@@ -329,3 +331,65 @@ class LeaderboardsService:
             offset=offset,
             timeout=timeout,
         )
+
+    async def fetch_level_stat_table(
+        self,
+        *,
+        params: dict[str, Any] | None = None,
+        limit: int = 10,
+        offset: int = 0,
+        data_type: int = 3,
+        url: str = "/statistics",
+        timeout: float | None = None,
+    ) -> TablePage | None:
+        """Fetch paginated level statistics table via FetchLevelStatTableWS."""
+        return await fetch_table_page(
+            self._client,
+            "FetchLevelStatTableWS",
+            url=url,
+            data_type=data_type,
+            params=dict(params or {}),
+            limit=limit,
+            offset=offset,
+            timeout=timeout,
+        )
+
+    async def fetch_chat_message_table(
+        self,
+        *,
+        params: dict[str, Any] | None = None,
+        limit: int = 10,
+        offset: int = 0,
+        data_type: int = 3,
+        url: str = "/chat",
+        timeout: float | None = None,
+    ) -> TablePage | None:
+        """Fetch paginated chat message table via FetchChatMessageTableWS."""
+        return await fetch_table_page(
+            self._client,
+            "FetchChatMessageTableWS",
+            url=url,
+            data_type=data_type,
+            params=dict(params or {}),
+            limit=limit,
+            offset=offset,
+            timeout=timeout,
+        )
+
+    async def get_game_series(
+        self,
+        game_id: int,
+        category: str,
+        *,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Fetch game series data via GetGameSeriesWS."""
+        require_positive_int(game_id, "game_id")
+        if not str(category).strip():
+            raise ValidationError("category must be non-empty")
+        resp = await self._client.call_rpc(
+            "GetGameSeriesWS",
+            {"gameId": game_id, "category": str(category)},
+            timeout=timeout,
+        )
+        return resp.payload if resp and isinstance(resp.payload, dict) else None

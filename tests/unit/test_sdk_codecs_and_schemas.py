@@ -76,7 +76,7 @@ def test_registry_and_schema_validation():
     client = MinesweeperClient(ClientConfig(protocol_root=ROOT))
     assert len(client.controllers) == 250
     assert client.capabilities.total_controllers == 250
-    assert client.capabilities.runtime_verified_controllers == 40
+    assert client.capabilities.runtime_verified_controllers == 60
 
     ranks = client.get_controller("GetRanksTableWS")
     assert ranks.nullable_request is True

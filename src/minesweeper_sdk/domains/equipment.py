@@ -263,3 +263,20 @@ class EquipmentService:
                 raw_payload=dict(p),
             )
         return None
+
+    async def get_burn_data(
+        self,
+        item_type: str,
+        *,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Fetch item burn configuration/data via GetBurnDataWS."""
+        if not str(item_type).strip():
+            raise ValidationError("item_type must be non-empty")
+        resp = await self._client.call_rpc("GetBurnDataWS", {"itemType": str(item_type)}, timeout=timeout)
+        return resp.payload if resp and isinstance(resp.payload, dict) else None
+
+    async def get_initiation_data(self, *, timeout: float | None = None) -> dict[str, Any] | None:
+        """Fetch equipment initiation data via GetInitiationDataWS."""
+        resp = await self._client.call_rpc("GetInitiationDataWS", None, timeout=timeout)
+        return resp.payload if resp and isinstance(resp.payload, dict) else None

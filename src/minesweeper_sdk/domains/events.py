@@ -30,3 +30,17 @@ class EventsService:
         """Fetch event resource conversion history via GetConvertLogWS."""
         resp = await self._client.call_rpc("GetConvertLogWS", None, timeout=timeout)
         return resp.payload if resp and isinstance(resp.payload, dict) else None
+
+    async def get_wheel_data(
+        self,
+        *,
+        init_render: bool = True,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Fetch event wheel data via GetWheelDataWS."""
+        resp = await self._client.call_rpc(
+            "GetWheelDataWS",
+            {"initRender": bool(init_render)},
+            timeout=timeout,
+        )
+        return resp.payload if resp and isinstance(resp.payload, dict) else None
