@@ -52,10 +52,13 @@
   - Reclassified all `16` former `Unknown` controllers (`0` `Unknown` remaining): `12 -> StateChanging`, `2 -> PublicReadOnly` (`AnalyseBoardWS`, `SyncLobbyStateWS`), `2 -> SessionScoped` (`InitBillingWS`, `InitChatWS`), and added 4 read/bootstrap wrappers (`sync_lobby_state`, `analyse_board`, `get_billing_init_data`, `init_chat`).
   - Generated [`docs/WRITE_API_ASSESSMENT.md`](docs/WRITE_API_ASSESSMENT.md) and [`discovery/WRITE_API_ASSESSMENT.json`](discovery/WRITE_API_ASSESSMENT.json) covering all `155` non-read controllers, `5` `side_effect_caution` reads, and `2` caution-flag read parameters; live opt-in probe verified `InitBillingWS`, bringing total to **`74` `LIVE_VERIFIED`** (`70` with saved redacted captures) and **`99` safe public/session controllers**.
 
-### M35 — Quickstart Reconciliation, CI Cleanup & Release `0.11.0`
+### M35–M36 — Quickstart Reconciliation, CI Cleanup, Build `1089` Metadata Catalog & Release `0.11.0`
 - Reconciled `examples/auth/authenticated_quickstart.py`: moved `import json` to top-level stdlib imports, guarded `profile` against `None`, and resolved 3 Ruff `UP041` (`asyncio.TimeoutError` alias) lint errors.
 - Removed temporary `--exclude`/`--skip` flags for `examples/auth/authenticated_quickstart.py` from `.github/workflows/ci.yml` and added `msw-sdk info --json` / `msw-sdk inspect --json` wheel smoke checks alongside backward-compatibility checks for deprecated `minesweeper-sdk`.
-- Bumped package version to `0.11.0` and synchronized `README.md`, `docs/CLI.md`, `docs/QUICKSTART.md`, and `docs/HANDOFF.md`.
+- Added bundled Build `1089` English profile metadata catalog (`src/minesweeper_sdk/data/profile_metadata_catalog.en-1089.json`, `511` records across 18 entity types) via reproducible `scripts/build_profile_metadata_catalog.py`, preserving `load_profile_metadata_catalog()` default `en-1064` for backward compatibility and exposing `load_latest_profile_metadata_catalog()`.
+- Added zero-maintenance dynamic metadata sync (`src/minesweeper_sdk/metadata_sync.py`): strict JSON-only `parse_locale_messages_js()` (no `eval`), `build_metadata_catalog_from_messages()`, `HttpBootstrapClient.fetch_locale_messages_js()`, 3-tier `sync_metadata_catalog()` (bundled -> `~/.cache/minesweeper-sdk/metadata/` -> HTTP fetch -> fallback), `client.metadata_catalog`, `client.refresh_metadata_catalog()`, and dynamic category lookup in `resolve_inventory_metadata()`.
+- Integrated live catalog sync & new inventory display groups (`Event Items`, `Arena Tickets`, `Talents`) into `msw-sdk profile` (reducing live profile unresolved items from `27` down to `1` unmapped ID `59`).
+- Bumped package version to `0.11.0` and synchronized `README.md`, `docs/CLI.md`, `docs/QUICKSTART.md`, `docs/API_REFERENCE.md`, and `docs/HANDOFF.md`.
 
 ## 0.10.0 (2026-11-27)
 - Expanded read-only domain coverage with 9 `SCHEMA_KNOWN` endpoints backed by `assets/index-1064.js` and `protocol/controllers/*.json` (without guessing unverified fields):
