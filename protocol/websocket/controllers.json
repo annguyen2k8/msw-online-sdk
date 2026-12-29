@@ -1,24 +1,24 @@
 {
   "generated_at": "2026-11-26T18:12:00Z",
-  "count": 250,
+  "count": 254,
   "by_role": {
-    "main": 222,
+    "main": 224,
     "watcher": 5,
     "chat": 13,
     "game": 9,
-    "hint": 1
+    "hint": 3
   },
   "by_category": {
-    "general": 50,
+    "general": 51,
     "profiles_and_leaderboards": 24,
     "competitive_and_events": 40,
     "spectator_and_queue": 5,
     "economy_and_payments": 63,
-    "moderation_and_admin": 27,
+    "moderation_and_admin": 28,
     "auth_and_account": 18,
     "chat": 13,
     "gameplay": 9,
-    "hints": 1
+    "hints": 3
   },
   "controllers": [
     {
@@ -4288,6 +4288,71 @@
       "status": "discovered",
       "confidence": "high",
       "evidence": "assets/index-1064.js@1229532"
+    },
+    {
+      "controller": "AdminGetSameIpsWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "skipRateLimit": false,
+      "limitedFunctionality": false,
+      "closesSession": false,
+      "sensitiveRequest": false,
+      "observed_request_keys": [
+        "countOnly",
+        "userId"
+      ],
+      "callsite_count": 1,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "index-1089.js@779403"
+    },
+    {
+      "controller": "GetAllTalentsWS",
+      "role": "main",
+      "category": "general",
+      "skipRateLimit": false,
+      "limitedFunctionality": false,
+      "closesSession": false,
+      "sensitiveRequest": false,
+      "observed_request_keys": [
+        "page"
+      ],
+      "callsite_count": 1,
+      "status": "discovered",
+      "confidence": "medium",
+      "evidence": "index-1089.js@1012869"
+    },
+    {
+      "controller": "GetGuessesWS",
+      "role": "hint",
+      "category": "hints",
+      "skipRateLimit": false,
+      "limitedFunctionality": false,
+      "closesSession": false,
+      "sensitiveRequest": false,
+      "observed_request_keys": [
+        "gameId"
+      ],
+      "callsite_count": 1,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "index-1089.js@289599"
+    },
+    {
+      "controller": "GetWinChanceWS",
+      "role": "hint",
+      "category": "hints",
+      "skipRateLimit": false,
+      "limitedFunctionality": false,
+      "closesSession": false,
+      "sensitiveRequest": false,
+      "observed_request_keys": [
+        "gameId"
+      ],
+      "callsite_count": 1,
+      "status": "discovered",
+      "confidence": "high",
+      "evidence": "index-1089.js@289690"
     }
   ]
 }

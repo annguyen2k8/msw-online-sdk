@@ -42,7 +42,7 @@
   },
   "runtime_verification": {
     "status": "runtime-response-verified",
-    "verified_at": "2026-12-29T08:00:10.182465Z",
+    "verified_at": "2026-12-29T08:17:13.407453Z",
     "source": "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
     "response_event": "ApiEvent",
     "payload_type": "dict"

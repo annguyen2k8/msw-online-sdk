@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-29T08:00:10.182465Z",
+  "verified_at": "2026-12-29T08:17:13.407453Z",
   "auth_mode": "authenticated",
   "session_status": "active",
   "active_client_version": 1089,
@@ -7,10 +7,10 @@
   "timeout_seconds": 8.0,
   "spacing_seconds": 0.35,
   "summary": {
-    "total_probed": 69,
-    "runtime-response-verified": 47,
-    "rpc_error": 17,
-    "skipped_no_sample_id": 5
+    "total_probed": 78,
+    "runtime-response-verified": 66,
+    "rpc_error": 11,
+    "skipped_no_sample_id": 1
   },
   "results": {
     "GetPlayersOnlineCountWS": {
@@ -21,9 +21,9 @@
         "count"
       ],
       "payload_preview": {
-        "count": 1776
+        "count": 1921
       },
-      "elapsed_ms": 296,
+      "elapsed_ms": 763,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -43,27 +43,27 @@
         "countries"
       ],
       "payload_preview": {
-        "count": 1778,
+        "count": 1922,
         "countries": {
           "AD": 1,
-          "AE": 2,
+          "AE": 5,
           "AL": 1,
-          "AM": 1,
-          "AT": 10,
-          "AU": 23,
-          "BA": 8,
-          "BD": 1,
-          "BE": 7,
-          "BG": 4,
+          "AO": 1,
+          "AT": 12,
+          "AU": 31,
+          "AZ": 1,
+          "BA": 4,
+          "BD": 3,
+          "BE": 5,
+          "BG": 6,
           "BN": 2,
-          "BR": 7,
-          "BW": 1,
-          "BY": 3,
-          "CA": 36,
-          "_truncated_total_keys": 84
+          "BR": 6,
+          "BY": 12,
+          "CA": 34,
+          "_truncated_total_keys": 92
         }
       },
-      "elapsed_ms": 301,
+      "elapsed_ms": 376,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -86,7 +86,7 @@
       "payload_preview": {
         "maintenanceTime": 1796601600000
       },
-      "elapsed_ms": 296,
+      "elapsed_ms": 436,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -160,7 +160,7 @@
         "marketCapYesterday": 253875826550,
         "worthLastDay": "2026-12-29"
       },
-      "elapsed_ms": 567,
+      "elapsed_ms": 529,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -189,7 +189,7 @@
       "payload_preview": {
         "eqQuality": 34
       },
-      "elapsed_ms": 298,
+      "elapsed_ms": 466,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -210,21 +210,21 @@
       "payload_preview": {
         "rewards": [
           {
-            "awarded": 1133114,
+            "awarded": 1133121,
             "done": true,
             "needed": 5,
             "progress": 121,
             "type": 12
           },
           {
-            "awarded": 587650,
+            "awarded": 587652,
             "done": true,
             "needed": 5,
             "progress": 5,
             "type": 1
           },
           {
-            "awarded": 712463,
+            "awarded": 712468,
             "done": true,
             "needed": 5000,
             "progress": 0,
@@ -235,7 +235,7 @@
           }
         ]
       },
-      "elapsed_ms": 795,
+      "elapsed_ms": 1389,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -258,7 +258,7 @@
         "server": "main1",
         "stats": null
       },
-      "elapsed_ms": 309,
+      "elapsed_ms": 796,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -302,7 +302,7 @@
         ],
         "type": "mastery"
       },
-      "elapsed_ms": 330,
+      "elapsed_ms": 4343,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -412,7 +412,7 @@
           }
         ]
       },
-      "elapsed_ms": 2024,
+      "elapsed_ms": 5762,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -441,7 +441,7 @@
         "isNoChamp": true,
         "level": null
       },
-      "elapsed_ms": 302,
+      "elapsed_ms": 498,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -500,7 +500,7 @@
           "_truncated_total_keys": 102
         }
       },
-      "elapsed_ms": 298,
+      "elapsed_ms": 423,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -527,7 +527,7 @@
         "isPro": false,
         "talentPoints": 32
       },
-      "elapsed_ms": 302,
+      "elapsed_ms": 375,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -582,7 +582,7 @@
           }
         ]
       },
-      "elapsed_ms": 309,
+      "elapsed_ms": 334,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -594,14 +594,83 @@
       }
     },
     "GetNewTradeDataWS": {
-      "status": "rpc_error",
-      "response_event": null,
-      "payload_type": null,
-      "top_level_keys": [],
-      "payload_preview": null,
-      "elapsed_ms": 300,
-      "error_type": "ServerRPCError",
-      "error_message": "Server error: ''"
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "category",
+        "ct",
+        "customTalentData",
+        "eq",
+        "items",
+        "prices",
+        "talentTransferLocks",
+        "tokensUsed",
+        "trades"
+      ],
+      "payload_preview": {
+        "category": 1,
+        "ct": [],
+        "customTalentData": {},
+        "eq": {
+          "0": "153020385",
+          "1": "53947111",
+          "2": "152988362",
+          "3": "1613235908",
+          "4": "702494209"
+        },
+        "items": {
+          "1": 9,
+          "10": 4,
+          "2": 7,
+          "4": 11,
+          "5": 1,
+          "6": 5,
+          "7": 1,
+          "8": 16,
+          "9": 2
+        },
+        "prices": {
+          "1": 285,
+          "10": 320,
+          "2": 375,
+          "4": 333,
+          "5": 269,
+          "6": 365,
+          "7": 357,
+          "8": 176,
+          "9": 305
+        },
+        "talentTransferLocks": {},
+        "tokensUsed": "<REDACTED>",
+        "trades": {}
+      },
+      "elapsed_ms": 352,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "category",
+          "ct",
+          "customTalentData",
+          "eq",
+          "items",
+          "prices",
+          "talentTransferLocks",
+          "tokensUsed",
+          "trades"
+        ],
+        "field_types": {
+          "category": "int",
+          "ct": "list",
+          "customTalentData": "dict",
+          "eq": "dict",
+          "items": "dict",
+          "prices": "dict",
+          "talentTransferLocks": "dict",
+          "tokensUsed": "dict",
+          "trades": "dict"
+        }
+      }
     },
     "GetBurnDataWS": {
       "status": "runtime-response-verified",
@@ -613,7 +682,7 @@
       "payload_preview": {
         "burnEs": 0
       },
-      "elapsed_ms": 297,
+      "elapsed_ms": 328,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -636,7 +705,7 @@
         "itemType": "1",
         "price": null
       },
-      "elapsed_ms": 306,
+      "elapsed_ms": 288,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -663,7 +732,7 @@
         "itemType": "1",
         "price": 284
       },
-      "elapsed_ms": 293,
+      "elapsed_ms": 353,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -679,14 +748,41 @@
       }
     },
     "GetRatesGraphDataWS": {
-      "status": "rpc_error",
-      "response_event": null,
-      "payload_type": null,
-      "top_level_keys": [],
-      "payload_preview": null,
-      "elapsed_ms": 298,
-      "error_type": "ServerRPCError",
-      "error_message": "Server error: ''"
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "result"
+      ],
+      "payload_preview": {
+        "result": [
+          [
+            1795910400000,
+            0.3161
+          ],
+          [
+            1795996800000,
+            0.3145
+          ],
+          [
+            1796083200000,
+            0.3152
+          ],
+          {
+            "_truncated_total_len": 31
+          }
+        ]
+      },
+      "elapsed_ms": 987,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "result"
+        ],
+        "field_types": {
+          "result": "list"
+        }
+      }
     },
     "GetBestOfferTradeWS": {
       "status": "runtime-response-verified",
@@ -700,7 +796,7 @@
         "trade": null,
         "userCoins": 26331
       },
-      "elapsed_ms": 302,
+      "elapsed_ms": 354,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -723,7 +819,7 @@
       "payload_preview": {
         "isIssued": true
       },
-      "elapsed_ms": 294,
+      "elapsed_ms": 353,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -735,44 +831,511 @@
       }
     },
     "FetchTradeTableWS": {
-      "status": "rpc_error",
-      "response_event": null,
-      "payload_type": null,
-      "top_level_keys": [],
-      "payload_preview": null,
-      "elapsed_ms": 298,
-      "error_type": "ServerRPCError",
-      "error_message": "Server error: ''"
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "initData",
+        "rows",
+        "url"
+      ],
+      "payload_preview": {
+        "initData": {
+          "arenaPoints": {
+            "1": 3,
+            "2": 2,
+            "5": 1,
+            "6": 2,
+            "7": 1,
+            "8": 1
+          },
+          "customTalentData": {},
+          "tokensUsed": "<REDACTED>",
+          "userData": {},
+          "userStat": {
+            "activityTotal": 1353,
+            "arenaCoinsAll": 467,
+            "arenaDuration": 13848458,
+            "arenaPoints": 10,
+            "bank": null,
+            "bbbvActive": 320599,
+            "bbbvAll": 318005,
+            "boosts": {
+              "1061898497": 1804914269994,
+              "152988362": 1800905346817,
+              "153020385": 1799748654282,
+              "1613235908": 1810098273149,
+              "1695412846": 1799695148768,
+              "20896787": 1798699470452,
+              "53947111": 1800440516754,
+              "702494209": 1804914276020,
+              "81924574": 1798699473924,
+              "91683937": 1799692759685
+            },
+            "coins": 26331,
+            "coinsAll": 45480,
+            "coinsSeason": 35774,
+            "country": "VN",
+            "ct": null,
+            "ctData": null,
+            "diff": 1012,
+            "_truncated_total_keys": 102
+          }
+        },
+        "rows": [
+          {
+            "itemType": "2",
+            "prices": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 2
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 2
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 2
+              },
+              {
+                "_truncated_total_len": 37
+              }
+            ]
+          },
+          {
+            "itemType": "3",
+            "prices": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 2
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 2
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 2
+              },
+              {
+                "_truncated_total_len": 30
+              }
+            ]
+          },
+          {
+            "itemType": "1",
+            "prices": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 2
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 2
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 2
+              },
+              {
+                "_truncated_total_len": 34
+              }
+            ]
+          },
+          {
+            "_truncated_total_len": 138
+          }
+        ],
+        "url": "/marketplace"
+      },
+      "elapsed_ms": 1416,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "initData",
+          "rows",
+          "url"
+        ],
+        "field_types": {
+          "initData": "dict",
+          "rows": "list",
+          "url": "str"
+        }
+      }
     },
     "FetchExchangeTableWS": {
-      "status": "rpc_error",
-      "response_event": null,
-      "payload_type": null,
-      "top_level_keys": [],
-      "payload_preview": null,
-      "elapsed_ms": 298,
-      "error_type": "ServerRPCError",
-      "error_message": "Server error: ''"
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "initData",
+        "rows",
+        "url"
+      ],
+      "payload_preview": {
+        "initData": {
+          "customTalentData": {},
+          "friendQuestData": {},
+          "tokensUsed": "<REDACTED>",
+          "userData": {},
+          "userStat": {
+            "activityTotal": 1353,
+            "arenaCoinsAll": 467,
+            "arenaDuration": 13848458,
+            "arenaPoints": 10,
+            "bank": null,
+            "bbbvActive": 320599,
+            "bbbvAll": 318005,
+            "boosts": {
+              "1061898497": 1804914269994,
+              "152988362": 1800905346817,
+              "153020385": 1799748654282,
+              "1613235908": 1810098273149,
+              "1695412846": 1799695148768,
+              "20896787": 1798699470452,
+              "53947111": 1800440516754,
+              "702494209": 1804914276020,
+              "81924574": 1798699473924,
+              "91683937": 1799692759685
+            },
+            "coins": 26331,
+            "coinsAll": 45480,
+            "coinsSeason": 35774,
+            "country": "VN",
+            "ct": null,
+            "ctData": null,
+            "diff": 1012,
+            "_truncated_total_keys": 102
+          }
+        },
+        "rows": [],
+        "url": "/exchanges"
+      },
+      "elapsed_ms": 306,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "initData",
+          "rows",
+          "url"
+        ],
+        "field_types": {
+          "initData": "dict",
+          "rows": "list",
+          "url": "str"
+        }
+      }
     },
     "FetchArenaTableWS": {
-      "status": "rpc_error",
-      "response_event": null,
-      "payload_type": null,
-      "top_level_keys": [],
-      "payload_preview": null,
-      "elapsed_ms": 312,
-      "error_type": "ServerRPCError",
-      "error_message": "Server error: ''"
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "initData",
+        "rows",
+        "url"
+      ],
+      "payload_preview": {
+        "initData": {
+          "gamesCountData": {
+            "8531692": 0,
+            "8531693": 0,
+            "8531694": 0,
+            "8531695": 0,
+            "8531696": 0
+          },
+          "userData": {
+            "24408860": {
+              "country": "IT",
+              "fromMobile": false,
+              "id": 24408860,
+              "online": true,
+              "username": "<REDACTED>"
+            },
+            "36268926": {
+              "country": "US",
+              "fromMobile": false,
+              "id": 36268926,
+              "online": true,
+              "username": "<REDACTED>"
+            },
+            "4992689": {
+              "country": "TW",
+              "fromMobile": false,
+              "id": 4992689,
+              "online": true,
+              "username": "<REDACTED>"
+            },
+            "58459724": {
+              "country": "RU",
+              "fromMobile": false,
+              "id": 58459724,
+              "online": true,
+              "username": "<REDACTED>"
+            },
+            "9300413": {
+              "country": "DE",
+              "fromMobile": false,
+              "id": 9300413,
+              "online": true,
+              "username": "<REDACTED>"
+            }
+          }
+        },
+        "rows": [
+          {
+            "duration": null,
+            "extraConf": null,
+            "finishedAt": null,
+            "id": 8531696,
+            "mode": 0,
+            "operationRewardId": null,
+            "operationTicketId": "<REDACTED>",
+            "penaltyTotal": 0,
+            "startedAt": "2026-12-29T08:17:43.000Z",
+            "state": 1,
+            "type": 151,
+            "userId": "<REDACTED>",
+            "xid": 8531696
+          },
+          {
+            "duration": null,
+            "extraConf": null,
+            "finishedAt": null,
+            "id": 8531695,
+            "mode": 0,
+            "operationRewardId": null,
+            "operationTicketId": "<REDACTED>",
+            "penaltyTotal": 0,
+            "startedAt": "2026-12-29T08:17:35.000Z",
+            "state": 1,
+            "type": 151,
+            "userId": "<REDACTED>",
+            "xid": 8531695
+          },
+          {
+            "duration": null,
+            "extraConf": null,
+            "finishedAt": null,
+            "id": 8531694,
+            "mode": 0,
+            "operationRewardId": null,
+            "operationTicketId": "<REDACTED>",
+            "penaltyTotal": 0,
+            "startedAt": "2026-12-29T08:17:25.000Z",
+            "state": 1,
+            "type": 151,
+            "userId": "<REDACTED>",
+            "xid": 8531694
+          },
+          {
+            "_truncated_total_len": 5
+          }
+        ],
+        "url": "/arenas"
+      },
+      "elapsed_ms": 366,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "initData",
+          "rows",
+          "url"
+        ],
+        "field_types": {
+          "initData": "dict",
+          "rows": "list",
+          "url": "str"
+        }
+      }
     },
     "FetchUserWorthTableWS": {
-      "status": "rpc_error",
-      "response_event": null,
-      "payload_type": null,
-      "top_level_keys": [],
-      "payload_preview": null,
-      "elapsed_ms": 297,
-      "error_type": "ServerRPCError",
-      "error_message": "Server error: ''"
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "initData",
+        "rows",
+        "url"
+      ],
+      "payload_preview": {
+        "initData": {
+          "userData": {
+            "15420315": {
+              "country": "RU",
+              "id": 15420315,
+              "username": "<REDACTED>"
+            },
+            "17089279": {
+              "country": "JP",
+              "id": 17089279,
+              "username": "<REDACTED>"
+            },
+            "17591256": {
+              "country": "US",
+              "id": 17591256,
+              "username": "<REDACTED>"
+            },
+            "8773586": {
+              "country": "KR",
+              "id": 8773586,
+              "username": "<REDACTED>"
+            },
+            "8974083": {
+              "country": "CN",
+              "id": 8974083,
+              "username": "<REDACTED>"
+            }
+          }
+        },
+        "rows": [
+          {
+            "coins": 1690849,
+            "day": "2026-12-29T00:00:00.000Z",
+            "detailedWorth": {
+              "arenaCoinsWorth": 5584626,
+              "coinsWorth": 1690849,
+              "eqWorth": 339108395,
+              "eventResourcesWorth": 7143365,
+              "gemsWorth": 10063553,
+              "hpWorth": 471246,
+              "otherWorth": 24539012,
+              "partsWorth": 0,
+              "storageWorth": 3416250,
+              "talentCoinsWorth": 125605351,
+              "talentsWorth": 826553454,
+              "ticketsWorth": "<REDACTED>",
+              "tokensWorth": "<REDACTED>"
+            },
+            "difference": 11071934,
+            "id": 935898097,
+            "items": {
+              "1": 19069,
+              "10": 809,
+              "100": 7698,
+              "103": 11887,
+              "104": 13594,
+              "108": 425,
+              "111": 48,
+              "112": 6,
+              "113": 27,
+              "114": 10,
+              "115": 15,
+              "116": 9,
+              "117": 5,
+              "118": 20,
+              "121": 47,
+              "_truncated_total_keys": 322
+            },
+            "userId": "<REDACTED>",
+            "worth": 1718422705,
+            "xid": 935898097
+          },
+          {
+            "coins": 3402056,
+            "day": "2026-12-29T00:00:00.000Z",
+            "detailedWorth": {
+              "arenaCoinsWorth": 1678292,
+              "coinsWorth": 3402056,
+              "eqWorth": 339108395,
+              "eventResourcesWorth": 1423890,
+              "gemsWorth": 3312779,
+              "hpWorth": 1677258,
+              "otherWorth": 4925415,
+              "partsWorth": 0,
+              "storageWorth": 3400,
+              "talentCoinsWorth": 16892331,
+              "talentsWorth": 718910839,
+              "ticketsWorth": "<REDACTED>",
+              "tokensWorth": "<REDACTED>"
+            },
+            "difference": 8212094,
+            "id": 935898096,
+            "items": {
+              "1": 555,
+              "10": 4600,
+              "100": 8001,
+              "101": 65,
+              "103": 93,
+              "104": 12000,
+              "105": 5279,
+              "108": 100,
+              "111": 10,
+              "112": 12,
+              "113": 10,
+              "114": 11,
+              "115": 11,
+              "116": 10,
+              "117": 10,
+              "_truncated_total_keys": 282
+            },
+            "userId": "<REDACTED>",
+            "worth": 1286626946,
+            "xid": 935898096
+          },
+          {
+            "coins": 5868352,
+            "day": "2026-12-29T00:00:00.000Z",
+            "detailedWorth": {
+              "arenaCoinsWorth": 5121396,
+              "coinsWorth": 5868352,
+              "eqWorth": 305630740,
+              "eventResourcesWorth": 2269008,
+              "gemsWorth": 4267579,
+              "hpWorth": 8904968,
+              "otherWorth": 19890840,
+              "partsWorth": 0,
+              "storageWorth": 1970865,
+              "talentCoinsWorth": 45993970,
+              "talentsWorth": 692284511,
+              "ticketsWorth": "<REDACTED>",
+              "tokensWorth": "<REDACTED>"
+            },
+            "difference": 6469843,
+            "id": 935898095,
+            "items": {
+              "1": 1608,
+              "100": 5394,
+              "101": 248,
+              "102148516": 1,
+              "102514902": 1,
+              "104": 16262,
+              "10464956": 1,
+              "108": 187,
+              "111": 240,
+              "112": 121,
+              "113": 93,
+              "114": 65,
+              "115": 23,
+              "116": 12,
+              "117": 8,
+              "_truncated_total_keys": 413
+            },
+            "userId": "<REDACTED>",
+            "worth": 1186337890,
+            "xid": 935898095
+          },
+          {
+            "_truncated_total_len": 5
+          }
+        ],
+        "url": "/economy"
+      },
+      "elapsed_ms": 502,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "initData",
+          "rows",
+          "url"
+        ],
+        "field_types": {
+          "initData": "dict",
+          "rows": "list",
+          "url": "str"
+        }
+      }
     },
     "FetchUserResultMyTableWS": {
       "status": "rpc_error",
@@ -780,49 +1343,412 @@
       "payload_type": null,
       "top_level_keys": [],
       "payload_preview": null,
-      "elapsed_ms": 311,
+      "elapsed_ms": 316,
       "error_type": "ServerRPCError",
       "error_message": "Server error: ''"
     },
     "FetchUserResultNewsTableWS": {
-      "status": "rpc_error",
-      "response_event": null,
-      "payload_type": null,
-      "top_level_keys": [],
-      "payload_preview": null,
-      "elapsed_ms": 308,
-      "error_type": "ServerRPCError",
-      "error_message": "Server error: ''"
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "initData",
+        "rows",
+        "url"
+      ],
+      "payload_preview": {
+        "initData": {
+          "userData": {}
+        },
+        "rows": [],
+        "url": "/news"
+      },
+      "elapsed_ms": 348,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "initData",
+          "rows",
+          "url"
+        ],
+        "field_types": {
+          "initData": "dict",
+          "rows": "list",
+          "url": "str"
+        }
+      }
     },
     "FetchChampBestResultTableWS": {
-      "status": "rpc_error",
-      "response_event": null,
-      "payload_type": null,
-      "top_level_keys": [],
-      "payload_preview": null,
-      "elapsed_ms": 295,
-      "error_type": "ServerRPCError",
-      "error_message": "Server error: ''"
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "initData",
+        "rows",
+        "url"
+      ],
+      "payload_preview": {
+        "initData": {},
+        "rows": [
+          {
+            "arenaId": null,
+            "bbbv1": 103,
+            "bbbv2": null,
+            "bbbv3": null,
+            "bbbv4": null,
+            "bbbvs1": 625342,
+            "bbbvs2": null,
+            "bbbvs3": null,
+            "bbbvs4": null,
+            "best5": null,
+            "champId": 24322,
+            "clicks1": 194,
+            "clicks2": null,
+            "clicks3": null,
+            "clicks4": null,
+            "_truncated_total_keys": 73
+          },
+          {
+            "arenaId": null,
+            "bbbv1": 107,
+            "bbbv2": null,
+            "bbbv3": null,
+            "bbbv4": null,
+            "bbbvs1": 475543,
+            "bbbvs2": null,
+            "bbbvs3": null,
+            "bbbvs4": null,
+            "best5": null,
+            "champId": 24322,
+            "clicks1": 175,
+            "clicks2": null,
+            "clicks3": null,
+            "clicks4": null,
+            "_truncated_total_keys": 73
+          },
+          {
+            "arenaId": null,
+            "bbbv1": 95,
+            "bbbv2": null,
+            "bbbv3": null,
+            "bbbv4": null,
+            "bbbvs1": 1614603,
+            "bbbvs2": null,
+            "bbbvs3": null,
+            "bbbvs4": null,
+            "best5": null,
+            "champId": 24322,
+            "clicks1": 159,
+            "clicks2": null,
+            "clicks3": null,
+            "clicks4": null,
+            "_truncated_total_keys": 73
+          },
+          {
+            "_truncated_total_len": 5
+          }
+        ],
+        "url": "/championship"
+      },
+      "elapsed_ms": 346,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "initData",
+          "rows",
+          "url"
+        ],
+        "field_types": {
+          "initData": "dict",
+          "rows": "list",
+          "url": "str"
+        }
+      }
     },
     "FetchLevelStatTableWS": {
-      "status": "rpc_error",
-      "response_event": null,
-      "payload_type": null,
-      "top_level_keys": [],
-      "payload_preview": null,
-      "elapsed_ms": 308,
-      "error_type": "ServerRPCError",
-      "error_message": "Server error: ''"
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "initData",
+        "rows",
+        "url"
+      ],
+      "payload_preview": {
+        "initData": {
+          "diffData": {
+            "1": 1,
+            "13": 50,
+            "291820": 40,
+            "9": 8,
+            "99646": 25
+          }
+        },
+        "rows": [
+          {
+            "coins": 6607200043,
+            "exp": 102203979585,
+            "games": 3277877223,
+            "id": 13,
+            "level": 3,
+            "mines": 99,
+            "season": 0,
+            "sizeX": 30,
+            "sizeY": 16,
+            "timeAll": 158145689687392,
+            "timeId": 740269096,
+            "timePoints": 845398892,
+            "userId": "<REDACTED>",
+            "winsAll": 94228465,
+            "xid": 13
+          },
+          {
+            "coins": 2445943805,
+            "exp": 27889219673,
+            "games": 768129187,
+            "id": 9,
+            "level": 2,
+            "mines": 40,
+            "season": 0,
+            "sizeX": 16,
+            "sizeY": 16,
+            "timeAll": 36214246498525,
+            "timeId": 308967370,
+            "timePoints": 816450244,
+            "userId": "<REDACTED>",
+            "winsAll": 187082727,
+            "xid": 9
+          },
+          {
+            "coins": 1539055113,
+            "exp": 21634581846,
+            "games": 204343848,
+            "id": 291820,
+            "level": 14,
+            "mines": 130,
+            "season": 0,
+            "sizeX": 30,
+            "sizeY": 20,
+            "timeAll": 33980105652866,
+            "timeId": 929592911,
+            "timePoints": 843695312,
+            "userId": "<REDACTED>",
+            "winsAll": 25456958,
+            "xid": 291820
+          },
+          {
+            "_truncated_total_len": 5
+          }
+        ],
+        "url": "/statistics"
+      },
+      "elapsed_ms": 292,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "initData",
+          "rows",
+          "url"
+        ],
+        "field_types": {
+          "initData": "dict",
+          "rows": "list",
+          "url": "str"
+        }
+      }
     },
     "FetchNftTableWS": {
-      "status": "rpc_error",
-      "response_event": null,
-      "payload_type": null,
-      "top_level_keys": [],
-      "payload_preview": null,
-      "elapsed_ms": 296,
-      "error_type": "ServerRPCError",
-      "error_message": "Server error: ''"
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "initData",
+        "rows",
+        "url"
+      ],
+      "payload_preview": {
+        "initData": {
+          "userData": {
+            "14579874": {
+              "country": "JP",
+              "fromMobile": false,
+              "id": 14579874,
+              "online": false,
+              "username": "<REDACTED>"
+            },
+            "15420315": {
+              "country": "RU",
+              "fromMobile": false,
+              "id": 15420315,
+              "online": false,
+              "username": "<REDACTED>"
+            },
+            "17089279": {
+              "country": "JP",
+              "fromMobile": false,
+              "id": 17089279,
+              "online": false,
+              "username": "<REDACTED>"
+            },
+            "48012184": {
+              "country": "TW",
+              "fromMobile": false,
+              "id": 48012184,
+              "online": false,
+              "username": "<REDACTED>"
+            },
+            "8974083": {
+              "country": "CN",
+              "fromMobile": false,
+              "id": 8974083,
+              "online": false,
+              "username": "<REDACTED>"
+            }
+          }
+        },
+        "rows": [
+          {
+            "colors": {
+              "0": "#c8c8c8",
+              "1": "#c8c8c8",
+              "10": "#c8c8c8",
+              "100": "#c7c7c7",
+              "1000": "#fdfbef",
+              "1001": "#e1824c",
+              "1002": "#e5a86e",
+              "1003": "#fdfbef",
+              "1004": "#af875c",
+              "1005": "#fdfbef",
+              "1006": "#fbedd1",
+              "1007": "#fce9a5",
+              "1008": "#e5a86e",
+              "1009": "#fce9a5",
+              "101": "#c7c7c7",
+              "_truncated_total_keys": 4760
+            },
+            "createdAt": "2024-03-13T15:00:00.000Z",
+            "flags": [
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 2
+                }
+              ],
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 2
+                }
+              ],
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 2
+                }
+              ],
+              {
+                "_truncated_total_len": 3710
+              }
+            ],
+            "id": 262,
+            "rep": 3998,
+            "sizeX": 69,
+            "sizeY": 69,
+            "tokensUsed": "<REDACTED>",
+            "updatedAt": "2026-12-29T07:51:06.000Z",
+            "userId": "<REDACTED>",
+            "xid": 262
+          },
+          {
+            "colors": null,
+            "createdAt": "2023-12-01T15:00:00.000Z",
+            "flags": [
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 2
+                }
+              ],
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 2
+                }
+              ],
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 2
+                }
+              ],
+              {
+                "_truncated_total_len": 796
+              }
+            ],
+            "id": 267,
+            "rep": 3500,
+            "sizeX": 47,
+            "sizeY": 47,
+            "tokensUsed": "<REDACTED>",
+            "updatedAt": "2026-12-26T12:36:04.000Z",
+            "userId": "<REDACTED>",
+            "xid": 267
+          },
+          {
+            "colors": null,
+            "createdAt": "2024-01-27T15:00:00.000Z",
+            "flags": [
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 2
+                }
+              ],
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 2
+                }
+              ],
+              [
+                {
+                  "_truncated_depth": true,
+                  "_truncated_total_len": 2
+                }
+              ],
+              {
+                "_truncated_total_len": 456
+              }
+            ],
+            "id": 232,
+            "rep": 2313,
+            "sizeX": 56,
+            "sizeY": 56,
+            "tokensUsed": "<REDACTED>",
+            "updatedAt": "2026-12-20T23:54:20.000Z",
+            "userId": "<REDACTED>",
+            "xid": 232
+          },
+          {
+            "_truncated_total_len": 5
+          }
+        ],
+        "url": "/emc"
+      },
+      "elapsed_ms": 1282,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "initData",
+          "rows",
+          "url"
+        ],
+        "field_types": {
+          "initData": "dict",
+          "rows": "list",
+          "url": "str"
+        }
+      }
     },
     "FetchChatMessageTableWS": {
       "status": "rpc_error",
@@ -830,9 +1756,595 @@
       "payload_type": null,
       "top_level_keys": [],
       "payload_preview": null,
-      "elapsed_ms": 297,
+      "elapsed_ms": 316,
       "error_type": "ServerRPCError",
       "error_message": "Server error: ''"
+    },
+    "FetchPlayersOnlineTableWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "initData",
+        "rows",
+        "url"
+      ],
+      "payload_preview": {
+        "initData": {
+          "arenaData": {
+            "22859212": {
+              "id": 8531505,
+              "mode": 0,
+              "type": 125
+            },
+            "2718084": {
+              "id": 8530952,
+              "mode": 1,
+              "type": 203
+            },
+            "5155691": {
+              "id": 8531541,
+              "mode": 0,
+              "type": 125
+            }
+          },
+          "liveUserData": {
+            "22859212": {
+              "activity": 1798532280084,
+              "arenaId": 8531505,
+              "diff": 25,
+              "gameId": 7007661807,
+              "level": 15,
+              "mines": 103,
+              "mobile": false,
+              "playing": true,
+              "server": "tok3",
+              "sizeX": 29,
+              "sizeY": 17,
+              "updatedAt": 1798532280131,
+              "userId": "<REDACTED>"
+            },
+            "2718084": {
+              "activity": 1798532279089,
+              "arenaId": 8530952,
+              "diff": 140,
+              "gameId": 7007664090,
+              "level": 4,
+              "mines": 187,
+              "mobile": false,
+              "playing": true,
+              "server": "sing2",
+              "sizeX": 39,
+              "sizeY": 23,
+              "updatedAt": 1798532279310,
+              "userId": "<REDACTED>"
+            },
+            "2720463": {
+              "activity": 1798532270487,
+              "arenaId": null,
+              "diff": 8,
+              "gameId": 7007658247,
+              "level": 2,
+              "mines": 40,
+              "mobile": true,
+              "playing": true,
+              "server": "seo5",
+              "sizeX": 16,
+              "sizeY": 16,
+              "updatedAt": 1798532270642,
+              "userId": "<REDACTED>"
+            },
+            "5155691": {
+              "activity": 1798532276036,
+              "arenaId": 8531541,
+              "diff": 24,
+              "gameId": 7007663214,
+              "level": 15,
+              "mines": 107,
+              "mobile": true,
+              "playing": true,
+              "server": "seo3",
+              "sizeX": 27,
+              "sizeY": 25,
+              "updatedAt": 1798532276479,
+              "userId": "<REDACTED>"
+            },
+            "6523384": {
+              "activity": 1798532276617,
+              "arenaId": null,
+              "diff": 50,
+              "gameId": 7007660282,
+              "level": 3,
+              "mines": 99,
+              "mobile": true,
+              "playing": true,
+              "server": "fran2",
+              "sizeX": 30,
+              "sizeY": 16,
+              "updatedAt": 1798532277048,
+              "userId": "<REDACTED>"
+            }
+          }
+        },
+        "rows": [
+          {
+            "activityTotal": 342354,
+            "arenaCoinsAll": 439536,
+            "arenaDuration": 36418794,
+            "arenaPoints": 78,
+            "arenaScore": 98,
+            "bank": 50,
+            "bbbvActive": 54075708,
+            "bbbvAll": 32638563,
+            "boosts": {
+              "3340176590": 1757166321134,
+              "3343082823": 1756886412058,
+              "3344077944": 1759409713237,
+              "3345028157": 1758429333793,
+              "3369502635": 10394712009592,
+              "3369538479": 10380235369383,
+              "3369538482": 10375082897606,
+              "3369538483": 10370419354758,
+              "3369543601": 10378371118814
+            },
+            "coins": 5424584,
+            "coinsAll": 23017549,
+            "coinsSeason": 21216544,
+            "coinsSeasonScore": 150,
+            "country": "JP",
+            "ct": null,
+            "_truncated_total_keys": 151
+          },
+          {
+            "activityTotal": 174380,
+            "arenaCoinsAll": 226522,
+            "arenaDuration": 104513910,
+            "arenaPoints": 80,
+            "arenaScore": 100,
+            "bank": null,
+            "bbbvActive": 19494783,
+            "bbbvAll": 14605190,
+            "boosts": {
+              "163364035": 10372116873852,
+              "183784543": 10380060880085,
+              "3369475565": 10390862179591,
+              "3369475566": 10378666187350,
+              "3369475567": 10385802951260,
+              "3369475568": 10383465808551,
+              "3369475569": 10383664143816,
+              "40841007": 10348733688924
+            },
+            "coins": 295985,
+            "coinsAll": 17908251,
+            "coinsSeason": 16693998,
+            "coinsSeasonScore": 150,
+            "country": "JP",
+            "ct": null,
+            "_truncated_total_keys": 151
+          },
+          {
+            "activityTotal": 192328,
+            "arenaCoinsAll": 224454,
+            "arenaDuration": 77802564,
+            "arenaPoints": 77,
+            "arenaScore": 98,
+            "bank": null,
+            "bbbvActive": 17816793,
+            "bbbvAll": 13502618,
+            "boosts": {
+              "3369470372": 10328108740961,
+              "3369471649": 10306949037697,
+              "3369475486": 10338778613737,
+              "3369475490": 10328108729462,
+              "3369495968": 10338594518813
+            },
+            "coins": 193710,
+            "coinsAll": 11982365,
+            "coinsSeason": 10744121,
+            "coinsSeasonScore": 145,
+            "country": "AU",
+            "ct": null,
+            "_truncated_total_keys": 151
+          },
+          {
+            "_truncated_total_len": 5
+          }
+        ],
+        "url": "/players-online"
+      },
+      "elapsed_ms": 625,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "initData",
+          "rows",
+          "url"
+        ],
+        "field_types": {
+          "initData": "dict",
+          "rows": "list",
+          "url": "str"
+        }
+      }
+    },
+    "FetchBestResultTableWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 348,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "FetchUserStatTableWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "initData",
+        "rows",
+        "url"
+      ],
+      "payload_preview": {
+        "initData": {
+          "rewardsData": {}
+        },
+        "rows": [
+          {
+            "activityTotal": 430633,
+            "arenaCoinsAll": 879511,
+            "arenaDuration": 38493547,
+            "arenaPoints": 80,
+            "arenaScore": 100,
+            "bank": null,
+            "bbbvActive": 42047134,
+            "bbbvAll": 27148464,
+            "boosts": {
+              "3329469676": 1705327309634,
+              "3329483850": 1705327307004,
+              "3329508107": 1705327311863,
+              "3369544600": 10325602695014,
+              "3369544601": 10319300782180,
+              "3369544602": 10320317361255,
+              "3369544603": 10317631493881,
+              "3369544604": 10322409526799
+            },
+            "coins": 2194615,
+            "coinsAll": 77635959,
+            "coinsSeason": 72693629,
+            "coinsSeasonScore": 150,
+            "country": "KR",
+            "ct": [
+              1255,
+              1468,
+              912,
+              {
+                "_truncated_total_len": 5
+              }
+            ],
+            "_truncated_total_keys": 149
+          },
+          {
+            "activityTotal": 437674,
+            "arenaCoinsAll": 239237,
+            "arenaDuration": 40051956,
+            "arenaPoints": 80,
+            "arenaScore": 100,
+            "bank": null,
+            "bbbvActive": 39947690,
+            "bbbvAll": 25365349,
+            "boosts": {
+              "1685634930": 1699003887211,
+              "1688555927": 1699003889627,
+              "3369544600": 10322919599342,
+              "3369544601": 10328047400568,
+              "3369544602": 10327570369991,
+              "3369544603": 10331061159602,
+              "3369544604": 10309902593597
+            },
+            "coins": 13479361,
+            "coinsAll": 27332489,
+            "coinsSeason": 23881234,
+            "coinsSeasonScore": 150,
+            "country": "CN",
+            "ct": null,
+            "_truncated_total_keys": 149
+          },
+          {
+            "activityTotal": 450989,
+            "arenaCoinsAll": 411937,
+            "arenaDuration": 34274666,
+            "arenaPoints": 80,
+            "arenaScore": 100,
+            "bank": null,
+            "bbbvActive": 48273186,
+            "bbbvAll": 31471473,
+            "boosts": {
+              "1624240409": 1675079928960,
+              "1628130003": 1675079933888,
+              "3369544600": 10306945671349,
+              "3369544601": 10305923477291,
+              "3369544602": 10309373354735,
+              "3369544603": 10308613627407,
+              "3369544604": 10306960439484
+            },
+            "coins": 13660934,
+            "coinsAll": 36135448,
+            "coinsSeason": 33659411,
+            "coinsSeasonScore": 150,
+            "country": "CN",
+            "ct": [],
+            "_truncated_total_keys": 149
+          },
+          {
+            "_truncated_total_len": 5
+          }
+        ],
+        "url": "/best-players"
+      },
+      "elapsed_ms": 554,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "initData",
+          "rows",
+          "url"
+        ],
+        "field_types": {
+          "initData": "dict",
+          "rows": "list",
+          "url": "str"
+        }
+      }
+    },
+    "FetchArenaBestResultTableWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "initData",
+        "rows",
+        "url"
+      ],
+      "payload_preview": {
+        "initData": {
+          "arenaData": {
+            "2223155": {
+              "duration": 1603279,
+              "extraConf": null,
+              "finishedAt": "2023-06-29T21:36:57.000Z",
+              "id": 2223155,
+              "mode": 1,
+              "operationRewardId": 51512817,
+              "operationTicketId": "<REDACTED>",
+              "penaltyTotal": 0,
+              "startedAt": "2023-06-29T21:10:14.000Z",
+              "state": 4,
+              "type": 168,
+              "userId": "<REDACTED>"
+            },
+            "4723367": {
+              "duration": 5384503,
+              "extraConf": null,
+              "finishedAt": "2025-03-06T15:27:34.000Z",
+              "id": 4723367,
+              "mode": 1,
+              "operationRewardId": 114011922,
+              "operationTicketId": "<REDACTED>",
+              "penaltyTotal": 0,
+              "startedAt": "2025-03-06T13:57:49.000Z",
+              "state": 4,
+              "type": 188,
+              "userId": "<REDACTED>"
+            },
+            "5447975": {
+              "duration": 525982,
+              "extraConf": null,
+              "finishedAt": "2025-08-24T12:26:23.000Z",
+              "id": 5447975,
+              "mode": 1,
+              "operationRewardId": 132747051,
+              "operationTicketId": "<REDACTED>",
+              "penaltyTotal": 0,
+              "startedAt": "2025-08-24T12:17:37.000Z",
+              "state": 4,
+              "type": 158,
+              "userId": "<REDACTED>"
+            },
+            "6742753": {
+              "duration": 6165412,
+              "extraConf": null,
+              "finishedAt": "2026-04-09T22:16:38.000Z",
+              "id": 6742753,
+              "mode": 1,
+              "operationRewardId": 161665649,
+              "operationTicketId": "<REDACTED>",
+              "penaltyTotal": 0,
+              "startedAt": "2026-04-09T20:33:53.000Z",
+              "state": 4,
+              "type": 138,
+              "userId": "<REDACTED>"
+            },
+            "7452683": {
+              "duration": 5788965,
+              "extraConf": null,
+              "finishedAt": "2026-07-04T10:35:43.000Z",
+              "id": 7452683,
+              "mode": 1,
+              "operationRewardId": 172951975,
+              "operationTicketId": "<REDACTED>",
+              "penaltyTotal": 0,
+              "startedAt": "2026-07-04T08:59:14.000Z",
+              "state": 4,
+              "type": 128,
+              "userId": "<REDACTED>"
+            }
+          },
+          "bestArenaData": {
+            "4173336": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_total_len": 10
+              }
+            ],
+            "5587951": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_total_len": 10
+              }
+            ],
+            "5978127": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_total_len": 10
+              }
+            ],
+            "6798490": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_total_len": 10
+              }
+            ],
+            "8974083": [
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_depth": true,
+                "_key_count": 12
+              },
+              {
+                "_truncated_total_len": 10
+              }
+            ]
+          },
+          "scoreData": {
+            "4173336": 100,
+            "5587951": 100,
+            "5978127": 100,
+            "6798490": 100,
+            "8974083": 100
+          }
+        },
+        "rows": [
+          {
+            "arenaId": 6742753,
+            "country": "JP",
+            "duration": 32679188,
+            "fromMobile": false,
+            "id": 4233932,
+            "level": 0,
+            "mode": 0,
+            "online": false,
+            "points": 80,
+            "season": 0,
+            "type": 0,
+            "userId": "<REDACTED>",
+            "username": "<REDACTED>",
+            "xid": 4233932
+          },
+          {
+            "arenaId": 4723367,
+            "country": "CN",
+            "duration": 32817119,
+            "fromMobile": false,
+            "id": 4615561,
+            "level": 0,
+            "mode": 0,
+            "online": false,
+            "points": 80,
+            "season": 0,
+            "type": 0,
+            "userId": "<REDACTED>",
+            "username": "<REDACTED>",
+            "xid": 4615561
+          },
+          {
+            "arenaId": 7452683,
+            "country": "CN",
+            "duration": 34274666,
+            "fromMobile": false,
+            "id": 4589419,
+            "level": 0,
+            "mode": 0,
+            "online": false,
+            "points": 80,
+            "season": 0,
+            "type": 0,
+            "userId": "<REDACTED>",
+            "username": "<REDACTED>",
+            "xid": 4589419
+          },
+          {
+            "_truncated_total_len": 5
+          }
+        ],
+        "url": "/best-players/arena"
+      },
+      "elapsed_ms": 367,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "initData",
+          "rows",
+          "url"
+        ],
+        "field_types": {
+          "initData": "dict",
+          "rows": "list",
+          "url": "str"
+        }
+      }
     },
     "SearchUserWS": {
       "status": "runtime-response-verified",
@@ -867,7 +2379,7 @@
         ],
         "userId": "<REDACTED>"
       },
-      "elapsed_ms": 303,
+      "elapsed_ms": 358,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -881,6 +2393,16 @@
           "userId": "null"
         }
       }
+    },
+    "FetchQuestTableWS": {
+      "status": "rpc_error",
+      "response_event": "NotFoundEvent",
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 356,
+      "error_type": "RPCResponseError",
+      "error_message": "RPC failed with protocol error handler 'NotFoundEvent' (req_id=1035)"
     },
     "GetUserDetailDataWS": {
       "status": "runtime-response-verified",
@@ -923,7 +2445,7 @@
         },
         "userStat": null
       },
-      "elapsed_ms": 303,
+      "elapsed_ms": 346,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -970,7 +2492,7 @@
           "username": "<REDACTED>"
         }
       },
-      "elapsed_ms": 294,
+      "elapsed_ms": 362,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -1003,7 +2525,7 @@
         "userCoins": 0,
         "userId": "<REDACTED>"
       },
-      "elapsed_ms": 311,
+      "elapsed_ms": 362,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -1046,7 +2568,7 @@
           "winsAll": 0
         }
       },
-      "elapsed_ms": 300,
+      "elapsed_ms": 351,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -1063,7 +2585,7 @@
       "payload_type": null,
       "top_level_keys": [],
       "payload_preview": null,
-      "elapsed_ms": 303,
+      "elapsed_ms": 290,
       "error_type": "ServerRPCError",
       "error_message": "Server error: ''"
     },
@@ -1073,9 +2595,9 @@
       "payload_type": null,
       "top_level_keys": [],
       "payload_preview": null,
-      "elapsed_ms": 295,
+      "elapsed_ms": 311,
       "error_type": "RPCResponseError",
-      "error_message": "RPC failed with protocol error handler 'NotFoundEvent' (req_id=1036)"
+      "error_message": "RPC failed with protocol error handler 'NotFoundEvent' (req_id=1041)"
     },
     "GetRecapWS": {
       "status": "rpc_error",
@@ -1083,7 +2605,7 @@
       "payload_type": null,
       "top_level_keys": [],
       "payload_preview": null,
-      "elapsed_ms": 297,
+      "elapsed_ms": 555,
       "error_type": "ServerRPCError",
       "error_message": "Server error: ''"
     },
@@ -1093,18 +2615,97 @@
       "payload_type": null,
       "top_level_keys": [],
       "payload_preview": null,
-      "elapsed_ms": 301,
+      "elapsed_ms": 506,
       "error_type": "RPCResponseError",
-      "error_message": "RPC failed with protocol error handler 'NotFoundEvent' (req_id=1038)"
+      "error_message": "RPC failed with protocol error handler 'NotFoundEvent' (req_id=1043)"
     },
     "GetTradeDetailDataWS": {
-      "status": "skipped_no_sample_id",
-      "required_sample": "trade_id",
-      "response_event": null,
-      "payload_type": null,
-      "top_level_keys": [],
-      "payload_preview": null,
-      "elapsed_ms": 0
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "customTalentData",
+        "seller",
+        "trade",
+        "userCoins",
+        "userItems"
+      ],
+      "payload_preview": {
+        "customTalentData": {},
+        "seller": {
+          "abuses": 0,
+          "allowFriendQuests": true,
+          "bannedTo": null,
+          "country": "CN",
+          "createdAt": "2025-07-18T01:56:36.000Z",
+          "dailyExtra": 0,
+          "deleteRequestAt": null,
+          "deletedBy": null,
+          "eliteAt": "2026-07-02T10:52:10.000Z",
+          "email": "<REDACTED>",
+          "hidden": true,
+          "id": 35394199,
+          "info": "All the reactionaries are the Papertiger.火҈҉҈҉҈҉҈҉҈҉҈҉\n\nLocked in Workshop, pm if you want: \nhttps://minesweeper.online/item/LH-0PPPP-D\nhttps://minesweeper.online/item/LE-0PPPP-Q\nhttps://minesweeper.online/item/LR-0PPPP-S\nhttps://minesweeper.online/item/LT-0PPPP-R",
+          "password": "<REDACTED>",
+          "patronState": null,
+          "_truncated_total_keys": 21
+        },
+        "trade": {
+          "amount": 1,
+          "boughtAt": null,
+          "buyerId": null,
+          "buyerOperationId": null,
+          "cat1": 3,
+          "cat2": 1,
+          "cat3": 1,
+          "completed": false,
+          "createdAt": "2026-12-28T14:25:25.000Z",
+          "expiresAt": "2027-01-27T14:25:25.000Z",
+          "id": 5099956,
+          "itemPrice": 864,
+          "itemType": "61493565",
+          "sellerCoinsOperationId": null,
+          "sellerId": 35394199,
+          "_truncated_total_keys": 17
+        },
+        "userCoins": 26331,
+        "userItems": {
+          "1": 9,
+          "10": 4,
+          "15": 21,
+          "152988362": 1,
+          "153020385": 1,
+          "156": 1,
+          "16": 230,
+          "1613235908": 1,
+          "2": 7,
+          "32": 3,
+          "4": 11,
+          "42": 234,
+          "44": 10,
+          "45": 22,
+          "46": 81,
+          "_truncated_total_keys": 50
+        }
+      },
+      "elapsed_ms": 344,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "customTalentData",
+          "seller",
+          "trade",
+          "userCoins",
+          "userItems"
+        ],
+        "field_types": {
+          "customTalentData": "dict",
+          "seller": "dict",
+          "trade": "dict",
+          "userCoins": "int",
+          "userItems": "dict"
+        }
+      }
     },
     "GetExchangeDetailDataWS": {
       "status": "skipped_no_sample_id",
@@ -1116,31 +2717,266 @@
       "elapsed_ms": 0
     },
     "GetArenaDetailDataWS": {
-      "status": "skipped_no_sample_id",
-      "required_sample": "arena_id",
-      "response_event": null,
-      "payload_type": null,
-      "top_level_keys": [],
-      "payload_preview": null,
-      "elapsed_ms": 0
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "arena",
+        "diffData",
+        "games",
+        "operation",
+        "user"
+      ],
+      "payload_preview": {
+        "arena": {
+          "duration": 2445289,
+          "extraConf": null,
+          "finishedAt": "2026-05-17T22:52:11.000Z",
+          "id": 7057095,
+          "mode": 0,
+          "operationRewardId": 165396438,
+          "operationTicketId": "<REDACTED>",
+          "penaltyTotal": 0,
+          "startedAt": "2026-05-17T22:11:26.000Z",
+          "state": 4,
+          "type": 268,
+          "userId": "<REDACTED>"
+        },
+        "diffData": {
+          "6058133344": 30,
+          "6058135682": 30,
+          "6058137392": 30,
+          "6058139162": 30,
+          "6058141021": 30,
+          "6058144425": 30,
+          "6058146355": 30,
+          "6058148229": 30,
+          "6058150320": 30,
+          "6058152109": 30,
+          "6058153978": 30,
+          "6058155728": 30,
+          "6058158223": 30,
+          "6058160520": 30,
+          "6058163145": 30,
+          "_truncated_total_keys": 40
+        },
+        "games": [
+          {
+            "bbbv": 104,
+            "bbbvs": 3597869,
+            "clickType": 1,
+            "clicks": 136,
+            "createdAt": "2026-05-17T22:11:27.000Z",
+            "diff": 90,
+            "duration": 28906,
+            "eff": null,
+            "eff100": 7647,
+            "exp": 312,
+            "finishedAt": "2026-05-17T22:11:56.000Z",
+            "hints": 0,
+            "id": 6058133344,
+            "items": {
+              "425": 1,
+              "539": 1
+            },
+            "level": 4,
+            "_truncated_total_keys": 25
+          },
+          {
+            "bbbv": 147,
+            "bbbvs": 3254589,
+            "clickType": 1,
+            "clicks": 214,
+            "createdAt": "2026-05-17T22:12:35.000Z",
+            "diff": 90,
+            "duration": 45167,
+            "eff": null,
+            "eff100": 6869,
+            "exp": 441,
+            "finishedAt": "2026-05-17T22:13:20.000Z",
+            "hints": 0,
+            "id": 6058135682,
+            "items": {
+              "15": 1,
+              "32": 1,
+              "425": 1,
+              "539": 1,
+              "9": 1
+            },
+            "level": 4,
+            "_truncated_total_keys": 25
+          },
+          {
+            "bbbv": 192,
+            "bbbvs": 3684019,
+            "clickType": 1,
+            "clicks": 244,
+            "createdAt": "2026-05-17T22:13:21.000Z",
+            "diff": 90,
+            "duration": 52117,
+            "eff": null,
+            "eff100": 7869,
+            "exp": 576,
+            "finishedAt": "2026-05-17T22:14:14.000Z",
+            "hints": 0,
+            "id": 6058137392,
+            "items": {
+              "15": 1,
+              "32": 1,
+              "425": 1,
+              "539": 1,
+              "9": 1
+            },
+            "level": 4,
+            "_truncated_total_keys": 25
+          },
+          {
+            "_truncated_total_len": 40
+          }
+        ],
+        "operation": {
+          "coins": 2400,
+          "createdAt": "2026-05-17T22:52:11.000Z",
+          "exp": 24000,
+          "id": 165396438,
+          "isUsdt": false,
+          "items": {},
+          "season": 24316,
+          "seasonYear": 2026,
+          "type": 8,
+          "updatedAt": null,
+          "userId": "<REDACTED>"
+        },
+        "user": {
+          "country": "RU",
+          "id": 7334132,
+          "username": "<REDACTED>"
+        }
+      },
+      "elapsed_ms": 356,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "arena",
+          "diffData",
+          "games",
+          "operation",
+          "user"
+        ],
+        "field_types": {
+          "arena": "dict",
+          "diffData": "dict",
+          "games": "list",
+          "operation": "dict",
+          "user": "dict"
+        }
+      }
     },
     "GetChampLobbiesWS": {
-      "status": "skipped_no_sample_id",
-      "required_sample": "champ_id",
-      "response_event": null,
+      "status": "rpc_error",
+      "response_event": "NotFoundEvent",
       "payload_type": null,
       "top_level_keys": [],
       "payload_preview": null,
-      "elapsed_ms": 0
+      "elapsed_ms": 351,
+      "error_type": "RPCResponseError",
+      "error_message": "RPC failed with protocol error handler 'NotFoundEvent' (req_id=1046)"
     },
     "GetHauntedBoardsWS": {
-      "status": "skipped_no_sample_id",
-      "required_sample": "champ_id",
-      "response_event": null,
-      "payload_type": null,
-      "top_level_keys": [],
-      "payload_preview": null,
-      "elapsed_ms": 0
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "boards",
+        "games",
+        "skulls"
+      ],
+      "payload_preview": {
+        "boards": [],
+        "games": [],
+        "skulls": 0
+      },
+      "elapsed_ms": 356,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "boards",
+          "games",
+          "skulls"
+        ],
+        "field_types": {
+          "boards": "list",
+          "games": "list",
+          "skulls": "int"
+        }
+      }
+    },
+    "GetGameSeriesWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "games",
+        "user",
+        "winsCount"
+      ],
+      "payload_preview": {
+        "games": [
+          {
+            "createdAt": "2026-10-30T07:57:34.000Z",
+            "duration": 77895,
+            "finishedAt": "2026-10-30T07:58:52.000Z",
+            "hints": 0,
+            "id": 6761670565,
+            "level": 2,
+            "seriesState": 3,
+            "state": 3
+          },
+          {
+            "createdAt": "2026-10-30T07:58:53.000Z",
+            "duration": 79846,
+            "finishedAt": "2026-10-30T08:00:13.000Z",
+            "hints": 0,
+            "id": 6761675318,
+            "level": 2,
+            "seriesState": 3,
+            "state": 3
+          },
+          {
+            "createdAt": "2026-10-30T08:00:15.000Z",
+            "duration": 826,
+            "finishedAt": "2026-10-30T08:00:16.000Z",
+            "hints": 0,
+            "id": 6761680943,
+            "level": 2,
+            "seriesState": 2,
+            "state": 2
+          },
+          {
+            "_truncated_total_len": 100
+          }
+        ],
+        "user": {
+          "country": "VN",
+          "id": 36688562,
+          "username": "<REDACTED>"
+        },
+        "winsCount": 9
+      },
+      "elapsed_ms": 758,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "games",
+          "user",
+          "winsCount"
+        ],
+        "field_types": {
+          "games": "list",
+          "user": "dict",
+          "winsCount": "int"
+        }
+      }
     },
     "GetCustomTalentsDataWS": {
       "status": "rpc_error",
@@ -1148,9 +2984,61 @@
       "payload_type": null,
       "top_level_keys": [],
       "payload_preview": null,
-      "elapsed_ms": 292,
+      "elapsed_ms": 344,
       "error_type": "RPCResponseError",
-      "error_message": "RPC failed with protocol error handler 'NotFoundEvent' (req_id=1039)"
+      "error_message": "RPC failed with protocol error handler 'NotFoundEvent' (req_id=1049)"
+    },
+    "GetAllTalentsWS": {
+      "status": "rpc_error",
+      "response_event": null,
+      "payload_type": null,
+      "top_level_keys": [],
+      "payload_preview": null,
+      "elapsed_ms": 381,
+      "error_type": "ServerRPCError",
+      "error_message": "Server error: ''"
+    },
+    "GetGuessesWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "guesses"
+      ],
+      "payload_preview": {
+        "guesses": []
+      },
+      "elapsed_ms": 296,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "guesses"
+        ],
+        "field_types": {
+          "guesses": "list"
+        }
+      }
+    },
+    "GetWinChanceWS": {
+      "status": "runtime-response-verified",
+      "response_event": "ApiEvent",
+      "payload_type": "dict",
+      "top_level_keys": [
+        "probability"
+      ],
+      "payload_preview": {
+        "probability": null
+      },
+      "elapsed_ms": 479,
+      "schema_contract_summary": {
+        "payload_type": "dict",
+        "top_level_keys": [
+          "probability"
+        ],
+        "field_types": {
+          "probability": "null"
+        }
+      }
     },
     "GetShopDataWS": {
       "status": "runtime-response-verified",
@@ -1187,9 +3075,11 @@
         "minecoinsMdPrice": 0.298952,
         "slots": [
           {
-            "createdAt": "2026-12-29T08:00:44.478Z",
-            "day": "2026-12-29T08:00:44.478Z",
+            "createdAt": "2026-12-29T08:00:44.000Z",
+            "customTalent": null,
+            "day": "2026-12-29T15:00:00.000Z",
             "id": 5026346,
+            "isSold": false,
             "itemType": "116727928",
             "series": [
               "73937665",
@@ -1211,9 +3101,11 @@
             "userId": "<REDACTED>"
           },
           {
-            "createdAt": "2026-12-29T08:00:44.478Z",
-            "day": "2026-12-29T08:00:44.478Z",
+            "createdAt": "2026-12-29T08:00:44.000Z",
+            "customTalent": null,
+            "day": "2026-12-29T00:00:00.000Z",
             "id": 5026347,
+            "isSold": false,
             "itemType": "33043159",
             "series": [
               "57130810",
@@ -1235,9 +3127,11 @@
             "userId": "<REDACTED>"
           },
           {
-            "createdAt": "2026-12-29T08:00:44.479Z",
-            "day": "2026-12-29T08:00:44.479Z",
+            "createdAt": "2026-12-29T08:00:44.000Z",
+            "customTalent": null,
+            "day": "2026-12-29T00:00:00.000Z",
             "id": 5026348,
+            "isSold": false,
             "itemType": "204205045",
             "series": [
               "204205045",
@@ -1260,7 +3154,7 @@
           }
         ]
       },
-      "elapsed_ms": 301,
+      "elapsed_ms": 311,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -1395,7 +3289,7 @@
           "_truncated_total_keys": 50
         }
       },
-      "elapsed_ms": 295,
+      "elapsed_ms": 370,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -1446,7 +3340,7 @@
         "ticketRate": "<REDACTED>",
         "winRate": 91.65
       },
-      "elapsed_ms": 308,
+      "elapsed_ms": 399,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -1489,7 +3383,7 @@
         "mines": 10,
         "width": 9
       },
-      "elapsed_ms": 300,
+      "elapsed_ms": 304,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -1513,22 +3407,22 @@
       ],
       "payload_preview": {
         "ranksCount": {
-          "count1": 11268955,
-          "count100": 953640,
+          "count1": 11269041,
+          "count100": 953643,
           "count1000": 1412,
           "count1100": 362,
           "count1200": 3,
-          "count200": 241650,
-          "count300": 102830,
+          "count200": 241651,
+          "count300": 102831,
           "count400": 64025,
           "count500": 42085,
           "count600": 27203,
-          "count700": 15824,
+          "count700": 15825,
           "count800": 8202,
           "count900": 3559
         }
       },
-      "elapsed_ms": 643,
+      "elapsed_ms": 658,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -1616,7 +3510,7 @@
           }
         ]
       },
-      "elapsed_ms": 313,
+      "elapsed_ms": 321,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -1653,7 +3547,7 @@
           }
         ]
       },
-      "elapsed_ms": 300,
+      "elapsed_ms": 966,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -1674,7 +3568,7 @@
       "payload_preview": {
         "mercySystem": null
       },
-      "elapsed_ms": 294,
+      "elapsed_ms": 362,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -1957,7 +3851,7 @@
           }
         }
       },
-      "elapsed_ms": 1768,
+      "elapsed_ms": 591,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -1982,7 +3876,7 @@
         "balance": null,
         "operations": []
       },
-      "elapsed_ms": 370,
+      "elapsed_ms": 345,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -2007,7 +3901,7 @@
       "payload_preview": {
         "sessions": "<REDACTED>"
       },
-      "elapsed_ms": 339,
+      "elapsed_ms": 315,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -2073,9 +3967,10 @@
         },
         "slots": [
           {
-            "createdAt": "2026-12-29T08:00:53.609Z",
+            "createdAt": "2026-12-29T08:00:54.000Z",
             "gemType": "10",
             "id": 76581006,
+            "isLocked": false,
             "isSold": false,
             "itemType": "184387249",
             "price": [
@@ -2092,9 +3987,10 @@
             "userId": "<REDACTED>"
           },
           {
-            "createdAt": "2026-12-29T08:00:53.609Z",
+            "createdAt": "2026-12-29T08:00:54.000Z",
             "gemType": "2",
             "id": 76581005,
+            "isLocked": false,
             "isSold": false,
             "itemType": "20712673",
             "price": [
@@ -2111,9 +4007,10 @@
             "userId": "<REDACTED>"
           },
           {
-            "createdAt": "2026-12-29T08:00:53.607Z",
+            "createdAt": "2026-12-29T08:00:54.000Z",
             "gemType": "6",
             "id": 76581002,
+            "isLocked": false,
             "isSold": false,
             "itemType": "102520700",
             "price": [
@@ -2163,7 +4060,7 @@
           "_truncated_total_keys": 102
         }
       },
-      "elapsed_ms": 310,
+      "elapsed_ms": 302,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -2231,7 +4128,7 @@
           "95": 1
         }
       },
-      "elapsed_ms": 298,
+      "elapsed_ms": 1087,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -2639,7 +4536,7 @@
             ]
           },
           "14953": {
-            "count": 134,
+            "count": 135,
             "positions": [
               {
                 "_truncated_depth": true,
@@ -2659,7 +4556,7 @@
             ]
           },
           "14954": {
-            "count": 38,
+            "count": 40,
             "positions": [
               {
                 "_truncated_depth": true,
@@ -2679,7 +4576,7 @@
             ]
           },
           "14955": {
-            "count": 705,
+            "count": 710,
             "positions": [
               {
                 "_truncated_depth": true,
@@ -2823,7 +4720,7 @@
         ],
         "_truncated_total_keys": 17
       },
-      "elapsed_ms": 1628,
+      "elapsed_ms": 1591,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -2923,7 +4820,7 @@
           "_truncated_total_keys": 50
         }
       },
-      "elapsed_ms": 314,
+      "elapsed_ms": 301,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -2958,7 +4855,7 @@
         "activeArenaExpired": false,
         "activeArenaId": null
       },
-      "elapsed_ms": 296,
+      "elapsed_ms": 361,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -2993,7 +4890,7 @@
           }
         ]
       },
-      "elapsed_ms": 300,
+      "elapsed_ms": 308,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -3014,7 +4911,7 @@
       "payload_preview": {
         "exchangesExist": true
       },
-      "elapsed_ms": 289,
+      "elapsed_ms": 498,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -3035,7 +4932,7 @@
       "payload_preview": {
         "count": 0
       },
-      "elapsed_ms": 299,
+      "elapsed_ms": 392,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -3056,7 +4953,7 @@
       "payload_preview": {
         "count": 0
       },
-      "elapsed_ms": 292,
+      "elapsed_ms": 322,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -3081,7 +4978,7 @@
         "activeLobbyCode": null,
         "activeServer": null
       },
-      "elapsed_ms": 306,
+      "elapsed_ms": 333,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -3112,7 +5009,7 @@
         "activeServer": null,
         "mmr": 1485
       },
-      "elapsed_ms": 291,
+      "elapsed_ms": 365,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -3164,7 +5061,7 @@
           "_truncated_total_keys": 50
         }
       },
-      "elapsed_ms": 297,
+      "elapsed_ms": 300,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [
@@ -3199,7 +5096,7 @@
         "isFull": false,
         "isIncognito": false
       },
-      "elapsed_ms": 297,
+      "elapsed_ms": 7180,
       "schema_contract_summary": {
         "payload_type": "dict",
         "top_level_keys": [

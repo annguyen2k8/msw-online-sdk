@@ -281,18 +281,25 @@ class RoleConnection:
         logger.debug(format_diag("rpc_late_response", diag), extra=diag)
 
     async def _handle_packet(self, pkt: SocketIOPacket) -> None:
+        if pkt.packet_type == SocketIOPacketType.CONNECT:
+            await self._events.dispatch("connect", pkt.data)
+            return
+
         if pkt.packet_type == SocketIOPacketType.CONNECT_ERROR:
-            code = pkt.data.get("data", {}).get("code") if isinstance(pkt.data, dict) else None
+            inner = pkt.data.get("data") if isinstance(pkt.data, dict) else None
+            code = inner.get("code") if isinstance(inner, dict) else None
             if code in ("SESSION_CLOSED", "SESSION_INVALID"):
                 self.authorized = False
                 self._authorized_event.clear()
                 self._tracker.fail_node(self.node, SessionExpiredError(f"Socket.IO connect_error: {code}"))
+            await self._events.dispatch("connect_error", pkt.data)
             return
 
         if pkt.packet_type == SocketIOPacketType.DISCONNECT:
             self.authorized = False
             self._authorized_event.clear()
             self._tracker.fail_node(self.node)
+            await self._events.dispatch("disconnect", pkt.data)
             return
 
         if pkt.packet_type != SocketIOPacketType.EVENT or not isinstance(pkt.data, list) or not pkt.data:

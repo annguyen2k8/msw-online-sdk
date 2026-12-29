@@ -7,7 +7,7 @@ from typing import Literal
 from ._version import __version__
 from .exceptions import ConfigError
 
-CLIENT_BUILD_VERSION = 1069
+CLIENT_BUILD_VERSION = 1089
 DEFAULT_BASE_URL = "https://minesweeper.online"
 DEFAULT_WS_PATH = "/mine-websocket"
 DEFAULT_USER_AGENT = f"minesweeper-sdk/{__version__} (Python 3.14; aiohttp)"

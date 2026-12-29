@@ -114,3 +114,25 @@ class GameplayService:
             expect_response=False,
             timeout=timeout,
         )
+
+    async def get_guesses(
+        self,
+        game_id: int,
+        *,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Fetch solver guesses for a game via GetGuessesWS (build 1089, role='hint')."""
+        require_positive_int(game_id, "game_id")
+        resp = await self._client.call_rpc("GetGuessesWS", {"gameId": game_id}, timeout=timeout)
+        return resp.payload if resp and isinstance(resp.payload, dict) else None
+
+    async def get_win_chance(
+        self,
+        game_id: int,
+        *,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Fetch win probability for a game via GetWinChanceWS (build 1089, role='hint')."""
+        require_positive_int(game_id, "game_id")
+        resp = await self._client.call_rpc("GetWinChanceWS", {"gameId": game_id}, timeout=timeout)
+        return resp.payload if resp and isinstance(resp.payload, dict) else None

@@ -37,5 +37,26 @@
     "selective_6s_check": null
   },
   "mapping_completeness": "partial",
-  "confidence": "medium"
+  "confidence": "medium",
+  "table_query_wrapper_fields": [
+    "url",
+    "dataType",
+    "params",
+    "limit",
+    "offset"
+  ],
+  "table_params_fields": [
+    "userId",
+    "level",
+    "sizeX",
+    "sizeY",
+    "mines",
+    "nfOnly",
+    "sortBy",
+    "season",
+    "isAllSizes",
+    "isAllGames",
+    "isNoReplays"
+  ],
+  "binding": "table_a64_binding"
 }

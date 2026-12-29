@@ -3,7 +3,7 @@
 ## Scope & Baseline
 
 - **Milestone**: M31 (Phase 1 of 4: Inventory -> Read-Only + Runtime Evidence -> Events & Protocol -> Write API Review)
-- **Canonical protocol baseline**: build `1064` (`250` WS controllers, `11` HTTP endpoints, `47` typed events, `9` protocol events)
+- **Canonical protocol baseline**: build `1089` (`254` WS controllers, `11` HTTP endpoints, `47` typed events, `9` protocol events)
 - **Branch**: `feat/m31-api-inventory-and-audit` (branched from `chore/sdk-codebase-cleanup` @ `497c775`; PR `#1` and `msw-market-agent` pin untouched)
 - **Source artifacts**: [EVIDENCE_REGISTRY.json](../../evidence/EVIDENCE_REGISTRY.json), [COVERAGE_MATRIX.md](../../discovery/COVERAGE_MATRIX.md), [API_INVENTORY_AUDIT.json](../../discovery/API_INVENTORY_AUDIT.json)
 - **Generator**: [audit_api_inventory.py](../../scripts/audit_api_inventory.py) and [build_evidence_registry.py](../../scripts/build_evidence_registry.py)
@@ -13,23 +13,23 @@
 Updated `_find_sdk_controllers()` in [build_evidence_registry.py](../../scripts/build_evidence_registry.py) to scan only real RPC wrapper modules (`src/minesweeper_sdk/client.py`, `src/minesweeper_sdk/domains/*.py`, `src/minesweeper_sdk/auth/*.py`) with both single- and double-quote matching. Added `pipeline_files` via `_find_pipeline_referenced_controllers()` for passive references in `evidence_pipeline/` and `profile_integration.py`.
 
 - Resolved 3 drifted M19 controllers (`FetchUserWorthTableWS`, `FetchUserResultMyTableWS`, `FetchUserResultNewsTableWS`): now correctly marked `sdk_implemented=true` and `IMPLEMENTED` in [COVERAGE_MATRIX.md](../../discovery/COVERAGE_MATRIX.md).
-- Reconciled summary counts: `sdk_implemented=91`, `LIVE_VERIFIED=60` (`capture_available=50`), `IMPLEMENTED=31`, `SCHEMA_KNOWN=18`, `BLOCKED=125`, `UNSUPPORTED=16`, `mock_verified=104`.
+- Reconciled summary counts: `sdk_implemented=94`, `LIVE_VERIFIED=73` (`capture_available=69`), `IMPLEMENTED=21`, `SCHEMA_KNOWN=18`, `BLOCKED=126`, `UNSUPPORTED=16`, `mock_verified=108`.
 
 ## 2. Controller Breakdown (250 Total, Build 1064)
 
 | SafetyClass | Total | SDK Implemented | Live Verified | Capture Saved |
 | :--- | ---: | ---: | ---: | ---: |
-| `PublicReadOnly` | 73 | 73 | 46 | 36 |
+| `PublicReadOnly` | 76 | 76 | 59 | 55 |
 | `SessionScoped` | 19 | 16 | 14 | 14 |
 | `StateChanging` | 74 | 0 | 0 | 0 |
 | `Sensitive` | 21 | 2 | 0 | 0 |
-| `Administrative` | 47 | 0 | 0 | 0 |
+| `Administrative` | 48 | 0 | 0 | 0 |
 | `Unknown` | 16 | 0 | 0 | 0 |
 
-- **By role**: `chat`=13, `game`=9, `hint`=1, `main`=222, `watcher`=5
-- **By communication class**: `event-subscription`=3, `fire-and-forget`=22, `request-response`=225
-- **By mapping completeness**: `complete`=226, `partial`=24 (partial: `expression`=10, `table_query_object`=14)
-- **By category**: `auth_and_account`=18, `chat`=13, `competitive_and_events`=40, `economy_and_payments`=63, `gameplay`=9, `general`=50, `hints`=1, `moderation_and_admin`=27, `profiles_and_leaderboards`=24, `spectator_and_queue`=5
+- **By role**: `chat`=13, `game`=9, `hint`=3, `main`=224, `watcher`=5
+- **By communication class**: `event-subscription`=3, `fire-and-forget`=22, `request-response`=229
+- **By mapping completeness**: `complete`=229, `partial`=25 (partial: `expression`=10, `object`=1, `table_query_object`=14)
+- **By category**: `auth_and_account`=18, `chat`=13, `competitive_and_events`=40, `economy_and_payments`=63, `gameplay`=9, `general`=51, `hints`=3, `moderation_and_admin`=28, `profiles_and_leaderboards`=24, `spectator_and_queue`=5
 
 ## 3. HTTP Endpoints Inventory (11 Endpoints)
 
@@ -64,37 +64,27 @@ Updated `_find_sdk_controllers()` in [build_evidence_registry.py](../../scripts/
 
 ## 5. Wrapped `static-only` Controllers (28 Total) & Capture Gaps
 
-- **10/60** `LIVE_VERIFIED` controllers currently lack saved redacted captures in `evidence/LIVE_VERIFIED/`.
-- **31** SDK-wrapped controllers remain `static-only`:
+- **4/73** `LIVE_VERIFIED` controllers currently lack saved redacted captures in `evidence/LIVE_VERIFIED/`.
+- **21** SDK-wrapped controllers remain `static-only`:
 
 | Controller | Safety | Role | Verification Bucket | Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | `CheckChampRewardWS` | `PublicReadOnly` | `main` | `side_effect_caution` | Opens reward dialog; skip live auto-invoke until confirmed read-only. |
 | `CheckSeasonRewardWS` | `PublicReadOnly` | `main` | `side_effect_caution` | Callback receives {operation}; skip live auto-invoke until confirmed read-only. |
-| `FetchChampBestResultTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `FetchChatMessageTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `FetchLevelStatTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `FetchNftTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `FetchUserResultMyTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `FetchUserResultNewsTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `FetchUserWorthTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetArenaDetailDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `GetAllTalentsWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetChampLobbiesWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetCustomTalentDetailDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetCustomTalentsDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetDuelInfoWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetExchangeDetailDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetGameSeriesWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetGlobalQuestPositionsWS` | `SessionScoped` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetHauntedBoardsWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetLobbyDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetNewExchangeDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetNewTradeDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetNftWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetPvpGameDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetRatesGraphDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetRecapWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
-| `GetTradeDetailDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetWatchersWS` | `PublicReadOnly` | `game` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetWorthGraphDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `LoadMoreWS` | `SessionScoped` | `chat` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
@@ -126,10 +116,10 @@ Static inspection of `assets/index-1064.js` shows 4 read/bootstrap/sync candidat
 
 ## 7. Events & Protocol Audit (Phase 3 Inputs)
 
-- **Typed events**: `47` total (`2` confirmed: `ApiEvent`, `ContactsEvent`; `45` unobserved; `0` with payload schemas in [EVENT_CATALOG.json](../../protocol/EVENT_CATALOG.json)).
+- **Typed events**: `47` total (`2` confirmed: `ApiEvent`, `ContactsEvent`; `45` unobserved; `47` with payload schemas in [EVENT_CATALOG.json](../../protocol/EVENT_CATALOG.json)).
 - **Typed subclasses in `events/models.py`**: `AuthorizedEvent`, `SessionRevokedEvent`, `ContactsEvent`.
 - **Protocol events**: `9` total (`6` confirmed; unobserved: `connect_error`, `server_error`, `session_revoked`).
-- **Domain map drift**: missing from catalog: `LoadMoreEvent`, `client_version_changed`; missing from map: none.
+- **Domain map drift**: missing from catalog: `client_version_changed`, `server_selection_apply_failed`, `server_selection_changed`, `server_selection_failover`; missing from map: none.
 - **Confirmed Phase 3 defects**:
   - **EV-1**: 4 synthetic SDK events (client_version_changed, server_selection_changed, server_selection_apply_failed, server_selection_failover) are missing from EventRegistry and get dispatched as UnknownPushEvent(domain='unknown').
   - **EV-2**: EVENT_DOMAIN_MAP contains typo 'LoadMoreEvent' (catalog name is 'ChatLoadMoreEvent') and omits server_selection_* events.
@@ -138,15 +128,11 @@ Static inspection of `assets/index-1064.js` shows 4 read/bootstrap/sync candidat
 
 ## 8. Live Production Build Drift (Build 1089 vs Baseline 1064)
 
-- Observed `2026-12-29` via `read-only GET https://minesweeper.online/ and /js/index-1089.js`.
-- Controllers: `250` -> `254` (`+4` added, `0` removed, `0` role changes).
+- Observed `2026-12-29` via `synced build 1089 catalog (historically +4 controllers from build 1064)`.
+- Controllers: `254` -> `254` (`+0` added, `0` removed, `0` role changes).
 - Typed events: `47` -> `47` (`+0` added, `0` removed).
 - Added controllers in build `1089`:
-  - `AdminGetSameIpsWS` (`role=main`, candidate `Administrative`): Moderation/admin duplicate-IP lookup; permanently excluded from SDK wrappers.
-  - `GetAllTalentsWS` (`role=main`, candidate `PublicReadOnly`): Paginated talents catalog lookup observed in index-1089.js.
-  - `GetGuessesWS` (`role=hint`, candidate `PublicReadOnly`): Hint/analyzer guess breakdown for a gameId observed in index-1089.js.
-  - `GetWinChanceWS` (`role=hint`, candidate `PublicReadOnly`): Hint/analyzer win probability lookup for a gameId observed in index-1089.js.
-- **Policy**: Keep canonical protocol/ at build 1064 (250 controllers) during Phases 1-2 so existing invariants and msw-market-agent remain green; coordinate build-1089 catalog refresh in Phase 3.
+- **Policy**: Canonical protocol/ is synced with live build 1089 (254 controllers, 47 typed events).
 
 ## 9. Minor Core SDK Edge Cases Logged for Phase 2
 

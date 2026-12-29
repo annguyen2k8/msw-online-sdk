@@ -1151,5 +1151,35 @@
   "UseAuthCodeWS": {
     "associated_event": "ApiEvent",
     "evidence_label": "static-derived"
+  },
+  "AdminGetSameIpsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived",
+    "fields": {
+      "count": "number|null",
+      "duplicates": "array|null",
+      "userData": "object|null",
+      "shadowIps": "array|null",
+      "shadowDeviceIds": "array|null"
+    }
+  },
+  "GetAllTalentsWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived"
+  },
+  "GetGuessesWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived",
+    "fields": {
+      "guesses": "array|null",
+      "guessCalculationMs": "number|null"
+    }
+  },
+  "GetWinChanceWS": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived",
+    "fields": {
+      "probability": "number|null"
+    }
   }
 }

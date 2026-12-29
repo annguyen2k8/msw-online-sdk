@@ -74,9 +74,9 @@ def test_auth_config_and_session_redaction():
 
 def test_registry_and_schema_validation():
     client = MinesweeperClient(ClientConfig(protocol_root=ROOT))
-    assert len(client.controllers) == 250
-    assert client.capabilities.total_controllers == 250
-    assert client.capabilities.runtime_verified_controllers == 60
+    assert len(client.controllers) == 254
+    assert client.capabilities.total_controllers == 254
+    assert client.capabilities.runtime_verified_controllers == 73
 
     ranks = client.get_controller("GetRanksTableWS")
     assert ranks.nullable_request is True
@@ -104,7 +104,7 @@ def test_offline_cli(capsys):
     rc = cli_main(["inspect", "--root", str(ROOT)])
     assert rc == 0
     out = capsys.readouterr().out
-    assert '"total_controllers": 250' in out
+    assert '"total_controllers": 254' in out
 
     rc2 = cli_main(["inspect", "--root", str(ROOT), "--controller", "GetRanksTableWS"])
     assert rc2 == 0

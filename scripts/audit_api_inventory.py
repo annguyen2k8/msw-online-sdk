@@ -23,56 +23,28 @@ from minesweeper_sdk.events.models import EVENT_DOMAIN_MAP  # noqa: E402
 from minesweeper_sdk.models import SafetyClass  # noqa: E402
 from minesweeper_sdk.schemas.loader import SchemaLoader  # noqa: E402
 
-BASELINE_BUILD = 1064
+BASELINE_BUILD = 1089
 DEFAULT_DISCOVERY_OBSERVATION: dict[str, Any] = {
     "observed_date": "2026-12-29",
     "baseline_build": BASELINE_BUILD,
     "live_build": 1089,
-    "source": "read-only GET https://minesweeper.online/ and /js/index-1089.js",
-    "baseline_controllers": 250,
+    "source": "synced build 1089 catalog (historically +4 controllers from build 1064)",
+    "baseline_controllers": 254,
     "live_controllers": 254,
     "baseline_typed_events": 47,
     "live_typed_events": 47,
-    "added_controllers": [
-        {
-            "controller": "AdminGetSameIpsWS",
-            "role": "main",
-            "candidate_safety": "Administrative",
-            "request_fields": ["userId", "countOnly"],
-            "notes": "Moderation/admin duplicate-IP lookup; permanently excluded from SDK wrappers.",
-        },
-        {
-            "controller": "GetAllTalentsWS",
-            "role": "main",
-            "candidate_safety": "PublicReadOnly",
-            "request_fields": ["page"],
-            "notes": "Paginated talents catalog lookup observed in index-1089.js.",
-        },
-        {
-            "controller": "GetGuessesWS",
-            "role": "hint",
-            "candidate_safety": "PublicReadOnly",
-            "request_fields": ["gameId"],
-            "response_fields": ["guesses", "guessCalculationMs"],
-            "notes": "Hint/analyzer guess breakdown for a gameId observed in index-1089.js.",
-        },
-        {
-            "controller": "GetWinChanceWS",
-            "role": "hint",
-            "candidate_safety": "PublicReadOnly",
-            "request_fields": ["gameId"],
-            "response_fields": ["probability"],
-            "notes": "Hint/analyzer win probability lookup for a gameId observed in index-1089.js.",
-        },
-    ],
+    "added_controllers": [],
     "removed_controllers": [],
     "role_changes": [],
     "added_typed_events": [],
     "removed_typed_events": [],
-    "policy": (
-        "Keep canonical protocol/ at build 1064 (250 controllers) during Phases 1-2 so existing "
-        "invariants and msw-market-agent remain green; coordinate build-1089 catalog refresh in Phase 3."
-    ),
+    "historical_synced_from_1064": [
+        "AdminGetSameIpsWS",
+        "GetAllTalentsWS",
+        "GetGuessesWS",
+        "GetWinChanceWS",
+    ],
+    "policy": "Canonical protocol/ is synced with live build 1089 (254 controllers, 47 typed events).",
 }
 
 # Exact wave & risk assignments for the 26 unwrapped safe controllers (build 1064).

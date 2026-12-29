@@ -21,7 +21,7 @@ class SchemaValidator:
     def __init__(self, max_payload_bytes: int = 1_000_000) -> None:
         self._max_payload_bytes = max_payload_bytes
 
-    def validate_request(self, meta: ControllerMetadata, payload: Any) -> Any:
+    def validate_request(self, meta: ControllerMetadata, payload: Any, *, strict: bool = False) -> Any:
         """Validate request payload without silently coercing invalid types."""
         if meta.request_kind == "null":
             if payload is not None:
@@ -30,11 +30,43 @@ class SchemaValidator:
                 )
             return None
 
-        if meta.request_kind == "object":
+        if meta.request_kind == "table_query_object":
+            if not isinstance(payload, dict):
+                raise ValidationError(
+                    f"Controller '{meta.controller}' expects dict table query payload, got {type(payload).__name__}"
+                )
+            if "dataType" in payload:
+                val = payload["dataType"]
+                if not (isinstance(val, int) and not isinstance(val, bool) and val in (1, 2, 3)):
+                    raise ValidationError(
+                        f"Field 'dataType' on '{meta.controller}' expected int in (1, 2, 3), got {val!r}"
+                    )
+            for int_field in ("limit", "offset"):
+                if int_field in payload:
+                    val = payload[int_field]
+                    if not (isinstance(val, int) and not isinstance(val, bool) and val >= 0):
+                        raise ValidationError(
+                            f"Field '{int_field}' on '{meta.controller}' expected non-negative int, got {val!r}"
+                        )
+            if "params" in payload and not isinstance(payload["params"], dict):
+                raise ValidationError(
+                    f"Field 'params' on '{meta.controller}' expected dict, got {type(payload['params']).__name__}"
+                )
+            if "url" in payload and not isinstance(payload["url"], str):
+                raise ValidationError(
+                    f"Field 'url' on '{meta.controller}' expected str, got {type(payload['url']).__name__}"
+                )
+        elif meta.request_kind == "object":
             if not isinstance(payload, dict):
                 raise ValidationError(
                     f"Controller '{meta.controller}' expects dict request payload, got {type(payload).__name__}"
                 )
+            if strict and meta.mapping_completeness == "complete":
+                for field_name, field_spec in meta.request_fields.items():
+                    if field_spec.get("nullable") is False and field_name not in payload:
+                        raise ValidationError(
+                            f"Missing required field '{field_name}' on '{meta.controller}'"
+                        )
             for field_name, field_spec in meta.request_fields.items():
                 if field_name not in payload:
                     continue

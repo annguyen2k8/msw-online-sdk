@@ -146,9 +146,26 @@
   },
   "runtime_verification": {
     "status": "runtime-response-verified",
-    "run2_classification": "static-only",
-    "selective_6s_check": null
+    "verified_at": "2026-12-29T08:17:13.407453Z",
+    "source": "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+    "response_event": "ApiEvent",
+    "payload_type": "dict"
   },
   "mapping_completeness": "partial",
-  "confidence": "high"
+  "confidence": "high",
+  "table_query_wrapper_fields": [
+    "url",
+    "dataType",
+    "params",
+    "limit",
+    "offset"
+  ],
+  "table_params_fields": [
+    "userId",
+    "season",
+    "country",
+    "sortBy",
+    "brLevel"
+  ],
+  "binding": "table_a64_binding"
 }

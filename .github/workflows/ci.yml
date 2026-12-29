@@ -59,7 +59,7 @@ jobs:
           "$TMP_VENV/bin/pip" install --no-deps dist/*.whl
           "$TMP_VENV/bin/pip" install "aiohttp>=3.14,<4"
           cd "$TMP_VENV"
-          "$TMP_VENV/bin/python" -c "import minesweeper_sdk; from minesweeper_sdk import MinesweeperClient; c = MinesweeperClient(); assert c.capabilities.total_controllers == 250"
+          "$TMP_VENV/bin/python" -c "import minesweeper_sdk; from minesweeper_sdk import MinesweeperClient; c = MinesweeperClient(); assert c.capabilities.total_controllers == 254"
           "$TMP_VENV/bin/minesweeper-sdk" info --json
           "$TMP_VENV/bin/minesweeper-sdk" inspect
           "$TMP_VENV/bin/msw-sdk" --version

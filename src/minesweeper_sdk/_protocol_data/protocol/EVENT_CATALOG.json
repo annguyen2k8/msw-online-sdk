@@ -8,7 +8,13 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "unknown",
+        "observed_fields": [],
+        "handler_signature": "ji.n30(t)",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "DuelCreatedEvent",
@@ -18,7 +24,17 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s",
+          "r"
+        ],
+        "handler_signature": "as.d54([t,s,r])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "DuelReconnectEvent",
@@ -28,7 +44,13 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "unknown",
+        "observed_fields": [],
+        "handler_signature": "as.d55(t)",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "SuccessExchangesEvent",
@@ -38,7 +60,15 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "s"
+        ],
+        "handler_signature": "St.s198([s])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "ExchangeBanEvent",
@@ -48,7 +78,13 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "unknown",
+        "observed_fields": [],
+        "handler_signature": "St.e58(s)",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "SuccessTradesEvent",
@@ -58,7 +94,15 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "s"
+        ],
+        "handler_signature": "lt.s204([s])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "MarketDisabledEvent",
@@ -68,7 +112,13 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "unknown",
+        "observed_fields": [],
+        "handler_signature": "lt.m69(s)",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "MarketBanEvent",
@@ -78,7 +128,13 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "unknown",
+        "observed_fields": [],
+        "handler_signature": "lt.m70(s)",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "ContactsEvent",
@@ -88,7 +144,15 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "confirmed",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t"
+        ],
+        "handler_signature": "Ds.c36([t])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "InitChatEvent",
@@ -98,7 +162,22 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s",
+          "r",
+          "a",
+          "n",
+          "o",
+          "p",
+          "l"
+        ],
+        "handler_signature": "et.i29([t,s,r,a,n,o,p,l])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "ChatLoadMoreEvent",
@@ -108,7 +187,17 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s",
+          "r"
+        ],
+        "handler_signature": "et.l26([t,s,r])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "RemoveMessageEvent",
@@ -118,7 +207,17 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s",
+          "r"
+        ],
+        "handler_signature": "et.r57([t,s,r])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "MarkMessageEvent",
@@ -128,7 +227,17 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s",
+          "r"
+        ],
+        "handler_signature": "et.m23([t,s,r])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "NewChannelEvent",
@@ -138,7 +247,20 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s",
+          "r"
+        ],
+        "handler_signature": "et.n22([t,s,r])",
+        "evidence_label": "static-derived",
+        "accessed_fields": [
+          "t.id"
+        ]
+      }
     },
     {
       "event_name": "ChatIpBanEvent",
@@ -148,7 +270,13 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "unknown",
+        "observed_fields": [],
+        "handler_signature": "et.i30(t)",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "ChatUserBanEvent",
@@ -158,7 +286,15 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t"
+        ],
+        "handler_signature": "et.u32([t])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "ChatWaitEvent",
@@ -168,7 +304,16 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s"
+        ],
+        "handler_signature": "et.w19([t,s])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "NewMessageEvent",
@@ -178,7 +323,20 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t"
+        ],
+        "handler_signature": "et.n21([t])",
+        "evidence_label": "static-derived",
+        "accessed_fields": [
+          "t.channelId",
+          "t.userId",
+          "t.createdAt"
+        ]
+      }
     },
     {
       "event_name": "ChatGlobalBanEvent",
@@ -188,7 +346,16 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s"
+        ],
+        "handler_signature": "et.g28([t,s])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "ChatGmNoticeEvent",
@@ -198,7 +365,16 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s"
+        ],
+        "handler_signature": "et.g29([t,s])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "StatisticsDisabledEvent",
@@ -208,7 +384,13 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "unknown",
+        "observed_fields": [],
+        "handler_signature": "S.s101(t)",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "InitGame2Event",
@@ -218,7 +400,19 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s",
+          "r",
+          "a",
+          "n"
+        ],
+        "handler_signature": "ys.i29([t,s,r,a,n])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "Game2ClickEvent",
@@ -228,7 +422,23 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s",
+          "r",
+          "a",
+          "n",
+          "o"
+        ],
+        "handler_signature": "ys.c190([t,s,r,a,n,o])",
+        "evidence_label": "static-derived",
+        "accessed_fields": [
+          "r.touchCells"
+        ]
+      }
     },
     {
       "event_name": "QuestCompletedEvent",
@@ -238,7 +448,15 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t"
+        ],
+        "handler_signature": "ye.q22([t])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "NewSpecialOfferEvent",
@@ -248,7 +466,15 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t"
+        ],
+        "handler_signature": "Tt.n45([t])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "PaymentUnavailableEvent",
@@ -258,7 +484,13 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "unknown",
+        "observed_fields": [],
+        "handler_signature": "N.p64(t)",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "GameResultEvent",
@@ -268,7 +500,29 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s",
+          "r",
+          "a",
+          "n",
+          "o",
+          "p"
+        ],
+        "handler_signature": "cs.g82([t,s,r,a,n,o,p])",
+        "evidence_label": "static-derived",
+        "accessed_fields": [
+          "r.userId",
+          "r.state",
+          "r.eff100",
+          "r.id",
+          "n.shadow",
+          "n.noUserStat"
+        ]
+      }
     },
     {
       "event_name": "GameWatchersEvent",
@@ -278,7 +532,16 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s"
+        ],
+        "handler_signature": "Vs.g269([t,s])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "InitGameEvent",
@@ -288,7 +551,38 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s",
+          "r",
+          "a",
+          "n",
+          "o",
+          "p",
+          "l",
+          "d",
+          "g"
+        ],
+        "handler_signature": "ke.i116([t,s,r,a,n,o,p,l,d,g])",
+        "evidence_label": "static-derived",
+        "accessed_fields": [
+          "t.duelInfo",
+          "t.id",
+          "t.level",
+          "t.arenaInfo",
+          "t.state",
+          "t.userId",
+          "t.sizeX",
+          "t.sizeY",
+          "t.mines",
+          "t.originalId",
+          "t.lpe",
+          "t.run"
+        ]
+      }
     },
     {
       "event_name": "JoinGameEvent",
@@ -298,7 +592,16 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s"
+        ],
+        "handler_signature": "ke.j20([t,s])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "EnterGameEvent",
@@ -308,7 +611,15 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t"
+        ],
+        "handler_signature": "ke.e47([t])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "GameHintEvent",
@@ -318,7 +629,22 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s",
+          "r",
+          "a",
+          "n"
+        ],
+        "handler_signature": "Jt.g196([t,s,r,a,n])",
+        "evidence_label": "static-derived",
+        "accessed_fields": [
+          "s.type"
+        ]
+      }
     },
     {
       "event_name": "GameHintsNotAllowedEvent",
@@ -328,7 +654,16 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s"
+        ],
+        "handler_signature": "Jt.h33([t,s])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "ApiEvent",
@@ -338,7 +673,15 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": false,
       "runtime_status": "confirmed",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "result"
+        ],
+        "handler_signature": "response:[reqId,'ApiEvent',[result]]",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "SkipEvent",
@@ -348,7 +691,13 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "unknown",
+        "observed_fields": [],
+        "handler_signature": "b.s155(t)",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "GameClickEvent",
@@ -358,7 +707,24 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s",
+          "r",
+          "a",
+          "n",
+          "o"
+        ],
+        "handler_signature": "ge.t69([t,s,r,a,n,o])",
+        "evidence_label": "static-derived",
+        "accessed_fields": [
+          "r.touchCells",
+          "r.type"
+        ]
+      }
     },
     {
       "event_name": "DuelStartEvent",
@@ -368,7 +734,16 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t",
+          "s"
+        ],
+        "handler_signature": "ge.d51([t,s])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "GameNewTicketEvent",
@@ -378,7 +753,20 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t"
+        ],
+        "handler_signature": "ge.n41([t])",
+        "evidence_label": "static-derived",
+        "accessed_fields": [
+          "t.x",
+          "t.y",
+          "t.type"
+        ]
+      }
     },
     {
       "event_name": "GameNotFoundEvent",
@@ -388,7 +776,15 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t"
+        ],
+        "handler_signature": "ge.g195([t])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "GameLockEvent",
@@ -398,7 +794,15 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t"
+        ],
+        "handler_signature": "ge.l52([t])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "StartNewGameSameLevelEvent",
@@ -408,7 +812,15 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t"
+        ],
+        "handler_signature": "ge.l53([t])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "GameReloadEvent",
@@ -418,7 +830,15 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "t"
+        ],
+        "handler_signature": "ge.r214([t])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "OldVersionEvent",
@@ -428,7 +848,13 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "unknown",
+        "observed_fields": [],
+        "handler_signature": "xa.o24(t)",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "TooManyRequestsEvent",
@@ -438,7 +864,13 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "unknown",
+        "observed_fields": [],
+        "handler_signature": "mi.t49(s)",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "GameDdosEvent",
@@ -448,7 +880,15 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "s"
+        ],
+        "handler_signature": "mi.g159([s])",
+        "evidence_label": "static-derived"
+      }
     },
     {
       "event_name": "InvoicePaidEvent",
@@ -458,7 +898,19 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "list",
+        "observed_fields": [
+          "s",
+          "r"
+        ],
+        "handler_signature": "zi.i89([s,r])",
+        "evidence_label": "static-derived",
+        "accessed_fields": [
+          "s.userId"
+        ]
+      }
     },
     {
       "event_name": "GameMaintenanceEvent",
@@ -468,7 +920,13 @@
       "correlation_id_behavior": "integer reqId for ApiEvent/SkipEvent; null for server-push events",
       "has_ue_decorator_handler": true,
       "runtime_status": "unobserved",
-      "source_evidence": "assets/index-1064.js (class extends Z)"
+      "source_evidence": "assets/index-1064.js (class extends Z)",
+      "payload_schema": {
+        "shape": "unknown",
+        "observed_fields": [],
+        "handler_signature": "ur.g149(t)",
+        "evidence_label": "static-derived"
+      }
     }
   ],
   "protocol_events": [

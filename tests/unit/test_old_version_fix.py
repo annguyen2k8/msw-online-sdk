@@ -25,10 +25,10 @@ from minesweeper_sdk.transport.http import HttpBootstrapClient, parse_client_bui
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_default_client_build_version_is_1069() -> None:
-    assert CLIENT_BUILD_VERSION == 1069
+def test_default_client_build_version_is_1089() -> None:
+    assert CLIENT_BUILD_VERSION == 1089
     cfg = ClientConfig()
-    assert cfg.client_version == 1069
+    assert cfg.client_version == 1089
     assert cfg.auto_resolve_client_version is True
 
 
@@ -164,7 +164,7 @@ async def test_signin_old_version_1064_rejected_and_1069_accepted() -> None:
         async with MinesweeperClient(cfg_new) as client_new:
             with pytest.raises(TwoFactorRequiredError):
                 await client_new.auth.login("user", "pw", timeout=2.0)
-            assert seen_versions == [1064, 1069]
+            assert seen_versions == [1064, CLIENT_BUILD_VERSION]
     finally:
         await runner.cleanup()
 
@@ -274,7 +274,7 @@ async def test_refresh_client_version_falls_back_safely_on_http_failure() -> Non
         cfg = ClientConfig(base_url=f"http://127.0.0.1:{port}", protocol_root=ROOT)
         async with MinesweeperClient(cfg) as client:
             ver = await client.refresh_client_version(force=True)
-            assert ver == CLIENT_BUILD_VERSION == 1069
+            assert ver == CLIENT_BUILD_VERSION == 1089
     finally:
         await runner.cleanup()
 
@@ -501,7 +501,7 @@ async def test_signin_old_version_refresh_discovers_new_build_without_index_and_
             err = exc_info.value
             assert err.handler_name == "OldVersionEvent"
             assert "explicitly retry" in str(err)
-            assert signin_versions == [1069]  # no automatic SignInWS retry
+            assert signin_versions == [CLIENT_BUILD_VERSION]  # no automatic SignInWS retry
             assert client.active_client_version == 1070
             assert client.discovered_client_version == 1070
             assert html_calls == 1
@@ -584,7 +584,7 @@ async def test_old_version_event_triggers_single_refresh_and_no_auth_retry() -> 
             err = exc_info.value
             assert err.handler_name == "OldVersionEvent"
             assert "explicitly retry" in str(err)
-            assert signin_versions == [1069]  # no automatic SignInWS retry
+            assert signin_versions == [CLIENT_BUILD_VERSION]  # no automatic SignInWS retry
             assert client.active_client_version == 1074
             assert html_calls == 1
             assert len(changed_events) >= 1
@@ -652,7 +652,7 @@ async def test_old_version_event_refresh_failure_preserves_original_error() -> N
                 await client.auth.login("user", "pw", timeout=2.0)
             assert exc_info.value.handler_name == "OldVersionEvent"
             assert "did not detect a newer version" in str(exc_info.value)
-            assert client.active_client_version == 1069
+            assert client.active_client_version == CLIENT_BUILD_VERSION
     finally:
         await runner.cleanup()
 
@@ -881,7 +881,7 @@ async def test_old_version_recovery_does_not_cause_rpc_correlation_regression() 
     async def homepage(_req: web.Request) -> web.Response:
         nonlocal html_calls
         html_calls += 1
-        build = 1076 if html_calls >= 1 else 1069
+        build = CLIENT_BUILD_VERSION + 7 if html_calls >= 1 else CLIENT_BUILD_VERSION
         return web.Response(text=f'<script src="/js/index-{build}.js"></script>', content_type="text/html")
 
     async def authorize(_req: web.Request) -> web.Response:
@@ -911,7 +911,7 @@ async def test_old_version_recovery_does_not_cause_rpc_correlation_regression() 
                 ev = json.loads(raw[2:])
                 if ev[0] == "request":
                     ctrl, _params, rid, ver = ev[1]
-                    if ctrl == "GetRanksTableWS" and ver < 1076:
+                    if ctrl == "GetRanksTableWS" and ver < CLIENT_BUILD_VERSION + 7:
                         await ws.send_str("42" + json.dumps(["response", [rid, "OldVersionEvent", []]]))
                     else:
                         await ws.send_str("42" + json.dumps(["response", [rid, "ApiEvent", [{"ctrl": ctrl, "ver": ver}]]]))
@@ -946,7 +946,7 @@ async def test_old_version_recovery_does_not_cause_rpc_correlation_regression() 
             assert client.rpc.tracker.pending_count == 0
             retry = await client.call_rpc("GetRanksTableWS", None)
             assert retry is not None
-            assert retry.payload["ver"] == 1076
+            assert retry.payload["ver"] == CLIENT_BUILD_VERSION + 7
     finally:
         await runner.cleanup()
 
@@ -961,7 +961,7 @@ async def test_concurrent_old_version_events_share_single_discovery() -> None:
         nonlocal html_calls
         html_calls += 1
         await asyncio.sleep(0.05)
-        return web.Response(text='<script src="/js/index-1077.js"></script>', content_type="text/html")
+        return web.Response(text=f'<script src="/js/index-{CLIENT_BUILD_VERSION + 8}.js"></script>', content_type="text/html")
 
     async def authorize(_req: web.Request) -> web.Response:
         return web.json_response(
@@ -991,7 +991,7 @@ async def test_concurrent_old_version_events_share_single_discovery() -> None:
                 if ev[0] == "request":
                     ctrl, _params, rid, ver = ev[1]
                     seen_versions.setdefault(ctrl, []).append(ver)
-                    if ctrl in ("GetRanksTableWS", "GetUserDetailDataWS") and ver < 1077:
+                    if ctrl in ("GetRanksTableWS", "GetUserDetailDataWS") and ver < CLIENT_BUILD_VERSION + 8:
                         await ws.send_str("42" + json.dumps(["response", [rid, "OldVersionEvent", []]]))
                     else:
                         await ws.send_str("42" + json.dumps(["response", [rid, "ApiEvent", [{"ctrl": ctrl, "ver": ver}]]]))
@@ -1028,11 +1028,11 @@ async def test_concurrent_old_version_events_share_single_discovery() -> None:
                 assert res.handler_name == "OldVersionEvent"
                 assert "explicitly retry" in str(res)
             assert html_calls == 1
-            assert seen_versions["GetRanksTableWS"] == [1069]
-            assert seen_versions["GetUserDetailDataWS"] == [1069]
-            assert client.active_client_version == 1077
-            assert client.discovered_client_version == 1077
-            assert client.configured_client_version == 1069
+            assert seen_versions["GetRanksTableWS"] == [CLIENT_BUILD_VERSION]
+            assert seen_versions["GetUserDetailDataWS"] == [CLIENT_BUILD_VERSION]
+            assert client.active_client_version == CLIENT_BUILD_VERSION + 8
+            assert client.discovered_client_version == CLIENT_BUILD_VERSION + 8
+            assert client.configured_client_version == CLIENT_BUILD_VERSION
             assert client.rpc.tracker.pending_count == 0
     finally:
         await runner.cleanup()
@@ -1113,11 +1113,11 @@ async def test_concurrent_old_version_events_failed_discovery_preserves_state() 
                 assert res.handler_name == "OldVersionEvent"
                 assert "did not detect a newer version" in str(res)
             assert html_calls == 1
-            assert seen_versions["GetRanksTableWS"] == [1069]
-            assert seen_versions["GetUserDetailDataWS"] == [1069]
-            assert client.active_client_version == 1069
+            assert seen_versions["GetRanksTableWS"] == [CLIENT_BUILD_VERSION]
+            assert seen_versions["GetUserDetailDataWS"] == [CLIENT_BUILD_VERSION]
+            assert client.active_client_version == CLIENT_BUILD_VERSION
             assert client.discovered_client_version is None
-            assert client.configured_client_version == 1069
+            assert client.configured_client_version == CLIENT_BUILD_VERSION
             assert client.rpc.tracker.pending_count == 0
     finally:
         await runner.cleanup()

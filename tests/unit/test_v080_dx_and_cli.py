@@ -111,7 +111,7 @@ def test_official_cli_info_auth_and_session_inspect(
 ) -> None:
     assert cli_main(["info", "--json"]) == 0
     info_out = json.loads(capsys.readouterr().out)
-    assert info_out["total_controllers"] == 250
+    assert info_out["total_controllers"] == 254
     assert "sdk_version" in info_out
 
     assert cli_main(["auth", "status", "--json"]) == 0
@@ -134,4 +134,4 @@ def test_official_cli_info_auth_and_session_inspect(
     # Existing inspect command remains compatible
     assert cli_main(["inspect"]) == 0
     insp_out = json.loads(capsys.readouterr().out)
-    assert insp_out["total_controllers"] == 250
+    assert insp_out["total_controllers"] == 254

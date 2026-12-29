@@ -22,7 +22,7 @@ def test_protocol_and_bundled_catalog_in_sync() -> None:
 
     proto_ctrls = sorted(p.name for p in (PROTOCOL_DIR / "controllers").glob("*.json"))
     bundled_ctrls = sorted(p.name for p in (bundled / "controllers").glob("*.json"))
-    assert len(proto_ctrls) == 250
+    assert len(proto_ctrls) == 254
     assert proto_ctrls == bundled_ctrls
 
     for fname in ("EVENT_CATALOG.json", "REQUEST_SCHEMAS.json", "RESPONSE_SCHEMAS.json"):
@@ -35,7 +35,7 @@ def test_evidence_tiers_and_discovery_inventory_intact() -> None:
         assert (EVIDENCE_DIR / tier / "README.md").is_file()
 
     inv = json.loads((DISCOVERY_DIR / "inventory.json").read_text(encoding="utf-8"))
-    assert inv["summary"]["ws_rpc_controllers"] == 250
+    assert inv["summary"]["ws_rpc_controllers"] == 254
     for rel in inv["artifacts"].values():
         assert (REPO_ROOT / rel).is_file(), f"Missing artifact referenced in inventory.json: {rel}"
     for rel in inv["runtime_verification"]["artifacts"].values():
@@ -47,7 +47,7 @@ def test_evidence_tiers_and_discovery_inventory_intact() -> None:
         line for line in (DISCOVERY_DIR / "COVERAGE_MATRIX.md").read_text(encoding="utf-8").splitlines()
         if line.startswith("| `")
     ]
-    assert len(cov_rows) == 250
+    assert len(cov_rows) == 254
     assert all(len(row.replace(r"\|", "PIPE").split("|")[1:-1]) == 9 for row in cov_rows)
 
 

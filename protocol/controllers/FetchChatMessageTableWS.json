@@ -37,5 +37,18 @@
     "selective_6s_check": null
   },
   "mapping_completeness": "partial",
-  "confidence": "medium"
+  "confidence": "medium",
+  "table_query_wrapper_fields": [
+    "url",
+    "dataType",
+    "params",
+    "limit",
+    "offset"
+  ],
+  "table_params_fields": [
+    "userId",
+    "channelId",
+    "template"
+  ],
+  "binding": "table_a64_binding"
 }

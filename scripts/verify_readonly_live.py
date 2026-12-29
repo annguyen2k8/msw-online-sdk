@@ -28,6 +28,7 @@ from minesweeper_sdk.exceptions import (  # noqa: E402
     RPCTimeoutError,
     ServerRPCError,
     SessionExpiredError,
+    UnknownControllerError,
 )
 from minesweeper_sdk.models import ControllerMetadata, SafetyClass  # noqa: E402
 
@@ -35,6 +36,7 @@ DEFAULT_OUTPUT_REL = "evidence/LIVE_VERIFIED/readonly_verification_redacted.json
 DEFAULT_TIMEOUT = 8.0
 DEFAULT_SPACING = 0.35
 MIN_SPACING = 0.25
+DEFAULT_RECAP_YEAR = 2024
 
 ALLOWED_SAFETY_CLASSES: frozenset[SafetyClass] = frozenset(
     {
@@ -100,7 +102,9 @@ class SampleIds:
     trade_id: int | None = None
     exchange_id: int | None = None
     arena_id: int | None = None
+    game_id: int | None = None
     user_id: int | None = None
+    operator_user_id: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -111,6 +115,7 @@ class ProbeSpec:
     params_factory: Callable[[SampleIds, int, int], Any]
     requires_auth: bool = False
     required_sample: str | None = None
+    optional: bool = False
 
 
 def assert_safe_to_probe(controller: str, meta: ControllerMetadata) -> None:
@@ -299,16 +304,73 @@ def _extract_id_from_rows(
     return None
 
 
+def _extract_from_champ_rows(
+    payload: dict[str, Any],
+    *,
+    samples: SampleIds,
+) -> None:
+    """Extract champ_id, game_id, and arena_id from GetAllChampsWS payloads.
+
+    Real rows in ``allChamps`` carry ``season`` (the championship ID), ``myStat``
+    (with ``champId``, ``game1Id``..``game4Id``, ``arenaId``), and ``stat`` rows.
+    """
+    if samples.champ_id is None:
+        samples.champ_id = _to_positive_int(payload.get("champId"))
+
+    rows = payload.get("allChamps")
+    if not isinstance(rows, list):
+        rows = payload.get("champs")
+    if not isinstance(rows, list):
+        return
+
+    game_id_keys = ("game1Id", "game2Id", "game3Id", "game4Id", "gameId")
+    for entry in rows:
+        if not isinstance(entry, dict):
+            continue
+        if samples.champ_id is None:
+            for key in ("id", "champId", "season"):
+                found = _to_positive_int(entry.get(key))
+                if found is not None:
+                    samples.champ_id = found
+                    break
+
+        candidate_stats: list[dict[str, Any]] = []
+        my_stat = entry.get("myStat")
+        if isinstance(my_stat, dict):
+            candidate_stats.append(my_stat)
+        stat_list = entry.get("stat")
+        if isinstance(stat_list, list):
+            candidate_stats.extend(item for item in stat_list if isinstance(item, dict))
+
+        for stat in candidate_stats:
+            if samples.champ_id is None:
+                found = _to_positive_int(stat.get("champId"))
+                if found is not None:
+                    samples.champ_id = found
+            if samples.game_id is None:
+                for key in game_id_keys:
+                    found = _to_positive_int(stat.get(key))
+                    if found is not None:
+                        samples.game_id = found
+                        break
+            if samples.arena_id is None:
+                found = _to_positive_int(stat.get("arenaId"))
+                if found is not None:
+                    samples.arena_id = found
+
+
 def _update_sample_ids(controller: str, payload: Any, samples: SampleIds) -> None:
     if not isinstance(payload, dict):
         return
-    if controller == "GetAllChampsWS" and samples.champ_id is None:
-        samples.champ_id = _extract_id_from_rows(
-            payload,
-            direct_keys=("champId",),
-            list_keys=("allChamps", "champs", "data", "result"),
-            row_id_keys=("id", "champId"),
-        )
+    if controller == "GetAllChampsWS":
+        _extract_from_champ_rows(payload, samples=samples)
+        if samples.champ_id is None:
+            samples.champ_id = _extract_id_from_rows(
+                payload,
+                direct_keys=("champId",),
+                list_keys=("allChamps", "champs", "data", "result"),
+                row_id_keys=("id", "champId", "season"),
+            )
     elif controller == "GetChampArenaDataWS":
         if samples.champ_id is None:
             samples.champ_id = _to_positive_int(payload.get("champId"))
@@ -317,20 +379,29 @@ def _update_sample_ids(controller: str, payload: Any, samples: SampleIds) -> Non
     elif controller == "FetchTradeTableWS" and samples.trade_id is None:
         samples.trade_id = _extract_id_from_rows(
             payload,
-            list_keys=("data", "rows", "items", "trades", "result"),
+            list_keys=("rows", "data", "items", "trades", "result"),
             row_id_keys=("id", "tradeId"),
         )
     elif controller == "FetchExchangeTableWS" and samples.exchange_id is None:
         samples.exchange_id = _extract_id_from_rows(
             payload,
-            list_keys=("data", "rows", "items", "exchanges", "result"),
+            list_keys=("rows", "data", "items", "exchanges", "result"),
             row_id_keys=("id", "exchangeId"),
         )
     elif controller == "FetchArenaTableWS" and samples.arena_id is None:
         samples.arena_id = _extract_id_from_rows(
             payload,
-            list_keys=("data", "rows", "items", "arenas", "result"),
+            list_keys=("rows", "data", "items", "arenas", "result"),
             row_id_keys=("id", "arenaId"),
+        )
+    elif (
+        controller in {"FetchBestResultTableWS", "FetchUserResultMyTableWS", "FetchUserResultNewsTableWS"}
+        and samples.game_id is None
+    ):
+        samples.game_id = _extract_id_from_rows(
+            payload,
+            list_keys=("rows", "data", "items", "games", "result"),
+            row_id_keys=("gameId",),
         )
     elif controller == "CheckActiveArenaWS" and samples.arena_id is None:
         samples.arena_id = _to_positive_int(payload.get("activeArenaId"))
@@ -369,7 +440,7 @@ def build_probe_catalog() -> list[ProbeSpec]:
         ProbeSpec("GetEmcDataWS", lambda _s, _d, _y: None),
         ProbeSpec("GetInitiationDataWS", lambda _s, _d, _y: None),
         ProbeSpec("GetConvertLogWS", lambda _s, _d, _y: None),
-        ProbeSpec("GetNewTradeDataWS", lambda _s, _d, _y: {"category": 0}),
+        ProbeSpec("GetNewTradeDataWS", lambda _s, _d, _y: {"category": 1}),
         ProbeSpec("GetBurnDataWS", lambda _s, _d, _y: {"itemType": "1"}),
         ProbeSpec(
             "GetMarketPriceWS",
@@ -378,16 +449,16 @@ def build_probe_catalog() -> list[ProbeSpec]:
         ProbeSpec("GetEstPriceWS", lambda _s, _d, _y: {"itemType": "1", "coinClass": ""}),
         ProbeSpec(
             "GetRatesGraphDataWS",
-            lambda _s, d, _y: {"dateFrom": d, "item": "1", "currency": "coins"},
+            lambda _s, d, _y: {"dateFrom": d, "item": "M", "currency": "USD"},
         ),
         ProbeSpec("GetBestOfferTradeWS", lambda _s, _d, _y: {"itemType": "1", "itemPrice": 1}),
         ProbeSpec("CheckChampRewardIssuedWS", lambda _s, _d, _y: None),
         ProbeSpec(
             "FetchTradeTableWS",
-            lambda _s, _d, _y: _table_query(
+            lambda s, _d, _y: _table_query(
                 "/marketplace",
                 {
-                    "userId": 0,
+                    "userId": s.operator_user_id,
                     "sortBy": "itemPrice",
                     "type": 1,
                     "isMySales": False,
@@ -401,20 +472,120 @@ def build_probe_catalog() -> list[ProbeSpec]:
         ),
         ProbeSpec(
             "FetchExchangeTableWS",
-            lambda _s, _d, _y: _table_query("/exchanges", {"userId": 0, "type": 1}),
+            lambda s, _d, _y: _table_query("/exchanges", {"userId": s.operator_user_id, "type": 1}),
         ),
         ProbeSpec(
             "FetchArenaTableWS",
-            lambda _s, _d, _y: _table_query("/arenas", {"userId": 0, "level": 0, "type": 0}),
+            lambda _s, _d, _y: _table_query("/arenas", {"userId": None, "level": 0, "type": 0}),
         ),
-        ProbeSpec("FetchUserWorthTableWS", lambda _s, _d, _y: _table_query("/worth", {})),
-        ProbeSpec("FetchUserResultMyTableWS", lambda _s, _d, _y: _table_query("/my-results", {})),
-        ProbeSpec("FetchUserResultNewsTableWS", lambda _s, _d, _y: _table_query("/news", {})),
-        ProbeSpec("FetchChampBestResultTableWS", lambda _s, _d, _y: _table_query("/championship", {})),
-        ProbeSpec("FetchLevelStatTableWS", lambda _s, _d, _y: _table_query("/statistics", {})),
-        ProbeSpec("FetchNftTableWS", lambda _s, _d, _y: _table_query("/emc", {})),
-        ProbeSpec("FetchChatMessageTableWS", lambda _s, _d, _y: _table_query("/chat", {})),
+        ProbeSpec(
+            "FetchUserWorthTableWS",
+            lambda s, _d, _y: _table_query("/economy", {"userId": s.operator_user_id}),
+        ),
+        ProbeSpec(
+            "FetchUserResultMyTableWS",
+            lambda s, _d, _y: _table_query(
+                "/my-games",
+                {
+                    "userId": s.operator_user_id,
+                    "level": 1,
+                    "sizeX": 9,
+                    "sizeY": 9,
+                    "mines": 10,
+                    "nfOnly": False,
+                    "sortBy": "duration",
+                    "season": 0,
+                    "isAllSizes": False,
+                    "isAllGames": False,
+                    "isNoReplays": False,
+                },
+            ),
+        ),
+        ProbeSpec(
+            "FetchUserResultNewsTableWS",
+            lambda _s, _d, _y: _table_query(
+                "/news",
+                {"userId": None, "season": 0, "sortBy": "", "reward": None},
+            ),
+        ),
+        ProbeSpec(
+            "FetchChampBestResultTableWS",
+            lambda s, _d, _y: _table_query(
+                "/championship",
+                {"userId": s.operator_user_id, "champId": s.champ_id},
+            ),
+            required_sample="champ_id",
+        ),
+        ProbeSpec(
+            "FetchLevelStatTableWS",
+            lambda _s, _d, _y: _table_query(
+                "/statistics",
+                {"userId": None, "season": 0, "sortBy": "timeAll"},
+            ),
+        ),
+        ProbeSpec(
+            "FetchNftTableWS",
+            lambda s, _d, _y: _table_query("/emc", {"userId": s.operator_user_id}),
+        ),
+        ProbeSpec(
+            "FetchChatMessageTableWS",
+            lambda _s, _d, _y: _table_query(
+                "/chat-history",
+                {"userId": None, "channelId": None, "template": ""},
+            ),
+        ),
+        ProbeSpec(
+            "FetchPlayersOnlineTableWS",
+            lambda s, _d, _y: _table_query("/players-online", {"userId": s.operator_user_id}),
+        ),
+        ProbeSpec(
+            "FetchBestResultTableWS",
+            lambda s, _d, _y: _table_query(
+                "/ranking",
+                {
+                    "userId": s.operator_user_id,
+                    "level": 1,
+                    "sizeX": 9,
+                    "sizeY": 9,
+                    "mines": 10,
+                    "nfOnly": False,
+                    "sortBy": "duration",
+                    "season": 0,
+                },
+            ),
+        ),
+        ProbeSpec(
+            "FetchUserStatTableWS",
+            lambda s, _d, _y: _table_query(
+                "/best-players",
+                {
+                    "userId": s.operator_user_id,
+                    "season": 0,
+                    "country": None,
+                    "sortBy": "score",
+                    "brLevel": None,
+                },
+            ),
+        ),
+        ProbeSpec(
+            "FetchArenaBestResultTableWS",
+            lambda s, _d, _y: _table_query(
+                "/best-players/arena",
+                {
+                    "userId": s.operator_user_id,
+                    "season": 0,
+                    "country": None,
+                    "arenaType": 0,
+                    "arenaLevel": 0,
+                },
+            ),
+        ),
         ProbeSpec("SearchUserWS", lambda _s, _d, _y: {"query": "alex", "isFinal": False}),
+        ProbeSpec(
+            "FetchQuestTableWS",
+            lambda s, _d, _y: _table_query(f"/quests/{s.user_id}", {"userId": s.user_id}),
+            required_sample="user_id",
+        ),
         # Sample-ID-dependent public probes (skip gracefully when ID unavailable)
         ProbeSpec(
             "GetUserDetailDataWS",
@@ -438,7 +609,7 @@ def build_probe_catalog() -> list[ProbeSpec]:
         ),
         ProbeSpec(
             "GetWorthGraphDataWS",
-            lambda s, d, _y: {"dateFrom": d, "currency": "coins", "userId": s.user_id},
+            lambda s, d, _y: {"dateFrom": d, "currency": "USD", "userId": s.user_id},
             required_sample="user_id",
         ),
         ProbeSpec(
@@ -482,9 +653,28 @@ def build_probe_catalog() -> list[ProbeSpec]:
             required_sample="champ_id",
         ),
         ProbeSpec(
+            "GetGameSeriesWS",
+            lambda s, _d, _y: {"gameId": s.game_id, "category": "mastery"},
+            required_sample="game_id",
+        ),
+        ProbeSpec(
             "GetCustomTalentsDataWS",
             lambda s, _d, _y: {"userId": s.user_id},
             required_sample="user_id",
+        ),
+        # Build-1089 optional read-only probes (skipped gracefully when absent from registry)
+        ProbeSpec("GetAllTalentsWS", lambda _s, _d, _y: {"page": 1}, optional=True),
+        ProbeSpec(
+            "GetGuessesWS",
+            lambda s, _d, _y: {"gameId": s.game_id},
+            required_sample="game_id",
+            optional=True,
+        ),
+        ProbeSpec(
+            "GetWinChanceWS",
+            lambda s, _d, _y: {"gameId": s.game_id},
+            required_sample="game_id",
+            optional=True,
         ),
         # Remaining static/public read-only probes
         ProbeSpec("GetShopDataWS", lambda _s, _d, _y: None),
@@ -583,6 +773,24 @@ async def _bootstrap_client(
         raise
 
 
+def _get_operator_user_id(client: MinesweeperClient) -> int | None:
+    auth = getattr(client, "auth", None)
+    state = getattr(auth, "state", None)
+    return _to_positive_int(getattr(state, "user_id", None))
+
+
+def _resolve_controller_meta(client: MinesweeperClient, controller: str) -> ControllerMetadata | None:
+    registry = getattr(client, "controllers", None)
+    if registry is not None and hasattr(registry, "has"):
+        if not registry.has(controller):
+            return None
+        return registry.get(controller)  # type: ignore[no-any-return]
+    try:
+        return client.get_controller(controller)
+    except UnknownControllerError:
+        return None
+
+
 def _get_connected_node(client: MinesweeperClient) -> str | None:
     conn = client.roles.get_connection("main")
     return conn.node if conn is not None else None
@@ -613,7 +821,8 @@ async def run_verification(
     now_utc = datetime.now(UTC)
     verified_at = now_utc.isoformat().replace("+00:00", "Z")
     date_from_30d_ms = int((now_utc.timestamp() - 30 * 86400) * 1000)
-    recap_year = max(2020, now_utc.year - 1)
+    # Use a completed past year (2024) rather than a potentially unfinished current/prior year.
+    recap_year = min(DEFAULT_RECAP_YEAR, max(2020, now_utc.year - 1))
 
     client, auth_mode, session_status = await _bootstrap_client(
         config=config,
@@ -622,7 +831,9 @@ async def run_verification(
         no_guest_fallback=no_guest_fallback,
     )
     results: dict[str, dict[str, Any]] = {}
-    samples = SampleIds()
+    samples = SampleIds(operator_user_id=_get_operator_user_id(client))
+    connected_roles: set[str] = {"main"}
+    failed_roles: dict[str, tuple[str, str]] = {}
     try:
         active_version = getattr(client, "active_client_version", None)
         if active_version is None:
@@ -643,6 +854,22 @@ async def run_verification(
                 }
                 continue
 
+            meta = _resolve_controller_meta(client, controller)
+            if meta is None:
+                if spec.optional:
+                    results[controller] = {
+                        "status": "skipped_not_in_registry",
+                        "response_event": None,
+                        "payload_type": None,
+                        "top_level_keys": [],
+                        "payload_preview": None,
+                        "elapsed_ms": 0,
+                    }
+                    continue
+                meta = client.get_controller(controller)
+
+            assert_safe_to_probe(controller, meta)
+
             if spec.required_sample is not None and getattr(samples, spec.required_sample) is None:
                 results[controller] = {
                     "status": "skipped_no_sample_id",
@@ -655,8 +882,40 @@ async def run_verification(
                 }
                 continue
 
-            meta = client.get_controller(controller)
-            assert_safe_to_probe(controller, meta)
+            if meta.role not in connected_roles:
+                if meta.role in failed_roles:
+                    err_type, err_msg = failed_roles[meta.role]
+                    results[controller] = {
+                        "status": "skipped_role_unavailable",
+                        "role": meta.role,
+                        "response_event": None,
+                        "payload_type": None,
+                        "top_level_keys": [],
+                        "payload_preview": None,
+                        "elapsed_ms": 0,
+                        "error_type": err_type,
+                        "error_message": err_msg,
+                    }
+                    continue
+                try:
+                    await client.connect_role(meta.role)
+                except Exception as exc:
+                    err_type = type(exc).__name__
+                    err_msg = _sanitize_error_message(str(exc))
+                    failed_roles[meta.role] = (err_type, err_msg)
+                    results[controller] = {
+                        "status": "skipped_role_unavailable",
+                        "role": meta.role,
+                        "response_event": None,
+                        "payload_type": None,
+                        "top_level_keys": [],
+                        "payload_preview": None,
+                        "elapsed_ms": 0,
+                        "error_type": err_type,
+                        "error_message": err_msg,
+                    }
+                    continue
+                connected_roles.add(meta.role)
 
             wait_s = spacing - (time.monotonic() - last_probe_monotonic)
             if last_probe_monotonic > 0.0 and wait_s > 0.0:

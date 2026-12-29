@@ -194,7 +194,7 @@ async def test_forensic_happy_path_2fa_still_works_on_valid_server_responses() -
             assert len(state["received_wires"]) == 2
             assert state["received_wires"][0][0] == "SignInWS"
             assert state["received_wires"][0][2] == 1000
-            assert state["received_wires"][0][3] == 1069
+            assert state["received_wires"][0][3] == 1089
             assert state["received_wires"][1][0] == "User2faWS"
     finally:
         await runner.cleanup()

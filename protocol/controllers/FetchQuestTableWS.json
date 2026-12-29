@@ -42,5 +42,16 @@
     "selective_6s_check": null
   },
   "mapping_completeness": "partial",
-  "confidence": "high"
+  "confidence": "high",
+  "table_query_wrapper_fields": [
+    "url",
+    "dataType",
+    "params",
+    "limit",
+    "offset"
+  ],
+  "table_params_fields": [
+    "userId"
+  ],
+  "binding": "table_a64_binding"
 }

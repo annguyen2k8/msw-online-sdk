@@ -91,8 +91,167 @@ def test_probe_catalog_contains_no_blocked_controllers_and_matches_registry() ->
     assert not (set(names) & verify_mod.BLOCKED_CONTROLLERS)
 
     for spec in catalog:
+        if spec.optional and not registry.has(spec.controller):
+            continue
         meta = registry.get(spec.controller)
         verify_mod.assert_safe_to_probe(spec.controller, meta)
+
+
+def test_fixed_request_builders_match_js_g174_and_caller_schemas() -> None:
+    catalog = {spec.controller: spec for spec in verify_mod.build_probe_catalog()}
+    samples = verify_mod.SampleIds(
+        champ_id=24322,
+        trade_id=555,
+        exchange_id=666,
+        arena_id=777,
+        game_id=6861138178,
+        user_id=5071,
+        operator_user_id=12345,
+    )
+    date_from = 1764000000000
+    recap_year = 2024
+
+    def _build(name: str) -> Any:
+        return catalog[name].params_factory(samples, date_from, recap_year)
+
+    assert _build("GetNewTradeDataWS") == {"category": 1}
+    assert _build("GetRecapWS") == {"userId": 5071, "year": 2024}
+    assert _build("GetRatesGraphDataWS") == {"dateFrom": date_from, "item": "M", "currency": "USD"}
+    assert _build("GetWorthGraphDataWS") == {"dateFrom": date_from, "currency": "USD", "userId": 5071}
+    assert _build("GetGameSeriesWS") == {"gameId": 6861138178, "category": "mastery"}
+    assert _build("GetAllTalentsWS") == {"page": 1}
+    assert _build("GetGuessesWS") == {"gameId": 6861138178}
+    assert _build("GetWinChanceWS") == {"gameId": 6861138178}
+
+    expected_tables: dict[str, tuple[str, dict[str, Any]]] = {
+        "FetchTradeTableWS": (
+            "/marketplace",
+            {
+                "userId": 12345,
+                "sortBy": "itemPrice",
+                "type": 1,
+                "isMySales": False,
+                "cat1": 0,
+                "cat2": 0,
+                "cat3": 0,
+                "eqQuality": 0,
+                "eqGem": 0,
+            },
+        ),
+        "FetchExchangeTableWS": ("/exchanges", {"userId": 12345, "type": 1}),
+        "FetchArenaTableWS": ("/arenas", {"userId": None, "level": 0, "type": 0}),
+        "FetchUserWorthTableWS": ("/economy", {"userId": 12345}),
+        "FetchUserResultMyTableWS": (
+            "/my-games",
+            {
+                "userId": 12345,
+                "level": 1,
+                "sizeX": 9,
+                "sizeY": 9,
+                "mines": 10,
+                "nfOnly": False,
+                "sortBy": "duration",
+                "season": 0,
+                "isAllSizes": False,
+                "isAllGames": False,
+                "isNoReplays": False,
+            },
+        ),
+        "FetchUserResultNewsTableWS": ("/news", {"userId": None, "season": 0, "sortBy": "", "reward": None}),
+        "FetchLevelStatTableWS": ("/statistics", {"userId": None, "season": 0, "sortBy": "timeAll"}),
+        "FetchNftTableWS": ("/emc", {"userId": 12345}),
+        "FetchChatMessageTableWS": ("/chat-history", {"userId": None, "channelId": None, "template": ""}),
+        "FetchChampBestResultTableWS": ("/championship", {"userId": 12345, "champId": 24322}),
+        "FetchPlayersOnlineTableWS": ("/players-online", {"userId": 12345}),
+        "FetchBestResultTableWS": (
+            "/ranking",
+            {
+                "userId": 12345,
+                "level": 1,
+                "sizeX": 9,
+                "sizeY": 9,
+                "mines": 10,
+                "nfOnly": False,
+                "sortBy": "duration",
+                "season": 0,
+            },
+        ),
+        "FetchUserStatTableWS": (
+            "/best-players",
+            {"userId": 12345, "season": 0, "country": None, "sortBy": "score", "brLevel": None},
+        ),
+        "FetchQuestTableWS": ("/quests/5071", {"userId": 5071}),
+        "FetchArenaBestResultTableWS": (
+            "/best-players/arena",
+            {"userId": 12345, "season": 0, "country": None, "arenaType": 0, "arenaLevel": 0},
+        ),
+    }
+    for ctrl, (exp_url, exp_params) in expected_tables.items():
+        built = _build(ctrl)
+        assert built == {
+            "url": exp_url,
+            "dataType": 3,
+            "limit": 5,
+            "offset": 0,
+            "params": exp_params,
+        }, f"Mismatch for {ctrl}: {built}"
+
+    # Verify ordering: discovery probes precede sample-dependent probes.
+    order = [spec.controller for spec in verify_mod.build_probe_catalog()]
+    assert order.index("GetAllChampsWS") < order.index("FetchChampBestResultTableWS")
+    assert order.index("GetAllChampsWS") < order.index("GetChampLobbiesWS")
+    assert order.index("GetAllChampsWS") < order.index("GetHauntedBoardsWS")
+    assert order.index("GetAllChampsWS") < order.index("GetGameSeriesWS")
+    assert order.index("FetchBestResultTableWS") < order.index("GetGameSeriesWS")
+    assert order.index("FetchBestResultTableWS") < order.index("GetGuessesWS")
+    assert order.index("FetchBestResultTableWS") < order.index("GetWinChanceWS")
+    assert order.index("SearchUserWS") < order.index("FetchQuestTableWS")
+
+
+def test_update_sample_ids_extracts_champ_game_trade_exchange_arena_ids() -> None:
+    samples = verify_mod.SampleIds()
+    verify_mod._update_sample_ids(
+        "GetAllChampsWS",
+        {
+            "allChamps": [
+                {
+                    "season": 24322,
+                    "myPos": 41958,
+                    "myStat": {
+                        "champId": 24322,
+                        "game1Id": 6861138178,
+                        "arenaId": None,
+                        "id": 44243714,
+                    },
+                    "stat": [{"arenaId": 99911}],
+                }
+            ]
+        },
+        samples,
+    )
+    assert samples.champ_id == 24322
+    assert samples.game_id == 6861138178
+    assert samples.arena_id == 99911
+
+    samples2 = verify_mod.SampleIds()
+    verify_mod._update_sample_ids("FetchTradeTableWS", {"url": "/marketplace", "rows": [{"id": 101}]}, samples2)
+    verify_mod._update_sample_ids("FetchExchangeTableWS", {"url": "/exchanges", "rows": [{"id": 202}]}, samples2)
+    verify_mod._update_sample_ids("FetchArenaTableWS", {"url": "/arenas", "rows": [{"id": 303}]}, samples2)
+    verify_mod._update_sample_ids("FetchBestResultTableWS", {"url": "/ranking", "rows": [{"gameId": 404}]}, samples2)
+    assert samples2.trade_id == 101
+    assert samples2.exchange_id == 202
+    assert samples2.arena_id == 303
+    assert samples2.game_id == 404
+
+    # Fallback when myStat is null: extract champId from season and gameId from stat[*]
+    samples3 = verify_mod.SampleIds()
+    verify_mod._update_sample_ids(
+        "GetAllChampsWS",
+        {"allChamps": [{"season": 24321, "myStat": None, "stat": [{"game2Id": 777001}]}]},
+        samples3,
+    )
+    assert samples3.champ_id == 24321
+    assert samples3.game_id == 777001
 
 
 def test_redact_capture_payload_eliminates_all_validator_sensitive_patterns() -> None:
@@ -166,15 +325,29 @@ def test_compact_payload_truncates_lists_and_dicts_deterministically() -> None:
 
 
 class _FakeClient:
-    def __init__(self, call_events: list[tuple[str, Any]], *, version: int = 1089) -> None:
+    def __init__(
+        self,
+        call_events: list[tuple[str, Any]],
+        *,
+        version: int = 1089,
+        extra_controllers: dict[str, ControllerMetadata] | None = None,
+        fail_connect_roles: set[str] | None = None,
+        operator_user_id: int | None = None,
+    ) -> None:
         self.call_events = call_events
         self.active_client_version = 1064
         self._target_version = version
         self.rpc = SimpleNamespace(client_version=1064)
         self.roles = SimpleNamespace(get_connection=lambda role: SimpleNamespace(node="main5"))
+        self.auth = SimpleNamespace(state=SimpleNamespace(user_id=operator_user_id))
         self.closed = False
         self.recorded_calls: list[tuple[str, Any]] = []
-        self._registry = ControllerRegistry(SchemaLoader(ClientConfig().protocol_root).load_controllers())
+        self._fail_connect_roles = fail_connect_roles or set()
+        loaded = dict(SchemaLoader(ClientConfig().protocol_root).load_controllers())
+        if extra_controllers:
+            loaded.update(extra_controllers)
+        self._registry = ControllerRegistry(loaded)
+        self.controllers = self._registry
 
     async def refresh_client_version(self) -> int:
         self.call_events.append(("refresh_client_version", None))
@@ -188,6 +361,8 @@ class _FakeClient:
 
     async def connect_role(self, role: str = "main") -> None:
         self.call_events.append(("connect_role", role))
+        if role in self._fail_connect_roles:
+            raise RuntimeError(f"role {role} unavailable")
 
     def get_controller(self, controller: str) -> ControllerMetadata:
         return self._registry.get(controller)
@@ -221,6 +396,35 @@ class _FakeClient:
                 req_id=4,
                 event_name="ApiEvent",
                 payload={"userId": 77777, "tokens": []},
+            )
+        if controller == "GetAllChampsWS":
+            return RPCResponse(
+                controller=controller,
+                req_id=6,
+                event_name="ApiEvent",
+                payload={
+                    "allChamps": [
+                        {
+                            "season": 24322,
+                            "myStat": {"champId": 24322, "game1Id": 6861138178, "arenaId": None},
+                            "stat": [],
+                        }
+                    ]
+                },
+            )
+        if controller == "FetchExchangeTableWS":
+            return RPCResponse(
+                controller=controller,
+                req_id=7,
+                event_name="ApiEvent",
+                payload={"url": "/exchanges", "rows": [{"id": 666}]},
+            )
+        if controller == "FetchArenaTableWS":
+            return RPCResponse(
+                controller=controller,
+                req_id=8,
+                event_name="ApiEvent",
+                payload={"url": "/arenas", "rows": [{"id": 777}]},
             )
         return RPCResponse(
             controller=controller,
@@ -343,6 +547,97 @@ async def test_run_verification_falls_back_to_guest_on_session_expired(
         ("refresh_client_version", None),
         ("connect_role", "main"),
     ]
+
+
+@pytest.mark.asyncio
+async def test_optional_build_1089_probes_skip_when_absent_and_run_when_present(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    session_file = tmp_path / "session.json"
+    session_file.write_text('{"cookie":"connect.sid=s%3Afake.session"}\n', encoding="utf-8")
+
+    # 1. Absent from registry -> skipped_not_in_registry cleanly
+    events_absent: list[tuple[str, Any]] = []
+    client_absent = _FakeClient(events_absent, version=1089)
+    # Remove any build-1089 controllers if synced into bundled catalog
+    for name in ("GetAllTalentsWS", "GetGuessesWS", "GetWinChanceWS"):
+        client_absent._registry._controllers.pop(name, None)
+
+    async def _absent_from_session_file(path: Path, *, config: ClientConfig | None = None) -> _FakeClient:
+        return client_absent
+
+    monkeypatch.setattr(verify_mod.MinesweeperClient, "from_session_file", _absent_from_session_file)
+    target_names = {
+        "GetAllChampsWS",
+        "GetAllTalentsWS",
+        "GetGuessesWS",
+        "GetWinChanceWS",
+        "GetGameSeriesWS",
+    }
+    probes = [spec for spec in verify_mod.build_probe_catalog() if spec.controller in target_names]
+    report_absent = await verify_mod.run_verification(session_file=session_file, spacing=0.25, probes=probes)
+    for name in ("GetAllTalentsWS", "GetGuessesWS", "GetWinChanceWS"):
+        assert report_absent["results"][name]["status"] == "skipped_not_in_registry"
+    assert report_absent["results"]["GetGameSeriesWS"]["status"] == "runtime-response-verified"
+
+    # 2. Present in registry and hint role connects -> all run and verify
+    def _meta_with_role(ctrl: str, role: str) -> ControllerMetadata:
+        return ControllerMetadata(
+            controller=ctrl,
+            role=role,
+            category="test",
+            communication_class="request-response",
+            mapping_completeness="complete",
+            runtime_status="static-only",
+            confidence="high",
+            request_kind="object",
+            nullable_request=False,
+            safety_class=SafetyClass.PUBLIC_READ_ONLY,
+            is_safe_public=True,
+        )
+
+    extras = {
+        "GetAllTalentsWS": _meta_with_role("GetAllTalentsWS", "main"),
+        "GetGuessesWS": _meta_with_role("GetGuessesWS", "hint"),
+        "GetWinChanceWS": _meta_with_role("GetWinChanceWS", "hint"),
+    }
+    events_present: list[tuple[str, Any]] = []
+    client_present = _FakeClient(events_present, version=1089, extra_controllers=extras)
+
+    async def _present_from_session_file(path: Path, *, config: ClientConfig | None = None) -> _FakeClient:
+        return client_present
+
+    monkeypatch.setattr(verify_mod.MinesweeperClient, "from_session_file", _present_from_session_file)
+    report_present = await verify_mod.run_verification(session_file=session_file, spacing=0.25, probes=probes)
+    assert ("connect_role", "hint") in events_present
+    calls = dict(client_present.recorded_calls)
+    assert calls["GetAllTalentsWS"] == {"page": 1}
+    assert calls["GetGuessesWS"] == {"gameId": 6861138178}
+    assert calls["GetWinChanceWS"] == {"gameId": 6861138178}
+    assert calls["GetGameSeriesWS"] == {"gameId": 6861138178, "category": "mastery"}
+    for name in ("GetAllTalentsWS", "GetGuessesWS", "GetWinChanceWS", "GetGameSeriesWS"):
+        assert report_present["results"][name]["status"] == "runtime-response-verified"
+
+    # 3. Hint role fails to connect -> skipped_role_unavailable without aborting
+    events_fail_hint: list[tuple[str, Any]] = []
+    client_fail_hint = _FakeClient(
+        events_fail_hint,
+        version=1089,
+        extra_controllers=extras,
+        fail_connect_roles={"hint"},
+    )
+
+    async def _fail_hint_from_session_file(path: Path, *, config: ClientConfig | None = None) -> _FakeClient:
+        return client_fail_hint
+
+    monkeypatch.setattr(verify_mod.MinesweeperClient, "from_session_file", _fail_hint_from_session_file)
+    report_fail_hint = await verify_mod.run_verification(session_file=session_file, spacing=0.25, probes=probes)
+    assert report_fail_hint["results"]["GetAllTalentsWS"]["status"] == "runtime-response-verified"
+    assert report_fail_hint["results"]["GetGameSeriesWS"]["status"] == "runtime-response-verified"
+    assert report_fail_hint["results"]["GetGuessesWS"]["status"] == "skipped_role_unavailable"
+    assert report_fail_hint["results"]["GetWinChanceWS"]["status"] == "skipped_role_unavailable"
+    assert events_fail_hint.count(("connect_role", "hint")) == 1
 
 
 @pytest.mark.asyncio

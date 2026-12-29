@@ -3445,5 +3445,57 @@
     "nullable": false,
     "fields": {},
     "evidence_label": "static-derived"
+  },
+  "AdminGetSameIpsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "userId": {
+        "type": "expression",
+        "nullable": false
+      },
+      "countOnly": {
+        "type": "expression",
+        "nullable": true
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetAllTalentsWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "page": {
+        "type": "expression",
+        "nullable": true
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetGuessesWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "gameId": {
+        "type": "expression",
+        "nullable": false
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "GetWinChanceWS": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "gameId": {
+        "type": "expression",
+        "nullable": false
+      }
+    },
+    "evidence_label": "static-derived"
   }
 }

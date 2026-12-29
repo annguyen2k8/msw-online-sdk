@@ -280,3 +280,15 @@ class EquipmentService:
         """Fetch equipment initiation data via GetInitiationDataWS."""
         resp = await self._client.call_rpc("GetInitiationDataWS", None, timeout=timeout)
         return resp.payload if resp and isinstance(resp.payload, dict) else None
+
+    async def get_all_talents(
+        self,
+        params: dict[str, Any] | None = None,
+        *,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Fetch all talents via GetAllTalentsWS (build 1089, read-only)."""
+        if params is not None and not isinstance(params, dict):
+            raise ValidationError("params must be a dict or None")
+        resp = await self._client.call_rpc("GetAllTalentsWS", dict(params or {}), timeout=timeout)
+        return resp.payload if resp and isinstance(resp.payload, dict) else None

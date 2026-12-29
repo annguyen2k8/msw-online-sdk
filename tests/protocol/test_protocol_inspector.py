@@ -55,5 +55,5 @@ def test_offline_repo_deterministic():
     r1 = pi.correlate_frames(ctrls, typed, proto, frames)
     r2 = pi.correlate_frames(ctrls, typed, proto, frames)
     assert r1 == r2
-    assert r1["total_controllers"] == 250
+    assert r1["total_controllers"] == 254
     assert r1["classification_counts"]["runtime-response-verified"] == 5

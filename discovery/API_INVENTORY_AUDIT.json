@@ -1,33 +1,33 @@
 {
   "milestone": "M31",
-  "baseline_build": 1064,
+  "baseline_build": 1089,
   "summary": {
-    "total_controllers": 250,
-    "sdk_implemented": 91,
-    "runtime_response_verified": 60,
-    "capture_available": 50,
-    "live_verified_without_capture": 10,
-    "mock_verified": 104,
+    "total_controllers": 254,
+    "sdk_implemented": 94,
+    "runtime_response_verified": 73,
+    "capture_available": 69,
+    "live_verified_without_capture": 4,
+    "mock_verified": 108,
     "coverage_classifications": {
-      "BLOCKED": 125,
-      "IMPLEMENTED": 31,
-      "LIVE_VERIFIED": 60,
+      "BLOCKED": 126,
+      "IMPLEMENTED": 21,
+      "LIVE_VERIFIED": 73,
       "SCHEMA_KNOWN": 18,
       "UNSUPPORTED": 16
     },
     "http_endpoints_count": 11,
     "unwrapped_safe_count": 3,
-    "wrapped_static_only_count": 31,
+    "wrapped_static_only_count": 21,
     "unknown_safety_count": 16,
-    "partial_controllers_count": 24
+    "partial_controllers_count": 25
   },
   "breakdowns": {
     "by_safety_class": {
       "PublicReadOnly": {
-        "total": 73,
-        "sdk_implemented": 73,
-        "live_verified": 46,
-        "capture_saved": 36
+        "total": 76,
+        "sdk_implemented": 76,
+        "live_verified": 59,
+        "capture_saved": 55
       },
       "SessionScoped": {
         "total": 19,
@@ -48,7 +48,7 @@
         "capture_saved": 0
       },
       "Administrative": {
-        "total": 47,
+        "total": 48,
         "sdk_implemented": 0,
         "live_verified": 0,
         "capture_saved": 0
@@ -63,8 +63,8 @@
     "by_role": {
       "chat": 13,
       "game": 9,
-      "hint": 1,
-      "main": 222,
+      "hint": 3,
+      "main": 224,
       "watcher": 5
     },
     "by_category": {
@@ -73,23 +73,24 @@
       "competitive_and_events": 40,
       "economy_and_payments": 63,
       "gameplay": 9,
-      "general": 50,
-      "hints": 1,
-      "moderation_and_admin": 27,
+      "general": 51,
+      "hints": 3,
+      "moderation_and_admin": 28,
       "profiles_and_leaderboards": 24,
       "spectator_and_queue": 5
     },
     "by_communication_class": {
       "event-subscription": 3,
       "fire-and-forget": 22,
-      "request-response": 225
+      "request-response": 229
     },
     "by_mapping_completeness": {
-      "complete": 226,
-      "partial": 24
+      "complete": 229,
+      "partial": 25
     },
     "partial_request_kind_breakdown": {
       "expression": 10,
+      "object": 1,
       "table_query_object": 14
     }
   },
@@ -272,44 +273,11 @@
       "notes": "Callback receives {operation}; skip live auto-invoke until confirmed read-only."
     },
     {
-      "controller": "FetchChampBestResultTableWS",
-      "safety_class": "PublicReadOnly",
-      "role": "main",
-      "sdk_files": [
-        "src/minesweeper_sdk/domains/championship.py"
-      ],
-      "mock_verified": true,
-      "verification_bucket": "public_or_guest_eligible",
-      "notes": "Safe read-only candidate for Phase 2 live capture."
-    },
-    {
       "controller": "FetchChatMessageTableWS",
       "safety_class": "PublicReadOnly",
       "role": "main",
       "sdk_files": [
         "src/minesweeper_sdk/domains/leaderboards.py"
-      ],
-      "mock_verified": true,
-      "verification_bucket": "public_or_guest_eligible",
-      "notes": "Safe read-only candidate for Phase 2 live capture."
-    },
-    {
-      "controller": "FetchLevelStatTableWS",
-      "safety_class": "PublicReadOnly",
-      "role": "main",
-      "sdk_files": [
-        "src/minesweeper_sdk/domains/leaderboards.py"
-      ],
-      "mock_verified": true,
-      "verification_bucket": "public_or_guest_eligible",
-      "notes": "Safe read-only candidate for Phase 2 live capture."
-    },
-    {
-      "controller": "FetchNftTableWS",
-      "safety_class": "PublicReadOnly",
-      "role": "main",
-      "sdk_files": [
-        "src/minesweeper_sdk/domains/marketplace.py"
       ],
       "mock_verified": true,
       "verification_bucket": "public_or_guest_eligible",
@@ -327,33 +295,11 @@
       "notes": "Safe read-only candidate for Phase 2 live capture."
     },
     {
-      "controller": "FetchUserResultNewsTableWS",
+      "controller": "GetAllTalentsWS",
       "safety_class": "PublicReadOnly",
       "role": "main",
       "sdk_files": [
-        "src/minesweeper_sdk/domains/leaderboards.py"
-      ],
-      "mock_verified": true,
-      "verification_bucket": "public_or_guest_eligible",
-      "notes": "Safe read-only candidate for Phase 2 live capture."
-    },
-    {
-      "controller": "FetchUserWorthTableWS",
-      "safety_class": "PublicReadOnly",
-      "role": "main",
-      "sdk_files": [
-        "src/minesweeper_sdk/domains/leaderboards.py"
-      ],
-      "mock_verified": true,
-      "verification_bucket": "public_or_guest_eligible",
-      "notes": "Safe read-only candidate for Phase 2 live capture."
-    },
-    {
-      "controller": "GetArenaDetailDataWS",
-      "safety_class": "PublicReadOnly",
-      "role": "main",
-      "sdk_files": [
-        "src/minesweeper_sdk/domains/arena.py"
+        "src/minesweeper_sdk/domains/equipment.py"
       ],
       "mock_verified": true,
       "verification_bucket": "public_or_guest_eligible",
@@ -415,33 +361,11 @@
       "notes": "Safe read-only candidate for Phase 2 live capture."
     },
     {
-      "controller": "GetGameSeriesWS",
-      "safety_class": "PublicReadOnly",
-      "role": "main",
-      "sdk_files": [
-        "src/minesweeper_sdk/domains/leaderboards.py"
-      ],
-      "mock_verified": true,
-      "verification_bucket": "public_or_guest_eligible",
-      "notes": "Safe read-only candidate for Phase 2 live capture."
-    },
-    {
       "controller": "GetGlobalQuestPositionsWS",
       "safety_class": "SessionScoped",
       "role": "main",
       "sdk_files": [
         "src/minesweeper_sdk/domains/quests.py"
-      ],
-      "mock_verified": true,
-      "verification_bucket": "public_or_guest_eligible",
-      "notes": "Safe read-only candidate for Phase 2 live capture."
-    },
-    {
-      "controller": "GetHauntedBoardsWS",
-      "safety_class": "PublicReadOnly",
-      "role": "main",
-      "sdk_files": [
-        "src/minesweeper_sdk/domains/championship.py"
       ],
       "mock_verified": true,
       "verification_bucket": "public_or_guest_eligible",
@@ -460,17 +384,6 @@
     },
     {
       "controller": "GetNewExchangeDataWS",
-      "safety_class": "PublicReadOnly",
-      "role": "main",
-      "sdk_files": [
-        "src/minesweeper_sdk/domains/marketplace.py"
-      ],
-      "mock_verified": true,
-      "verification_bucket": "public_or_guest_eligible",
-      "notes": "Safe read-only candidate for Phase 2 live capture."
-    },
-    {
-      "controller": "GetNewTradeDataWS",
       "safety_class": "PublicReadOnly",
       "role": "main",
       "sdk_files": [
@@ -503,33 +416,11 @@
       "notes": "Safe read-only candidate for Phase 2 live capture."
     },
     {
-      "controller": "GetRatesGraphDataWS",
-      "safety_class": "PublicReadOnly",
-      "role": "main",
-      "sdk_files": [
-        "src/minesweeper_sdk/domains/marketplace.py"
-      ],
-      "mock_verified": true,
-      "verification_bucket": "public_or_guest_eligible",
-      "notes": "Safe read-only candidate for Phase 2 live capture."
-    },
-    {
       "controller": "GetRecapWS",
       "safety_class": "PublicReadOnly",
       "role": "main",
       "sdk_files": [
         "src/minesweeper_sdk/domains/account.py"
-      ],
-      "mock_verified": true,
-      "verification_bucket": "public_or_guest_eligible",
-      "notes": "Safe read-only candidate for Phase 2 live capture."
-    },
-    {
-      "controller": "GetTradeDetailDataWS",
-      "safety_class": "PublicReadOnly",
-      "role": "main",
-      "sdk_files": [
-        "src/minesweeper_sdk/domains/marketplace.py"
       ],
       "mock_verified": true,
       "verification_bucket": "public_or_guest_eligible",
@@ -592,14 +483,8 @@
     }
   ],
   "live_verified_without_capture": [
-    "FetchArenaBestResultTableWS",
-    "FetchArenaTableWS",
     "FetchBestResultTableWS",
-    "FetchExchangeTableWS",
-    "FetchPlayersOnlineTableWS",
     "FetchQuestTableWS",
-    "FetchTradeTableWS",
-    "FetchUserStatTableWS",
     "GetAllEventsWS",
     "GetItemsPriceWS"
   ],
@@ -862,7 +747,7 @@
     "typed_events_total": 47,
     "typed_events_confirmed": 2,
     "typed_events_unobserved": 45,
-    "typed_events_with_payload_schema": 0,
+    "typed_events_with_payload_schema": 47,
     "typed_event_subclasses_in_models": [
       "AuthorizedEvent",
       "SessionRevokedEvent",
@@ -877,8 +762,10 @@
     ],
     "in_catalog_missing_from_domain_map": [],
     "in_domain_map_missing_from_catalog": [
-      "LoadMoreEvent",
-      "client_version_changed"
+      "client_version_changed",
+      "server_selection_apply_failed",
+      "server_selection_changed",
+      "server_selection_failover"
     ],
     "synthetic_sdk_events_unregistered": [
       "client_version_changed",
@@ -903,64 +790,25 @@
   },
   "build_drift": {
     "observed_date": "2026-12-29",
-    "baseline_build": 1064,
+    "baseline_build": 1089,
     "live_build": 1089,
-    "source": "read-only GET https://minesweeper.online/ and /js/index-1089.js",
-    "baseline_controllers": 250,
+    "source": "synced build 1089 catalog (historically +4 controllers from build 1064)",
+    "baseline_controllers": 254,
     "live_controllers": 254,
     "baseline_typed_events": 47,
     "live_typed_events": 47,
-    "added_controllers": [
-      {
-        "controller": "AdminGetSameIpsWS",
-        "role": "main",
-        "candidate_safety": "Administrative",
-        "request_fields": [
-          "userId",
-          "countOnly"
-        ],
-        "notes": "Moderation/admin duplicate-IP lookup; permanently excluded from SDK wrappers."
-      },
-      {
-        "controller": "GetAllTalentsWS",
-        "role": "main",
-        "candidate_safety": "PublicReadOnly",
-        "request_fields": [
-          "page"
-        ],
-        "notes": "Paginated talents catalog lookup observed in index-1089.js."
-      },
-      {
-        "controller": "GetGuessesWS",
-        "role": "hint",
-        "candidate_safety": "PublicReadOnly",
-        "request_fields": [
-          "gameId"
-        ],
-        "response_fields": [
-          "guesses",
-          "guessCalculationMs"
-        ],
-        "notes": "Hint/analyzer guess breakdown for a gameId observed in index-1089.js."
-      },
-      {
-        "controller": "GetWinChanceWS",
-        "role": "hint",
-        "candidate_safety": "PublicReadOnly",
-        "request_fields": [
-          "gameId"
-        ],
-        "response_fields": [
-          "probability"
-        ],
-        "notes": "Hint/analyzer win probability lookup for a gameId observed in index-1089.js."
-      }
-    ],
+    "added_controllers": [],
     "removed_controllers": [],
     "role_changes": [],
     "added_typed_events": [],
     "removed_typed_events": [],
-    "policy": "Keep canonical protocol/ at build 1064 (250 controllers) during Phases 1-2 so existing invariants and msw-market-agent remain green; coordinate build-1089 catalog refresh in Phase 3."
+    "historical_synced_from_1064": [
+      "AdminGetSameIpsWS",
+      "GetAllTalentsWS",
+      "GetGuessesWS",
+      "GetWinChanceWS"
+    ],
+    "policy": "Canonical protocol/ is synced with live build 1089 (254 controllers, 47 typed events)."
   },
   "sdk_edge_cases": [
     {

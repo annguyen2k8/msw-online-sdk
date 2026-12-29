@@ -1,0 +1,51 @@
+{
+  "controller": "GetWinChanceWS",
+  "minified_class": "Zo",
+  "rpc_method": "GetWinChanceWS",
+  "role": "hint",
+  "category": "hints",
+  "communication_class": "request-response",
+  "flags": {
+    "skipRateLimit": false,
+    "limitedFunctionality": false,
+    "closesSession": false,
+    "sensitiveRequest": false
+  },
+  "source_location": "index-1089.js@289690",
+  "call_sites": [
+    {
+      "type": "direct_new",
+      "offset": 289690,
+      "arg_count": 2,
+      "has_callback": true
+    }
+  ],
+  "request_schema": {
+    "kind": "object",
+    "param_count": 2,
+    "nullable": false,
+    "fields": {
+      "gameId": {
+        "type": "expression",
+        "nullable": false
+      }
+    },
+    "evidence_label": "static-derived"
+  },
+  "response_schema": {
+    "associated_event": "ApiEvent",
+    "evidence_label": "static-derived",
+    "fields": {
+      "probability": "number|null"
+    }
+  },
+  "runtime_verification": {
+    "status": "runtime-response-verified",
+    "verified_at": "2026-12-29T08:17:13.407453Z",
+    "source": "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+    "response_event": "ApiEvent",
+    "payload_type": "dict"
+  },
+  "mapping_completeness": "complete",
+  "confidence": "high"
+}

@@ -4,7 +4,7 @@
   "client_build": 1064,
   "summary": {
     "http_endpoints": 11,
-    "ws_rpc_controllers": 250,
+    "ws_rpc_controllers": 254,
     "ws_typed_events": 47,
     "ws_protocol_events": 9,
     "spa_routes": 204,
@@ -45,20 +45,20 @@
     }
   },
   "protocol_catalog": {
-    "total_controllers": 250,
+    "total_controllers": 254,
     "mapping_completeness": {
-      "complete": 226,
-      "partial": 24,
+      "complete": 229,
+      "partial": 25,
       "unresolved": 0
     },
     "communication_classification": {
       "event-subscription": 3,
       "fire-and-forget": 22,
-      "request-response": 225
+      "request-response": 229
     },
     "combined_runtime_verification": {
-      "runtime-response-verified": 60,
-      "static-only": 190
+      "runtime-response-verified": 73,
+      "static-only": 181
     },
     "artifacts": {
       "request_schemas": "protocol/REQUEST_SCHEMAS.json",
