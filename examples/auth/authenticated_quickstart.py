@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import getpass
+import json
 import logging
 import os
 from pathlib import Path
@@ -17,6 +18,7 @@ from minesweeper_sdk import (
     MinesweeperSDKError,
     RPCTimeoutError,
     SessionExpiredError,
+    SessionInfo,
     TransportError,
     TwoFactorRequiredError,
 )
@@ -30,7 +32,9 @@ def _configure_logging(debug: bool) -> None:
         )
 
 
-async def _run_authenticated_checks(client: MinesweeperClient, info) -> None:
+async def _run_authenticated_checks(
+    client: MinesweeperClient, info: SessionInfo
+) -> None:
     print("Authentication completed.")
     print(
         f"User: {info.username} (user_id={info.user_id}, session_id={info.session_id}, "
@@ -46,13 +50,25 @@ async def _run_authenticated_checks(client: MinesweeperClient, info) -> None:
         f"session_id={refreshed.session_id}, expired={refreshed.expired}"
     )
 
+    user_id = info.user_id
+    if user_id:
+        profile = await client.get_player_profile(user_id)
+        if profile is not None:
+            print(json.dumps(profile.to_dict(), indent=2))
+        else:
+            print(f"Player profile {user_id} was not found.")
+
     await client.auth.logout()
     print(f"Logged out; authenticated={client.auth.is_authenticated}")
 
 
 async def main() -> None:
-    parser = argparse.ArgumentParser(description="Interactive authenticated quickstart for minesweeper-sdk.")
-    parser.add_argument("--debug", action="store_true", help="Enable sanitized SDK auth debug logs.")
+    parser = argparse.ArgumentParser(
+        description="Interactive authenticated quickstart for minesweeper-sdk."
+    )
+    parser.add_argument(
+        "--debug", action="store_true", help="Enable sanitized SDK auth debug logs."
+    )
     parser.add_argument(
         "--auth-timeout",
         type=float,
@@ -98,6 +114,7 @@ async def main() -> None:
                 game_server=args.game_server,
                 apply_server=args.apply_game_server,
             )
+
         except SessionExpiredError as exc:
             print(f"Session expired or revoked (no guest fallback): {exc}")
             return
@@ -109,22 +126,30 @@ async def main() -> None:
             return
         async with client:
             if args.game_server:
-                print(f"Game server preference: {client.server_preference} (selected={client.selected_game_server}, resolved={client.resolved_game_instance})")
+                print(
+                    f"Game server preference: {client.server_preference} (selected={client.selected_game_server}, resolved={client.resolved_game_instance})"
+                )
             await _run_authenticated_checks(client, client.auth.get_session_info())
         return
 
     cfg = ClientConfig(auth=AuthConfig(device_id="demo001"))
     async with MinesweeperClient(cfg) as client:
         if args.game_server:
-            decision = await client.set_game_server(args.game_server, apply=args.apply_game_server)
-            print(f"Game server preference: {client.server_preference} (selected={decision.selected_node}, resolved={decision.resolved_instance}, fallback_required={decision.fallback_required})")
+            decision = await client.set_game_server(
+                args.game_server, apply=args.apply_game_server
+            )
+            print(
+                f"Game server preference: {client.server_preference} (selected={decision.selected_node}, resolved={decision.resolved_instance}, fallback_required={decision.fallback_required})"
+            )
         info = None
         if args.session_file and args.session_file.exists():
             try:
                 info = await client.auth.restore_session(args.session_file)
                 print("Restored authenticated session from opt-in session file.")
             except AuthorizationError as exc:
-                print(f"Saved session could not be restored ({exc}); proceeding to interactive login.")
+                print(
+                    f"Saved session could not be restored ({exc}); proceeding to interactive login."
+                )
 
         if info is None:
             username = (await asyncio.to_thread(input, "Username or email: ")).strip()
@@ -132,7 +157,9 @@ async def main() -> None:
             verify_timeout = args.auth_timeout
             try:
                 try:
-                    info = await client.auth.login(username, password, timeout=verify_timeout)
+                    info = await client.auth.login(
+                        username, password, timeout=verify_timeout
+                    )
                 except TwoFactorRequiredError as exc:
                     target = exc.challenge.email or "your registered email"
                     print(
@@ -141,57 +168,108 @@ async def main() -> None:
                     )
                     while True:
                         code = await asyncio.to_thread(
-                            getpass.getpass, "Enter 6-digit 2FA verification code (hidden): "
+                            getpass.getpass,
+                            "Enter 6-digit 2FA verification code (hidden): ",
                         )
                         try:
-                            info = await client.auth.complete_2fa(code, timeout=verify_timeout)
+                            info = await client.auth.complete_2fa(
+                                code, timeout=verify_timeout
+                            )
                             break
                         except (RPCTimeoutError, ConnectionClosedError) as exc2:
                             pending = client.auth.get_pending_2fa_challenge()
-                            err_kind = "timed out" if isinstance(exc2, RPCTimeoutError) else "closed"
+                            err_kind = (
+                                "timed out"
+                                if isinstance(exc2, RPCTimeoutError)
+                                else "closed"
+                            )
                             print(
                                 f"Verification request {err_kind} before server confirmation. "
                                 "The outcome is unconfirmed and the OTP was not automatically resubmitted."
                             )
-                            if pending is None or pending.consumed or pending.is_expired:
-                                print("The 2FA challenge is no longer recoverable in this process; please start login again.")
+                            if (
+                                pending is None
+                                or pending.consumed
+                                or pending.is_expired
+                            ):
+                                print(
+                                    "The 2FA challenge is no longer recoverable in this process; please start login again."
+                                )
                                 return
-                            choice = (await asyncio.to_thread(
-                                input,
-                                "Recovery options: [r]etry same code, [n]ew code, [q]uit (no resend/submit): ",
-                            )).strip().lower()
+                            choice = (
+                                (
+                                    await asyncio.to_thread(
+                                        input,
+                                        "Recovery options: [r]etry same code, [n]ew code, [q]uit (no resend/submit): ",
+                                    )
+                                )
+                                .strip()
+                                .lower()
+                            )
                             if choice == "r":
                                 continue
                             if choice == "n":
                                 continue
-                            print("No OTP was resubmitted. You can restart login later if needed.")
+                            print(
+                                "No OTP was resubmitted. You can restart login later if needed."
+                            )
                             return
-                        except (TransportError, asyncio.TimeoutError, TimeoutError) as exc2:
-                            pending_authz = client.auth.get_pending_post_2fa_authorization()
+                        except (
+                            TransportError,
+                            TimeoutError,
+                        ) as exc2:
+                            pending_authz = (
+                                client.auth.get_pending_post_2fa_authorization()
+                            )
                             if pending_authz is not None:
                                 print(
                                     "2FA credentials were received, but HTTP authorization outcome is unconfirmed. "
                                     "The OTP was not resubmitted."
                                 )
-                                choice = (await asyncio.to_thread(
-                                    input,
-                                    "Recovery options: [a]uthorize retry (no OTP), [q]uit: ",
-                                )).strip().lower()
+                                choice = (
+                                    (
+                                        await asyncio.to_thread(
+                                            input,
+                                            "Recovery options: [a]uthorize retry (no OTP), [q]uit: ",
+                                        )
+                                    )
+                                    .strip()
+                                    .lower()
+                                )
                                 if choice == "a":
                                     try:
                                         info = await client.auth.retry_post_2fa_authorization()
                                         break
-                                    except (TransportError, RPCTimeoutError, ConnectionClosedError, asyncio.TimeoutError, TimeoutError) as retry_exc:
-                                        print(f"Authorization retry failed/unconfirmed: {type(retry_exc).__name__}")
+                                    except (
+                                        TransportError,
+                                        RPCTimeoutError,
+                                        ConnectionClosedError,
+                                        TimeoutError,
+                                    ) as retry_exc:
+                                        print(
+                                            f"Authorization retry failed/unconfirmed: {type(retry_exc).__name__}"
+                                        )
                                         continue
-                                print("No OTP was resubmitted. Authorization remains unconfirmed.")
+                                print(
+                                    "No OTP was resubmitted. Authorization remains unconfirmed."
+                                )
                                 return
-                            print(f"Authorization request failed/unconfirmed: {type(exc2).__name__}")
+                            print(
+                                f"Authorization request failed/unconfirmed: {type(exc2).__name__}"
+                            )
                             return
                         finally:
                             del code
-            except (RPCTimeoutError, ConnectionClosedError, AuthorizedWaitTimeoutError, TransportError, asyncio.TimeoutError, TimeoutError) as exc:
-                if isinstance(exc, (RPCTimeoutError, asyncio.TimeoutError, TimeoutError)) or (isinstance(exc, TransportError) and "timed out" in str(exc).lower()):
+            except (
+                RPCTimeoutError,
+                ConnectionClosedError,
+                AuthorizedWaitTimeoutError,
+                TransportError,
+                TimeoutError,
+            ) as exc:
+                if isinstance(exc, (RPCTimeoutError, TimeoutError)) or (
+                    isinstance(exc, TransportError) and "timed out" in str(exc).lower()
+                ):
                     err_kind = "timed out"
                 elif isinstance(exc, AuthorizedWaitTimeoutError):
                     err_kind = "did not complete authorization"
@@ -207,7 +285,9 @@ async def main() -> None:
             except AuthorizationError as exc:
                 msg = str(exc)
                 if "expired" in msg.lower():
-                    print("Challenge expired. Please run login again to request a new 2FA challenge.")
+                    print(
+                        "Challenge expired. Please run login again to request a new 2FA challenge."
+                    )
                 else:
                     print(f"Server rejected verification: {msg}")
                 return

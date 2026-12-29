@@ -10,6 +10,7 @@ from ..exceptions import (
     MinesweeperSDKError,
     SessionExpiredError,
     TwoFactorRequiredError,
+    UnknownControllerError,
     ValidationError,
 )
 
@@ -45,7 +46,7 @@ def map_exception(exc: BaseException) -> tuple[str, str, int, dict[str, Any] | N
         }
     if isinstance(exc, (ConfigError, ValidationError, ValueError)):
         return str(exc), "invalid_input", EXIT_USAGE, None
-    if isinstance(exc, FileNotFoundError):
+    if isinstance(exc, (FileNotFoundError, UnknownControllerError)):
         return str(exc), "not_found", EXIT_NOT_FOUND, None
     if isinstance(exc, MinesweeperSDKError):
         # Network/transport/protocol errors fall here unless more specific.

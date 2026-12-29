@@ -133,4 +133,19 @@ def build_parser() -> argparse.ArgumentParser:
     profile.add_argument("--detailed", action="store_true", help="Show detailed profile sections")
     add_timeout_arg(profile)
 
+    # info (offline)
+    p_info = sub.add_parser("info", help="Show SDK version and offline protocol summary", parents=[common])
+    p_info.add_argument("--root", type=Path, default=None, help="Protocol catalog root directory")
+
+    # inspect (offline)
+    p_inspect = sub.add_parser("inspect", help="Offline protocol inspection (no network or credentials required)", parents=[common])
+    p_inspect.add_argument("--root", type=Path, default=None, help="Protocol catalog root directory")
+    p_inspect.add_argument("--list-controllers", action="store_true", help="List controllers")
+    p_inspect.add_argument("--search", type=str, default=None, help="Search controller names")
+    p_inspect.add_argument("--role", type=str, default=None, help="Filter by role (main, chat, game, watcher, hint)")
+    p_inspect.add_argument("--status", type=str, default=None, help="Filter by runtime status")
+    p_inspect.add_argument("--controller", type=str, default=None, help="Show full schema/metadata for one controller")
+    p_inspect.add_argument("--list-events", action="store_true", help="List typed, protocol, and synthetic events")
+    p_inspect.add_argument("--frames", action="store_true", help="Summarize captured redacted runtime frames")
+
     return parser

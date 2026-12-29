@@ -37,7 +37,7 @@ PYTHONPATH=src python -m pytest -q tests/unit/test_cli_msw_sdk.py
 # 19 passed
 
 PYTHONPATH=src python -m pytest -q
-# 295 passed, 1 skipped
+# 296 passed, 1 skipped
 
 PYTHONPATH=src python -m compileall -q src/minesweeper_sdk tests/unit/test_cli_msw_sdk.py
 # pass
@@ -71,7 +71,7 @@ python -m venv --system-site-packages /data/data/com.termux/files/home/.cache/op
 - No live Minesweeper Online login/logout/session restore/profile network calls.
 - No destructive/session-mutating live operations.
 - `python -m ruff` is unavailable in this environment (`No module named ruff`), but `ruff` binary (`0.17.6`) was available and used.
-- Full-suite pytest was run after M23 code/test fixes (`295 passed, 1 skipped`).
+- Full-suite pytest was run after M23 code/test/lint fixes (`296 passed, 1 skipped`).
 
 ## Commit
 - `5b7a1a4` `fix(cli): improve msw-sdk UX and redaction`

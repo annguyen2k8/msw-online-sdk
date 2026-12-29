@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased — Repository Reorganization (`src/` Layout)
-- Migrated Python SDK package to standard `src/` layout (`src/minesweeper_sdk/`) while preserving `minesweeper_sdk` import name and bundled `_protocol_data/` for standalone wheel/sdist installs.
+## 0.11.0 (2026-12-29)
+
+### Repository Reorganization (`src/` Layout) & Evidence Tiers
+- Migrated Python SDK package to standard `src/` layout (`src/minesweeper_sdk/`) while preserving `minesweeper_sdk` import name, PEP 561 `py.typed` marker, and bundled `_protocol_data/` for standalone wheel/sdist installs.
 - Consolidated normalized protocol definitions (`http-api/`, `websocket/`, `routers/`, `schemas/`, and `runtime/` metadata JSONs) under `protocol/`.
 - Consolidated discovery snippets, `inventory.json`, `FEATURE_MAP.*`, and `COVERAGE_MATRIX.md` under `discovery/`.
 - Classified protocol evidence under `evidence/STATIC_VERIFIED/`, `evidence/MOCK_VERIFIED/`, and `evidence/LIVE_VERIFIED/`.
@@ -10,25 +12,50 @@
 - Organized tests into `tests/unit/`, `tests/integration/`, `tests/protocol/`, and `tests/fixtures/`.
 - Updated `pyproject.toml`, `.gitignore`, `scripts/*.py`, internal markdown links, and added `tests/protocol/test_repo_layout_and_protocol.py`.
 
-### Authentication + server selection (unreleased)
+### Evidence-First Server Selection Redesign & Auth/2FA Hardening
+- Replaced v1 server selection/failover with frontend-aligned redesign:
+  - `GameServerCatalog`: loads `fe.a93` topology (prod/dev), exposes selectable game nodes only (`role=="game" && continent!=null`), keeps extra instances (`continent:null`) as instance metadata.
+  - `RoleEndpointResolver`: verified mapping for `main/hint/chat/watcher/game`; unknown roles return explicit `UNKNOWN` (no guessing).
+  - `ServerSelectionPolicy`: `_best` geo ranking with `distanceFactor/cnDistanceFactor`, staggered `/ping` probes (6s, body `OK`), manual/preferred, instance resolution `[parent,...extra].filter(!maintenanceFor)[userId%len]`.
+  - Server preference persistence (`ServerPreferenceStore`) is opt-in and separate from session secrets.
+  - Controlled reinitialization via `client.set_game_server(..., apply=...)` / `client.reinitialize_server_context()`; no fake server-change RPC, no credential/session deletion.
+- `ClientConfig.server_selection` redesigned: `mode` supports `auto|best|manual|preferred`, default probe is `http_ping` timeout 6s, adds stagger/env/domain/persistence fields; removes v1 auto-failover tuning fields.
+- `client.failover_role()` is now a compatibility shim returning `switched=False` with explicit reason (automatic failover disabled; identity-bound/session portability `UNKNOWN`).
+- `client.servers` updated: `list_game_servers()`, `set_preference()`, game-focused probe/select; legacy `list_candidates()` retained as compatibility.
 - Added `connect()` and `from_session_file()` optional game server selection parameters (`game_server`, `apply_server`, `persist_server`, geo/maintenance hints, `connect_role` on restore) for safe auth/bootstrap integration.
-- `set_game_server()` now resolves explicit/manual node selections directly (not routed through best-mode geolocation) while preserving controlled reinit and no session-portability assumptions.
-- Added auth+server selection integration tests and updated examples/docs.
-
-### Authentication reliability (unreleased)
+- `set_game_server()` resolves explicit/manual node selections directly (not routed through best-mode geolocation) while preserving controlled reinit and no session-portability assumptions.
 - Added configurable per-call `timeout` for `client.auth.login()`, `client.auth.complete_2fa()`, and `client.auth.resend_2fa()` (backward compatible; defaults to `ClientConfig.request_timeout`).
-- Added ambiguous 2FA verification recovery: `RPCTimeoutError`/`ConnectionClosedError`/`TransportError` during `complete_2fa()` do not auto-resubmit OTP and preserve the pending challenge in the same client/process for manual recovery.
+- Added ambiguous 2FA verification & post-2FA recovery: `RPCTimeoutError`/`ConnectionClosedError`/`TransportError` during `complete_2fa()` do not auto-resubmit OTP and preserve the pending challenge in the same client/process for manual recovery.
 - Added `client.auth.get_pending_2fa_challenge()` and `TwoFactorChallenge.to_safe_dict()` for redacted, non-secret challenge inspection.
-- Updated `examples/auth/authenticated_quickstart.py` with a safe same-process ambiguous-timeout recovery flow.
-- Added regression tests covering timeout preservation, no auto-resubmit, same-client recovery, per-call timeout wiring, legacy sender compatibility, and secret redaction.
+- Evidence limits (`UNKNOWN`): session/ticket portability across servers; backend `maintenanceFor/useCache/port` contracts; `/servers` route behavior; all-`_best`-probes-failed frontend branch.
 
-### Server selection & failover (unreleased)
-- Added topology-driven server discovery from `protocol/websocket/topology.json` (`ServerSelector`, `ServerCandidate`, `ServerProbeResult`, `ServerSelectionDecision`).
-- Added `ClientConfig.server_selection` (`ServerSelectionConfig`) with `auto`/`manual`/`preferred` modes, probe count/timeout/kind, failure threshold, hysteresis margin, cooldown, and max failovers.
-- Added `client.server_selector`, `client.select_server()`, `client.failover_role()`, and `client.servers` (`ServersService`) APIs.
-- Integrated automatic failover hook on reconnect exhaustion for eligible non-identity-bound roles; emits `server_selection_failover` events with reason.
-- Safety: refuses failover for identity-bound roles (`main`, `hint`), explicit `game` nodes, manual mode, pending RPCs on current node, cooldown/failover limit, or no healthy candidate; no resend of pending/ambiguous requests; ambiguous 2FA timeout behavior preserved; session portability not assumed.
-- Added unit/integration mock tests for selection, hysteresis, preferred fallback, pending-RPC refusal, threshold/limit/cooldown, identity-bound refusal, reconnect-exhaustion failover, and no-resend after timeout.
+### Official `msw-sdk` CLI & Option 1 Consolidation
+- Added official thin `msw-sdk` CLI (`minesweeper_sdk.cli:main`) supporting explicit `auth` (`login`, `status`, `logout`), `session` (`save`, `restore`, `inspect`), and read-only `profile` (`show`, `inventory`, `equipment`, `talents`) commands with strict secret redaction, stable `--json` envelopes, and no automatic auth side effects.
+- Added player-oriented terminal profile presentation with source-backed equipment rarity text + ANSI colors (`NO_COLOR`/TTY-aware) and verified build-1064 field parity (rank, season, league, endurance, upgrades, quality, gems, boosts).
+- Approved and implemented **Option 1** CLI consolidation: folded offline protocol inspection (`msw-sdk info [--root PATH] [--json]` and `msw-sdk inspect [...] [--json]`) into `msw-sdk` and added deprecation warning on legacy `minesweeper-sdk` (`minesweeper_sdk.__main__:main`), retaining legacy compatibility before future removal.
+
+### M31–M34 Protocol, Read-Only Expansion, Events & Safety Policy v2
+- **M31 — Full API Inventory & Registry Sync**: Fixed `_find_sdk_controllers()` drift in `scripts/build_evidence_registry.py`, added `scripts/audit_api_inventory.py`, reconciled `discovery/COVERAGE_MATRIX.md` and `discovery/API_INVENTORY_AUDIT.json`, and established the 4-phase audit baseline.
+- **M32 — Read-Only Expansion, Edge-Case Fixes & Live Evidence**:
+  - Fixed JSON `null` coercion for `itemType`/`coinClass` in `MarketplaceService` and excluded `bool` from numeric `isinstance` checks in `auth/session.py`, `auth/post_2fa.py`, `server_selection.py`, `domains/account.py`, and `domains/leaderboards.py`.
+  - Added 23 safe read-only domain wrappers (9 market/account Wave 2A/2B + 14 domain Wave 2B/2C) while keeping `side_effect_caution` endpoints unwrapped.
+  - Expanded `evidence_pipeline` `SUPPORTED_ENDPOINTS` to all 92 safe read-only controllers and added `build_readonly_schema_inventory()`.
+  - Added opt-in `scripts/verify_readonly_live.py` with hard-coded blocked controllers, strict redaction, and safe parameter defaults (`isUpdate=False`, `tradeDetailVisit=False`).
+- **M33 — Events Completion, Schema Enrichment & Build 1089 Sync**:
+  - Resolved event-pipeline defects (`EV-1..EV-3`): fixed `EVENT_DOMAIN_MAP` (`LoadMoreEvent` -> `ChatLoadMoreEvent`, added `server_selection_*`), registered `SYNTHETIC_SDK_EVENTS` separately, and dispatched `connect`/`connect_error`/`disconnect` lifecycle events in `RoleConnection`.
+  - Added frozen typed `PushEvent` subclasses for all `47` typed + `9` protocol + `4` synthetic events.
+  - Enriched all `47` typed events in `protocol/EVENT_CATALOG.json` with `payload_schema` and all `15` `Fetch*TableWS` controllers with `table_query_wrapper_fields`/`table_params_fields`, mirrored under `src/minesweeper_sdk/_protocol_data/protocol/`, and hardened `SchemaValidator.validate_request()`.
+  - Synced catalog to live Build `1089` (`250 -> 254` controllers; `CLIENT_BUILD_VERSION = 1089`), adding `equipment.get_all_talents()`, `gameplay.get_guesses()`, and `gameplay.get_win_chance()`.
+  - Re-probed read-only live endpoints (`66/78` runtime-response-verified in Build `1089` run; cumulative `74` `LIVE_VERIFIED` after M34).
+- **M34 — Safety Policy v2, Unknown Reclassification & Write API Assessment**:
+  - Added Safety Policy v2 (`src/minesweeper_sdk/write_policy.py`): `WriteRiskTier`, `WritePolicyConfig`, `WritePolicyDecision`, fail-closed `classify_write_risk()`, `dry_run`, `strict_validation`, sanitized `audit_hook`, and hard-denial of `49` `permanently_forbidden` controllers (`48` `Administrative` + `DeleteAccountWS`).
+  - Reclassified all `16` former `Unknown` controllers (`0` `Unknown` remaining): `12 -> StateChanging`, `2 -> PublicReadOnly` (`AnalyseBoardWS`, `SyncLobbyStateWS`), `2 -> SessionScoped` (`InitBillingWS`, `InitChatWS`), and added 4 read/bootstrap wrappers (`sync_lobby_state`, `analyse_board`, `get_billing_init_data`, `init_chat`).
+  - Generated [`docs/WRITE_API_ASSESSMENT.md`](docs/WRITE_API_ASSESSMENT.md) and [`discovery/WRITE_API_ASSESSMENT.json`](discovery/WRITE_API_ASSESSMENT.json) covering all `155` non-read controllers, `5` `side_effect_caution` reads, and `2` caution-flag read parameters; live opt-in probe verified `InitBillingWS`, bringing total to **`74` `LIVE_VERIFIED`** (`70` with saved redacted captures) and **`99` safe public/session controllers**.
+
+### M35 — Quickstart Reconciliation, CI Cleanup & Release `0.11.0`
+- Reconciled `examples/auth/authenticated_quickstart.py`: moved `import json` to top-level stdlib imports, guarded `profile` against `None`, and resolved 3 Ruff `UP041` (`asyncio.TimeoutError` alias) lint errors.
+- Removed temporary `--exclude`/`--skip` flags for `examples/auth/authenticated_quickstart.py` from `.github/workflows/ci.yml` and added `msw-sdk info --json` / `msw-sdk inspect --json` wheel smoke checks alongside backward-compatibility checks for deprecated `minesweeper-sdk`.
+- Bumped package version to `0.11.0` and synchronized `README.md`, `docs/CLI.md`, `docs/QUICKSTART.md`, and `docs/HANDOFF.md`.
 
 ## 0.10.0 (2026-11-27)
 - Expanded read-only domain coverage with 9 `SCHEMA_KNOWN` endpoints backed by `assets/index-1064.js` and `protocol/controllers/*.json` (without guessing unverified fields):
@@ -38,7 +65,7 @@
   - `EventsService.get_convert_log()` (`GetConvertLogWS`)
   - `EquipmentService.get_custom_talent_detail(talent_id)` (`GetCustomTalentDetailDataWS`)
   - `MultiplayerService.get_duel_info(duel_id)` (`GetDuelInfoWS`), `get_lobby_data(code)` (`GetLobbyDataWS`), and `get_pvp_game_data(game_id)` (`GetPvpGameDataWS`)
-- Re-audited all 250 controllers in `ecosystem/COVERAGE_MATRIX.md` with explicit classifications (`LIVE_VERIFIED`, `IMPLEMENTED`, `SCHEMA_KNOWN`, `BLOCKED`, `UNSUPPORTED`).
+- Re-audited all 250 controllers in `discovery/COVERAGE_MATRIX.md` with explicit classifications (`LIVE_VERIFIED`, `IMPLEMENTED`, `SCHEMA_KNOWN`, `BLOCKED`, `UNSUPPORTED`).
 - Added validation and mock tests in `tests/test_v010_coverage.py` and updated `API_REFERENCE.md`.
 
 ## 0.9.0 (2026-11-27)
@@ -62,7 +89,7 @@
 - Verified and implemented `EquipmentService.get_skill_points_table(skill_type="mastery") -> SkillPointsTable | None` (`GetSkillPointsTableWS`, `LIVE_VERIFIED` for `"mastery"` and `"ws"`), bringing total live-verified controllers to 55.
 - Added `EVENT_DOMAIN_MAP`, `PushEvent.domain`, subscriber leak cleanup on `unsubscribe()`, `EventDispatcher.subscriber_count`, and optional consecutive-duplicate suppression (`deduplicate_consecutive=True`).
 - Added `mypy>=1.10` and strict `[tool.mypy]` configuration in `pyproject.toml`, resolving all static type-checking errors across all 48 modules in `minesweeper_sdk`.
-- Added model/export/event contract tests in `tests/test_v070_models_and_events.py`, passive event monitor example `examples/event_monitor.py`, and updated `ecosystem/COVERAGE_MATRIX.md`.
+- Added model/export/event contract tests in `tests/test_v070_models_and_events.py`, passive event monitor example `examples/event_monitor.py`, and updated `discovery/COVERAGE_MATRIX.md`.
 
 ## 0.6.0 (2026-11-27)
 - Added 14 newly live-verified read-only & authenticated domain APIs with typed models:
@@ -72,7 +99,7 @@
   - `EquipmentService`: `get_equipment_quality() -> EquipmentQualityInfo | None` (`GetEqQualityWS`), `get_user_items() -> UserItemsInventory | None` (`GetUserItemsWS`), `get_custom_talents_data()` (`GetCustomTalentsDataWS`).
   - `ChampionshipService`: `get_champ_arena_data() -> ChampArenaStatus | None` (`GetChampArenaDataWS`).
 - Added typed push event system (`PushEvent`, `AuthorizedEvent`, `SessionRevokedEvent`, `ContactsEvent`, `UnknownPushEvent`, `parse_push_event()`) and `EventDispatcher.subscribe_typed()`, `subscribe_all()`, `validate_event()`.
-- Generated full 250-controller coverage matrix ([ecosystem/COVERAGE_MATRIX.md](discovery/COVERAGE_MATRIX.md)), added `examples/ecosystem_overview.py` and `examples/realtime_events.py`, and added unit tests in `tests/test_v060_full_coverage.py`.
+- Generated full 250-controller coverage matrix ([discovery/COVERAGE_MATRIX.md](discovery/COVERAGE_MATRIX.md)), added `examples/ecosystem_overview.py` and `examples/realtime_events.py`, and added unit tests in `tests/test_v060_full_coverage.py`.
 
 ## 0.5.3 (2026-11-27)
 - Added official end-to-end session restoration APIs: `await MinesweeperClient.from_session_file(path)` and `await client.auth.restore_session(path)`, reusing `load_session_file()` and `StoredSession`.
@@ -147,24 +174,3 @@
 
 ## 0.1.0 (2026-11-26)
 - Initial release of `minesweeper_sdk` for Python 3.14 and `aiohttp` 3.14.x.
-
-## Unreleased - Server selection redesign (evidence-first)
-
-### Changed
-- Replaced v1 server selection/failover with frontend-aligned redesign:
-  - `GameServerCatalog`: loads `fe.a93` topology (prod/dev), exposes selectable game nodes only (`role=="game" && continent!=null`), keeps extra instances (`continent:null`) as instance metadata.
-  - `RoleEndpointResolver`: verified mapping for `main/hint/chat/watcher/game`; unknown roles return explicit `UNKNOWN` (no guessing).
-  - `ServerSelectionPolicy`: `_best` geo ranking with `distanceFactor/cnDistanceFactor`, staggered `/ping` probes (6s, body `OK`), manual/preferred, instance resolution `[parent,...extra].filter(!maintenanceFor)[userId%len]`.
-  - Server preference persistence (`ServerPreferenceStore`) is opt-in and separate from session secrets.
-  - Controlled reinitialization via `client.set_game_server(..., apply=...)` / `client.reinitialize_server_context()`; no fake server-change RPC, no credential/session deletion.
-- `ClientConfig.server_selection` redesigned: `mode` supports `auto|best|manual|preferred`, default probe is `http_ping` timeout 6s, adds stagger/env/domain/persistence fields; removes v1 auto-failover tuning fields.
-- `client.failover_role()` is now a compatibility shim returning `switched=False` with explicit reason (automatic failover disabled; identity-bound/session portability UNKNOWN).
-- `client.servers` updated: `list_game_servers()`, `set_preference()`, game-focused probe/select; legacy `list_candidates()` retained as compatibility.
-
-### Safety
-- No automatic failover for identity-bound roles or when session portability is UNKNOWN.
-- No resend of ambiguous/state-changing requests on timeout/close.
-- No session file read/write by server selection code.
-
-### Evidence limits (UNKNOWN)
-- Session/ticket portability across servers; backend `maintenanceFor/useCache/port` contracts; `/servers` route behavior; all-_best-probes-failed frontend branch.

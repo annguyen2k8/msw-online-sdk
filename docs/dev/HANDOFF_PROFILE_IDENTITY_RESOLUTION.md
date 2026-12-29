@@ -86,7 +86,7 @@ python -m venv --system-site-packages /data/data/com.termux/files/home/.cache/op
 - No live-account smoke performed.
 
 ## Commit
-- `e50dd8f` `fix(cli): resolve profile identity from session`
+- `cc4811a` `fix(cli): resolve profile identity from session`
 - Files: `src/minesweeper_sdk/cli/main.py`, `tests/unit/test_cli_msw_sdk.py`, `docs/dev/HANDOFF_PROFILE_IDENTITY_RESOLUTION.md`
 - Intentionally not staged/preserved dirty: `docs/dev/HANDOFF_CLI_UX_VALIDATION.md`, `examples/auth/authenticated_quickstart.py`
 

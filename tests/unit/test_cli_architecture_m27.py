@@ -52,6 +52,7 @@ def test_cli_module_imports_have_no_circular_import_error() -> None:
         "minesweeper_sdk.cli.commands.auth",
         "minesweeper_sdk.cli.commands.session",
         "minesweeper_sdk.cli.commands.profile",
+        "minesweeper_sdk.cli.commands.protocol",
         "minesweeper_sdk.cli.main",
     ]:
         sys.modules.pop(name, None)

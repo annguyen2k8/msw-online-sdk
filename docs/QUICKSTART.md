@@ -26,6 +26,10 @@ Run the official CLI:
 msw-sdk --help
 msw-sdk --version
 
+# Offline SDK capabilities and protocol inspection (no network or credentials)
+msw-sdk info --json
+msw-sdk inspect --json
+
 # Local session metadata only (no network, no secret/token values)
 msw-sdk session inspect --session-file ~/.config/minesweeper-sdk/session.json --json
 
@@ -46,7 +50,7 @@ msw-sdk profile talents --session-file ~/.config/minesweeper-sdk/session.json --
 msw-sdk auth logout --session-file ~/.config/minesweeper-sdk/session.json --delete-session-file --json
 ```
 
-Legacy offline inspector entry point remains available:
+Deprecated legacy entrypoint (`minesweeper-sdk` / `python3 -m minesweeper_sdk`) remains temporarily for backward compatibility and emits a deprecation warning; use `msw-sdk info --json` and `msw-sdk inspect --json` instead:
 
 ```bash
 python3 -m minesweeper_sdk inspect

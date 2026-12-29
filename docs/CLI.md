@@ -31,6 +31,9 @@ msw-sdk = "minesweeper_sdk.cli:main"
 msw-sdk --help
 msw-sdk --version
 
+msw-sdk info [--root PATH] [--json]
+msw-sdk inspect [...] [--json]
+
 msw-sdk auth login [--username ...] [--password-stdin] [--otp-code ...] [--save-session] [--session-file PATH] [--overwrite-session] [--json]
 msw-sdk auth status [--session-file PATH] [--live] [--connect-role main] [--json]
 msw-sdk auth logout [--session-file PATH] [--delete-session-file] [--json]
@@ -171,6 +174,18 @@ Rendering behavior:
 These are read-only network operations. They do not perform gameplay actions or state-changing mutations.
 
 Human output for `profile show` and `profile inventory` is name-first/grouped when data is available (resolved names, quantities, and available decoded equipment attributes). Unknown/unresolved metadata is shown explicitly as `Unknown <kind> (ID: <id>)` (no fabricated names, no numeric ID used as a name substitute). JSON output remains machine-compatible and preserves raw IDs/fields/provenance; sensitive fields remain redacted.
+
+## Offline protocol inspection
+
+- `msw-sdk info [--root PATH] [--json]`: reports offline SDK capabilities, protocol catalog summary, and bundle metadata without network access or credentials.
+- `msw-sdk inspect [...] [--json]`: runs the offline protocol inspector over bundled or specified protocol data (`--root PATH`).
+
+## Legacy `minesweeper-sdk` deprecation
+
+Per the approved **Option 1** CLI consolidation plan:
+- `msw-sdk` (`minesweeper_sdk.cli:main`) is the single official thin operator CLI and now includes offline `info` and `inspect` commands.
+- Legacy `minesweeper-sdk` (`minesweeper_sdk.__main__:main` / `python -m minesweeper_sdk`) is **deprecated** and emits a deprecation notice on stderr. It remains temporarily for backward compatibility during the transition period before removal in a future breaking release.
+- Migrate scripts and CI checks from `minesweeper-sdk info --json` / `minesweeper-sdk inspect` to `msw-sdk info --json` / `msw-sdk inspect --json`.
 
 ## Notes
 

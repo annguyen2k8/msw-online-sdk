@@ -186,6 +186,11 @@ def _build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
+    print(
+        "DeprecationWarning: The 'minesweeper-sdk' CLI is deprecated and will be removed in a future release. "
+        "Use 'msw-sdk' instead (e.g., 'msw-sdk info', 'msw-sdk inspect').",
+        file=sys.stderr,
+    )
 
     try:
         if args.command == "info":

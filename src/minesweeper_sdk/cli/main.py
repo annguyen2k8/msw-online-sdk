@@ -18,6 +18,7 @@ from .commands.profile import (
     cmd_profile_show,
     cmd_profile_talents,
 )
+from .commands.protocol import cmd_info, cmd_inspect
 from .commands.session import cmd_session_inspect, cmd_session_restore, cmd_session_save
 from .context import configure_debug
 from .errors import (
@@ -109,6 +110,12 @@ async def _dispatch(args: Any) -> dict[str, Any]:
             return await cmd_profile_talents(args)
         raise CLIError(f"Unknown profile command: {sub}", exit_code=EXIT_USAGE, error_code="unknown_command")
 
+    if cmd == "info":
+        return await cmd_info(args)
+
+    if cmd == "inspect":
+        return await cmd_inspect(args)
+
     raise CLIError(f"Unknown command: {cmd}", exit_code=EXIT_USAGE, error_code="unknown_command")
 
 
@@ -133,7 +140,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 as_json=True,
                 error_code="missing_command",
                 exit_code=EXIT_USAGE,
-                details={"usage": "msw-sdk [--json] <auth|session|profile> ..."},
+                details={"usage": "msw-sdk [--json] <auth|session|profile|info|inspect> ..."},
             )
             return EXIT_USAGE
         parser.print_help()

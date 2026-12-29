@@ -1,6 +1,6 @@
 # Minesweeper Online — Python SDK & Protocol Reconnaissance
 
-Async Python 3.14 client SDK (`minesweeper_sdk`), offline protocol inspector, and reproducible protocol reconnaissance for `https://minesweeper.online/` (client build `1064`, observed `2026-11-26T18:08:44Z` – `2026-11-26T18:14:17Z`).
+Async Python 3.14 client SDK (`minesweeper_sdk`), offline protocol inspector, and reproducible protocol reconnaissance for `https://minesweeper.online/` (client build `1064` baseline observed `2026-11-26T18:08:44Z` – `2026-11-26T18:14:17Z`, synced to build `1089` catalog with `254` WebSocket controllers).
 
 ## Repository Architecture
 
@@ -23,9 +23,10 @@ Async Python 3.14 client SDK (`minesweeper_sdk`), offline protocol inspector, an
 ## Python Client SDK (`minesweeper_sdk`)
 
 - [Documentation Index](docs/README.md) — Overview of user guides vs. internal reports
-- [Quickstart](docs/QUICKSTART.md) — Installation, CLI (`minesweeper-sdk`), and async client usage
+- [Quickstart](docs/QUICKSTART.md) — Installation, CLI (`msw-sdk`), and async client usage
 - [Authentication Guide](docs/AUTHENTICATION_GUIDE.md) — Interactive login, 2FA (`User2faWS`), `session_id` metadata, and opt-in session persistence/restoration (`MinesweeperClient.from_session_file()`)
 - [API Reference](docs/API_REFERENCE.md) — Public classes, domain services, typed events, and exception hierarchy
+- [Write API Assessment & Safety Policy v2](docs/WRITE_API_ASSESSMENT.md) — `WritePolicyConfig` / `WriteRiskTier` gating, all 155 non-read controllers, and reclassification of former `Unknown` controllers (`0` remaining)
 - [Protocol Compatibility](docs/PROTOCOL_COMPATIBILITY.md) — Supported Engine.IO/Socket.IO features and evidence boundaries
 - [Security](docs/SECURITY.md) — Secret redaction, controller safety gating, and session cleanup
 - [Changelog](CHANGELOG.md) — Release history
@@ -35,7 +36,7 @@ SDK behavior notes:
 - Auto-discovers frontend build from homepage `index-{build}.js` (with cache/single-flight/fallback) when `client_version` is default and `auto_resolve_client_version=True`; explicit custom `client_version` is preserved.
 - On `OldVersionEvent`, SDK marks stale, attempts one homepage refresh, updates active version atomically on change, preserves original RPC error, and requires caller to explicitly retry. It never auto-retries `SignInWS`/2FA/RPC replay.
 
-Official CLI (`msw-sdk`): `msw-sdk --help` for command tree. Supports explicit session save/restore/inspect, JSON output (`--json`), and read-only profile queries. See [docs/CLI.md](docs/CLI.md).
+Official CLI (`msw-sdk`): `msw-sdk --help` for command tree. Supports explicit session save/restore/inspect, JSON output (`--json`), read-only profile queries, and offline protocol inspection (`msw-sdk info`, `msw-sdk inspect`). Legacy `minesweeper-sdk` is deprecated (kept temporarily for backward compatibility). See [docs/CLI.md](docs/CLI.md).
 
 ## Reconnaissance & Protocol Deliverables
 
@@ -43,7 +44,7 @@ Official CLI (`msw-sdk`): `msw-sdk --help` for command tree. Supports explicit s
 | :--- | :--- |
 | [EXECUTIVE_SUMMARY.md](docs/reports/EXECUTIVE_SUMMARY.md) | High-level findings, counts, and architectural overview |
 | [ARCHITECTURE.md](docs/reports/ARCHITECTURE.md) | Distributed server topology, frontend stack, and transport design |
-| [API_CATALOG.md](docs/reports/API_CATALOG.md) | Verified HTTP endpoints and 250 WebSocket RPC controllers |
+| [API_CATALOG.md](docs/reports/API_CATALOG.md) | Verified HTTP endpoints and 254 WebSocket RPC controllers |
 | [WEBSOCKET_PROTOCOL.md](docs/reports/WEBSOCKET_PROTOCOL.md) | Socket.IO / Engine.IO v4 handshake, RPC framing, push events, heartbeat |
 | [ROUTE_MAP.md](docs/reports/ROUTE_MAP.md) | 204 SPA routes, 280 sitemap URLs, and SSR vs. SPA behavior |
 | [AUTHENTICATION.md](docs/reports/AUTHENTICATION.md) | `/authorize` bootstrap, `connect.sid`, `ticket` / `session` lifecycle |
@@ -51,7 +52,7 @@ Official CLI (`msw-sdk`): `msw-sdk --help` for command tree. Supports explicit s
 | [SECURITY_OBSERVATIONS.md](docs/reports/SECURITY_OBSERVATIONS.md) | HTTP security headers, cookie flags, CORS, and exposure notes |
 | [DISCOVERY_METHODOLOGY.md](docs/reports/DISCOVERY_METHODOLOGY.md) | Passive & non-destructive inspection workflow and tooling |
 | [FINDINGS_AND_LIMITATIONS.md](docs/reports/FINDINGS_AND_LIMITATIONS.md) | Confidence classification, verification coverage, and gaps |
-| [COVERAGE_MATRIX.md](discovery/COVERAGE_MATRIX.md) | Complete 250-controller protocol & SDK coverage matrix |
+| [COVERAGE_MATRIX.md](discovery/COVERAGE_MATRIX.md) | Complete 254-controller protocol & SDK coverage matrix |
 | [inventory.json](discovery/inventory.json) | Machine-readable master inventory |
 | [Evidence Index](evidence/README.md) | Protocol evidence tiers (`STATIC_VERIFIED`, `MOCK_VERIFIED`, `LIVE_VERIFIED`) |
 
