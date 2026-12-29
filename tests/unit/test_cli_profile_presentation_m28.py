@@ -511,7 +511,7 @@ def test_unknown_gem_punctuation_and_unknown_resource_aggregation() -> None:
         "profile": {
             "username": "u",
             "user_stat": {
-                "items": {"32": 2, "59": 1},
+                "items": {"59": 1, "99": 2},
                 "eq": {"0": None},
             },
         }
@@ -522,8 +522,8 @@ def test_unknown_gem_punctuation_and_unknown_resource_aggregation() -> None:
     compact_text = "\n".join(line for s in compact["sections"] for line in s["lines"])
     detailed_text = "\n".join(line for s in detailed["sections"] for line in s["lines"])
     assert "Unknown items: 2 entries" in compact_text
-    assert "(ID: 32)" not in compact_text
-    assert "Unknown item (ID: 32) x2" in detailed_text
+    assert "(ID: 99)" not in compact_text
+    assert "Unknown item (ID: 99) x2" in detailed_text
     assert "Unknown item (ID: 59) x1" in detailed_text
 
     # Unknown gem in details should not produce malformed double paren.

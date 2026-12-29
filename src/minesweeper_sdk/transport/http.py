@@ -10,6 +10,8 @@ import aiohttp
 from ..exceptions import AuthorizationError, TransportError
 
 # Frontend build assets are versioned as name-{build}.(js|css), e.g. index-1069.js.
+SUPPORTED_LOCALES: frozenset[str] = frozenset({"en", "de", "ru", "pl", "es", "pt", "it", "fr", "cn", "tw", "ja", "ko"})
+
 _ASSET_BUILD_RE = re.compile(
     r"""(?:src|href)\s*=\s*["'][^"']*?([A-Za-z0-9_-]+)-(\d+)\.(?:js|css)(?:[?#][^"']*)?["']""",
     re.IGNORECASE,
@@ -162,3 +164,34 @@ class HttpBootstrapClient:
             return None
         parsed_fallback, _ = await _fetch_with_ua(fallback_ua)
         return parsed_fallback
+
+    async def fetch_locale_messages_js(
+        self,
+        session: aiohttp.ClientSession,
+        *,
+        build: int,
+        locale: str = "en",
+    ) -> str | None:
+        """Fetch public locale JS bundle ``/js/{locale}-{build}.js`` without auth/cookies."""
+        if not isinstance(build, int) or isinstance(build, bool) or build < 1:
+            raise ValueError(f"build must be a positive integer, got {build!r}")
+        if not isinstance(locale, str) or locale not in SUPPORTED_LOCALES:
+            raise ValueError(f"Unsupported locale {locale!r}; expected one of {sorted(SUPPORTED_LOCALES)}")
+        if not hasattr(session, "get"):
+            return None
+        target = f"{self._base_url}/js/{locale}-{build}.js"
+        timeout_s = min(self._timeout.total or 10.0, 10.0)
+        try:
+            async with session.get(
+                target,
+                headers={"User-Agent": self._user_agent},
+                timeout=aiohttp.ClientTimeout(total=timeout_s),
+            ) as resp:
+                if resp.status != 200:
+                    return None
+                text = await resp.text()
+                return text if text else None
+        except asyncio.CancelledError:
+            raise
+        except (TimeoutError, aiohttp.ClientError, AttributeError):
+            return None

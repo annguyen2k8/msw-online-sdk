@@ -759,7 +759,7 @@ def test_profile_human_output_is_name_first_and_grouped(
                         "1": 3,      # Topaz
                         "17": 3,     # Rare parts
                         "42": 75,    # Copper arena coins
-                        "32": 2,     # unknown/unmapped in catalog
+                        "59": 2,     # unknown/unmapped in catalog
                         "456382710": 1,  # encoded equipment
                     },
                     "eq": {
@@ -824,7 +824,7 @@ def test_profile_human_output_unknown_and_unresolved_do_not_fabricate(
                 "id": user_id,
                 "username": "u",
                 "user_stat": {
-                    "items": {"32": 2, "59": 1},
+                    "items": {"99": 2, "59": 1},
                     "eq": {"0": 99999999999999999999, "1": None},
                 },
             }
@@ -901,7 +901,7 @@ def test_profile_inventory_human_output_name_first(
 
     class FakeEquipment:
         async def get_user_items(self, user_id, timeout=None):
-            return {"userId": user_id, "userCoins": 10, "items": {"1": 2, "32": 1}, "eq": {"0": 456382710}}
+            return {"userId": user_id, "userCoins": 10, "items": {"1": 2, "59": 1}, "eq": {"0": 456382710}}
         async def get_equipment_data(self, timeout=None):
             return {}
         async def get_talents_data(self, timeout=None):
@@ -925,7 +925,7 @@ def test_profile_inventory_human_output_name_first(
     assert err == ""
     assert "Inventory" in out
     assert "Topaz" in out
-    assert "Unknown item (ID: 32)" in out
+    assert "Unknown item (ID: 59)" in out
     # equipment name may be unavailable from id-only payload; must still be explicit/safe
     assert "Engine" in out
     assert "SECRET" not in out
@@ -935,4 +935,4 @@ def test_profile_inventory_human_output_name_first(
     assert code == EXIT_OK
     payload = json.loads(out)
     assert payload["data"]["inventory"]["items"]["1"] == 2
-    assert payload["data"]["inventory"]["items"]["32"] == 1
+    assert payload["data"]["inventory"]["items"]["59"] == 1

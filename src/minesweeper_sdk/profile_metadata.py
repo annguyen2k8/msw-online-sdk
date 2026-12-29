@@ -8,13 +8,19 @@ names for unknown inventory itemType codes.
 from __future__ import annotations
 
 import json
+import math
+import re
+from collections import Counter
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from enum import StrEnum
 from functools import lru_cache
 from importlib import resources
 from typing import Any
 
 _DEFAULT_CATALOG = "profile_metadata_catalog.en-1064.json"
+LATEST_BUNDLED_CATALOG = "profile_metadata_catalog.en-1089.json"
 
 # Observed build-1064 static ID lists (index-1064.js). Used only for conservative
 # category classification; unknown IDs remain unknown (no guessing).
@@ -24,6 +30,41 @@ _OBSERVED_ARENA_COIN_IDS = {"40", "41", "42", "43", "44", "45", "46", "47", "48"
 _OBSERVED_EMC_TOKEN_IDS = {"51", "52", "53", "54", "55", "56", "57", "58"}
 _OBSERVED_ESSENCE_IDS = {"300", "301", "302", "303", "304"}
 _OBSERVED_RESOURCE_IDS = {"15", "16", "104", "110"}
+
+# Observed build-1089 static ID lists (pairwise-disjoint with build-1064 sets).
+_OBSERVED_JADE_VARIANT_IDS = {"31", "32", "33", "34", "35", "36", "37"}  # k.F77
+_OBSERVED_TALENT_IDS = {str(i) for i in range(60, 96)} | {str(i) for i in range(320, 335)}  # k.T84
+_OBSERVED_WHEEL_BONUS_IDS = {
+    "341", "342", "343", "344", "346", "347", "348", "349", "350", "351", "352", "353",
+}  # k.W75 + wheel_bonus_*
+_OBSERVED_EVENT_ITEM_IDS = (
+    {str(i) for base in range(355, 521, 15) for i in range(base, base + 13)}  # k.E80
+    | {str(i) for i in range(535, 547)}  # k.E81
+)
+_OBSERVED_ARENA_TICKET_IDS = (
+    {
+        str(100 + arena_type * 10 + lvl)
+        for arena_type in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 16, 17)
+        for lvl in range(1, 9)
+    }
+    | {"281"}
+)  # k.A91
+
+INVENTORY_ENTITY_TYPES: tuple[str, ...] = (
+    "gem",
+    "equipment_part",
+    "gem_variant",
+    "arena_coin",
+    "token",
+    "talent_name",
+    "resource",
+    "arena_ticket",
+    "essence",
+    "wheel_bonus",
+    "event_item",
+)
+
+_WINDOW_MESSAGES_RE = re.compile(r"window\.messages\s*=\s*(\{.*\})\s*;?\s*$", re.DOTALL)
 
 
 
@@ -403,6 +444,185 @@ def _load_profile_metadata_catalog_cached(name: str) -> MetadataCatalog:
     return MetadataCatalog.from_dict(raw)
 
 
+def parse_locale_messages_js(js_text: str) -> dict[str, str]:
+    """Strictly extract the JSON object assigned to ``window.messages = {...};``.
+
+    Parses solely with ``json.loads`` (never ``eval``). Raises ``ValueError``
+    when the assignment is missing, invalid JSON, or not a dict with string keys.
+    """
+    if not isinstance(js_text, str):
+        raise ValueError("locale JS payload must be a string")
+    match = _WINDOW_MESSAGES_RE.search(js_text)
+    if not match:
+        raise ValueError("Could not find window.messages JSON object in locale JS")
+    try:
+        parsed = json.loads(match.group(1))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid JSON in window.messages: {exc}") from exc
+    if not isinstance(parsed, dict):
+        raise ValueError("window.messages must be a JSON object")
+    out: dict[str, str] = {}
+    for key, value in parsed.items():
+        if not isinstance(key, str):
+            raise ValueError("window.messages keys must be strings")
+        if isinstance(value, (dict, list)) or value is None:
+            continue
+        out[key] = value if isinstance(value, str) else str(value)
+    return out
+
+
+def _record_sort_key(record: MetadataRecord) -> tuple[str, float, str]:
+    num = int(record.entity_id) if record.entity_id.isdigit() else math.inf
+    return (record.entity_type, num, record.entity_id)
+
+
+def build_metadata_catalog_from_messages(
+    messages: Mapping[str, str],
+    *,
+    build: str,
+    locale: str = "en",
+    source_assets: Sequence[dict[str, Any]] = (),
+    method: str = "Extracted from window.messages JSON in locale JS bundle",
+    constraints: str = "Build- and locale-specific static localization labels; not runtime-verified against live API.",
+    generated_at: str | None = None,
+) -> MetadataCatalog:
+    """Deterministically build a ``MetadataCatalog`` from ``window.messages`` entries."""
+    build_str = str(build)
+    locale_str = str(locale)
+    assets_tuple = tuple(dict(a) for a in source_assets)
+    extracted_from = str(assets_tuple[0]["path"]) if assets_tuple and "path" in assets_tuple[0] else f"js/{locale_str}-{build_str}.js"
+
+    def _make(
+        entity_type: str,
+        entity_id: str,
+        display_name: str,
+        localization_key: str,
+        notes: str = "",
+    ) -> MetadataRecord:
+        return MetadataRecord(
+            entity_type=entity_type,
+            entity_id=entity_id,
+            display_name=display_name,
+            locale=locale_str,
+            localization_key=localization_key,
+            evidence_level="observed",
+            confidence="high",
+            source={
+                "build": build_str,
+                "locale": locale_str,
+                "extracted_from": extracted_from,
+            },
+            notes=notes,
+        )
+
+    records: list[MetadataRecord] = []
+    arena_types: list[tuple[int, str]] = []
+    prefix_specs = (
+        ("arena_coins_short_", "arena_coin_short", "Static locale key; short display variant"),
+        ("arena_coins_", "arena_coin", "Static locale key from window.messages"),
+        ("arena_type_", "arena_type", "Static locale key from window.messages"),
+        ("equipment_parts_", "equipment_part", "Static locale key from window.messages"),
+        ("equipment_rarity_", "equipment_rarity", "Static locale key from window.messages"),
+        ("equipment_item_", "equipment_type", "Static locale key from window.messages"),
+        ("essence_", "essence", "Static locale key from window.messages; not runtime-verified"),
+        ("candy_", "event_item", "Static locale key from window.messages; not runtime-verified"),
+        ("gem_", "gem", "Static locale key from window.messages"),
+        ("pvp_league_", "pvp_league", "Static locale key from window.messages"),
+        ("rank_", "rank", "Static locale key from window.messages"),
+        ("talent_", "talent_name", "Static locale key from window.messages"),
+        ("wheel_bonus_", "wheel_bonus", "Static locale key from window.messages; not runtime-verified"),
+    )
+
+    for key, raw_value in messages.items():
+        value = str(raw_value)
+        if key.startswith("equipment_item_"):
+            rest = key[len("equipment_item_") :]
+            if "_" in rest:
+                parts = rest.split("_")
+                if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
+                    records.append(
+                        _make(
+                            "equipment_item_name",
+                            f"{parts[0]}:{parts[1]}",
+                            value,
+                            key,
+                            "Static locale key; rarity:type label",
+                        )
+                    )
+                    continue
+        for prefix, entity_type, notes in prefix_specs:
+            if key.startswith(prefix):
+                suffix = key[len(prefix) :]
+                if suffix.isdigit():
+                    records.append(_make(entity_type, suffix, value, key, notes))
+                    if entity_type == "arena_type":
+                        arena_types.append((int(suffix), value))
+                break
+
+    for arena_type_id, arena_type_name in arena_types:
+        for lvl in range(1, 9):
+            ticket_id = str(100 + arena_type_id * 10 + lvl)
+            records.append(
+                _make(
+                    "arena_ticket",
+                    ticket_id,
+                    f"L{lvl} {arena_type_name}",
+                    f"arena_type_{arena_type_id}",
+                    "Derived from _e.r171 formula: arena_type=(id-100)//10, level=(id-100)%10",
+                )
+            )
+
+    if "gem_9" in messages:
+        gem_9_name = str(messages["gem_9"])
+        for vid in ("31", "32", "33", "34", "35", "36", "37"):
+            records.append(
+                _make(
+                    "gem_variant",
+                    vid,
+                    gem_9_name,
+                    "gem_9",
+                    "k.F77 arena gem variant; rendered via It.render with gem_9 label",
+                )
+            )
+
+    resource_note = "Static resource ID from _e.r171; not runtime-verified"
+    records.append(_make("resource", "15", str(messages.get("activity_points") or "Activity"), "activity_points", resource_note))
+    if "honor_points" in messages:
+        records.append(_make("resource", "16", str(messages["honor_points"]), "honor_points", resource_note))
+    if "vip_coins" in messages:
+        records.append(_make("resource", "104", str(messages["vip_coins"]), "vip_coins", resource_note))
+    records.append(_make("resource", "110", "USDT", "", resource_note))
+
+    token_name = str(messages.get("emc_token") or "Minetoken")
+    for tid in range(51, 59):
+        records.append(_make("token", str(tid), token_name, "emc_token", "k.T83 EMC token; not runtime-verified"))
+
+    records.sort(key=_record_sort_key)
+    records_tuple = tuple(records)
+    by_entity_type = dict(sorted(Counter(r.entity_type for r in records_tuple).items()))
+    stats = {
+        "total_records": len(records_tuple),
+        "by_entity_type": by_entity_type,
+    }
+    provenance = MetadataProvenance(
+        build=build_str,
+        locale=locale_str,
+        source_assets=assets_tuple,
+        method=method,
+        constraints=constraints,
+    )
+    index = {(r.entity_type, str(r.entity_id)): r for r in records_tuple}
+    return MetadataCatalog(
+        schema_version=1,
+        catalog_kind="msw-profile-metadata",
+        generated_at=generated_at or datetime.now(UTC).isoformat(),
+        provenance=provenance,
+        records=records_tuple,
+        stats=stats,
+        _index=index,
+    )
+
+
 def load_profile_metadata_catalog(name: str = _DEFAULT_CATALOG) -> MetadataCatalog:
     """Load a bundled profile metadata catalog by filename.
 
@@ -412,8 +632,15 @@ def load_profile_metadata_catalog(name: str = _DEFAULT_CATALOG) -> MetadataCatal
     return _load_profile_metadata_catalog_cached(str(name))
 
 
+def load_latest_profile_metadata_catalog(locale: str = "en") -> MetadataCatalog:
+    """Load the latest bundled profile metadata catalog for ``locale``."""
+    if locale == "en":
+        return load_profile_metadata_catalog(LATEST_BUNDLED_CATALOG)
+    raise FileNotFoundError(f"No bundled metadata catalog for locale {locale!r}")
+
+
 def classify_inventory_item_id(item_id: object) -> dict[str, Any]:
-    """Classify a known-inventory ID category using build-1064 static evidence.
+    """Classify a known-inventory ID category using build-1064 and build-1089 static evidence.
 
     Conservative: unknown IDs return category='unknown' without guessing names.
     Category labels are static-observed hints only.
@@ -431,6 +658,16 @@ def classify_inventory_item_id(item_id: object) -> dict[str, Any]:
         return {"id": raw, "category": "essence", "entity_type": "essence", "evidence_level": "observed", "build": "1064"}
     if raw in _OBSERVED_RESOURCE_IDS:
         return {"id": raw, "category": "resource", "entity_type": "resource", "evidence_level": "observed", "build": "1064"}
+    if raw in _OBSERVED_JADE_VARIANT_IDS:
+        return {"id": raw, "category": "gem_variant", "entity_type": "gem_variant", "evidence_level": "observed", "build": "1089"}
+    if raw in _OBSERVED_TALENT_IDS:
+        return {"id": raw, "category": "talent_name", "entity_type": "talent_name", "evidence_level": "observed", "build": "1089"}
+    if raw in _OBSERVED_ARENA_TICKET_IDS:
+        return {"id": raw, "category": "arena_ticket", "entity_type": "arena_ticket", "evidence_level": "observed", "build": "1089"}
+    if raw in _OBSERVED_WHEEL_BONUS_IDS:
+        return {"id": raw, "category": "wheel_bonus", "entity_type": "wheel_bonus", "evidence_level": "observed", "build": "1089"}
+    if raw in _OBSERVED_EVENT_ITEM_IDS:
+        return {"id": raw, "category": "event_item", "entity_type": "event_item", "evidence_level": "observed", "build": "1089"}
     if raw.isdigit():
         n = int(raw)
         if 4_000_000_000 <= n < 4_100_000_000:
@@ -485,6 +722,53 @@ def resolve_inventory_metadata(
     cls = classify_inventory_item_id(raw)
     detected = str(cls.get("entity_type") or "unknown")
     requested = str(category) if category is not None else detected
+
+    # Dynamic future-proof lookup: when category is not explicitly forced and the
+    # static classifier returned unknown or only a heuristic equipment candidate,
+    # check whether the provided catalog maps this ID directly under an inventory
+    # entity type (e.g. a newly added candy/talent/arena ticket in a newer build).
+    if category is None and detected in {"unknown", "equipment_item_type"} and raw != "":
+        matching_types = [et for et in INVENTORY_ENTITY_TYPES if cat.records_for(et, raw)]
+        if len(matching_types) == 1:
+            dyn_et = matching_types[0]
+            res = cat.resolve_id(dyn_et, raw, build=cat.provenance.build, locale=cat.provenance.locale)
+            src = dict(res.source)
+            src["classifier"] = cls
+            src["dynamic_lookup"] = True
+            return InventoryMetadataResolution(
+                input_id=res.input_id,
+                category=dyn_et,
+                display_name=res.display_name,
+                build=res.build,
+                locale=res.locale,
+                source=src,
+                provenance=res.provenance,
+                evidence_level=res.evidence_level,
+                confidence=res.confidence,
+                resolution_status=res.resolution_status,
+                localization_key=res.localization_key,
+                notes=res.notes,
+                record=res.record,
+                candidates=res.candidates,
+            )
+        if len(matching_types) > 1:
+            all_candidates = tuple(r for et in matching_types for r in cat.records_for(et, raw))
+            return InventoryMetadataResolution(
+                input_id=raw,
+                category="unknown",
+                build=cat.provenance.build,
+                locale=cat.provenance.locale,
+                source={
+                    "classifier": cls,
+                    "dynamic_lookup": True,
+                    "matching_entity_types": matching_types,
+                },
+                provenance=cat.provenance,
+                evidence_level="unknown",
+                resolution_status=MetadataResolutionStatus.AMBIGUOUS_MAPPING,
+                notes=f"ID matches multiple inventory categories in catalog: {', '.join(matching_types)}.",
+                candidates=all_candidates,
+            )
 
     # Equipment itemType candidates must go through equipment_codec decode+resolve.
     if requested in {"equipment_item_type", "encoded_equipment_item_type_candidate"} or (
@@ -581,7 +865,23 @@ def resolve_inventory_metadata(
         )
 
     # Known categories can be resolved from catalog.
-    if requested in {"gem", "equipment_part", "arena_coin", "arena_coin_short", "token", "emc_token", "essence", "resource", "talent_name", "equipment_type", "equipment_rarity"}:
+    if requested in {
+        "gem",
+        "gem_variant",
+        "equipment_part",
+        "arena_coin",
+        "arena_coin_short",
+        "arena_ticket",
+        "token",
+        "emc_token",
+        "essence",
+        "resource",
+        "talent_name",
+        "wheel_bonus",
+        "event_item",
+        "equipment_type",
+        "equipment_rarity",
+    }:
         lookup_category = "token" if requested == "emc_token" else requested
         res = cat.resolve_id(lookup_category, raw, build=cat.provenance.build, locale=cat.provenance.locale)
         # Preserve classifier in source for traceability.

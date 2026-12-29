@@ -246,6 +246,12 @@ def _joined_triple(values: list[str | None]) -> str | None:
 
 def _load_profile_metadata_catalog_safe() -> Any:
     try:
+        from ..profile_metadata import load_latest_profile_metadata_catalog
+
+        return load_latest_profile_metadata_catalog()
+    except Exception:
+        pass
+    try:
         from ..profile_metadata import load_profile_metadata_catalog
 
         return load_profile_metadata_catalog()
@@ -378,6 +384,8 @@ def resolve_item_display(raw_id: Any, *, catalog: Any = None, context: str = "it
             color_key = None
             if kind == "gem":
                 color_key = GEM_ID_COLOR_KEYS.get(rid)
+            elif kind == "gem_variant":
+                color_key = GEM_ID_COLOR_KEYS.get("9")
             elif kind in ("arena_coin", "arena_coin_short"):
                 color_key = ARENA_COIN_ID_COLOR_KEYS.get(rid)
             elif kind == "equipment_part":
@@ -400,6 +408,8 @@ def resolve_item_display(raw_id: Any, *, catalog: Any = None, context: str = "it
         color_key = None
         if kind == "gem":
             color_key = GEM_ID_COLOR_KEYS.get(rid)
+        elif kind == "gem_variant":
+            color_key = GEM_ID_COLOR_KEYS.get("9")
         elif kind in ("arena_coin", "arena_coin_short"):
             color_key = ARENA_COIN_ID_COLOR_KEYS.get(rid)
         elif kind == "equipment_part":
@@ -661,14 +671,20 @@ def _resolve_season_display(profile: dict[str, Any], us: dict[str, Any]) -> tupl
     return label, meta
 
 
-def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str, str | None, list[ProfileViewSection], dict[str, Any]]:
+def _profile_core_sections(
+    data: dict[str, Any],
+    *,
+    detailed: bool = False,
+    catalog: Any = None,
+) -> tuple[str, str | None, list[ProfileViewSection], dict[str, Any]]:
     raw_profile = data.get("profile")
     profile: dict[str, Any] = raw_profile if isinstance(raw_profile, dict) else {}
     raw_us = profile.get("user_stat")
     us: dict[str, Any] = raw_us if isinstance(raw_us, dict) else {}
     raw_season_us = profile.get("season_user_stat")
     season_us: dict[str, Any] = raw_season_us if isinstance(raw_season_us, dict) else {}
-    catalog = _load_profile_metadata_catalog_safe()
+    if catalog is None:
+        catalog = _load_profile_metadata_catalog_safe()
 
     username = _clean_text(profile.get("username")) or "Player"
     country = _clean_text(profile.get("country"))
@@ -976,11 +992,20 @@ def _profile_core_sections(data: dict[str, Any], *, detailed: bool) -> tuple[str
     return username, subtitle, sections, summary
 
 
-def build_profile_show_view(data: dict[str, Any], *, detailed: bool = False) -> dict[str, Any] | None:
+def build_profile_show_view(
+    data: dict[str, Any],
+    *,
+    detailed: bool = False,
+    catalog: Any = None,
+) -> dict[str, Any] | None:
     profile = data.get("profile")
     if not isinstance(profile, dict):
         return None
-    username, subtitle, sections, summary = _profile_core_sections(data, detailed=detailed)
+    username, subtitle, sections, summary = _profile_core_sections(
+        data,
+        detailed=detailed,
+        catalog=catalog,
+    )
     kind = "profile_show_detailed" if detailed else "profile_show"
     title = f"{username}"  # renderer adds labels
     return {
@@ -993,11 +1018,12 @@ def build_profile_show_view(data: dict[str, Any], *, detailed: bool = False) -> 
     }
 
 
-def build_inventory_view(data: dict[str, Any]) -> dict[str, Any] | None:
+def build_inventory_view(data: dict[str, Any], *, catalog: Any = None) -> dict[str, Any] | None:
     inv = data.get("inventory")
     if not isinstance(inv, dict):
         return None
-    catalog = _load_profile_metadata_catalog_safe()
+    if catalog is None:
+        catalog = _load_profile_metadata_catalog_safe()
     sections: list[ProfileViewSection] = []
 
     items = inv.get("items") if isinstance(inv.get("items"), dict) else {}
@@ -1006,6 +1032,9 @@ def build_inventory_view(data: dict[str, Any]) -> dict[str, Any] | None:
         "Gems": [],
         "Equipment Parts": [],
         "Arena Coins": [],
+        "Arena Tickets": [],
+        "Event Items": [],
+        "Talents": [],
         "Equipment Items": [],
         "Other Items": [],
     }
@@ -1015,13 +1044,19 @@ def build_inventory_view(data: dict[str, Any]) -> dict[str, Any] | None:
         name = entry["name"]
         qty_text = _format_number(qty) if _is_number(qty) else str(qty)
         line = f"{name} x{qty_text}"
-        if kind == "gem":
+        if kind in ("gem", "gem_variant"):
             groups["Gems"].append(line)
         elif kind == "equipment_part":
             groups["Equipment Parts"].append(line)
         elif kind in ("arena_coin", "arena_coin_short"):
             groups["Arena Coins"].append(line)
-        elif kind in ("resource", "essence", "token", "emc_token"):
+        elif kind == "arena_ticket":
+            groups["Arena Tickets"].append(line)
+        elif kind == "event_item":
+            groups["Event Items"].append(line)
+        elif kind == "talent_name":
+            groups["Talents"].append(line)
+        elif kind in ("resource", "essence", "token", "emc_token", "wheel_bonus"):
             groups["Resources"].append(line)
         elif kind in ("equipment", "equipment_item_type"):
             rarity = entry.get("rarity")
@@ -1031,7 +1066,17 @@ def build_inventory_view(data: dict[str, Any]) -> dict[str, Any] | None:
             groups["Equipment Items"].append(line)
         else:
             groups["Other Items"].append(line)
-    for g in ("Resources", "Gems", "Equipment Parts", "Arena Coins", "Equipment Items", "Other Items"):
+    for g in (
+        "Resources",
+        "Gems",
+        "Equipment Parts",
+        "Arena Coins",
+        "Arena Tickets",
+        "Event Items",
+        "Talents",
+        "Equipment Items",
+        "Other Items",
+    ):
         _add_section(sections, g, groups[g])
 
     eq = inv.get("eq") if isinstance(inv.get("eq"), dict) else {}
@@ -1151,11 +1196,12 @@ def _format_equipment_lines(card: dict[str, Any], *, include_modifiers: bool = F
     return lines
 
 
-def build_equipment_view(data: dict[str, Any]) -> dict[str, Any] | None:
+def build_equipment_view(data: dict[str, Any], *, catalog: Any = None) -> dict[str, Any] | None:
     eq = data.get("equipment")
     if not isinstance(eq, dict):
         return None
-    catalog = _load_profile_metadata_catalog_safe()
+    if catalog is None:
+        catalog = _load_profile_metadata_catalog_safe()
     sections: list[ProfileViewSection] = []
 
     slots = eq.get("slots")
@@ -1208,7 +1254,8 @@ def build_equipment_view(data: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
-def build_talents_view(data: dict[str, Any]) -> dict[str, Any] | None:
+def build_talents_view(data: dict[str, Any], *, catalog: Any = None) -> dict[str, Any] | None:
+    del catalog
     talents = data.get("talents")
     if not isinstance(talents, dict):
         return None
@@ -1231,13 +1278,19 @@ def build_talents_view(data: dict[str, Any]) -> dict[str, Any] | None:
     }
 
 
-def build_profile_presentation(command: str, data: dict[str, Any], *, detailed: bool = False) -> dict[str, Any] | None:
+def build_profile_presentation(
+    command: str,
+    data: dict[str, Any],
+    *,
+    detailed: bool = False,
+    catalog: Any = None,
+) -> dict[str, Any] | None:
     if command == "profile.show":
-        return build_profile_show_view(data, detailed=detailed)
+        return build_profile_show_view(data, detailed=detailed, catalog=catalog)
     if command == "profile.inventory":
-        return build_inventory_view(data)
+        return build_inventory_view(data, catalog=catalog)
     if command == "profile.equipment":
-        return build_equipment_view(data)
+        return build_equipment_view(data, catalog=catalog)
     if command == "profile.talents":
-        return build_talents_view(data)
+        return build_talents_view(data, catalog=catalog)
     return None

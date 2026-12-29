@@ -15,6 +15,16 @@ from ..errors import EXIT_NOT_FOUND, CLIError
 from ..profile_presentation import build_profile_presentation
 
 
+async def _sync_client_metadata_safe(client: Any) -> Any:
+    refresher = getattr(client, "refresh_metadata_catalog", None)
+    if callable(refresher):
+        try:
+            return await refresher()
+        except Exception:
+            pass
+    return getattr(client, "metadata_catalog", None)
+
+
 async def cmd_profile_show(args: Any) -> dict[str, Any]:
     explicit_user_id = args.user_id
     session_path, session_source = resolve_profile_session_path(
@@ -50,7 +60,13 @@ async def cmd_profile_show(args: Any) -> dict[str, Any]:
                 "profile": normalize_profile_payload(profile),
             }
         )
-        data["presentation"] = build_profile_presentation("profile.show", data, detailed=bool(getattr(args, "detailed", False)))
+        catalog = await _sync_client_metadata_safe(client)
+        data["presentation"] = build_profile_presentation(
+            "profile.show",
+            data,
+            detailed=bool(getattr(args, "detailed", False)),
+            catalog=catalog,
+        )
         return data
     finally:
         await client.close()
@@ -84,7 +100,12 @@ async def cmd_profile_inventory(args: Any) -> dict[str, Any]:
                 "inventory": normalize_profile_payload(inv),
             }
         )
-        data["presentation"] = build_profile_presentation("profile.inventory", data)
+        catalog = await _sync_client_metadata_safe(client)
+        data["presentation"] = build_profile_presentation(
+            "profile.inventory",
+            data,
+            catalog=catalog,
+        )
         return data
     finally:
         await client.close()
@@ -101,7 +122,12 @@ async def cmd_profile_equipment(args: Any) -> dict[str, Any]:
             session_source=session_source,
         )
         data["equipment"] = normalize_profile_payload(eq)
-        data["presentation"] = build_profile_presentation("profile.equipment", data)
+        catalog = await _sync_client_metadata_safe(client)
+        data["presentation"] = build_profile_presentation(
+            "profile.equipment",
+            data,
+            catalog=catalog,
+        )
         return data
     finally:
         await client.close()
@@ -118,7 +144,12 @@ async def cmd_profile_talents(args: Any) -> dict[str, Any]:
             session_source=session_source,
         )
         data["talents"] = normalize_profile_payload(talents)
-        data["presentation"] = build_profile_presentation("profile.talents", data)
+        catalog = await _sync_client_metadata_safe(client)
+        data["presentation"] = build_profile_presentation(
+            "profile.talents",
+            data,
+            catalog=catalog,
+        )
         return data
     finally:
         await client.close()

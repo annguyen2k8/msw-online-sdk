@@ -100,6 +100,12 @@ from .exceptions import (
     UnsafeControllerError,
     ValidationError,
 )
+from .metadata_sync import (
+    default_metadata_cache_dir,
+    load_cached_metadata_catalog,
+    save_cached_metadata_catalog,
+    sync_metadata_catalog,
+)
 from .models import (
     CapabilitySummary,
     ClientDiagnostics,
@@ -142,13 +148,17 @@ from .profile_integration import (
     integrate_profile_data,
 )
 from .profile_metadata import (
+    LATEST_BUNDLED_CATALOG,
     InventoryMetadataResolution,
     MetadataCatalog,
     MetadataProvenance,
     MetadataRecord,
     MetadataResolutionStatus,
+    build_metadata_catalog_from_messages,
     classify_inventory_item_id as classify_inventory_item_category,
+    load_latest_profile_metadata_catalog,
     load_profile_metadata_catalog,
+    parse_locale_messages_js,
     resolve_decoded_equipment_metadata,
     resolve_inventory_metadata,
     resolve_inventory_metadata_many,
@@ -169,6 +179,7 @@ from .server_selection import (
     ServerSelector,
 )
 from .stats import compare_players, parse_player_statistics, parse_season_statistics
+from .transport.http import SUPPORTED_LOCALES
 from .write_policy import (
     WritePolicyConfig,
     WritePolicyDecision,
@@ -185,6 +196,8 @@ __all__ = [
     "EVIDENCE_STATIC_DERIVED",
     "EVIDENCE_STATIC_OBSERVED",
     "EVIDENCE_UNKNOWN",
+    "LATEST_BUNDLED_CATALOG",
+    "SUPPORTED_LOCALES",
     "AccountEntitlements",
     "ActiveArenaStatus",
     "ActiveDuel",
@@ -305,6 +318,7 @@ __all__ = [
     "WriteRiskTier",
     "__version__",
     "build_contract_from_protocol_controller",
+    "build_metadata_catalog_from_messages",
     "build_profile_schema_inventory",
     "build_schema_contract_from_fixture",
     "classify_inventory_item_category",
@@ -314,17 +328,21 @@ __all__ = [
     "compare_players",
     "compare_schema_contracts",
     "decode_equipment_item_type",
+    "default_metadata_cache_dir",
     "discover_decoders",
     "evaluate_write_policy",
     "import_fixture_file",
     "import_fixture_json",
     "integrate_profile_data",
     "is_probably_encoded_equipment_item_type",
+    "load_cached_metadata_catalog",
     "load_fixture_file",
+    "load_latest_profile_metadata_catalog",
     "load_profile_metadata_catalog",
     "load_schema_contract",
     "load_session_file",
     "observe_payload_schema",
+    "parse_locale_messages_js",
     "parse_player_statistics",
     "parse_push_event",
     "parse_season_statistics",
@@ -333,8 +351,10 @@ __all__ = [
     "resolve_equipment_item_type",
     "resolve_inventory_metadata",
     "resolve_inventory_metadata_many",
+    "save_cached_metadata_catalog",
     "save_redacted_fixture",
     "save_schema_contract",
     "save_session_file",
     "summarize_schema_contract",
+    "sync_metadata_catalog",
 ]

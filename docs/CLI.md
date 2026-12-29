@@ -122,6 +122,8 @@ Error:
 
 Profile commands use existing SDK APIs (`client.player.get_profile()`, `client.equipment.get_user_items()`, etc.) and require network access. They do not perform login/save automatically.
 
+By default, `msw-sdk profile` uses the bundled `en-1089` profile metadata catalog and automatically syncs and caches newer `/js/en-{build}.js` catalogs on live builds (via `client.refresh_metadata_catalog()`, cached under `~/.cache/minesweeper-sdk/metadata/` or `MSW_METADATA_CACHE_DIR`) without requiring manual SDK updates. If live metadata sync fails, commands fall back safely to the cached or bundled catalog.
+
 ### Human-readable output (M28/M29)
 
 Default human output is **player-oriented and compact** (name-first): it shows grouped sections (identity/progression/performance/gameplay/competition/resources/equipment summary) and omits raw payload dumps/internal IDs in normal output.

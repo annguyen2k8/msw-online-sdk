@@ -36,6 +36,7 @@ from .domains._helpers import require_positive_int
 from .events.dispatcher import EventDispatcher, EventHandler
 from .events.registry import EventRegistry
 from .exceptions import ConfigError, ConnectionClosedError, RPCResponseError, RPCTimeoutError, ValidationError
+from .metadata_sync import sync_metadata_catalog
 from .models import (
     CapabilitySummary,
     ClientDiagnostics,
@@ -45,6 +46,7 @@ from .models import (
     PlayerSearchResult,
     RPCResponse,
 )
+from .profile_metadata import MetadataCatalog, load_latest_profile_metadata_catalog
 from .roles.manager import KNOWN_ROLES, RoleManager
 from .rpc.dispatcher import RPCDispatcher
 from .rpc.registry import ControllerRegistry
@@ -139,6 +141,7 @@ class MinesweeperClient:
         self._client_version_stale = False
         self._client_version_refresh_lock = asyncio.Lock()
         self._client_version_refresh_task: asyncio.Task[Any] | None = None
+        self._metadata_catalog: MetadataCatalog | None = None
         self._closed = False
 
         self.auth.bind_client_hooks(
@@ -268,6 +271,11 @@ class MinesweeperClient:
     def active_client_version(self) -> int:
         """Version currently applied to RPC dispatch."""
         return self._active_client_version
+
+    @property
+    def metadata_catalog(self) -> MetadataCatalog:
+        """Active profile metadata catalog (synced or latest bundled)."""
+        return self._metadata_catalog if self._metadata_catalog is not None else load_latest_profile_metadata_catalog()
 
     @property
     def connection_status(self) -> ConnectionStatus:
@@ -767,6 +775,37 @@ class MinesweeperClient:
                 },
             )
         return changed
+
+    async def refresh_metadata_catalog(
+        self,
+        *,
+        locale: str = "en",
+        build: int | None = None,
+        force: bool = False,
+        cache_dir: Path | None = None,
+    ) -> MetadataCatalog:
+        """Sync and cache the active profile metadata catalog for ``locale``/``build``."""
+        if build is not None:
+            target_build = int(build)
+        else:
+            if self._can_auto_refresh_client_version():
+                try:
+                    await self.refresh_client_version(force=force)
+                except asyncio.CancelledError:
+                    raise
+                except Exception:
+                    logger.debug("refresh_client_version failed during metadata refresh", exc_info=True)
+            target_build = self._active_client_version
+        catalog = await sync_metadata_catalog(
+            self._http_client,
+            self._ensure_http_session(),
+            build=target_build,
+            locale=locale,
+            cache_dir=cache_dir,
+            force_refresh=force,
+        )
+        self._metadata_catalog = catalog
+        return catalog
 
     async def authorize(self) -> None:
         """Bootstrap an authorized session via GET /authorize."""

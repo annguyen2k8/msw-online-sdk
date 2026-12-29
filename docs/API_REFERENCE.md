@@ -24,6 +24,8 @@
 - `active_client_version -> int`: Build version currently applied to RPC dispatch.
 - `async refresh_client_version(*, force: bool = False) -> int`: Resolve public frontend build from `GET {base_url}/` by parsing versioned assets. Prefers `index-{build}.js`; if missing, falls back only to consistent multi-asset versioned evidence (>=2 assets, same build). Single-asset or conflicting evidence is treated as insufficient. Uses cache/single-flight; `force=True` bypasses cache. Auto-updates only when `auto_resolve_client_version=True` and `client_version` is the default. Falls back safely to current/`CLIENT_BUILD_VERSION` (`1089`).
 - `OldVersionEvent` handling: on protocol `OldVersionEvent` or matching RPC error, SDK marks version stale, attempts at most one homepage refresh, updates dispatcher/components atomically on change, dispatches `client_version_changed` (`requires_caller_retry=True`), and raises the original `RPCResponseError` with actionable retry guidance. It never auto-retries `SignInWS`, 2FA, or other RPCs. If refresh fails or finds same build, original error is preserved with actionable state.
+- `metadata_catalog -> MetadataCatalog`: active profile metadata catalog on the client (defaults to the bundled latest catalog, `en-1089`).
+- `async refresh_metadata_catalog(*, locale: str = "en", build: int | None = None, force: bool = False, cache_dir: str | Path | None = None) -> MetadataCatalog`: sync and cache the locale metadata catalog for the active or requested build via `sync_metadata_catalog()`, updating `client.metadata_catalog` when a newer/target catalog is loaded and falling back safely to the bundled catalog if remote sync fails.
 - `async authorize()`: Bootstrap an authorized session via `GET /authorize` (requires 7-character `device_id`).
 - `client.auth`:
   - `is_authenticated -> bool`: `True` only when a non-guest account session is active.
@@ -163,13 +165,20 @@ Safety/semantics: catalog from `fe.a93` topology; only `role=="game" && continen
   - `AuthorizedWaitTimeoutError`
   - `ServerRPCError` -> `RPCResponseError` (correlated non-`ApiEvent`/`SkipEvent` protocol error or unhandled response handler)
 
-## Profile Metadata Catalog (M13, static/provenance-backed)
+## Profile Metadata Catalog (M13/M36, static/provenance-backed & live-sync)
 
 - `load_profile_metadata_catalog(name="profile_metadata_catalog.en-1064.json") -> MetadataCatalog`: loads a bundled metadata catalog extracted from local static assets (`assets/en-1064.js`, cross-referenced with `assets/index-1064.js`).
-- Provenance: build `1064`, locale `en`, local repo assets only (no live fetch/login/RPC). Each record carries `evidence_level` (`observed` for this catalog), confidence, localization key, and source metadata.
+- `load_latest_profile_metadata_catalog(locale: str = "en") -> MetadataCatalog`: loads the latest bundled profile metadata catalog for the locale (currently `en-1089`).
+- `SUPPORTED_LOCALES`: tuple/set of supported metadata locales for catalog loading and live sync.
+- `parse_locale_messages_js(js_text: str) -> dict[str, str]`: parses localization message mappings from a frontend `/js/{locale}-{build}.js` asset bundle.
+- `build_metadata_catalog_from_messages(messages, *, build, locale="en", ...) -> MetadataCatalog`: builds a provenance-backed `MetadataCatalog` from parsed locale message entries.
+- `default_metadata_cache_dir() -> Path`: resolves the default metadata cache directory (`~/.cache/minesweeper-sdk/metadata/`), overridable via the `MSW_METADATA_CACHE_DIR` environment variable.
+- `load_cached_metadata_catalog(locale="en", build=None, *, cache_dir=None) -> MetadataCatalog | None` / `save_cached_metadata_catalog(catalog, *, cache_dir=None) -> Path`: read and persist cached catalog JSON files in the metadata cache directory.
+- `sync_metadata_catalog(*, locale="en", build=None, force=False, cache_dir=None, ...) -> MetadataCatalog`: checks the local cache (`~/.cache/minesweeper-sdk/metadata/` or `MSW_METADATA_CACHE_DIR`), fetches `/js/{locale}-{build}.js` when needed (or when `force=True`), parses and caches the updated catalog, and falls back safely to cached or bundled catalogs on failure.
+- Provenance: bundled catalogs include `en-1064` (build `1064`, locale `en`) and `en-1089` (build `1089`, locale `en`). Each record carries `evidence_level` (`observed` for bundled static catalogs), confidence, localization key, and source metadata.
 - Lookup API (returns `MetadataRecord | None`, never fabricates): `lookup()`, `lookup_gem()`, `lookup_equipment_part()`, `lookup_arena_coin()`, `lookup_equipment_type()`, `lookup_equipment_rarity()`, `lookup_equipment_item_name(rarity_id,type_id)`, `lookup_talent_name()`.
 - Covered (observed/static): gem names (`gem_*`), equipment type/rank/rarity labels (`equipment_item_*`, `equipment_rarity_*`), equipment part names (`equipment_parts_*`), arena coin names, talent display names (`talent_<id>`), EMC token labels; M18 adds observed numeric-ID records for token (51-58, generic), essence (300-304), and fixed resources (15/16/104/110).
-- Not covered / not verified: runtime-verified API fixture mapping for encoded inventory `itemType` IDs, equipment instance name resolution from real `GetUserItemsWS`/`GetEquipmentDataWS` payloads, custom talent semantic fields, quality/slot internal semantics, non-`en` locales, future builds. Unknown IDs return `None`; preserve raw IDs/payloads.
+- Not covered / not verified: runtime-verified API fixture mapping for encoded inventory `itemType` IDs, equipment instance name resolution from real `GetUserItemsWS`/`GetEquipmentDataWS` payloads, custom talent semantic fields, quality/slot internal semantics, non-`en` locales unless synced/supported, future builds without live sync. Unknown IDs return `None`; preserve raw IDs/payloads.
 
 ## Inventory/Equipment Metadata Resolver (M18, static-observed)
 
