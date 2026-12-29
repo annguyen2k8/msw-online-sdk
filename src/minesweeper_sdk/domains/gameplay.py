@@ -136,3 +136,14 @@ class GameplayService:
         require_positive_int(game_id, "game_id")
         resp = await self._client.call_rpc("GetWinChanceWS", {"gameId": game_id}, timeout=timeout)
         return resp.payload if resp and isinstance(resp.payload, dict) else None
+
+    async def analyse_board(
+        self,
+        game_id: int,
+        *,
+        timeout: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Analyse a board state via AnalyseBoardWS (role='hint')."""
+        require_positive_int(game_id, "game_id")
+        resp = await self._client.call_rpc("AnalyseBoardWS", {"gameId": game_id}, timeout=timeout)
+        return resp.payload if resp and isinstance(resp.payload, dict) else None

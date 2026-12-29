@@ -102,6 +102,26 @@ _SESSION_SCOPED_EXACT = {
     "CheckArenaFinishedWS",
     "GetGlobalQuestPositionsWS",
     "GetSendFriendQuestDataWS",
+    "InitBillingWS",
+    "InitChatWS",
+}
+_EXPLICIT_STATE_CHANGING = {
+    "ConfirmExchangeWS",
+    "MakeVipPurchaseWS",
+    "ChangeShopGemWS",
+    "ChangeShopPropertyWS",
+    "ChangeEventShopGemWS",
+    "ChangeEventShopPropertyWS",
+    "ChangeSpecialOfferProductWS",
+    "ChangeLobbyWS",
+    "DeleteFriendQuestWS",
+    "DowngradeQuestWS",
+    "NewGameWS",
+    "GameClickWS",
+}
+_EXPLICIT_PUBLIC_READ_ONLY = {
+    "AnalyseBoardWS",
+    "SyncLobbyStateWS",
 }
 _PUBLIC_READ_PREFIXES = ("Get", "Fetch", "Search", "Check")
 
@@ -118,12 +138,16 @@ def classify_controller_safety(ctrl: dict[str, Any]) -> SafetyClass:
         return SafetyClass.ADMINISTRATIVE
     if flags.get("sensitiveRequest") or flags.get("closesSession") or any(s in name for s in _SENSITIVE_SUBSTRINGS):
         return SafetyClass.SENSITIVE
+    if name in _EXPLICIT_STATE_CHANGING:
+        return SafetyClass.STATE_CHANGING
+    if name in _EXPLICIT_PUBLIC_READ_ONLY:
+        return SafetyClass.PUBLIC_READ_ONLY
+    if name in _SESSION_SCOPED_EXACT:
+        return SafetyClass.SESSION_SCOPED
     if comm_class == "unknown" or req_kind == "unknown":
         return SafetyClass.UNKNOWN
     if name.startswith(_STATE_CHANGING_PREFIXES):
         return SafetyClass.STATE_CHANGING
-    if name in _SESSION_SCOPED_EXACT:
-        return SafetyClass.SESSION_SCOPED
     if name.startswith(_PUBLIC_READ_PREFIXES):
         return SafetyClass.PUBLIC_READ_ONLY
     return SafetyClass.UNKNOWN

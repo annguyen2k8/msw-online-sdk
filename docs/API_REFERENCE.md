@@ -5,7 +5,7 @@
 - `async classmethod from_session_file(path, *, config=None, game_server=None, persist_server=None, apply_server=False, user_lat=None, user_lon=None, user_country=None, maintenance_for=None, connect_role=None) -> MinesweeperClient`: Opt-in factory that loads `device_id` and `session_token` via `load_session_file()`, calls `GET /authorize`, and returns an authenticated client without prompting for login/OTP (raises `SessionExpiredError` instead of falling back to guest if expired/revoked). If `game_server` is provided, preference is set safely (resolved after restore when user_id is available); `connect_role` connects a role after restore.
 
 ### Core Lifecycle & Metadata
-- `capabilities -> CapabilitySummary`: Offline summary of total controllers (`254`, build `1089`), safe public controllers (`95`), runtime-verified controllers (`73`), events (`47` typed, `9` protocol, `4` synthetic SDK), and session state.
+- `capabilities -> CapabilitySummary`: Offline summary of total controllers (`254`, build `1089`), safe public controllers (`99`, `0` `Unknown`), runtime-verified controllers (`74`), events (`47` typed, `9` protocol, `4` synthetic SDK), and session state.
 - `connection_status -> ConnectionStatus`: Aggregate `authorized`, `session_active`, and per-role `RoleStatus` (`main`, `chat`, `game`, `watcher`, `hint`).
 - `diagnostics -> ClientDiagnostics`: Non-secret runtime observability snapshot (`active_roles`, `reconnect_counts`, `pending_rpc_count`, `event_subscriber_count`, `events_dispatched`, `events_dropped`, `event_overflows`, `profile_cache_size`, `profile_cache_hits`, `profile_cache_misses`).
 - `game_server_catalog -> GameServerCatalog`: Selectable game catalog from `fe.a93` topology (production/development), separated from role endpoints.
@@ -55,8 +55,8 @@
 - `.to_dict()`: Available on `PlayerProfile`, `PlayerStatistics`, `SeasonStatistics`, `StatisticDifference`, and `PlayerComparison` for JSON-compatible serialization without leaking session/transport state.
 
 ### Ecosystem Domain Services (`client.<domain>`)
-- `client.gameplay`: `get_difficulty(...) -> BoardDifficulty | None`, `get_mines_limit(...) -> MinesLimit | None`, `request_watchers(game_id, *, node=None, timeout=None) -> None` (`GetWatchersWS`, fire-and-forget -> `GameWatchersEvent`), `get_guesses(game_id)` (`GetGuessesWS`, `role="hint"`), `get_win_chance(game_id)` (`GetWinChanceWS`, `role="hint"`)
-- `client.multiplayer`: `get_pvp_data() -> PvpStatus | None`, `get_active_duel() -> ActiveDuel | None`, `get_duel_info(duel_id)`, `get_lobby_data(code)`, `get_pvp_game_data(game_id)`
+- `client.gameplay`: `get_difficulty(...) -> BoardDifficulty | None`, `get_mines_limit(...) -> MinesLimit | None`, `request_watchers(game_id, *, node=None, timeout=None) -> None` (`GetWatchersWS`, fire-and-forget -> `GameWatchersEvent`), `get_guesses(game_id)` (`GetGuessesWS`, `role="hint"`), `get_win_chance(game_id)` (`GetWinChanceWS`, `role="hint"`), `analyse_board(game_id)` (`AnalyseBoardWS`, `role="hint"`)
+- `client.multiplayer`: `get_pvp_data() -> PvpStatus | None`, `get_active_duel() -> ActiveDuel | None`, `get_duel_info(duel_id)`, `get_lobby_data(code)`, `get_pvp_game_data(game_id)`, `sync_lobby_state(code)` (`SyncLobbyStateWS`)
 - `client.leaderboards`: `get_ranks_table()`, `get_hof_table()`, `get_players_online_count() -> int | None`, `get_players_online_map() -> OnlinePlayersMap | None`, `get_servers_stats(...) -> ServerStats | None`, `check_maintenance() -> MaintenanceStatus | None`, `fetch_players_online(...) -> TablePage | None`, `fetch_best_players(...) -> TablePage | None`, `fetch_best_results(...) -> TablePage | None`, `get_scores_table(...)`, `get_stat_aggregate(...)`, `get_rewards_table(...)`, `check_season_reward()`, `fetch_user_worth_table(...) -> TablePage | None`, `fetch_user_result_my_table(...) -> TablePage | None`, `fetch_user_result_news_table(...) -> TablePage | None`, `fetch_level_stat_table(...) -> TablePage | None`, `fetch_chat_message_table(...) -> TablePage | None`, `get_game_series(game_id, category)`
 - `client.quests`: `get_quests()`, `fetch_quest_table(...) -> TablePage | None`, `get_global_quest_positions(global_quest_id, *, is_limit=False)`, `get_send_friend_quest_data(friend_id)` (`friend_id=-1` or positive int)
 - `client.arena`: `check_active_arena() -> ActiveArenaStatus | None`, `fetch_arena_table(...) -> TablePage | None`, `get_arena_data()`, `get_arena_detail(arena_id)`, `fetch_arena_best_results(...) -> TablePage | None`
@@ -65,9 +65,9 @@
 - `client.marketplace`: `get_market_price(...) -> MarketPrice | None`, `get_estimated_price(...) -> EstimatedPrice | None`, `get_items_price(...)`, `get_economy_data() -> EconomyOverview | None`, `fetch_trades(...) -> TablePage | None`, `fetch_exchanges(...) -> TablePage | None`, `get_trade_detail(trade_id, *, visit=False)`, `get_exchange_detail(exchange_id)`, `check_exchanges_exist()`, `check_success_exchanges()`, `check_success_trades()`, `get_best_offer_trade(item_type, item_price)`, `get_new_trade_data(category=0)`, `get_new_exchange_data(buyer_id)`, `get_rates_graph_data(*, date_from, item, currency)`, `get_worth_graph_data(*, date_from, currency, user_id=None)`, `fetch_nft_table(...) -> TablePage | None`
 - `client.events_api`: `get_event_shop_data()`, `get_all_events() -> list[dict]`, `get_convert_log()`, `get_wheel_data(*, init_render=True)`
 - `client.championship`: `get_all_championships() -> list[dict]`, `get_champ_arena_data() -> ChampArenaStatus | None`, `check_champ_reward()`, `fetch_champ_best_results(...) -> TablePage | None`, `get_champ_lobbies(champ_id)`, `get_haunted_boards(champ_id)`, `check_champ_reward_issued() -> bool | None`
-- `client.shop`: `get_shop_data()`, `check_special_offers()`
+- `client.shop`: `get_shop_data()`, `check_special_offers()`, `get_billing_init_data()` (`InitBillingWS`, `SessionScoped`)
 - `client.help`: `get_help_page(page, lang="en") -> HelpPage | None`, `get_guides()`
-- `client.chat`: `get_contacts()`, `load_more_messages(channel_id, from_message_id) -> None` (`LoadMoreWS`, fire-and-forget -> `ChatLoadMoreEvent`)
+- `client.chat`: `get_contacts()`, `load_more_messages(channel_id, from_message_id) -> None` (`LoadMoreWS`, fire-and-forget -> `ChatLoadMoreEvent`), `init_chat(general_channels=None, *, need_notes_channel=False) -> None` (`InitChatWS`, fire-and-forget -> `InitChatEvent`)
 - `client.account`: `get_entitlements() -> AccountEntitlements`, `get_user_info(...) -> UserProfileSummary | None` (dict-like backward compatible), `get_sessions() -> list[UserSessionRecord]`, `get_wallet_data() -> WalletSummary | None`, `get_emc_data()`, `get_nft(user_id=None, *, is_update=False)`, `get_recap(year, *, user_id=None)`
 - `client.player`: `search()`, `get_profile()`, `get_profiles()`, `compare()`
 
@@ -127,6 +127,13 @@ Safety: local session inspection is offline; login/restore/save/logout are expli
 Legacy inspector remains:
 
 - `python3 -m minesweeper_sdk inspect ...`
+
+## `WritePolicyConfig` (`ClientConfig.write_policy`, Safety Policy v2)
+- Exported from `minesweeper_sdk`: `WriteRiskTier`, `WritePolicyConfig`, `WritePolicyDecision`, `classify_write_risk()`, `evaluate_write_policy()`.
+- Safe by default: `write_policy=None` preserves legacy `allow_state_changing`/`allow_unsafe_controllers` gating; when `WritePolicyConfig` is supplied, all write flags default to `False` and `PERMANENTLY_FORBIDDEN` controllers (`48 Administrative` + `DeleteAccountWS`) are always denied even if `allow_unsafe_controllers=True` or allowlisted.
+- `HIGH_RISK_FINANCIAL` requires **both** `allow_financial_writes=True` and explicit membership in `allowed_controllers`.
+- Supports `dry_run=True` (validates and invokes sanitized `audit_hook` with param keys only, without sending any packet) and `strict_validation=True`.
+- See [WRITE_API_ASSESSMENT.md](WRITE_API_ASSESSMENT.md) for the complete `155`-controller assessment and trading preconditions.
 
 ## `ServerSelectionConfig` (`ClientConfig.server_selection`)
 - `mode: "auto" | "best" | "manual" | "preferred" = "auto"` (`auto` aliases frontend `_best`)

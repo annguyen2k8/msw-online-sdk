@@ -1,0 +1,5539 @@
+{
+  "milestone": "M34",
+  "baseline_build": 1089,
+  "static_bundle": "assets/index-1064.js",
+  "policy_decision": {
+    "mutating_domain_wrappers_exposed_by_default": false,
+    "mode": "opt_in_per_controller_via_write_policy_config",
+    "policy_version": "Safety Policy v2",
+    "high_risk_financial_requires_explicit_allowlist": true,
+    "permanently_forbidden_overridable": false,
+    "summary": "All mutating domain wrappers remain unexposed by default. Write execution is opt-in only via WritePolicyConfig (Safety Policy v2); high_risk_financial controllers additionally require explicit per-controller allowlisting, and permanently_forbidden controllers (48 Administrative + DeleteAccountWS) are hard-denied unconditionally."
+  },
+  "summary": {
+    "total_controllers": 254,
+    "safe_read_and_session": 99,
+    "non_read_controllers": 155,
+    "unknown_before": 16,
+    "unknown_after": 0,
+    "reclassified_count": 16,
+    "side_effect_caution_reads_count": 5,
+    "caution_flag_reads_count": 2,
+    "by_safety_class_v1": {
+      "Administrative": 48,
+      "PublicReadOnly": 76,
+      "Sensitive": 21,
+      "SessionScoped": 19,
+      "StateChanging": 74,
+      "Unknown": 16
+    },
+    "by_safety_class": {
+      "PublicReadOnly": 78,
+      "SessionScoped": 21,
+      "StateChanging": 86,
+      "Sensitive": 21,
+      "Administrative": 48,
+      "Unknown": 0
+    },
+    "by_risk_tier": {
+      "high_risk_financial": 32,
+      "gameplay_and_progression": 36,
+      "low_risk_state": 19,
+      "sensitive_account": 19,
+      "permanently_forbidden": 49
+    },
+    "by_reversibility": {
+      "irreversible": 52,
+      "partially_reversible": 14,
+      "reversible": 31,
+      "unknown": 58
+    },
+    "retry_safe_non_read_count": 9
+  },
+  "reclassified_former_unknown": [
+    {
+      "controller": "AnalyseBoardWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "PublicReadOnly",
+      "risk_tier": "read_only",
+      "role": "hint",
+      "category": "hints",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "gameId"
+      ],
+      "rationale": "role=hint read-only board analyzer; returns {gameId, hint, lastClick} without mutating board state."
+    },
+    {
+      "controller": "ChangeEventShopGemWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "StateChanging",
+      "risk_tier": "high_risk_financial",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "mod",
+        "slotId"
+      ],
+      "rationale": "Mutates an event shop slot gem configuration; prefix 'Change' was missing from v1 heuristics."
+    },
+    {
+      "controller": "ChangeEventShopPropertyWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "StateChanging",
+      "risk_tier": "high_risk_financial",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "mod",
+        "slotId"
+      ],
+      "rationale": "Mutates an event shop slot property configuration; prefix 'Change' was missing from v1 heuristics."
+    },
+    {
+      "controller": "ChangeLobbyWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "StateChanging",
+      "risk_tier": "gameplay_and_progression",
+      "role": "main",
+      "category": "competitive_and_events",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "champId",
+        "champSlot",
+        "code",
+        "state"
+      ],
+      "rationale": "Mutates championship lobby slot assignment; prefix 'Change' was missing from v1 heuristics."
+    },
+    {
+      "controller": "ChangeShopGemWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "StateChanging",
+      "risk_tier": "high_risk_financial",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "mod",
+        "slotId"
+      ],
+      "rationale": "Mutates a shop slot gem configuration; prefix 'Change' was missing from v1 heuristics."
+    },
+    {
+      "controller": "ChangeShopPropertyWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "StateChanging",
+      "risk_tier": "high_risk_financial",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "mod",
+        "slotId"
+      ],
+      "rationale": "Mutates a shop slot property configuration; prefix 'Change' was missing from v1 heuristics."
+    },
+    {
+      "controller": "ChangeSpecialOfferProductWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "StateChanging",
+      "risk_tier": "high_risk_financial",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "product",
+        "specialOfferId"
+      ],
+      "rationale": "Mutates selected product within a special offer; prefix 'Change' was missing from v1 heuristics."
+    },
+    {
+      "controller": "ConfirmExchangeWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "StateChanging",
+      "risk_tier": "high_risk_financial",
+      "role": "main",
+      "category": "economy_and_payments",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "exchangeData"
+      ],
+      "rationale": "Finalizes a P2P coin/item exchange; prefix 'Confirm' was missing from v1 heuristics."
+    },
+    {
+      "controller": "DeleteFriendQuestWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "StateChanging",
+      "risk_tier": "gameplay_and_progression",
+      "role": "main",
+      "category": "auth_and_account",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "questId"
+      ],
+      "rationale": "Deletes a friend quest; prefix 'Delete' (non-account) was missing from v1 heuristics."
+    },
+    {
+      "controller": "DowngradeQuestWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "StateChanging",
+      "risk_tier": "gameplay_and_progression",
+      "role": "main",
+      "category": "competitive_and_events",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "questId"
+      ],
+      "rationale": "Downgrades an active quest tier; prefix 'Downgrade' was missing from v1 heuristics."
+    },
+    {
+      "controller": "GameClickWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "StateChanging",
+      "risk_tier": "gameplay_and_progression",
+      "role": "game",
+      "category": "gameplay",
+      "communication_class": "fire-and-forget",
+      "request_kind": "expression",
+      "request_fields": [],
+      "rationale": "role=game fire-and-forget command that submits board click actions."
+    },
+    {
+      "controller": "InitBillingWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "SessionScoped",
+      "risk_tier": "read_only",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "request_kind": "null",
+      "request_fields": [],
+      "rationale": "Session-scoped billing dialog bootstrap returning rates, user balances, bonuses, and special offers."
+    },
+    {
+      "controller": "InitChatWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "SessionScoped",
+      "risk_tier": "read_only",
+      "role": "chat",
+      "category": "chat",
+      "communication_class": "fire-and-forget",
+      "request_kind": "object",
+      "request_fields": [
+        "generalChannels",
+        "needNotesChannel"
+      ],
+      "rationale": "role=chat fire-and-forget bootstrap; server responds with InitChatEvent for the active session."
+    },
+    {
+      "controller": "MakeVipPurchaseWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "StateChanging",
+      "risk_tier": "high_risk_financial",
+      "role": "main",
+      "category": "general",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "coins",
+        "isDiscount",
+        "itemAmount",
+        "itemType",
+        "slotId"
+      ],
+      "rationale": "Executes a VIP shop purchase spending currency/coins; prefix 'Make' was missing from v1 heuristics."
+    },
+    {
+      "controller": "NewGameWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "StateChanging",
+      "risk_tier": "gameplay_and_progression",
+      "role": "game",
+      "category": "gameplay",
+      "communication_class": "fire-and-forget",
+      "request_kind": "expression",
+      "request_fields": [],
+      "rationale": "role=game fire-and-forget command that starts a new game session."
+    },
+    {
+      "controller": "SyncLobbyStateWS",
+      "previous_safety_class": "Unknown",
+      "new_safety_class": "PublicReadOnly",
+      "risk_tier": "read_only",
+      "role": "main",
+      "category": "competitive_and_events",
+      "communication_class": "request-response",
+      "request_kind": "object",
+      "request_fields": [
+        "code"
+      ],
+      "rationale": "skipRateLimit=True lobby state poll returning {lobby, player1InGame, player2InGame}."
+    }
+  ],
+  "marketplace_and_trading_assessment": {
+    "controllers": [
+      {
+        "controller": "BuyTradeWS",
+        "safety_class": "StateChanging",
+        "previous_safety_class": "StateChanging",
+        "risk_tier": "high_risk_financial",
+        "runtime_status": "static-only",
+        "request_fields": [
+          "amount",
+          "bestOffer",
+          "expectedPrice",
+          "tradeId"
+        ],
+        "reversibility": "irreversible",
+        "retry_safe": false,
+        "static_callsite": "assets/index-1064.js@275813 (bestOffer=!0 auto-buy) and @283720 (direct buy)",
+        "observed_response": "{isSuccess, bestOfferError?}",
+        "semantics": "Executes a market purchase against an active trade listing (or best-offer match).",
+        "idempotency_note": "Not retry-safe. expectedPrice protects against price slippage, not duplicate purchases of remaining quantity.",
+        "reversibility_note": "Irreversible once settled; coins and items transfer immediately to the counterparty."
+      },
+      {
+        "controller": "SaveTradeWS",
+        "safety_class": "StateChanging",
+        "previous_safety_class": "StateChanging",
+        "risk_tier": "high_risk_financial",
+        "runtime_status": "static-only",
+        "request_fields": [
+          "amount",
+          "itemType",
+          "price"
+        ],
+        "reversibility": "partially_reversible",
+        "retry_safe": false,
+        "static_callsite": "assets/index-1064.js@261693 (SellingDialog)",
+        "observed_response": "{newTrade, delay}",
+        "semantics": "Creates or updates a listing inside SellingDialog. Still static-only; fee rules, limits, and full create-vs-update semantics are not runtime-verified.",
+        "idempotency_note": "Not retry-safe. No client idempotency key; repeated submission may create duplicate listings or modify active quantity.",
+        "reversibility_note": "Partially reversible via CancelTradeWS only while unfilled; matched units cannot be undone."
+      },
+      {
+        "controller": "CancelTradeWS",
+        "safety_class": "StateChanging",
+        "previous_safety_class": "StateChanging",
+        "risk_tier": "high_risk_financial",
+        "runtime_status": "static-only",
+        "request_fields": [
+          "tradeId"
+        ],
+        "reversibility": "partially_reversible",
+        "retry_safe": false,
+        "static_callsite": "assets/index-1064.js@261912 (SellingDialog) and @293323 (market list)",
+        "observed_response": "callback ignored in client",
+        "semantics": "Cancels an active trade listing identified by tradeId.",
+        "idempotency_note": "Not retry-safe. Server behavior on duplicate cancel or fill-vs-cancel race is unverified.",
+        "reversibility_note": "Partially reversible in policy metadata (relisting requires a new SaveTradeWS, without guaranteed queue position or fill equivalence)."
+      },
+      {
+        "controller": "CollectTradeWS",
+        "safety_class": "StateChanging",
+        "previous_safety_class": "StateChanging",
+        "risk_tier": "high_risk_financial",
+        "runtime_status": "static-only",
+        "request_fields": [
+          "tradeId"
+        ],
+        "reversibility": "irreversible",
+        "retry_safe": false,
+        "static_callsite": "assets/index-1064.js@293252 (#collect_btn_{tradeId})",
+        "observed_response": "callback ignored in client (triggers refresh)",
+        "semantics": "Collects/settles proceeds or items from a completed trade.",
+        "idempotency_note": "Not retry-safe. No runtime contract against duplicate settlement calls.",
+        "reversibility_note": "Irreversible settlement action."
+      },
+      {
+        "controller": "SaveExchangeWS",
+        "safety_class": "StateChanging",
+        "previous_safety_class": "StateChanging",
+        "risk_tier": "high_risk_financial",
+        "runtime_status": "static-only",
+        "request_fields": [
+          "buyerCoins",
+          "buyerId",
+          "buyerItems",
+          "exchangeId",
+          "sellerCoins",
+          "sellerItems"
+        ],
+        "reversibility": "partially_reversible",
+        "retry_safe": false,
+        "static_callsite": "assets/index-1064.js@860276 (#exchange_save_btn)",
+        "observed_response": "{exchangeId}",
+        "semantics": "Creates or updates a direct P2P exchange offer specifying seller/buyer coins and items.",
+        "idempotency_note": "Not retry-safe. Submitting with empty/new exchangeId may create duplicate P2P exchange offers.",
+        "reversibility_note": "Partially reversible via CancelExchangeWS before counterparty confirmation."
+      },
+      {
+        "controller": "CancelExchangeWS",
+        "safety_class": "StateChanging",
+        "previous_safety_class": "StateChanging",
+        "risk_tier": "high_risk_financial",
+        "runtime_status": "static-only",
+        "request_fields": [
+          "exchangeId"
+        ],
+        "reversibility": "partially_reversible",
+        "retry_safe": false,
+        "static_callsite": "assets/index-1064.js@268348 and @858678 (exchange_sure_cancel dialog)",
+        "observed_response": "{exchangeId} at @858678",
+        "semantics": "Cancels a pending P2P exchange offer.",
+        "idempotency_note": "Not retry-safe. Cancel-vs-confirm race behavior is unverified.",
+        "reversibility_note": "Partially reversible in policy metadata (a new offer must be recreated via SaveExchangeWS; counterparty approval resets)."
+      },
+      {
+        "controller": "ConfirmExchangeWS",
+        "safety_class": "StateChanging",
+        "previous_safety_class": "Unknown",
+        "risk_tier": "high_risk_financial",
+        "runtime_status": "static-only",
+        "request_fields": [
+          "exchangeData"
+        ],
+        "reversibility": "irreversible",
+        "retry_safe": false,
+        "static_callsite": "assets/index-1064.js@859188 (exchange_sure_confirm dialog)",
+        "observed_response": "{exchangeWasChanged, isQuestListFull, exchangeId}",
+        "semantics": "Former Unknown controller (prefix 'Confirm' absent from v1 heuristics); now explicitly StateChanging / high_risk_financial. Finalizes a P2P exchange using an optimistic-concurrency exchangeData snapshot.",
+        "idempotency_note": "Not retry-safe. Server returns exchangeWasChanged if mutated concurrently, but no client idempotency key exists.",
+        "reversibility_note": "Irreversible once confirmed; coins and items transfer immediately between seller and buyer."
+      }
+    ],
+    "sell_api_research_gaps_addressed": [
+      "Documented static-only SellingDialog callsite for SaveTradeWS ({newTrade, delay}) while keeping sell direction/fees/limits marked not runtime-verified.",
+      "Updated GetNewTradeDataWS and GetBestOfferTradeWS runtime status note (now runtime-response-verified in protocol/).",
+      "Eliminated Unknown blind spot on ConfirmExchangeWS (now explicitly StateChanging / high_risk_financial).",
+      "Explicitly recorded reversibility and non-retry-safe idempotency posture for all 7 trading/exchange controllers.",
+      "Codified 7 mandatory preconditions before any future mutating marketplace wrapper is implemented."
+    ],
+    "mandatory_preconditions": [
+      "Runtime-verified request/response semantics in a controlled, authorized environment (including direction, fees, limits, and full error payloads).",
+      "Explicit user confirmation token plus a mandatory dry_run / confirm two-step workflow.",
+      "Safety Policy v2 gating: allow_financial_writes=True AND explicit per-controller membership in WritePolicyConfig.allowed_controllers (disabled by default).",
+      "Duplicate-submit protection: protocol idempotency key if supported, otherwise a local dedupe lock with a recent-submit cache (never auto-retry).",
+      "Structured, redacted audit logging via WritePolicyConfig.audit_hook (request summary, response status, timestamp, non-secret session fingerprint).",
+      "Explicit error taxonomy covering validation, auth, RPC failure, timeout, rate limit, insufficient balance, slippage, and concurrent modification.",
+      "Rollback and compensation awareness: do not assume automatic reversibility; handle partial fills, stale exchangeData snapshots, and non-atomic failures explicitly."
+    ]
+  },
+  "tier_policies": {
+    "high_risk_financial": {
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ],
+      "summary": "Marketplace trades, P2P exchanges, wallet/VIP purchases, item destruction/crafting, shop slot mutations, and randomized spending (SpinWheelWS). Disabled by default and never enabled by tier flag alone."
+    },
+    "gameplay_and_progression": {
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ],
+      "summary": "Active gameplay inputs, arena/duel/lobby mutations, quests, equipment/talents/NFT loadouts, haunted event actions, and chat/social moderation actions (including SendMessageWS, which remains SafetyClass.Sensitive)."
+    },
+    "low_risk_state": {
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ],
+      "summary": "Favorites, read/viewed markers, UI preferences, storage/recap updates, promo/view telemetry, queue/watch toggles, and guide voting. Only the 9 idempotent preference/marker controllers are marked retry_safe=True."
+    },
+    "sensitive_account": {
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ],
+      "summary": "Authentication, 2FA, profile updates, auth codes, social account linking, session termination, password resets, invoices, withdrawals, and anti-cheat state verification. (Note: SignInWS and User2faWS exist solely on the dedicated auth path.)"
+    },
+    "permanently_forbidden": {
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ],
+      "summary": "All 48 Administrative/moderation controllers plus DeleteAccountWS (49 total). Hard-denied unconditionally under Safety Policy v2."
+    }
+  },
+  "side_effect_caution_reads": [
+    {
+      "controller": "CheckArenaFinishedWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "SessionScoped",
+      "risk_tier": "side_effect_caution",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "request_kind": "object",
+      "request_fields": [
+        "arenaId"
+      ],
+      "flags": {
+        "skipRateLimit": true,
+        "limitedFunctionality": true,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "static_evidence": "assets/index-1064.js@529700 (skipRateLimit=True, limitedFunctionality=True)",
+      "reason": "Called alongside FinishArenaWS when gameNumber >= r.games; may trigger arena completion state or UI settlement.",
+      "policy": "Do not auto-invoke during live read-only sweeps; requires explicit caution review before enabling."
+    },
+    {
+      "controller": "CheckChampRewardWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "PublicReadOnly",
+      "risk_tier": "side_effect_caution",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "request_kind": "null",
+      "request_fields": [],
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "static_evidence": "assets/index-1064.js@803440 (ChampRewardDialog)",
+      "reason": "Callback receives {reward} and opens ChampRewardDialog; may alter unclaimed championship reward state.",
+      "policy": "Do not auto-invoke during live read-only sweeps; treat as side_effect_caution."
+    },
+    {
+      "controller": "CheckEventCompensationWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "SessionScoped",
+      "risk_tier": "side_effect_caution",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "request_kind": "null",
+      "request_fields": [],
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "static_evidence": "assets/index-1064.js@488796 (EventCompensationDialog)",
+      "reason": "Callback receives {comp} and opens EventCompensationDialog; server may mark compensation checked/issued.",
+      "policy": "Do not auto-invoke during live read-only sweeps; treat as side_effect_caution."
+    },
+    {
+      "controller": "CheckPvpSeasonRewardWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "SessionScoped",
+      "risk_tier": "side_effect_caution",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "request_kind": "null",
+      "request_fields": [],
+      "flags": {
+        "skipRateLimit": true,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "static_evidence": "assets/index-1064.js@510232 (PvpSeasonRewardDialog, skipRateLimit=True)",
+      "reason": "Callback receives {pvpSeasonReward, operation} and opens PvpSeasonRewardDialog; may finalize reward issuance.",
+      "policy": "Do not auto-invoke during live read-only sweeps; treat as side_effect_caution."
+    },
+    {
+      "controller": "CheckSeasonRewardWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "PublicReadOnly",
+      "risk_tier": "side_effect_caution",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "request_kind": "null",
+      "request_fields": [],
+      "flags": {
+        "skipRateLimit": true,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "static_evidence": "assets/index-1064.js@913564 (SeasonRewardDialog, skipRateLimit=True)",
+      "reason": "Callback receives {operation} and opens SeasonRewardDialog; may mark or issue season reward state.",
+      "policy": "Do not auto-invoke during live read-only sweeps; treat as side_effect_caution."
+    }
+  ],
+  "caution_flag_reads": [
+    {
+      "controller": "GetTradeDetailDataWS",
+      "sdk_parameter": "visit",
+      "protocol_field": "tradeDetailVisit",
+      "safe_default": false,
+      "caution_value": true,
+      "static_evidence": "assets/index-1064.js@276909 (tradeDetailVisit:!0 on detail view) vs @279779 (tradeDetailVisit:!1 on buy dialog)",
+      "reason": "Setting tradeDetailVisit=True may increment backend view counters or mark the listing as visited; default to False for read-only inspection.",
+      "policy": "Keep default visit=False in read-only SDK wrappers."
+    },
+    {
+      "controller": "GetNftWS",
+      "sdk_parameter": "isUpdate",
+      "protocol_field": "isUpdate",
+      "safe_default": false,
+      "caution_value": true,
+      "static_evidence": "assets/index-1064.js@1090475 (r70(!1) default; r20 updates tokens when isUpdate is truthy)",
+      "reason": "Setting isUpdate=True triggers token refresh/update handling and may mutate backend cached NFT token state.",
+      "policy": "Keep default isUpdate=False in read-only SDK wrappers."
+    }
+  ],
+  "controllers": [
+    {
+      "controller": "ActualiseQueueWS",
+      "role": "watcher",
+      "category": "spectator_and_queue",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "event-subscription",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@154499",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": true,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "AdminAddChatBanWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@740305",
+      "request_kind": "object",
+      "request_fields": [
+        "comment",
+        "period",
+        "pmBan",
+        "resetUsername",
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminAddChatIpBanWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@578578",
+      "request_kind": "object",
+      "request_fields": [
+        "ip"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminAddPremiumWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@750041",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminAddRoyaleIpWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@992226",
+      "request_kind": "object",
+      "request_fields": [
+        "ip"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminAddWebsiteIpBanWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@578373",
+      "request_kind": "object",
+      "request_fields": [
+        "ip"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminCancelAccountDeletionWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@749841",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminCancelExchangesWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@750137",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminClearAntiCheatLogWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@775459",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminDeleteGameWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@1016611",
+      "request_kind": "object",
+      "request_fields": [
+        "gameId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminDeleteRoyaleIpWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@992417",
+      "request_kind": "object",
+      "request_fields": [
+        "ip"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminExchangeBanWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@743992",
+      "request_kind": "object",
+      "request_fields": [
+        "comment",
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminExchangeUnbanWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@743893",
+      "request_kind": "object",
+      "request_fields": [
+        "comment",
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminGetAntiCheatLogWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@775562",
+      "request_kind": "object",
+      "request_fields": [
+        "logId",
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminGetChatBansWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@740401",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminGetDataWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@749948",
+      "request_kind": "object",
+      "request_fields": [
+        "sessionsLimit",
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminGetDeviceDataWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@974901",
+      "request_kind": "object",
+      "request_fields": [
+        "deviceId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminGetEloDataWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@360666",
+      "request_kind": "object",
+      "request_fields": [
+        "period"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminGetIpDataWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@578777",
+      "request_kind": "object",
+      "request_fields": [
+        "ip"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminGetMarketLogWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@784467",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminGetParametersWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@770982",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminGetRoyaleIpsWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@992323",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminGetSameDevicesWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@772841",
+      "request_kind": "object",
+      "request_fields": [
+        "userId",
+        "yearLimit"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminGetSameIpsWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "index-1089.js@779403",
+      "request_kind": "object",
+      "request_fields": [
+        "countOnly",
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminGetTalentStatsWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@986706",
+      "request_kind": "object",
+      "request_fields": [
+        "expFrom",
+        "expTo"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminGetTeamMembersWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@911419",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminGetUsernameChangelogsWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@785883",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminMakePaymentWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@945255",
+      "request_kind": "object",
+      "request_fields": [
+        "invoiceId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminMakeTransferWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "partial",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@960756",
+      "request_kind": "expression",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminMarketBanWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@745970",
+      "request_kind": "object",
+      "request_fields": [
+        "comment",
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminMarketUnbanWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@745873",
+      "request_kind": "object",
+      "request_fields": [
+        "comment",
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminRejectWithdrawalWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@994594",
+      "request_kind": "object",
+      "request_fields": [
+        "id"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminRemoveChatIpBanWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@578676",
+      "request_kind": "object",
+      "request_fields": [
+        "ip"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminRemoveShadowWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@750535",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminRemoveWebsiteIpBanWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@578474",
+      "request_kind": "object",
+      "request_fields": [
+        "ip"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminReportWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@586605",
+      "request_kind": "object",
+      "request_fields": [
+        "banIp",
+        "comment",
+        "gameId",
+        "userIds"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminResetLoginMethodsWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@750337",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminResetPasswordWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@750238",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminResetPublicInfoWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@785782",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminResetTalentsWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@749743",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminResetUsernameWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@785990",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminSetParameterWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "partial",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@771077",
+      "request_kind": "expression",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminSetShadowWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@750440",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminSuccessWithdrawalWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@994367",
+      "request_kind": "object",
+      "request_fields": [
+        "id"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AdminUndoDisenchantWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@1002998",
+      "request_kind": "object",
+      "request_fields": [
+        "talentId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "AprilBanWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@431644",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "BlockUserWS",
+      "role": "chat",
+      "category": "chat",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@431733",
+      "request_kind": "object",
+      "request_fields": [
+        "blockedId"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "BoostItemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@233531",
+      "request_kind": "object",
+      "request_fields": [
+        "isUnlimited",
+        "itemType"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "BurnItemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@253843",
+      "request_kind": "object",
+      "request_fields": [
+        "itemType"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "BuyEssenceWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@387538",
+      "request_kind": "object",
+      "request_fields": [
+        "amount"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "BuyEventShopSlotWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@229458",
+      "request_kind": "object",
+      "request_fields": [
+        "amount",
+        "slotId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "BuyGameHintWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@1139506",
+      "request_kind": "object",
+      "request_fields": [
+        "gameId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": true,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "BuyStoreSlotWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@240578",
+      "request_kind": "object",
+      "request_fields": [
+        "perfectItemType",
+        "slotId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "BuyTalentCoinsWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@381308",
+      "request_kind": "object",
+      "request_fields": [
+        "amount"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "BuyTalentSlotWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@379281",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "BuyTradeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@268950",
+      "request_kind": "object",
+      "request_fields": [
+        "amount",
+        "bestOffer",
+        "expectedPrice",
+        "tradeId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended",
+        "trading_preconditions_7_gates"
+      ]
+    },
+    {
+      "controller": "CancelExchangeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@264166",
+      "request_kind": "object",
+      "request_fields": [
+        "exchangeId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "partially_reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended",
+        "trading_preconditions_7_gates"
+      ]
+    },
+    {
+      "controller": "CancelTradeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@256529",
+      "request_kind": "object",
+      "request_fields": [
+        "tradeId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "partially_reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended",
+        "trading_preconditions_7_gates"
+      ]
+    },
+    {
+      "controller": "CancelWatchWS",
+      "role": "watcher",
+      "category": "spectator_and_queue",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@729831",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "CancelWithdrawalWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@994270",
+      "request_kind": "object",
+      "request_fields": [
+        "id"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "partially_reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "ChangeEventShopGemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "Unknown",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@233235",
+      "request_kind": "object",
+      "request_fields": [
+        "mod",
+        "slotId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ChangeEventShopPropertyWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "Unknown",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@233334",
+      "request_kind": "object",
+      "request_fields": [
+        "mod",
+        "slotId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ChangeHiddenModeWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@1156313",
+      "request_kind": "object",
+      "request_fields": [
+        "hidden"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "ChangeLobbyWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "Unknown",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@829295",
+      "request_kind": "object",
+      "request_fields": [
+        "champId",
+        "champSlot",
+        "code",
+        "state"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "partially_reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ChangeShopGemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "Unknown",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@650194",
+      "request_kind": "object",
+      "request_fields": [
+        "mod",
+        "slotId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ChangeShopPropertyWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "Unknown",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@650095",
+      "request_kind": "object",
+      "request_fields": [
+        "mod",
+        "slotId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ChangeSpecialOfferProductWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "Unknown",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@641288",
+      "request_kind": "object",
+      "request_fields": [
+        "product",
+        "specialOfferId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "CheckPaidInvoiceWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@955981",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "CheckPasswordResetHashWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@870463",
+      "request_kind": "object",
+      "request_fields": [
+        "hash"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": true
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "CloseChannelWS",
+      "role": "chat",
+      "category": "chat",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@450937",
+      "request_kind": "object",
+      "request_fields": [
+        "channelId"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "CollectDailyLoginRewardWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@555397",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "CollectQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@555201",
+      "request_kind": "object",
+      "request_fields": [
+        "questId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "CollectSentFriendQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@555294",
+      "request_kind": "object",
+      "request_fields": [
+        "friendQuestId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "CollectTradeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@284142",
+      "request_kind": "object",
+      "request_fields": [
+        "tradeId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended",
+        "trading_preconditions_7_gates"
+      ]
+    },
+    {
+      "controller": "ConfirmExchangeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "Unknown",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@847577",
+      "request_kind": "object",
+      "request_fields": [
+        "exchangeData"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended",
+        "trading_preconditions_7_gates"
+      ]
+    },
+    {
+      "controller": "CreateChannelWS",
+      "role": "chat",
+      "category": "chat",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@431554",
+      "request_kind": "object",
+      "request_fields": [
+        "withUserId"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "partially_reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "CreateInvoiceWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@604577",
+      "request_kind": "object",
+      "request_fields": [
+        "coins",
+        "currency",
+        "isDiscount",
+        "itemAmount",
+        "itemType",
+        "lang",
+        "paymentMethod",
+        "product",
+        "productName",
+        "slotId",
+        "specialOfferId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "CreateLobbyWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "partial",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@171284",
+      "request_kind": "expression",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "partially_reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "CreateWithdrawalWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@980039",
+      "request_kind": "object",
+      "request_fields": [
+        "amountStr",
+        "email",
+        "wallet"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": true
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "DeleteAccountWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@873161",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "DeleteFriendQuestWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "Unknown",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@555027",
+      "request_kind": "object",
+      "request_fields": [
+        "questId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "DisassembleItemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@237379",
+      "request_kind": "object",
+      "request_fields": [
+        "itemType"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "DisenchantCustomTalentWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@373001",
+      "request_kind": "object",
+      "request_fields": [
+        "talentId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "DowngradeQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "Unknown",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@555497",
+      "request_kind": "object",
+      "request_fields": [
+        "questId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "EnterGameWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@714530",
+      "request_kind": "object",
+      "request_fields": [
+        "gameId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": true,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "partially_reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "EquipItemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@469185",
+      "request_kind": "object",
+      "request_fields": [
+        "itemType"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ExchangeTalentCoinWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@404986",
+      "request_kind": "object",
+      "request_fields": [
+        "isHp"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "FinishArenaWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@529608",
+      "request_kind": "object",
+      "request_fields": [
+        "arenaId",
+        "goToArenaPage"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "GameClickWS",
+      "role": "game",
+      "category": "gameplay",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "Unknown",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "partial",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@1209824",
+      "request_kind": "expression",
+      "request_fields": [],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "partially_reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "GenerateCustomTalentWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@384494",
+      "request_kind": "object",
+      "request_fields": [
+        "resourceType"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "GenerateTokenWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@921456",
+      "request_kind": "object",
+      "request_fields": [
+        "questId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "GetAuthCodeWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@365489",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "GetInvoiceDetailDataWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@945352",
+      "request_kind": "object",
+      "request_fields": [
+        "hash"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": true
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "GetInvoicesWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@951457",
+      "request_kind": "object",
+      "request_fields": [
+        "userId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "GetSocialAccountsWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@874595",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "GetWithdrawalDetailDataWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@994470",
+      "request_kind": "object",
+      "request_fields": [
+        "hash"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": true
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "JoinGameWS",
+      "role": "game",
+      "category": "gameplay",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@726212",
+      "request_kind": "object",
+      "request_fields": [
+        "c",
+        "g",
+        "h",
+        "u"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "partially_reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "JoinQueueWS",
+      "role": "watcher",
+      "category": "spectator_and_queue",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "event-subscription",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@145895",
+      "request_kind": "object",
+      "request_fields": [
+        "lobbyCode",
+        "mode",
+        "server"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "LeaveGameWS",
+      "role": "game",
+      "category": "gameplay",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@730037",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "LeaveHauntedGameWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@834598",
+      "request_kind": "object",
+      "request_fields": [
+        "champId",
+        "id"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "LeaveQueueWS",
+      "role": "watcher",
+      "category": "spectator_and_queue",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "event-subscription",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@154610",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "MakeVipPurchaseWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "Unknown",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@644368",
+      "request_kind": "object",
+      "request_fields": [
+        "coins",
+        "isDiscount",
+        "itemAmount",
+        "itemType",
+        "slotId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "MarkMessageWS",
+      "role": "chat",
+      "category": "chat",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@431466",
+      "request_kind": "object",
+      "request_fields": [
+        "channelId",
+        "id",
+        "mark"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": true,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "NewGameWS",
+      "role": "game",
+      "category": "gameplay",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "Unknown",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "partial",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@726128",
+      "request_kind": "expression",
+      "request_fields": [],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "partially_reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ObserveDuelWS",
+      "role": "game",
+      "category": "gameplay",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@540303",
+      "request_kind": "object",
+      "request_fields": [
+        "d",
+        "fi",
+        "u"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ParticipateInGlobalQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@554818",
+      "request_kind": "object",
+      "request_fields": [
+        "globalQuestId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "PayWithWalletWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@945161",
+      "request_kind": "object",
+      "request_fields": [
+        "invoiceId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "QuitDuelWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@151552",
+      "request_kind": "object",
+      "request_fields": [
+        "duelId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "RefreshStoreSlotsWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@243011",
+      "request_kind": "object",
+      "request_fields": [
+        "expectedPrice"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "RemoveMessageWS",
+      "role": "chat",
+      "category": "chat",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@431284",
+      "request_kind": "object",
+      "request_fields": [
+        "id"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ReplaceClubQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@923429",
+      "request_kind": "object",
+      "request_fields": [
+        "questId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ReplaceQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@554725",
+      "request_kind": "object",
+      "request_fields": [
+        "questId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ReportChatAbuseWS",
+      "role": "chat",
+      "category": "chat",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@431374",
+      "request_kind": "object",
+      "request_fields": [
+        "messageId"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ReportFailWS",
+      "role": "game",
+      "category": "gameplay",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@725207",
+      "request_kind": "object",
+      "request_fields": [
+        "g"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ReportGameAbuseWS",
+      "role": "main",
+      "category": "moderation_and_admin",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@1143719",
+      "request_kind": "object",
+      "request_fields": [
+        "gameId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "ReportUserAbuseWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@847673",
+      "request_kind": "object",
+      "request_fields": [
+        "abusedId",
+        "exchangeId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "RequestHintWS",
+      "role": "game",
+      "category": "gameplay",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@716208",
+      "request_kind": "object",
+      "request_fields": [
+        "g",
+        "ip",
+        "ph",
+        "pi",
+        "po",
+        "tb",
+        "tp"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ResetTalentsWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@371109",
+      "request_kind": "object",
+      "request_fields": [
+        "expectedPrice"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "SaveCustomTalentsWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@395703",
+      "request_kind": "object",
+      "request_fields": [
+        "newCt"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "SaveExchangeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@847769",
+      "request_kind": "object",
+      "request_fields": [
+        "buyerCoins",
+        "buyerId",
+        "buyerItems",
+        "exchangeId",
+        "sellerCoins",
+        "sellerItems"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "partially_reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended",
+        "trading_preconditions_7_gates"
+      ]
+    },
+    {
+      "controller": "SaveNftWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@1089993",
+      "request_kind": "object",
+      "request_fields": [
+        "colors",
+        "flags",
+        "sizeX",
+        "sizeY"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "SaveTalentsWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@371017",
+      "request_kind": "object",
+      "request_fields": [
+        "newTalents"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "SaveTradeWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@256439",
+      "request_kind": "object",
+      "request_fields": [
+        "amount",
+        "itemType",
+        "price"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "partially_reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended",
+        "trading_preconditions_7_gates"
+      ]
+    },
+    {
+      "controller": "SendFriendQuestWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@549449",
+      "request_kind": "object",
+      "request_fields": [
+        "friendId",
+        "friendQuestIds"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "SendMessageWS",
+      "role": "chat",
+      "category": "chat",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@459487",
+      "request_kind": "object",
+      "request_fields": [
+        "channelId",
+        "text"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": true
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended",
+        "sensitive_class_review"
+      ]
+    },
+    {
+      "controller": "SendPasswordResetEmailWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "partial",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@865670",
+      "request_kind": "expression",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": true
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "SetChannelFavoriteWS",
+      "role": "chat",
+      "category": "chat",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@444669",
+      "request_kind": "object",
+      "request_fields": [
+        "channelId",
+        "isFavorite"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": true,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "SetExchangesAsViewedWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@264069",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": true,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "SetFriendFavoriteWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@549545",
+      "request_kind": "object",
+      "request_fields": [
+        "friendId",
+        "isFavorite"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": true,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "SignInWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "partial",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@795145",
+      "request_kind": "expression",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": true,
+        "sensitiveRequest": true
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "SpinWheelWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@514232",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "StartArenaWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@523966",
+      "request_kind": "object",
+      "request_fields": [
+        "arenaType",
+        "betaTest",
+        "colorBlindness",
+        "isRoyale",
+        "mode",
+        "standardSkin"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "partially_reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "StartHauntedFortuneWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@834401",
+      "request_kind": "object",
+      "request_fields": [
+        "champId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "StartWatchWS",
+      "role": "watcher",
+      "category": "spectator_and_queue",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@729737",
+      "request_kind": "object",
+      "request_fields": [
+        "playerId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "TerminateSessionWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "partial",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@768658",
+      "request_kind": "expression",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": true,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "ToggleHintWS",
+      "role": "game",
+      "category": "gameplay",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@716296",
+      "request_kind": "object",
+      "request_fields": [
+        "g",
+        "t"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "ToggleStoreLockWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@469275",
+      "request_kind": "object",
+      "request_fields": [
+        "slotId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "TrackPromoWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@717255",
+      "request_kind": "object",
+      "request_fields": [
+        "action",
+        "country",
+        "promoId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": true,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "TrackViewWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@109930",
+      "request_kind": "object",
+      "request_fields": [
+        "id",
+        "type"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": true,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "UnblockUserWS",
+      "role": "chat",
+      "category": "chat",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@431196",
+      "request_kind": "object",
+      "request_fields": [
+        "unblockedId"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "UnequipItemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@469464",
+      "request_kind": "object",
+      "request_fields": [
+        "eqType"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "gameplay_and_progression",
+      "reversibility": "reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_gameplay_and_progression=True",
+        "no_auto_retry",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "UnlinkSocialAccountWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@874689",
+      "request_kind": "object",
+      "request_fields": [
+        "id"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "UpdateAllowFriendQuestsWS",
+      "role": "main",
+      "category": "competitive_and_events",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@554923",
+      "request_kind": "object",
+      "request_fields": [
+        "allowFriendQuests"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": true,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "UpdateProfileWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@366575",
+      "request_kind": "object",
+      "request_fields": [
+        "data"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": true
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "partially_reversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "UpdateRecapWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@492334",
+      "request_kind": "object",
+      "request_fields": [
+        "userId",
+        "year"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": true,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "UpdateUserStorageWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@449453",
+      "request_kind": "object",
+      "request_fields": [
+        "storage"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": true,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "UpgradeCustomTalentWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@376092",
+      "request_kind": "object",
+      "request_fields": [
+        "talentId"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "UpgradeItemWS",
+      "role": "main",
+      "category": "economy_and_payments",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@244406",
+      "request_kind": "object",
+      "request_fields": [
+        "itemType",
+        "propToUpgrade"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "high_risk_financial",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "unexposed_gated_allowlist_only",
+      "required_gates": [
+        "WritePolicyConfig.allow_financial_writes=True",
+        "WritePolicyConfig.allowed_controllers explicit controller name",
+        "no_auto_retry",
+        "dry_run_and_confirm_recommended",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "UseAuthCodeWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "partial",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@1229532",
+      "request_kind": "expression",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": true,
+        "sensitiveRequest": true
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "UsePasswordResetHashWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "partial",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@870586",
+      "request_kind": "expression",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": true
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "irreversible",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "User2faWS",
+      "role": "main",
+      "category": "auth_and_account",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@795269",
+      "request_kind": "object",
+      "request_fields": [
+        "action"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": true,
+        "sensitiveRequest": true
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "VerifyGameStateWS",
+      "role": "main",
+      "category": "profiles_and_leaderboards",
+      "safety_class": "Sensitive",
+      "previous_safety_class": "Sensitive",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@1099547",
+      "request_kind": "object",
+      "request_fields": [
+        "cellClass",
+        "expectedClass",
+        "gameId",
+        "html",
+        "trust",
+        "type",
+        "x",
+        "y"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": true
+      },
+      "risk_tier": "sensitive_account",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "restricted_auth_and_billing_boundary",
+      "required_gates": [
+        "explicit_security_boundary",
+        "no_auto_retry",
+        "secret_redaction",
+        "never_expose_as_default_write_tool"
+      ]
+    },
+    {
+      "controller": "VerifyGmWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "Administrative",
+      "previous_safety_class": "Administrative",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@1207917",
+      "request_kind": "null",
+      "request_fields": [],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": true,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "permanently_forbidden",
+      "reversibility": "unknown",
+      "retry_safe": false,
+      "recommended_sdk_status": "permanently_blocked",
+      "required_gates": [
+        "hard_denied_in_write_policy",
+        "not_overridable_by_allow_unsafe",
+        "not_overridable_by_allowed_controllers"
+      ]
+    },
+    {
+      "controller": "ViewChannelWS",
+      "role": "chat",
+      "category": "chat",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "fire-and-forget",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@459942",
+      "request_kind": "object",
+      "request_fields": [
+        "channelId"
+      ],
+      "associated_event": "SkipEvent|None",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": true,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    },
+    {
+      "controller": "VoteGuideWS",
+      "role": "main",
+      "category": "general",
+      "safety_class": "StateChanging",
+      "previous_safety_class": "StateChanging",
+      "communication_class": "request-response",
+      "mapping_completeness": "complete",
+      "runtime_status": "static-only",
+      "source_location": "assets/index-1064.js@346982",
+      "request_kind": "object",
+      "request_fields": [
+        "guideId",
+        "vote"
+      ],
+      "associated_event": "ApiEvent",
+      "flags": {
+        "skipRateLimit": false,
+        "limitedFunctionality": false,
+        "closesSession": false,
+        "sensitiveRequest": false
+      },
+      "risk_tier": "low_risk_state",
+      "reversibility": "reversible",
+      "retry_safe": true,
+      "recommended_sdk_status": "unexposed_opt_in_tier",
+      "required_gates": [
+        "WritePolicyConfig.allow_low_risk_state=True",
+        "audit_hook_recommended"
+      ]
+    }
+  ]
+}

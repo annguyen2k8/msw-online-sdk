@@ -13,18 +13,18 @@
 Updated `_find_sdk_controllers()` in [build_evidence_registry.py](../../scripts/build_evidence_registry.py) to scan only real RPC wrapper modules (`src/minesweeper_sdk/client.py`, `src/minesweeper_sdk/domains/*.py`, `src/minesweeper_sdk/auth/*.py`) with both single- and double-quote matching. Added `pipeline_files` via `_find_pipeline_referenced_controllers()` for passive references in `evidence_pipeline/` and `profile_integration.py`.
 
 - Resolved 3 drifted M19 controllers (`FetchUserWorthTableWS`, `FetchUserResultMyTableWS`, `FetchUserResultNewsTableWS`): now correctly marked `sdk_implemented=true` and `IMPLEMENTED` in [COVERAGE_MATRIX.md](../../discovery/COVERAGE_MATRIX.md).
-- Reconciled summary counts: `sdk_implemented=94`, `LIVE_VERIFIED=73` (`capture_available=69`), `IMPLEMENTED=21`, `SCHEMA_KNOWN=18`, `BLOCKED=126`, `UNSUPPORTED=16`, `mock_verified=108`.
+- Reconciled summary counts: `sdk_implemented=98`, `LIVE_VERIFIED=74` (`capture_available=70`), `IMPLEMENTED=24`, `SCHEMA_KNOWN=18`, `BLOCKED=138`, `UNSUPPORTED=0`, `mock_verified=132`.
 
 ## 2. Controller Breakdown (250 Total, Build 1064)
 
 | SafetyClass | Total | SDK Implemented | Live Verified | Capture Saved |
 | :--- | ---: | ---: | ---: | ---: |
-| `PublicReadOnly` | 76 | 76 | 59 | 55 |
-| `SessionScoped` | 19 | 16 | 14 | 14 |
-| `StateChanging` | 74 | 0 | 0 | 0 |
+| `PublicReadOnly` | 78 | 78 | 59 | 55 |
+| `SessionScoped` | 21 | 18 | 15 | 15 |
+| `StateChanging` | 86 | 0 | 0 | 0 |
 | `Sensitive` | 21 | 2 | 0 | 0 |
 | `Administrative` | 48 | 0 | 0 | 0 |
-| `Unknown` | 16 | 0 | 0 | 0 |
+| `Unknown` | 0 | 0 | 0 | 0 |
 
 - **By role**: `chat`=13, `game`=9, `hint`=3, `main`=224, `watcher`=5
 - **By communication class**: `event-subscription`=3, `fire-and-forget`=22, `request-response`=229
@@ -64,11 +64,12 @@ Updated `_find_sdk_controllers()` in [build_evidence_registry.py](../../scripts/
 
 ## 5. Wrapped `static-only` Controllers (28 Total) & Capture Gaps
 
-- **4/73** `LIVE_VERIFIED` controllers currently lack saved redacted captures in `evidence/LIVE_VERIFIED/`.
-- **21** SDK-wrapped controllers remain `static-only`:
+- **4/74** `LIVE_VERIFIED` controllers currently lack saved redacted captures in `evidence/LIVE_VERIFIED/`.
+- **24** SDK-wrapped controllers remain `static-only`:
 
 | Controller | Safety | Role | Verification Bucket | Notes |
 | :--- | :--- | :--- | :--- | :--- |
+| `AnalyseBoardWS` | `PublicReadOnly` | `hint` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `CheckChampRewardWS` | `PublicReadOnly` | `main` | `side_effect_caution` | Opens reward dialog; skip live auto-invoke until confirmed read-only. |
 | `CheckSeasonRewardWS` | `PublicReadOnly` | `main` | `side_effect_caution` | Callback receives {operation}; skip live auto-invoke until confirmed read-only. |
 | `FetchChatMessageTableWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
@@ -87,8 +88,10 @@ Updated `_find_sdk_controllers()` in [build_evidence_registry.py](../../scripts/
 | `GetRecapWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetWatchersWS` | `PublicReadOnly` | `game` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `GetWorthGraphDataWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
+| `InitChatWS` | `SessionScoped` | `chat` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `LoadMoreWS` | `SessionScoped` | `chat` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `SignInWS` | `Sensitive` | `main` | `auth_mutating_excluded` | Excluded from read-only verification. |
+| `SyncLobbyStateWS` | `PublicReadOnly` | `main` | `public_or_guest_eligible` | Safe read-only candidate for Phase 2 live capture. |
 | `User2faWS` | `Sensitive` | `main` | `auth_mutating_excluded` | Excluded from read-only verification. |
 
 ## 6. Audit of 16 `Unknown` Safety Controllers
@@ -97,22 +100,6 @@ Static inspection of `assets/index-1064.js` shows 4 read/bootstrap/sync candidat
 
 | Controller | Role | Bucket | Reclassification Candidate | Fields | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `AnalyseBoardWS` | `hint` | `read_bootstrap_sync_candidate` | `PublicReadOnly/SessionScoped` | `gameId` | Hint-role board analyzer request; does not mutate game state. |
-| `ChangeEventShopGemWS` | `main` | `state_changing_or_financial` | `StateChanging` | `slotId, mod` | Event shop slot mutation. |
-| `ChangeEventShopPropertyWS` | `main` | `state_changing_or_financial` | `StateChanging` | `slotId, mod` | Event shop slot mutation. |
-| `ChangeLobbyWS` | `main` | `state_changing_or_financial` | `StateChanging` | `code, champId, champSlot` | Modifies championship lobby assignment. |
-| `ChangeShopGemWS` | `main` | `state_changing_or_financial` | `StateChanging` | `slotId, mod` | Shop slot mutation. |
-| `ChangeShopPropertyWS` | `main` | `state_changing_or_financial` | `StateChanging` | `slotId, mod` | Shop slot mutation. |
-| `ChangeSpecialOfferProductWS` | `main` | `state_changing_or_financial` | `StateChanging` | `specialOfferId, product` | Special offer product mutation. |
-| `ConfirmExchangeWS` | `main` | `state_changing_or_financial` | `StateChanging` | `exchangeData` | High-risk financial mutation; Unknown only because prefix 'Confirm' is absent from loader heuristics. |
-| `DeleteFriendQuestWS` | `main` | `state_changing_or_financial` | `StateChanging` | `questId` | Deletes a friend quest. |
-| `DowngradeQuestWS` | `main` | `state_changing_or_financial` | `StateChanging` | `questId` | Downgrades a quest tier. |
-| `GameClickWS` | `game` | `state_changing_or_financial` | `StateChanging` | `expression` | role=game fire-and-forget; submits board click. |
-| `InitBillingWS` | `main` | `read_bootstrap_sync_candidate` | `SessionScoped` | `-` | Billing dialog bootstrap read; null request payload. Verify side-effects before wrapping. |
-| `InitChatWS` | `chat` | `read_bootstrap_sync_candidate` | `SessionScoped` | `generalChannels, needNotesChannel` | role=chat fire-and-forget bootstrap; server pushes InitChatEvent. |
-| `MakeVipPurchaseWS` | `main` | `state_changing_or_financial` | `StateChanging` | `coins, itemType, itemAmount, slotId, isDiscount` | High-risk VIP shop purchase mutation. |
-| `NewGameWS` | `game` | `state_changing_or_financial` | `StateChanging` | `expression` | role=game fire-and-forget; starts a new gameplay session. |
-| `SyncLobbyStateWS` | `main` | `read_bootstrap_sync_candidate` | `PublicReadOnly/SessionScoped` | `code` | skipRateLimit=True lobby state poll. |
 
 ## 7. Events & Protocol Audit (Phase 3 Inputs)
 

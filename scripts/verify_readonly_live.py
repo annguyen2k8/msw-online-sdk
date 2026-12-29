@@ -676,6 +676,14 @@ def build_probe_catalog() -> list[ProbeSpec]:
             required_sample="game_id",
             optional=True,
         ),
+        # M34 reclassified read/bootstrap probes
+        ProbeSpec("InitBillingWS", lambda _s, _d, _y: None, requires_auth=True, optional=True),
+        ProbeSpec(
+            "AnalyseBoardWS",
+            lambda s, _d, _y: {"gameId": s.game_id},
+            required_sample="game_id",
+            optional=True,
+        ),
         # Remaining static/public read-only probes
         ProbeSpec("GetShopDataWS", lambda _s, _d, _y: None),
         ProbeSpec("GetEventShopDataWS", lambda _s, _d, _y: None),

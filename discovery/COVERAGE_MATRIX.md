@@ -5,11 +5,11 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 ## Summary
 
 - **Total Controllers**: **254**
-- **LIVE_VERIFIED (`runtime_response_verified`)**: **73** (`69` with saved captures in `evidence/LIVE_VERIFIED/`, `4` verified in `protocol/controllers/*.json` without raw capture)
-- **IMPLEMENTED (SDK-wrapped, `static-only` protocol)**: **21**
+- **LIVE_VERIFIED (`runtime_response_verified`)**: **74** (`70` with saved captures in `evidence/LIVE_VERIFIED/`, `4` verified in `protocol/controllers/*.json` without raw capture)
+- **IMPLEMENTED (SDK-wrapped, `static-only` protocol)**: **24**
 - **SCHEMA_KNOWN (unwrapped safe or complete-schema)**: **18**
-- **BLOCKED (gated by `SafetyClass`)**: **126**
-- **UNSUPPORTED (`Unknown` safety class)**: **16**
+- **BLOCKED (gated by `SafetyClass`)**: **138**
+- **UNSUPPORTED (`Unknown` safety class)**: **0**
 
 | Controller | Category | Role | Safety | Request Schema | Response Schema | Classification | Priority | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -58,7 +58,7 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 | `AdminSetShadowWS` | moderation_and_admin | `main` | `Administrative` | `object` | `ApiEvent` | `BLOCKED` | P2 | Excluded by safety policy (Administrative) |
 | `AdminSuccessWithdrawalWS` | economy_and_payments | `main` | `Administrative` | `object` | `ApiEvent` | `BLOCKED` | P2 | Excluded by safety policy (Administrative) |
 | `AdminUndoDisenchantWS` | moderation_and_admin | `main` | `Administrative` | `object` | `ApiEvent` | `BLOCKED` | P2 | Excluded by safety policy (Administrative) |
-| `AnalyseBoardWS` | hints | `hint` | `Unknown` | `object` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
+| `AnalyseBoardWS` | hints | `hint` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `AprilBanWS` | moderation_and_admin | `main` | `Administrative` | `object` | `ApiEvent` | `BLOCKED` | P2 | Excluded by safety policy (Administrative) |
 | `BlockUserWS` | chat | `chat` | `StateChanging` | `object` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `BoostItemWS` | economy_and_payments | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
@@ -74,13 +74,13 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 | `CancelTradeWS` | economy_and_payments | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `CancelWatchWS` | spectator_and_queue | `watcher` | `StateChanging` | `null` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `CancelWithdrawalWS` | economy_and_payments | `main` | `Sensitive` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P2 | Sensitive RPC (gated behind allow_unsafe_controllers); static schema known |
-| `ChangeEventShopGemWS` | economy_and_payments | `main` | `Unknown` | `object` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
-| `ChangeEventShopPropertyWS` | economy_and_payments | `main` | `Unknown` | `object` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
+| `ChangeEventShopGemWS` | economy_and_payments | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
+| `ChangeEventShopPropertyWS` | economy_and_payments | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `ChangeHiddenModeWS` | moderation_and_admin | `main` | `Administrative` | `object` | `ApiEvent` | `BLOCKED` | P2 | Excluded by safety policy (Administrative) |
-| `ChangeLobbyWS` | competitive_and_events | `main` | `Unknown` | `object` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
-| `ChangeShopGemWS` | economy_and_payments | `main` | `Unknown` | `object` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
-| `ChangeShopPropertyWS` | economy_and_payments | `main` | `Unknown` | `object` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
-| `ChangeSpecialOfferProductWS` | general | `main` | `Unknown` | `object` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
+| `ChangeLobbyWS` | competitive_and_events | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
+| `ChangeShopGemWS` | economy_and_payments | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
+| `ChangeShopPropertyWS` | economy_and_payments | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
+| `ChangeSpecialOfferProductWS` | general | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `CheckActiveArenaWS` | competitive_and_events | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `CheckArenaFinishedWS` | competitive_and_events | `main` | `SessionScoped` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P1 | Safe SessionScoped RPC not yet wrapped in domain service |
 | `CheckChampRewardIssuedWS` | competitive_and_events | `main` | `PublicReadOnly` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
@@ -100,16 +100,16 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 | `CollectQuestWS` | competitive_and_events | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `CollectSentFriendQuestWS` | competitive_and_events | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `CollectTradeWS` | economy_and_payments | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
-| `ConfirmExchangeWS` | economy_and_payments | `main` | `Unknown` | `object` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
+| `ConfirmExchangeWS` | economy_and_payments | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `CreateChannelWS` | chat | `chat` | `StateChanging` | `object` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `CreateInvoiceWS` | economy_and_payments | `main` | `Sensitive` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P2 | Sensitive RPC (gated behind allow_unsafe_controllers); static schema known |
 | `CreateLobbyWS` | competitive_and_events | `main` | `StateChanging` | `expression` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `CreateWithdrawalWS` | economy_and_payments | `main` | `Sensitive` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P2 | Sensitive RPC (gated behind allow_unsafe_controllers); static schema known |
 | `DeleteAccountWS` | auth_and_account | `main` | `Sensitive` | `null` | `ApiEvent` | `SCHEMA_KNOWN` | P2 | Sensitive RPC (gated behind allow_unsafe_controllers); static schema known |
-| `DeleteFriendQuestWS` | auth_and_account | `main` | `Unknown` | `object` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
+| `DeleteFriendQuestWS` | auth_and_account | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `DisassembleItemWS` | economy_and_payments | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `DisenchantCustomTalentWS` | general | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
-| `DowngradeQuestWS` | competitive_and_events | `main` | `Unknown` | `object` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
+| `DowngradeQuestWS` | competitive_and_events | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `EnterGameWS` | general | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `EquipItemWS` | economy_and_payments | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `ExchangeTalentCoinWS` | economy_and_payments | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
@@ -129,7 +129,7 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 | `FetchUserStatTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `FetchUserWorthTableWS` | profiles_and_leaderboards | `main` | `PublicReadOnly` | `table_query_object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `FinishArenaWS` | competitive_and_events | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
-| `GameClickWS` | gameplay | `game` | `Unknown` | `expression` | `SkipEvent\|None` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
+| `GameClickWS` | gameplay | `game` | `StateChanging` | `expression` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `GenerateCustomTalentWS` | general | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `GenerateTokenWS` | general | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `GetActiveDuelWS` | competitive_and_events | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
@@ -203,17 +203,17 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 | `GetWinChanceWS` | hints | `hint` | `PublicReadOnly` | `object` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
 | `GetWithdrawalDetailDataWS` | economy_and_payments | `main` | `Sensitive` | `object` | `ApiEvent` | `SCHEMA_KNOWN` | P2 | Sensitive RPC (gated behind allow_unsafe_controllers); static schema known |
 | `GetWorthGraphDataWS` | general | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `InitBillingWS` | general | `main` | `Unknown` | `null` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
-| `InitChatWS` | chat | `chat` | `Unknown` | `object` | `SkipEvent\|None` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
+| `InitBillingWS` | general | `main` | `SessionScoped` | `null` | `ApiEvent` | `LIVE_VERIFIED` | P0 | Live capture & response verified in evidence/LIVE_VERIFIED/ |
+| `InitChatWS` | chat | `chat` | `SessionScoped` | `object` | `SkipEvent\|None` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `JoinGameWS` | gameplay | `game` | `StateChanging` | `object` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `JoinQueueWS` | spectator_and_queue | `watcher` | `StateChanging` | `object` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `LeaveGameWS` | gameplay | `game` | `StateChanging` | `null` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `LeaveHauntedGameWS` | general | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `LeaveQueueWS` | spectator_and_queue | `watcher` | `StateChanging` | `null` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `LoadMoreWS` | chat | `chat` | `SessionScoped` | `object` | `SkipEvent\|None` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
-| `MakeVipPurchaseWS` | general | `main` | `Unknown` | `object` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
+| `MakeVipPurchaseWS` | general | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `MarkMessageWS` | chat | `chat` | `StateChanging` | `object` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
-| `NewGameWS` | gameplay | `game` | `Unknown` | `expression` | `SkipEvent\|None` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
+| `NewGameWS` | gameplay | `game` | `StateChanging` | `expression` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `ObserveDuelWS` | gameplay | `game` | `StateChanging` | `object` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `ParticipateInGlobalQuestWS` | competitive_and_events | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `PayWithWalletWS` | economy_and_payments | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
@@ -245,7 +245,7 @@ Auto-generated from canonical `protocol/controllers/*.json` and `evidence/EVIDEN
 | `StartArenaWS` | competitive_and_events | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `StartHauntedFortuneWS` | profiles_and_leaderboards | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `StartWatchWS` | spectator_and_queue | `watcher` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
-| `SyncLobbyStateWS` | competitive_and_events | `main` | `Unknown` | `object` | `ApiEvent` | `UNSUPPORTED` | P2 | Excluded by safety policy (Unknown safety class) |
+| `SyncLobbyStateWS` | competitive_and_events | `main` | `PublicReadOnly` | `object` | `ApiEvent` | `IMPLEMENTED` | P0 | Wrapped in SDK (static-only protocol status; mock-verified) |
 | `TerminateSessionWS` | auth_and_account | `main` | `Sensitive` | `expression` | `ApiEvent` | `BLOCKED` | P2 | Sensitive RPC; gated behind allow_unsafe_controllers |
 | `ToggleHintWS` | gameplay | `game` | `StateChanging` | `object` | `SkipEvent\|None` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |
 | `ToggleStoreLockWS` | general | `main` | `StateChanging` | `object` | `ApiEvent` | `BLOCKED` | P2 | Mutating RPC; gated behind allow_state_changing |

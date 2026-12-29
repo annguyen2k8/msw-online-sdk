@@ -57,8 +57,8 @@
       "request-response": 229
     },
     "combined_runtime_verification": {
-      "runtime-response-verified": 73,
-      "static-only": 181
+      "runtime-response-verified": 74,
+      "static-only": 180
     },
     "artifacts": {
       "request_schemas": "protocol/REQUEST_SCHEMAS.json",

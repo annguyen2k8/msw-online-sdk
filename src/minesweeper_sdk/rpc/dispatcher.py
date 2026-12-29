@@ -8,6 +8,7 @@ from ..exceptions import RPCTimeoutError, UnsafeControllerError
 from ..models import RPCResponse, SafetyClass
 from ..schemas.validator import SchemaValidator
 from ..transport.websocket import SocketIOWebSocketTransport
+from ..write_policy import WritePolicyConfig, WriteRiskTier, evaluate_write_policy
 from .correlation import PendingRequestTracker, RequestIdAllocator
 from .registry import ControllerRegistry
 from .request import build_rpc_wire_payload
@@ -26,6 +27,7 @@ class RPCDispatcher:
         rate_limit_interval: float = 0.125,
         allow_state_changing: bool = False,
         allow_unsafe: bool = False,
+        write_policy: WritePolicyConfig | None = None,
     ) -> None:
         self._registry = registry
         self._validator = validator
@@ -34,6 +36,7 @@ class RPCDispatcher:
         self._rate_limit_interval = rate_limit_interval
         self._allow_state_changing = allow_state_changing
         self._allow_unsafe = allow_unsafe
+        self._write_policy = write_policy
 
         self._allocator = RequestIdAllocator()
         self.tracker = PendingRequestTracker()
@@ -80,8 +83,37 @@ class RPCDispatcher:
     ) -> RPCResponse | None:
         """Validate, rate-limit, send, and optionally await an RPC response."""
         meta = self._registry.get(controller)
-        self._check_safety(controller, meta.safety_class)
-        validated_params = self._validator.validate_request(meta, params)
+        if self._write_policy is not None:
+            decision = evaluate_write_policy(
+                meta,
+                self._write_policy,
+                allow_state_changing=self._allow_state_changing,
+                allow_unsafe=self._allow_unsafe,
+            )
+            if not decision.allowed:
+                raise UnsafeControllerError(decision.reason)
+            is_write_tier = decision.risk_tier not in (
+                WriteRiskTier.READ_ONLY,
+                WriteRiskTier.SIDE_EFFECT_CAUTION,
+            )
+            strict = bool(self._write_policy.strict_validation) if is_write_tier else False
+            validated_params = self._validator.validate_request(meta, params, strict=strict)
+            if is_write_tier:
+                if self._write_policy.audit_hook is not None:
+                    self._write_policy.audit_hook(
+                        {
+                            "controller": meta.controller,
+                            "role": meta.role,
+                            "risk_tier": decision.risk_tier.value,
+                            "dry_run": decision.dry_run,
+                            "param_keys": sorted(validated_params.keys()) if isinstance(validated_params, dict) else [],
+                        }
+                    )
+                if self._write_policy.dry_run:
+                    return None
+        else:
+            self._check_safety(controller, meta.safety_class)
+            validated_params = self._validator.validate_request(meta, params)
 
         if meta.role != "game" and not meta.skip_rate_limit and self._rate_limit_interval > 0:
             async with self._get_rate_lock(node):

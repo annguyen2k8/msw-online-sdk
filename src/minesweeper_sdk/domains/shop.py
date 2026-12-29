@@ -21,3 +21,8 @@ class ShopService:
         """Check active special offers via CheckSpecialOffersWS."""
         resp = await self._client.call_rpc("CheckSpecialOffersWS", None, timeout=timeout)
         return resp.payload if resp is not None else None
+
+    async def get_billing_init_data(self, *, timeout: float | None = None) -> dict[str, Any] | None:
+        """Fetch session-scoped billing initialization data via InitBillingWS."""
+        resp = await self._client.call_rpc("InitBillingWS", None, timeout=timeout)
+        return resp.payload if resp and isinstance(resp.payload, dict) else None

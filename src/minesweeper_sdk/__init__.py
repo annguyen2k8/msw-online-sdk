@@ -169,6 +169,13 @@ from .server_selection import (
     ServerSelector,
 )
 from .stats import compare_players, parse_player_statistics, parse_season_statistics
+from .write_policy import (
+    WritePolicyConfig,
+    WritePolicyDecision,
+    WriteRiskTier,
+    classify_write_risk,
+    evaluate_write_policy,
+)
 
 __all__ = [
     "BEST_SENTINEL",
@@ -293,17 +300,22 @@ __all__ = [
     "ValidationResult",
     "VerificationStatus",
     "WalletSummary",
+    "WritePolicyConfig",
+    "WritePolicyDecision",
+    "WriteRiskTier",
     "__version__",
     "build_contract_from_protocol_controller",
     "build_profile_schema_inventory",
     "build_schema_contract_from_fixture",
     "classify_inventory_item_category",
     "classify_inventory_item_id",
+    "classify_write_risk",
     "compare_fixture_to_decoders",
     "compare_players",
     "compare_schema_contracts",
     "decode_equipment_item_type",
     "discover_decoders",
+    "evaluate_write_policy",
     "import_fixture_file",
     "import_fixture_json",
     "integrate_profile_data",

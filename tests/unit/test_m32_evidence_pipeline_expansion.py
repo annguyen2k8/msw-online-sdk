@@ -57,7 +57,7 @@ def _fixture(endpoint: str, payload: dict[str, object], *, classification: str =
 def test_supported_endpoints_cover_profile_and_all_safe_readonly_controllers() -> None:
     assert len(PROFILE_SUPPORTED_ENDPOINTS) == 10
     assert PROFILE_SUPPORTED_ENDPOINTS <= SUPPORTED_ENDPOINTS
-    assert len(SUPPORTED_ENDPOINTS) == 95
+    assert len(SUPPORTED_ENDPOINTS) == 99
 
     controllers = SchemaLoader(_default_protocol_root()).load_controllers()
     safe_endpoints = {
@@ -120,7 +120,7 @@ def test_disallowed_endpoints_still_rejected_with_unsupported_endpoint(endpoint:
 
 def test_build_readonly_schema_inventory_covers_all_92_safe_controllers() -> None:
     inv = build_readonly_schema_inventory()
-    assert len(inv) == 95
+    assert len(inv) == 99
     assert set(inv.keys()) == SUPPORTED_ENDPOINTS
     for endpoint in _DISALLOWED_ENDPOINTS:
         assert endpoint not in inv
@@ -141,7 +141,7 @@ def test_build_readonly_schema_inventory_accepts_parent_repo_dir() -> None:
     inv_from_root = build_readonly_schema_inventory(protocol_root=repo_root)
     inv_from_ctrl = build_readonly_schema_inventory(protocol_root=repo_root / "protocol" / "controllers")
     assert set(inv_from_root.keys()) == set(inv_from_ctrl.keys())
-    assert len(inv_from_root) == 95
+    assert len(inv_from_root) == 99
 
 
 def test_build_readonly_schema_inventory_missing_custom_dir_is_empty(tmp_path: Path) -> None:

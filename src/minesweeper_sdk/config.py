@@ -6,6 +6,7 @@ from typing import Literal
 
 from ._version import __version__
 from .exceptions import ConfigError
+from .write_policy import WritePolicyConfig
 
 CLIENT_BUILD_VERSION = 1089
 DEFAULT_BASE_URL = "https://minesweeper.online"
@@ -96,6 +97,7 @@ class ClientConfig:
     rate_limit_interval: float = 0.125
     allow_state_changing: bool = False
     allow_unsafe_controllers: bool = False
+    write_policy: WritePolicyConfig | None = None
     max_payload_bytes: int = 1_000_000
     profile_cache_ttl: float = 0.0
     auto_resolve_client_version: bool = True

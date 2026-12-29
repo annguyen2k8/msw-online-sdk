@@ -3,40 +3,39 @@
   "baseline_build": 1089,
   "summary": {
     "total_controllers": 254,
-    "sdk_implemented": 94,
-    "runtime_response_verified": 73,
-    "capture_available": 69,
+    "sdk_implemented": 98,
+    "runtime_response_verified": 74,
+    "capture_available": 70,
     "live_verified_without_capture": 4,
-    "mock_verified": 108,
+    "mock_verified": 132,
     "coverage_classifications": {
-      "BLOCKED": 126,
-      "IMPLEMENTED": 21,
-      "LIVE_VERIFIED": 73,
-      "SCHEMA_KNOWN": 18,
-      "UNSUPPORTED": 16
+      "BLOCKED": 138,
+      "IMPLEMENTED": 24,
+      "LIVE_VERIFIED": 74,
+      "SCHEMA_KNOWN": 18
     },
     "http_endpoints_count": 11,
     "unwrapped_safe_count": 3,
-    "wrapped_static_only_count": 21,
-    "unknown_safety_count": 16,
+    "wrapped_static_only_count": 24,
+    "unknown_safety_count": 0,
     "partial_controllers_count": 25
   },
   "breakdowns": {
     "by_safety_class": {
       "PublicReadOnly": {
-        "total": 76,
-        "sdk_implemented": 76,
+        "total": 78,
+        "sdk_implemented": 78,
         "live_verified": 59,
         "capture_saved": 55
       },
       "SessionScoped": {
-        "total": 19,
-        "sdk_implemented": 16,
-        "live_verified": 14,
-        "capture_saved": 14
+        "total": 21,
+        "sdk_implemented": 18,
+        "live_verified": 15,
+        "capture_saved": 15
       },
       "StateChanging": {
-        "total": 74,
+        "total": 86,
         "sdk_implemented": 0,
         "live_verified": 0,
         "capture_saved": 0
@@ -54,7 +53,7 @@
         "capture_saved": 0
       },
       "Unknown": {
-        "total": 16,
+        "total": 0,
         "sdk_implemented": 0,
         "live_verified": 0,
         "capture_saved": 0
@@ -250,6 +249,17 @@
     }
   ],
   "wrapped_static_only": [
+    {
+      "controller": "AnalyseBoardWS",
+      "safety_class": "PublicReadOnly",
+      "role": "hint",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/gameplay.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
     {
       "controller": "CheckChampRewardWS",
       "safety_class": "PublicReadOnly",
@@ -449,6 +459,17 @@
       "notes": "Safe read-only candidate for Phase 2 live capture."
     },
     {
+      "controller": "InitChatWS",
+      "safety_class": "SessionScoped",
+      "role": "chat",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/chat.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
       "controller": "LoadMoreWS",
       "safety_class": "SessionScoped",
       "role": "chat",
@@ -471,6 +492,17 @@
       "notes": "Excluded from read-only verification."
     },
     {
+      "controller": "SyncLobbyStateWS",
+      "safety_class": "PublicReadOnly",
+      "role": "main",
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/multiplayer.py"
+      ],
+      "mock_verified": true,
+      "verification_bucket": "public_or_guest_eligible",
+      "notes": "Safe read-only candidate for Phase 2 live capture."
+    },
+    {
       "controller": "User2faWS",
       "safety_class": "Sensitive",
       "role": "main",
@@ -488,261 +520,7 @@
     "GetAllEventsWS",
     "GetItemsPriceWS"
   ],
-  "unknown_safety": [
-    {
-      "controller": "AnalyseBoardWS",
-      "role": "hint",
-      "category": "hints",
-      "communication_class": "request-response",
-      "request_kind": "object",
-      "request_fields": [
-        "gameId"
-      ],
-      "response_fields": [
-        "gameId",
-        "hint",
-        "lastClick"
-      ],
-      "bucket": "read_bootstrap_sync_candidate",
-      "reclassification_candidate": "PublicReadOnly/SessionScoped",
-      "notes": "Hint-role board analyzer request; does not mutate game state."
-    },
-    {
-      "controller": "ChangeEventShopGemWS",
-      "role": "main",
-      "category": "economy_and_payments",
-      "communication_class": "request-response",
-      "request_kind": "object",
-      "request_fields": [
-        "slotId",
-        "mod"
-      ],
-      "response_fields": [],
-      "bucket": "state_changing_or_financial",
-      "reclassification_candidate": "StateChanging",
-      "notes": "Event shop slot mutation."
-    },
-    {
-      "controller": "ChangeEventShopPropertyWS",
-      "role": "main",
-      "category": "economy_and_payments",
-      "communication_class": "request-response",
-      "request_kind": "object",
-      "request_fields": [
-        "slotId",
-        "mod"
-      ],
-      "response_fields": [],
-      "bucket": "state_changing_or_financial",
-      "reclassification_candidate": "StateChanging",
-      "notes": "Event shop slot mutation."
-    },
-    {
-      "controller": "ChangeLobbyWS",
-      "role": "main",
-      "category": "competitive_and_events",
-      "communication_class": "request-response",
-      "request_kind": "object",
-      "request_fields": [
-        "code",
-        "champId",
-        "champSlot"
-      ],
-      "response_fields": [],
-      "bucket": "state_changing_or_financial",
-      "reclassification_candidate": "StateChanging",
-      "notes": "Modifies championship lobby assignment."
-    },
-    {
-      "controller": "ChangeShopGemWS",
-      "role": "main",
-      "category": "economy_and_payments",
-      "communication_class": "request-response",
-      "request_kind": "object",
-      "request_fields": [
-        "slotId",
-        "mod"
-      ],
-      "response_fields": [],
-      "bucket": "state_changing_or_financial",
-      "reclassification_candidate": "StateChanging",
-      "notes": "Shop slot mutation."
-    },
-    {
-      "controller": "ChangeShopPropertyWS",
-      "role": "main",
-      "category": "economy_and_payments",
-      "communication_class": "request-response",
-      "request_kind": "object",
-      "request_fields": [
-        "slotId",
-        "mod"
-      ],
-      "response_fields": [],
-      "bucket": "state_changing_or_financial",
-      "reclassification_candidate": "StateChanging",
-      "notes": "Shop slot mutation."
-    },
-    {
-      "controller": "ChangeSpecialOfferProductWS",
-      "role": "main",
-      "category": "general",
-      "communication_class": "request-response",
-      "request_kind": "object",
-      "request_fields": [
-        "specialOfferId",
-        "product"
-      ],
-      "response_fields": [],
-      "bucket": "state_changing_or_financial",
-      "reclassification_candidate": "StateChanging",
-      "notes": "Special offer product mutation."
-    },
-    {
-      "controller": "ConfirmExchangeWS",
-      "role": "main",
-      "category": "economy_and_payments",
-      "communication_class": "request-response",
-      "request_kind": "object",
-      "request_fields": [
-        "exchangeData"
-      ],
-      "response_fields": [],
-      "bucket": "state_changing_or_financial",
-      "reclassification_candidate": "StateChanging",
-      "notes": "High-risk financial mutation; Unknown only because prefix 'Confirm' is absent from loader heuristics."
-    },
-    {
-      "controller": "DeleteFriendQuestWS",
-      "role": "main",
-      "category": "auth_and_account",
-      "communication_class": "request-response",
-      "request_kind": "object",
-      "request_fields": [
-        "questId"
-      ],
-      "response_fields": [],
-      "bucket": "state_changing_or_financial",
-      "reclassification_candidate": "StateChanging",
-      "notes": "Deletes a friend quest."
-    },
-    {
-      "controller": "DowngradeQuestWS",
-      "role": "main",
-      "category": "competitive_and_events",
-      "communication_class": "request-response",
-      "request_kind": "object",
-      "request_fields": [
-        "questId"
-      ],
-      "response_fields": [],
-      "bucket": "state_changing_or_financial",
-      "reclassification_candidate": "StateChanging",
-      "notes": "Downgrades a quest tier."
-    },
-    {
-      "controller": "GameClickWS",
-      "role": "game",
-      "category": "gameplay",
-      "communication_class": "fire-and-forget",
-      "request_kind": "expression",
-      "request_fields": [
-        "expression"
-      ],
-      "response_fields": [],
-      "bucket": "state_changing_or_financial",
-      "reclassification_candidate": "StateChanging",
-      "notes": "role=game fire-and-forget; submits board click."
-    },
-    {
-      "controller": "InitBillingWS",
-      "role": "main",
-      "category": "general",
-      "communication_class": "request-response",
-      "request_kind": "null",
-      "request_fields": [],
-      "response_fields": [
-        "rates",
-        "ratesYesterday",
-        "userScore",
-        "userExp",
-        "userItems",
-        "bonuses",
-        "premiumTo",
-        "specialOffers"
-      ],
-      "bucket": "read_bootstrap_sync_candidate",
-      "reclassification_candidate": "SessionScoped",
-      "notes": "Billing dialog bootstrap read; null request payload. Verify side-effects before wrapping."
-    },
-    {
-      "controller": "InitChatWS",
-      "role": "chat",
-      "category": "chat",
-      "communication_class": "fire-and-forget",
-      "request_kind": "object",
-      "request_fields": [
-        "generalChannels",
-        "needNotesChannel"
-      ],
-      "response_fields": [
-        "InitChatEvent"
-      ],
-      "bucket": "read_bootstrap_sync_candidate",
-      "reclassification_candidate": "SessionScoped",
-      "notes": "role=chat fire-and-forget bootstrap; server pushes InitChatEvent."
-    },
-    {
-      "controller": "MakeVipPurchaseWS",
-      "role": "main",
-      "category": "general",
-      "communication_class": "request-response",
-      "request_kind": "object",
-      "request_fields": [
-        "coins",
-        "itemType",
-        "itemAmount",
-        "slotId",
-        "isDiscount"
-      ],
-      "response_fields": [],
-      "bucket": "state_changing_or_financial",
-      "reclassification_candidate": "StateChanging",
-      "notes": "High-risk VIP shop purchase mutation."
-    },
-    {
-      "controller": "NewGameWS",
-      "role": "game",
-      "category": "gameplay",
-      "communication_class": "fire-and-forget",
-      "request_kind": "expression",
-      "request_fields": [
-        "expression"
-      ],
-      "response_fields": [],
-      "bucket": "state_changing_or_financial",
-      "reclassification_candidate": "StateChanging",
-      "notes": "role=game fire-and-forget; starts a new gameplay session."
-    },
-    {
-      "controller": "SyncLobbyStateWS",
-      "role": "main",
-      "category": "competitive_and_events",
-      "communication_class": "request-response",
-      "request_kind": "object",
-      "request_fields": [
-        "code"
-      ],
-      "response_fields": [
-        "lobby",
-        "player1InGame",
-        "player2InGame"
-      ],
-      "bucket": "read_bootstrap_sync_candidate",
-      "reclassification_candidate": "PublicReadOnly/SessionScoped",
-      "notes": "skipRateLimit=True lobby state poll."
-    }
-  ],
+  "unknown_safety": [],
   "events_audit": {
     "typed_events_total": 47,
     "typed_events_confirmed": 2,

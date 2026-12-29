@@ -12,6 +12,7 @@ Documentation is organized into **user-facing SDK guides** (`docs/`) and **inter
 | [AUTHENTICATION_GUIDE.md](AUTHENTICATION_GUIDE.md) | Guest bootstrap, login, 2FA (`User2faWS`), and opt-in session persistence |
 | [PROTOCOL_COMPATIBILITY.md](PROTOCOL_COMPATIBILITY.md) | Supported Engine.IO/Socket.IO framing and live vs. static evidence boundaries |
 | [SECURITY.md](SECURITY.md) | Secret redaction, controller safety gating, and session cleanup |
+| [WRITE_API_ASSESSMENT.md](WRITE_API_ASSESSMENT.md) | Safety Policy v2, Write API risk-tier assessment (`155` non-read controllers, `0` `Unknown`), and trading preconditions |
 
 ## Internal Research, Protocol & Audit Reports (`docs/reports/`)
 

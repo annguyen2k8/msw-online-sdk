@@ -2,17 +2,16 @@
   "summary": {
     "total_controllers": 254,
     "static_discovered": 254,
-    "runtime_invoked": 82,
-    "runtime_response_verified": 73,
-    "capture_available": 69,
-    "mock_verified": 108,
-    "sdk_implemented": 94,
+    "runtime_invoked": 84,
+    "runtime_response_verified": 74,
+    "capture_available": 70,
+    "mock_verified": 132,
+    "sdk_implemented": 98,
     "coverage_classifications": {
-      "BLOCKED": 126,
-      "IMPLEMENTED": 21,
-      "LIVE_VERIFIED": 73,
-      "SCHEMA_KNOWN": 18,
-      "UNSUPPORTED": 16
+      "BLOCKED": 138,
+      "IMPLEMENTED": 24,
+      "LIVE_VERIFIED": 74,
+      "SCHEMA_KNOWN": 18
     }
   },
   "controllers": {
@@ -834,18 +833,21 @@
       "controller": "AnalyseBoardWS",
       "role": "hint",
       "category": "hints",
-      "safety_class": "Unknown",
+      "safety_class": "PublicReadOnly",
       "static_discovered": true,
-      "runtime_invoked": false,
+      "runtime_invoked": true,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/gameplay.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@593369"
+        "assets/index-1064.js@593369",
+        "tests/unit/test_m34_unknown_reclassification.py"
       ]
     },
     "AprilBanWS": {
@@ -911,13 +913,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@253843"
+        "assets/index-1064.js@253843",
+        "tests/unit/test_m34_write_policy.py"
       ]
     },
     "BuyEssenceWS": {
@@ -990,7 +993,8 @@
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@240578",
-        "tests/integration/test_sdk_hardening.py"
+        "tests/integration/test_sdk_hardening.py",
+        "tests/unit/test_m34_write_policy.py"
       ]
     },
     "BuyTalentCoinsWS": {
@@ -1045,7 +1049,9 @@
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@268950",
-        "tests/unit/test_m32_evidence_pipeline_expansion.py"
+        "tests/unit/test_m32_evidence_pipeline_expansion.py",
+        "tests/unit/test_m34_write_api_assessment.py",
+        "tests/unit/test_m34_write_policy.py"
       ]
     },
     "CancelExchangeWS": {
@@ -1057,13 +1063,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@264166"
+        "assets/index-1064.js@264166",
+        "tests/unit/test_m34_write_api_assessment.py"
       ]
     },
     "CancelTradeWS": {
@@ -1075,13 +1082,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@256529"
+        "assets/index-1064.js@256529",
+        "tests/unit/test_m34_write_api_assessment.py"
       ]
     },
     "CancelWatchWS": {
@@ -1124,36 +1132,38 @@
       "controller": "ChangeEventShopGemWS",
       "role": "main",
       "category": "economy_and_payments",
-      "safety_class": "Unknown",
+      "safety_class": "StateChanging",
       "static_discovered": true,
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@233235"
+        "assets/index-1064.js@233235",
+        "tests/unit/test_m34_unknown_reclassification.py"
       ]
     },
     "ChangeEventShopPropertyWS": {
       "controller": "ChangeEventShopPropertyWS",
       "role": "main",
       "category": "economy_and_payments",
-      "safety_class": "Unknown",
+      "safety_class": "StateChanging",
       "static_discovered": true,
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@233334"
+        "assets/index-1064.js@233334",
+        "tests/unit/test_m34_unknown_reclassification.py"
       ]
     },
     "ChangeHiddenModeWS": {
@@ -1178,72 +1188,76 @@
       "controller": "ChangeLobbyWS",
       "role": "main",
       "category": "competitive_and_events",
-      "safety_class": "Unknown",
+      "safety_class": "StateChanging",
       "static_discovered": true,
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@829295"
+        "assets/index-1064.js@829295",
+        "tests/unit/test_m34_unknown_reclassification.py"
       ]
     },
     "ChangeShopGemWS": {
       "controller": "ChangeShopGemWS",
       "role": "main",
       "category": "economy_and_payments",
-      "safety_class": "Unknown",
+      "safety_class": "StateChanging",
       "static_discovered": true,
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@650194"
+        "assets/index-1064.js@650194",
+        "tests/unit/test_m34_unknown_reclassification.py"
       ]
     },
     "ChangeShopPropertyWS": {
       "controller": "ChangeShopPropertyWS",
       "role": "main",
       "category": "economy_and_payments",
-      "safety_class": "Unknown",
+      "safety_class": "StateChanging",
       "static_discovered": true,
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@650095"
+        "assets/index-1064.js@650095",
+        "tests/unit/test_m34_unknown_reclassification.py"
       ]
     },
     "ChangeSpecialOfferProductWS": {
       "controller": "ChangeSpecialOfferProductWS",
       "role": "main",
       "category": "general",
-      "safety_class": "Unknown",
+      "safety_class": "StateChanging",
       "static_discovered": true,
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@641288"
+        "assets/index-1064.js@641288",
+        "tests/unit/test_m34_unknown_reclassification.py"
       ]
     },
     "CheckActiveArenaWS": {
@@ -1286,7 +1300,8 @@
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@529700",
-        "tests/unit/test_m32_verify_readonly_live.py"
+        "tests/unit/test_m32_verify_readonly_live.py",
+        "tests/unit/test_m34_write_api_assessment.py"
       ]
     },
     "CheckChampRewardIssuedWS": {
@@ -1330,6 +1345,7 @@
       "evidence_sources": [
         "assets/index-1064.js@803440",
         "tests/unit/test_m32_verify_readonly_live.py",
+        "tests/unit/test_m34_write_api_assessment.py",
         "tests/unit/test_v010_coverage.py"
       ]
     },
@@ -1349,7 +1365,8 @@
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@488796",
-        "tests/unit/test_m32_verify_readonly_live.py"
+        "tests/unit/test_m32_verify_readonly_live.py",
+        "tests/unit/test_m34_write_api_assessment.py"
       ]
     },
     "CheckExchangesExistWS": {
@@ -1450,7 +1467,8 @@
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@510232",
-        "tests/unit/test_m32_verify_readonly_live.py"
+        "tests/unit/test_m32_verify_readonly_live.py",
+        "tests/unit/test_m34_write_api_assessment.py"
       ]
     },
     "CheckSeasonRewardWS": {
@@ -1472,6 +1490,7 @@
       "evidence_sources": [
         "assets/index-1064.js@913564",
         "tests/unit/test_m32_verify_readonly_live.py",
+        "tests/unit/test_m34_write_api_assessment.py",
         "tests/unit/test_v060_full_coverage.py"
       ]
     },
@@ -1588,13 +1607,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@555201"
+        "assets/index-1064.js@555201",
+        "tests/unit/test_m34_write_policy.py"
       ]
     },
     "CollectSentFriendQuestWS": {
@@ -1624,31 +1644,35 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@284142"
+        "assets/index-1064.js@284142",
+        "tests/unit/test_m34_write_api_assessment.py"
       ]
     },
     "ConfirmExchangeWS": {
       "controller": "ConfirmExchangeWS",
       "role": "main",
       "category": "economy_and_payments",
-      "safety_class": "Unknown",
+      "safety_class": "StateChanging",
       "static_discovered": true,
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@847577"
+        "assets/index-1064.js@847577",
+        "tests/unit/test_m34_unknown_reclassification.py",
+        "tests/unit/test_m34_write_api_assessment.py",
+        "tests/unit/test_m34_write_policy.py"
       ]
     },
     "CreateChannelWS": {
@@ -1740,25 +1764,27 @@
       "evidence_sources": [
         "assets/index-1064.js@873161",
         "tests/unit/test_m32_evidence_pipeline_expansion.py",
-        "tests/unit/test_runtime_profile_evidence_pipeline.py"
+        "tests/unit/test_m34_write_api_assessment.py",
+        "tests/unit/test_m34_write_policy.py"
       ]
     },
     "DeleteFriendQuestWS": {
       "controller": "DeleteFriendQuestWS",
       "role": "main",
       "category": "auth_and_account",
-      "safety_class": "Unknown",
+      "safety_class": "StateChanging",
       "static_discovered": true,
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@555027"
+        "assets/index-1064.js@555027",
+        "tests/unit/test_m34_unknown_reclassification.py"
       ]
     },
     "DisassembleItemWS": {
@@ -1801,18 +1827,19 @@
       "controller": "DowngradeQuestWS",
       "role": "main",
       "category": "competitive_and_events",
-      "safety_class": "Unknown",
+      "safety_class": "StateChanging",
       "static_discovered": true,
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@555497"
+        "assets/index-1064.js@555497",
+        "tests/unit/test_m34_unknown_reclassification.py"
       ]
     },
     "EnterGameWS": {
@@ -2245,18 +2272,19 @@
       "controller": "GameClickWS",
       "role": "game",
       "category": "gameplay",
-      "safety_class": "Unknown",
+      "safety_class": "StateChanging",
       "static_discovered": true,
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@1209824"
+        "assets/index-1064.js@1209824",
+        "tests/unit/test_m34_unknown_reclassification.py"
       ]
     },
     "GenerateCustomTalentWS": {
@@ -3252,7 +3280,8 @@
       "evidence_sources": [
         "assets/index-1064.js@1090081",
         "tests/unit/test_m32_edge_cases_and_market_wave.py",
-        "tests/unit/test_m32_verify_readonly_live.py"
+        "tests/unit/test_m32_verify_readonly_live.py",
+        "tests/unit/test_m34_write_api_assessment.py"
       ]
     },
     "GetPlayersOnlineCountWS": {
@@ -3366,7 +3395,6 @@
       "evidence_sources": [
         "assets/index-1064.js@555592",
         "evidence/LIVE_VERIFIED/selective_verification_redacted.json",
-        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/integration/test_ecosystem_domains.py"
       ]
     },
@@ -3724,7 +3752,7 @@
         "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
         "tests/unit/test_m32_evidence_pipeline_expansion.py",
         "tests/unit/test_m32_verify_readonly_live.py",
-        "tests/unit/test_v010_coverage.py"
+        "tests/unit/test_m34_write_api_assessment.py"
       ]
     },
     "GetUserDetailDataWS": {
@@ -3945,37 +3973,44 @@
       "controller": "InitBillingWS",
       "role": "main",
       "category": "general",
-      "safety_class": "Unknown",
+      "safety_class": "SessionScoped",
       "static_discovered": true,
-      "runtime_invoked": false,
-      "runtime_response_verified": false,
-      "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "runtime_invoked": true,
+      "runtime_response_verified": true,
+      "capture_available": true,
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/shop.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "LIVE_VERIFIED",
       "evidence_sources": [
-        "assets/index-1064.js@664940"
+        "assets/index-1064.js@664940",
+        "evidence/LIVE_VERIFIED/readonly_verification_redacted.json",
+        "tests/unit/test_m34_unknown_reclassification.py"
       ]
     },
     "InitChatWS": {
       "controller": "InitChatWS",
       "role": "chat",
       "category": "chat",
-      "safety_class": "Unknown",
+      "safety_class": "SessionScoped",
       "static_discovered": true,
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
       "mock_verified": true,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/chat.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
         "assets/index-1064.js@460030",
-        "tests/unit/test_h2_h3_hardening.py"
+        "tests/unit/test_h2_h3_hardening.py",
+        "tests/unit/test_m34_unknown_reclassification.py"
       ]
     },
     "JoinGameWS": {
@@ -4093,18 +4128,20 @@
       "controller": "MakeVipPurchaseWS",
       "role": "main",
       "category": "general",
-      "safety_class": "Unknown",
+      "safety_class": "StateChanging",
       "static_discovered": true,
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@644368"
+        "assets/index-1064.js@644368",
+        "tests/unit/test_m34_unknown_reclassification.py",
+        "tests/unit/test_m34_write_policy.py"
       ]
     },
     "MarkMessageWS": {
@@ -4116,20 +4153,21 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@431466"
+        "assets/index-1064.js@431466",
+        "tests/unit/test_m34_write_policy.py"
       ]
     },
     "NewGameWS": {
       "controller": "NewGameWS",
       "role": "game",
       "category": "gameplay",
-      "safety_class": "Unknown",
+      "safety_class": "StateChanging",
       "static_discovered": true,
       "runtime_invoked": false,
       "runtime_response_verified": false,
@@ -4138,10 +4176,12 @@
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "BLOCKED",
       "evidence_sources": [
         "assets/index-1064.js@726128",
-        "tests/unit/test_h2_h3_hardening.py"
+        "tests/unit/test_h2_h3_hardening.py",
+        "tests/unit/test_m34_unknown_reclassification.py",
+        "tests/unit/test_m34_write_policy.py"
       ]
     },
     "ObserveDuelWS": {
@@ -4189,13 +4229,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@945161"
+        "assets/index-1064.js@945161",
+        "tests/unit/test_m34_write_policy.py"
       ]
     },
     "QuitDuelWS": {
@@ -4423,13 +4464,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@847769"
+        "assets/index-1064.js@847769",
+        "tests/unit/test_m34_write_api_assessment.py"
       ]
     },
     "SaveNftWS": {
@@ -4477,13 +4519,15 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@256439"
+        "assets/index-1064.js@256439",
+        "tests/unit/test_m34_write_api_assessment.py",
+        "tests/unit/test_m34_write_policy.py"
       ]
     },
     "SearchUserWS": {
@@ -4544,7 +4588,8 @@
       "coverage_classification": "SCHEMA_KNOWN",
       "evidence_sources": [
         "assets/index-1064.js@459487",
-        "tests/unit/test_h2_h3_hardening.py"
+        "tests/unit/test_h2_h3_hardening.py",
+        "tests/unit/test_m34_write_policy.py"
       ]
     },
     "SendPasswordResetEmailWS": {
@@ -4610,13 +4655,14 @@
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
+      "mock_verified": true,
       "sdk_implemented": false,
       "sdk_files": [],
       "pipeline_files": [],
       "coverage_classification": "BLOCKED",
       "evidence_sources": [
-        "assets/index-1064.js@549545"
+        "assets/index-1064.js@549545",
+        "tests/unit/test_m34_write_policy.py"
       ]
     },
     "SignInWS": {
@@ -4718,18 +4764,21 @@
       "controller": "SyncLobbyStateWS",
       "role": "main",
       "category": "competitive_and_events",
-      "safety_class": "Unknown",
+      "safety_class": "PublicReadOnly",
       "static_discovered": true,
       "runtime_invoked": false,
       "runtime_response_verified": false,
       "capture_available": false,
-      "mock_verified": false,
-      "sdk_implemented": false,
-      "sdk_files": [],
+      "mock_verified": true,
+      "sdk_implemented": true,
+      "sdk_files": [
+        "src/minesweeper_sdk/domains/multiplayer.py"
+      ],
       "pipeline_files": [],
-      "coverage_classification": "UNSUPPORTED",
+      "coverage_classification": "IMPLEMENTED",
       "evidence_sources": [
-        "assets/index-1064.js@968312"
+        "assets/index-1064.js@968312",
+        "tests/unit/test_m34_unknown_reclassification.py"
       ]
     },
     "TerminateSessionWS": {
@@ -4912,7 +4961,8 @@
       "evidence_sources": [
         "assets/index-1064.js@366575",
         "tests/integration/test_sdk_hardening.py",
-        "tests/unit/test_m19_profile_api_coverage.py"
+        "tests/unit/test_m19_profile_api_coverage.py",
+        "tests/unit/test_m34_write_policy.py"
       ]
     },
     "UpdateRecapWS": {

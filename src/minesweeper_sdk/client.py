@@ -89,6 +89,7 @@ class MinesweeperClient:
             rate_limit_interval=self.config.rate_limit_interval,
             allow_state_changing=self.config.allow_state_changing,
             allow_unsafe=self.config.allow_unsafe_controllers,
+            write_policy=self.config.write_policy,
         )
         sel_cfg = self.config.server_selection
         self.game_server_catalog = GameServerCatalog(

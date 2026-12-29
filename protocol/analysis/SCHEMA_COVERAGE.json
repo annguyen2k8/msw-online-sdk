@@ -10,8 +10,8 @@
     "request-response": 229
   },
   "runtime_verification": {
-    "runtime-response-verified": 73,
-    "static-only": 181
+    "runtime-response-verified": 74,
+    "static-only": 180
   },
   "typed_events_total": 47,
   "protocol_events_total": 9

@@ -78,3 +78,10 @@ class MultiplayerService:
         require_positive_int(game_id, "game_id")
         resp = await self._client.call_rpc("GetPvpGameDataWS", {"gameId": game_id}, timeout=timeout)
         return resp.payload if resp and isinstance(resp.payload, dict) else None
+
+    async def sync_lobby_state(self, code: str, *, timeout: float | None = None) -> dict[str, Any] | None:
+        """Synchronize and fetch PvP lobby state by code via SyncLobbyStateWS."""
+        if not isinstance(code, str) or not code.strip():
+            raise ValidationError("code must be a non-empty string")
+        resp = await self._client.call_rpc("SyncLobbyStateWS", {"code": code.strip()}, timeout=timeout)
+        return resp.payload if resp and isinstance(resp.payload, dict) else None
